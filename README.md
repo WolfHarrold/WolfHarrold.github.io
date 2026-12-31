@@ -20,6 +20,10 @@ Light: one key light at the top left. Gloss shapes come from the DragonFruit lig
 | `den/` | The 3D room (the Wolf Den), the first card |
 | `builds/` | Copies of builds that were only on claude.ai, with names and work items taken out |
 
+## After You Change The Look Or The Code
+
+Phones keep old copies of `css/site.css` and the `js` files. When you change one of them, raise the number after `?v=` in `index.html` (for example `?v=2` to `?v=3`). Then every phone gets the new file.
+
 ## Add A Build
 
 1. Open `js/builds.js`.
