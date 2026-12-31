@@ -256,7 +256,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); out
 .card .gloss { transition: filter .18s ease; }
 
 /* ---------- Sections ---------- */
-.band { padding: 40px 0 8px; border-top: 1px solid var(--hairline); }
+.band { padding-top: 40px; padding-bottom: 8px; border-top: 1px solid var(--hairline); }
 .news { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 760px; }
 .news li { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 12px 16px; border-radius: 12px; background: linear-gradient(180deg, var(--card-top), var(--card-bottom)); box-shadow: 0 0 0 1px var(--hairline), 1px 2px 3px var(--shadow); }
 .news time { color: var(--muted); font: 500 15px/1.5 var(--interface); }
