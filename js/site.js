@@ -102,4 +102,15 @@
   // Subjects in About: each one filters the grid
   $('subjects').innerHTML = subjects.map(s => `<li><a href="#builds" data-subject="${esc(s.id)}">${esc(s.label)} <span>${s.n}</span></a></li>`).join('');
   $('subjects').addEventListener('click', e => { const a = e.target.closest('a[data-subject]'); if (!a) return; q.value = ''; setPick(a.dataset.subject); });
+
+  // Ideas box: opens a new GitHub issue with the idea filled in
+  const form = $('ideaform'), it = $('idea-title'), ib = $('idea-body'), err = $('idea-err');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const title = it.value.trim();
+    if (!title) { err.textContent = 'Write your idea in a few words first.'; it.setAttribute('aria-invalid', 'true'); it.focus(); return; }
+    err.textContent = ''; it.removeAttribute('aria-invalid');
+    const body = (ib.value.trim() || 'No more details.') + '\n\n_Sent from the Ideas Box on wolfharrold.com_';
+    location.href = 'https://github.com/WolfHarrold/WolfHarrold.github.io/issues/new?title=' + encodeURIComponent('Idea: ' + title) + '&body=' + encodeURIComponent(body);
+  });
 }

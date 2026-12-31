@@ -22,6 +22,7 @@
       <li><a href="#news">New</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#help">Help Out</a></li>
+      <li><a href="#ideas">Ideas</a></li>
     </ul>
   </div>
 </nav>
@@ -118,6 +119,24 @@
     <li><strong>Like a build?</strong> Share its link with a friend.</li>
   </ol>
   <p class="note">GitHub needs a free account. What you post there is public, so do not add private details.</p>
+</section>
+
+<section class="wrap band" id="ideas" aria-labelledby="ideas-h">
+  <h2 id="ideas-h">Ideas Box</h2>
+  <p class="lead">Got an idea for a new build, or a way to make one better? Write it here.</p>
+  <form class="ideas" id="ideaform" novalidate>
+    <div class="field">
+      <label for="idea-title">Your idea in a few words</label>
+      <input type="text" id="idea-title" maxlength="80" required aria-describedby="idea-err">
+    </div>
+    <div class="field">
+      <label for="idea-body">Tell me more <span class="opt">(optional)</span></label>
+      <textarea id="idea-body" rows="4" maxlength="2000"></textarea>
+    </div>
+    <p class="err" id="idea-err" role="alert"></p>
+    <button class="gel" type="submit">Send idea on GitHub</button>
+  </form>
+  <p class="note">This opens GitHub with your idea filled in. You need a free GitHub account to post it. Ideas are public, so do not add private details.</p>
 </section>
 
 <footer class="wrap">

@@ -281,3 +281,17 @@ footer { margin-top: 40px; }
   .cur { animation: none; }
   .gel, .gel:hover { transition: none; transform: none; }
 }
+
+/* ---------- Ideas box ---------- */
+.lead { margin: 0 0 14px; max-width: 60ch; color: var(--muted); font-size: 18px; }
+.ideas { display: grid; gap: 14px; max-width: 620px; padding: 20px; border-radius: 14px; background: radial-gradient(90% 80% at 12% 0%, var(--sheen), transparent 60%), linear-gradient(180deg, var(--card-top), var(--card-bottom)); box-shadow: 0 0 0 1px var(--hairline), 1px 2px 3px var(--shadow), 6px 12px 26px -8px var(--shadow); }
+.field { display: grid; gap: 6px; }
+.field label { font: 500 15px/1.4 var(--interface); }
+.opt { color: var(--muted); font-weight: 400; }
+.field input, .field textarea { width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 10px; font: 17px/1.5 var(--humanist); color: var(--ink); background: var(--card-top); border: 1px solid var(--muted); box-shadow: inset 1px 2px 3px var(--shadow); }
+.field textarea { resize: vertical; }
+.field [aria-invalid=true] { border-color: light-dark(#b42318, #ff8a80); }
+textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 2px var(--focus-gap); }
+.err { margin: 0; min-height: 0; color: light-dark(#b42318, #ff8a80); font: 500 15px/1.4 var(--interface); }
+.err:empty { display: none; }
+.ideas .gel { justify-self: start; }
