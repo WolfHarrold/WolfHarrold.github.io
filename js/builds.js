@@ -9,6 +9,7 @@ window.BUILDS = [
 
   { id: "apollo-xi", title: "Apollo XI", line: "Look inside the Columbia capsule and fly over the Moon.", tag: "3D", url: "https://wolfharrold.github.io/Apollo-XI/", tone: "#5f6670", icon: "capsule", live: true },
   { id: "tranquility", title: "Tranquility At Ant Scale", line: "Fly over the Moon next to the Lunar Module, as small as an ant.", tag: "3D", url: "builds/tranquility/", tone: "#3b4048", icon: "moon", live: true },
+  { id: "knight-time", title: "Knight Time Test Arena", line: "A 3D knight with 313 moves. Play a move or drive it around.", tag: "3D", url: "builds/knight-time/", tone: "#a8322b", icon: "sword", live: true },
   { id: "ai-world-sim", title: "AI World Sim", line: "Two people try to live on a small island. Watch them from above.", tag: "Sim", url: "builds/ai-world-sim/", tone: "#0396a6", icon: "island", live: true },
   { id: "world3", title: "World3 Explorer", line: "A world model of growth, climate, AI power and water to 2100.", tag: "Model", url: "builds/world3/", tone: "#027884", icon: "globe", live: true },
 
@@ -32,7 +33,4 @@ window.BUILDS = [
   { id: "finance-tools", title: "Finance And Tax Tools", line: "Tools that help you get ready for tax time in Victoria.", tag: "Money", url: "https://wolfharrold.github.io/Wolf-Harrold-s-GitHub-Tools-Finance-and-Taxation/", tone: "#457a28", icon: "receipt", live: true },
   { id: "basic-rate", title: "Basic Rate Calculator", line: "Work out the basic rate of pay from Centrelink income.", tag: "Money", url: "https://wolfharrold.github.io/Centrelink-Basic-Rate-Calculator/", tone: "#b8580f", icon: "calc", live: true },
 
-  // Held back. Knight Time Test Arena: the knight model has no known licence, and Iron Man and the Hulkbuster belong to Marvel.
-  // Held back. Walking Together On Gunaikurnai Country: it has a section about a work organisation.
-  { id: "walking-together", title: "Walking Together On Gunaikurnai Country", line: "Learn about the Gunaikurnai people, local services and our shared history.", tag: "Learn", url: "https://wolfharrold.github.io/Walking-Together-on-Gunaikurnai-Country/", tone: "#9a4a14", icon: "leaf", live: false }
 ];
