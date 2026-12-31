@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI World Sim: Two People, One Island</title>
+<meta name="claude:search" content="A 3D god-view life simulation of two people on a small island. You watch them find water and food, gather wood, build a hut, talk and share what they know, and you can speak to them as a voice from the sky. Each person has needs, a memory stream, reflections and plans, like a tiny Generative Agents or AI Town. Dark launch-page look with glossy gel controls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Source+Sans+3:wght@300;400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#0d0d0d;--win:#141414;--rim:#2e2e2e;--ink:#f5f5f5;--muted:#a8a8a8;--link:#6cb6ff;--focus:#6cb6ff;--gel:#1f69c9;--gel-rim:#0d4a99;--pitaya:#e0197d;--pitaya-l:#ff7db9;--ok:#7ed37f;--bad:#ff6b6b;--chrome:#e6e6e6;--chrome-d:#7c7c7c;
+--hum:"Source Sans 3","Source Sans Pro",system-ui,sans-serif;--ui:"Fira Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--hum);overflow-x:clip}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--win);color:var(--ink);padding:10px 16px;z-index:9}
+.skip:focus{left:16px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:16px 16px 10px;max-width:1400px;margin:0 auto}
+header h1{margin:0;font-weight:300;font-size:clamp(30px,4.4vw,48px);line-height:1.05}
+header h1 b{font-weight:600;color:var(--pitaya-l)}
+header p{margin:0;color:var(--muted);font-size:17px}
+main{display:grid;grid-template-columns:minmax(0,61.8fr) minmax(0,38.2fr);gap:16px;padding:0 16px 26px;max-width:1400px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border-radius:13px;overflow:hidden;background:radial-gradient(120% 90% at 28% 18%,#14161c 0,#050506 55%,#000 100%);box-shadow:inset 1px 1px 0 rgba(255,255,255,.09),3px 6px 26px rgba(0,0,0,.8);border:1px solid var(--rim);min-height:420px;height:min(72vh,720px)}
+@media(max-width:900px){.stage{height:58vh;min-height:340px}}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.hud{position:absolute;left:12px;top:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.chip{background:rgba(13,13,13,.86);border:1px solid var(--rim);border-radius:999px;padding:6px 14px;font:500 15px/20px var(--ui);box-shadow:2px 3px 8px rgba(0,0,0,.5)}
+.cam{position:absolute;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.tag{position:absolute;transform:translate(-50%,-100%);pointer-events:none;text-align:center;white-space:nowrap}
+.tag .n{font:600 14px/18px var(--ui);background:rgba(0,0,0,.78);border-radius:999px;padding:2px 10px;border:1px solid var(--rim)}
+.tag .s{display:block;max-width:220px;white-space:normal;margin:0 auto 4px;font:500 14px/18px var(--ui);background:#eef3f6;color:#1a1a1a;border-radius:10px;padding:6px 10px;box-shadow:2px 3px 8px rgba(0,0,0,.6)}
+.tag .s:empty{display:none}
+aside{display:flex;flex-direction:column;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--rim);border-radius:13px;padding:16px;box-shadow:inset 1px 1px 0 rgba(255,255,255,.07),3px 5px 16px rgba(0,0,0,.6)}
+.panel h2{margin:0 0 10px;font:600 22px/28px var(--hum)}
+.panel p{margin:0 0 10px}
+.muted{color:var(--muted);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.btn{font:500 15px/20px var(--ui);min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #8a8a8a;color:var(--ink);background:linear-gradient(#5a5a5a,#2c2c2c);cursor:pointer;position:relative;box-shadow:2px 3px 6px rgba(0,0,0,.55)}
+button:hover{filter:brightness(1.15)}
+button.gel{color:#fff;border-color:var(--gel-rim);background:linear-gradient(#174f9e 0,#2a6fcf 30%,#1f69c9 50%,#1f69c9 70%,#3f8fe6 92%,#8cc0f4 97%,#3f8fe6 100%)}
+button.gel::before{content:"";position:absolute;left:7%;right:14%;top:6%;height:26%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.78),rgba(255,255,255,.18));pointer-events:none}
+button.gel span{position:relative}
+button[aria-pressed=true]{color:#fff;border-color:var(--gel-rim);background:linear-gradient(#174f9e,#1f69c9 50%,#3f8fe6)}
+button.sq{padding:0;width:44px}
+label{font:500 15px/20px var(--ui);display:block;margin:0 0 6px}
+input[type=text],input[type=url],select{width:100%;min-height:48px;font:16px var(--ui);color:var(--ink);background:#000;border:1px solid #8a8a8a;border-radius:8px;padding:0 12px}
+.field{margin:0 0 12px}
+.people{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:420px){.people{grid-template-columns:minmax(0,1fr)}}
+.person h3{margin:0 0 4px;font:600 20px/26px var(--hum);display:flex;align-items:center;gap:8px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset -2px -2px 3px rgba(0,0,0,.4),inset 2px 2px 2px rgba(255,255,255,.5)}
+.need{font:400 14px/18px var(--ui);margin:6px 0 0}
+.need .t{display:flex;justify-content:space-between}
+.bar{height:8px;border-radius:999px;background:#2a2a2a;margin-top:3px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(#9ccbf8,#3f8fe6)}
+.bar i.hot{background:linear-gradient(#ffb4c2,#e0197d)}
+.thought{margin:8px 0 0;font:400 15px/22px var(--hum);color:var(--ink);background:var(--win);border-radius:8px;padding:8px 10px;border:1px solid var(--rim)}
+.doing{font:500 14px/18px var(--ui);color:var(--muted);margin:2px 0 0}
+ol.log{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto;font:400 15px/22px var(--ui)}
+ol.log li{padding:6px 0;border-top:1px solid #333}
+ol.log li:first-child{border-top:0}
+ol.log time{color:var(--muted);margin-right:8px;font-variant-numeric:tabular-nums}
+ol.log .god{color:var(--pitaya-l)}
+ol.log .ref{color:#a8d840}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.stats div{background:var(--win);border-radius:8px;padding:8px 10px;border:1px solid var(--rim)}
+.stats b{display:block;font:600 26px/30px var(--hum)}
+.stats span{font:400 14px/18px var(--ui);color:var(--muted)}
+details summary{cursor:pointer;font:600 18px/28px var(--hum);min-height:44px;display:flex;align-items:center}
+.status{font:500 15px/20px var(--ui);margin-top:8px}
+footer{max-width:1400px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:15px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<a class="skip" href="#controls">Skip to the controls</a>
+<header>
+  <h1>AI World Sim: <b>Two People, One Island</b></h1>
+  <p>Watch two people live, learn and plan. Speak to them as the voice from the sky.</p>
+</header>
+<main>
+  <section aria-label="The world">
+    <div class="stage" id="stage">
+      <canvas id="world" role="img" aria-label="3D view of the island and the two people. The People panel gives the same facts as text."></canvas>
+      <div class="hud" aria-hidden="true"><span class="chip" id="clock">Day 1, 06:00</span><span class="chip" id="mindChip">Built-in minds</span></div>
+      <div id="tags"></div>
+      <div class="cam" role="group" aria-label="Camera">
+        <button class="sq" id="camL" aria-label="Turn camera left" title="Turn camera left">&#8634;</button>
+        <button class="sq" id="camR" aria-label="Turn camera right" title="Turn camera right">&#8635;</button>
+        <button class="sq" id="camIn" aria-label="Zoom in" title="Zoom in">+</button>
+        <button class="sq" id="camOut" aria-label="Zoom out" title="Zoom out">&#8722;</button>
+      </div>
+    </div>
+    <p class="muted">Drag the world to turn it. Use the wheel or pinch to zoom. The camera buttons do the same.</p>
+  </section>
+
+  <aside id="controls">
+    <div class="panel">
+      <h2>Run The World</h2>
+      <div class="row">
+        <button class="gel" id="play"><span>Start Time</span></button>
+        <div class="row" role="group" aria-label="Speed">
+          <button id="sp1" aria-pressed="true">1x</button><button id="sp2" aria-pressed="false">3x</button><button id="sp3" aria-pressed="false">8x</button>
+        </div>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="scenario">Scenario</label>
+        <select id="scenario">
+          <option value="normal">Two People, One Island</option>
+          <option value="lean">Lean Year (little food)</option>
+          <option value="plenty">Plenty (lots of food)</option>
+        </select>
+      </div>
+      <div class="row"><button id="reset">Make New World</button><span class="muted" id="seedText"></span></div>
+    </div>
+
+    <div class="panel">
+      <h2>Speak As God</h2>
+      <p class="muted">Both people hear your words. Words like build, food, together, explore or pray change what they do for one day.</p>
+      <form id="godForm" class="row">
+        <div style="flex:1 1 200px"><label for="godText" class="sr">Your words</label><input type="text" id="godText" maxlength="160" placeholder="I made you. Build a home together."></div>
+        <button class="gel" type="submit"><span>Send Words</span></button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>The People</h2>
+      <div class="people" id="people"></div>
+    </div>
+
+    <div class="panel">
+      <h2>What Has Happened</h2>
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Event Log</h2>
+      <ol class="log" id="log" aria-label="Events, newest first"></ol>
+      <div class="sr" aria-live="polite" id="live"></div>
+    </div>
+
+    <div class="panel">
+      <details id="mindBox">
+        <summary>Minds: Built-In Or Local AI</summary>
+        <p>The built-in minds use simple rules and need no AI. This page on claude.ai cannot reach your Mac, so the local AI works only when you run this page on the Mac itself.</p>
+        <ol class="muted" style="padding-left:20px;margin:0 0 12px">
+          <li>Install Ollama from ollama.com.</li>
+          <li>In Terminal, type <code>ollama pull qwen3:8b</code> (5.2 GB).</li>
+          <li>Put this page file in a folder. In Terminal, go to that folder and type <code>python3 -m http.server 8000</code>.</li>
+          <li>In your browser, open <code>http://localhost:8000/two-person-world.html</code>.</li>
+          <li>Set Mind to Local AI, then select Test AI Link.</li>
+        </ol>
+        <div class="field"><label for="mindMode">Mind</label>
+          <select id="mindMode"><option value="script">Built-in minds (no AI)</option><option value="ollama">Local AI (Ollama on this computer)</option></select></div>
+        <div class="field"><label for="endpoint">Ollama address</label><input type="url" id="endpoint" value="http://localhost:11434"></div>
+        <div class="field"><label for="model">Model name</label><input type="text" id="model" value="qwen3:8b"></div>
+        <button id="testAi">Test AI Link</button>
+        <p class="status" id="aiStatus" role="status"></p>
+      </details>
+    </div>
+  </aside>
+</main>
+<footer>Stage 1 build, 30 December 2026. Names, places and events are made up by the sim. Light: one key light at the top left; every shadow, gloss and water glint comes from it.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script>
+{
+/* ===== SIM CORE (no 3D code here) ===== */
+const N = 26, DAY = 144; // 1 tick = 10 minutes
+const GOALS = ['drink','eat','sleep','explore','gather','build','talk','pray','rest'];
+function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296;};}
+const key=(x,z)=>x+','+z;
+const PRESETS={normal:{bushes:9,regrow:0.03},lean:{bushes:3,regrow:0.005},plenty:{bushes:16,regrow:0.06}};
+
+function makeWorld(seed,preset){
+  const r=rng(seed), P=PRESETS[preset]||PRESETS.normal;
+  const g=[];for(let i=0;i<9;i++)g.push([r()*N,r()*N,r()*1.2+.4]);
+  const h=[];
+  for(let x=0;x<N;x++){h[x]=[];for(let z=0;z<N;z++){
+    const dx=(x-N/2+.5)/(N/2),dz=(z-N/2+.5)/(N/2);let v=1-Math.hypot(dx,dz)*1.18;
+    for(const [a,b,w] of g)v+=Math.cos((x-a)*.45*w)*Math.cos((z-b)*.45*w)*.09;
+    h[x][z]=v;}}
+  const land=(x,z)=>x>=0&&z>=0&&x<N&&z<N&&h[x][z]>0.06;
+  const tiles=[];for(let x=0;x<N;x++)for(let z=0;z<N;z++)if(land(x,z))tiles.push([x,z]);
+  const pick=()=>tiles[Math.floor(r()*tiles.length)];
+  const used=new Set();const take=f=>{for(let i=0;i<200;i++){const t=pick();const k=key(...t);if(!used.has(k)&&(!f||f(t))){used.add(k);return t;}}return pick();};
+  let peak=tiles[0];for(const t of tiles)if(h[t[0]][t[1]]>h[peak[0]][peak[1]])peak=t;used.add(key(...peak));
+  const spring=take(t=>h[t[0]][t[1]]<.45&&Math.hypot(t[0]-peak[0],t[1]-peak[1])>4);
+  const bushes=[];for(let i=0;i<P.bushes;i++){const t=take();bushes.push({x:t[0],z:t[1],fruit:2+Math.floor(r()*2)});}
+  const trees=[];for(let i=0;i<14;i++){const t=take();trees.push({x:t[0],z:t[1]});}
+  return {seed,preset,regrow:P.regrow,h,land,tiles,peak:{x:peak[0],z:peak[1]},spring:{x:spring[0],z:spring[1]},bushes,trees,huts:[],r};
+}
+
+function dirName(w,x,z){const dx=x-N/2,dz=z-N/2;if(Math.hypot(dx,dz)<3)return'the middle of the island';
+  const a=Math.atan2(-dz,dx)*180/Math.PI;const d=['east','north-east','north','north-west','west','south-west','south','south-east'];
+  return'the '+d[((Math.round(a/45)%8)+8)%8]+' side';}
+
+function makePerson(w,name,color,trait,spot){
+  return {name,color,trait,x:spot[0],z:spot[1],path:[],goal:'rest',target:null,busy:0,
+    hunger:.2,thirst:.25,energy:.9,social:.3,health:1,alive:true,sleeping:false,wood:0,
+    known:{bushes:new Set(),trees:new Set(),spring:false,peak:false},seenGod:0,
+    memories:[],sinceReflect:0,thought:'I wake up. I do not know this place.',say:'',sayUntil:0,waiting:false,directive:null};
+}
+
+function makeSim(seed,preset){
+  const w=makeWorld(seed,preset);
+  const s=w.tiles.filter(t=>Math.hypot(t[0]-N/2,t[1]-N/2)<5);
+  const a=s[Math.floor(w.r()*s.length)]||w.tiles[0];let b=s[Math.floor(w.r()*s.length)]||w.tiles[1];
+  const sim={w,tick:36,people:[],log:[],stats:{meals:0,drinks:0,talks:0,shared:0,huts:0,godWords:0,reflections:0},mind:'script',ai:{endpoint:'',model:''},onLog:null};
+  sim.people.push(makePerson(w,'Ada','#0396a6','curious',a),makePerson(w,'Eli','#e0336a','careful',b));
+  for(const p of sim.people)see(sim,p);
+  logE(sim,'Two people wake up on an island.','');
+  return sim;
+}
+
+function time(sim){const t=sim.tick%DAY;const m=t*10;return{day:Math.floor(sim.tick/DAY)+1,hh:Math.floor(m/60),mm:m%60,night:m<6*60||m>=20*60};}
+function stamp(sim){const t=time(sim);return'Day '+t.day+', '+String(t.hh).padStart(2,'0')+':'+String(t.mm).padStart(2,'0');}
+function logE(sim,text,cls){sim.log.unshift({t:stamp(sim),text,cls});if(sim.log.length>120)sim.log.pop();sim.onLog&&sim.onLog(text,cls);}
+function remember(sim,p,text,imp,kind){p.memories.push({t:sim.tick,text,imp,kind:kind||'see'});if(p.memories.length>60)p.memories.shift();p.sinceReflect+=imp;
+  if(p.sinceReflect>=30)reflect(sim,p);}
+function sayIt(sim,p,text){p.say=text;p.sayUntil=sim.tick+6;}
+
+function see(sim,p){const w=sim.w,R=4;
+  for(const b of w.bushes){const k=key(b.x,b.z);if(!p.known.bushes.has(k)&&Math.hypot(b.x-p.x,b.z-p.z)<=R){p.known.bushes.add(k);remember(sim,p,'I found a berry bush on '+dirName(w,b.x,b.z)+'.',4);}}
+  for(const t of w.trees){const k=key(t.x,t.z);if(!p.known.trees.has(k)&&Math.hypot(t.x-p.x,t.z-p.z)<=R){p.known.trees.add(k);remember(sim,p,'I saw a tree for wood.',2);}}
+  if(!p.known.spring&&Math.hypot(w.spring.x-p.x,w.spring.z-p.z)<=R){p.known.spring=true;remember(sim,p,'I found fresh water on '+dirName(w,w.spring.x,w.spring.z)+'.',7);logE(sim,p.name+' found the spring.','');}
+  if(!p.known.peak&&Math.hypot(w.peak.x-p.x,w.peak.z-p.z)<=R){p.known.peak=true;remember(sim,p,'There is a tall white stone on the hill.',5);}
+}
+
+function reflect(sim,p){p.sinceReflect=0;const m=p.memories;const c=k=>m.filter(x=>x.text.includes(k)).length;let t;
+  if(m.some(x=>x.kind==='god')&&p.seenGod<2){p.seenGod++;t=p.trait==='curious'?'A voice speaks from the sky. I think it watches us, and I want to know what it wants.':'A voice speaks from the sky. I do not trust it yet. I will watch and wait.';}
+  else if(c('was empty')>=2)t='Food runs out. I must find more bushes, or keep some berries.';
+  else if(c('told me')+c('I told')>=2){const o=other(sim,p);t=o.name+' and I share what we know. We do better together.';}
+  else if(!p.known.spring)t='I have not found water. Water must come first.';
+  else if(sim.w.huts.length)t='We have a hut now. This island can be a home.';
+  else t='This island is small. I know '+(p.known.bushes.size+p.known.trees.size+(p.known.spring?1:0))+' places now. We need a shelter.';
+  remember(sim,p,t,0,'reflect');p.thought=t;sim.stats.reflections++;logE(sim,p.name+' thinks: '+t,'ref');}
+
+function other(sim,p){return sim.people.find(q=>q!==p);}
+
+function bfs(w,sx,sz,tx,tz){if(sx===tx&&sz===tz)return[];const prev=new Map();const q=[[sx,sz]];prev.set(key(sx,sz),null);
+  while(q.length){const [x,z]=q.shift();for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const nx=x+dx,nz=z+dz,k=key(nx,nz);
+    if(prev.has(k)||!w.land(nx,nz))continue;if(dx&&dz&&(!w.land(x+dx,z)||!w.land(x,z+dz)))continue;prev.set(k,[x,z]);
+    if(nx===tx&&nz===tz){const path=[];let c=[nx,nz];while(c&&!(c[0]===sx&&c[1]===sz)){path.unshift(c);c=prev.get(key(...c));}return path;}q.push([nx,nz]);}}
+  return null;}
+
+function nearest(p,list){let best=null,bd=1e9;for(const o of list){const d=Math.hypot(o.x-p.x,o.z-p.z);if(d<bd){bd=d;best=o;}}return best;}
+function knownBushes(sim,p){return sim.w.bushes.filter(b=>p.known.bushes.has(key(b.x,b.z))&&b.fruit>0);}
+function knownTrees(sim,p){return sim.w.trees.filter(t=>p.known.trees.has(key(t.x,t.z)));}
+function exploreTarget(sim,p){const w=sim.w;let best=null,bs=-1;for(let i=0;i<30;i++){const t=w.tiles[Math.floor(w.r()*w.tiles.length)];
+  let sc=0;for(const b of w.bushes)if(!p.known.bushes.has(key(b.x,b.z))&&Math.hypot(b.x-t[0],b.z-t[1])<4)sc++;
+  if(!p.known.spring&&Math.hypot(w.spring.x-t[0],w.spring.z-t[1])<4)sc++;sc+=w.r()*1.5-Math.hypot(t[0]-p.x,t[1]-p.z)*.04;if(sc>bs){bs=sc;best=t;}}return{x:best[0],z:best[1]};}
+
+function hutSpot(sim){const w=sim.w;const s=w.spring;let best=null,bd=1e9;for(const t of w.tiles){const d=Math.hypot(t[0]-s.x-1.5,t[1]-s.z-1.5);
+  if(d<bd&&!(t[0]===s.x&&t[1]===s.z)&&!w.huts.some(h=>h.x===t[0]&&h.z===t[1])&&!w.trees.some(r=>r.x===t[0]&&r.z===t[1])&&!w.bushes.some(r=>r.x===t[0]&&r.z===t[1])){bd=d;best=t;}}return{x:best[0],z:best[1]};}
+
+/* The built-in mind: picks a goal from needs, memory and any god words. */
+function scriptDecide(sim,p){const t=time(sim),o=other(sim,p),d=p.directive&&p.directive.until>sim.tick?p.directive.goal:null;
+  if(p.energy<.22||(t.night&&p.energy<.75))return{goal:'sleep',thought:t.night?'It is dark. I will sleep.':'I am too tired. I must rest.'};
+  if(p.thirst>.55)return p.known.spring?{goal:'drink',thought:'I am thirsty. I go to the spring.'}:{goal:'explore',thought:'I am thirsty and I do not know where water is. I must look.'};
+  if(p.hunger>.5)return knownBushes(sim,p).length?{goal:'eat',thought:'I am hungry. I go to the berry bush I know.'}:{goal:'explore',thought:'I am hungry. I must find food.'};
+  if(d==='pray'&&p.known.peak)return{goal:'pray',thought:'The voice may live near the white stone. I will go there.'};
+  if(d==='talk'||(o.alive&&p.social>.6&&Math.hypot(o.x-p.x,o.z-p.z)<10))return{goal:'talk',thought:'I want to see '+o.name+'.'};
+  if(d==='eat'&&knownBushes(sim,p).length&&p.hunger>.2)return{goal:'eat',thought:'The voice told us to eat. I will.'};
+  const huts=sim.w.huts.length;
+  if((d==='build'&&huts<3||huts<1)&&p.known.spring){if(p.wood>=6||(p.wood>0&&o.alive&&p.wood+o.wood>=6&&Math.hypot(o.x-p.x,o.z-p.z)<6))return{goal:'build',thought:'We have wood. I will build near the water.'};
+    if(knownTrees(sim,p).length)return{goal:'gather',thought:'I need wood for a shelter.'};}
+  if(d==='explore'||p.known.bushes.size<3||w_r(sim)<.35)return{goal:'explore',thought:p.trait==='curious'?'I want to see what is over there.':'I will look around, but not too far.'};
+  return{goal:'rest',thought:'I am fine for now. I will sit and watch the sea.'};}
+const w_r=sim=>sim.w.r();
+
+function setGoal(sim,p,dec){const w=sim.w;let tgt=null;const g=GOALS.includes(dec.goal)?dec.goal:'rest';
+  if(g==='drink'&&p.known.spring)tgt=w.spring;
+  else if(g==='eat')tgt=nearest(p,knownBushes(sim,p));
+  else if(g==='gather')tgt=nearest(p,knownTrees(sim,p));
+  else if(g==='build')tgt=hutSpot(sim);
+  else if(g==='talk'){const o=other(sim,p);tgt=o.alive?{x:o.x,z:o.z}:null;}
+  else if(g==='pray'&&p.known.peak)tgt=w.peak;
+  else if(g==='sleep'){const h=nearest(p,w.huts);tgt=h&&Math.hypot(h.x-p.x,h.z-p.z)<9?h:{x:p.x,z:p.z};}
+  else if(g==='explore')tgt=exploreTarget(sim,p);
+  if(!tgt&&g!=='rest'){return setGoal(sim,p,{goal:'explore',thought:dec.thought});}
+  p.goal=g;p.target=tgt;p.path=tgt?(bfs(w,p.x,p.z,tgt.x,tgt.z)||[]):[];
+  if(g==='drink'||g==='eat'||g==='gather'||g==='pray'){ if(p.path.length)p.path.pop(); } // stand next to it
+  if(dec.thought&&dec.thought!==p.thought){p.thought=dec.thought;}
+  if(dec.say)sayIt(sim,p,dec.say);
+  p.busy=g==='rest'?6:0;p.pendingArrive=!p.path.length&&g!=='rest'&&g!=='explore'&&!!tgt;}
+
+function arrive(sim,p){const w=sim.w,o=other(sim,p);
+  if(p.target&&p.goal!=='talk'&&Math.hypot(p.target.x-p.x,p.target.z-p.z)>1.6){remember(sim,p,'I could not get there.',2);p.busy=2;return;}
+  switch(p.goal){
+  case'drink':p.thirst=0;sim.stats.drinks++;remember(sim,p,'I drank at the spring.',1);p.busy=2;break;
+  case'eat':{const b=nearest(p,knownBushes(sim,p));if(b&&Math.hypot(b.x-p.x,b.z-p.z)<1.6&&b.fruit>0){b.fruit--;p.hunger=Math.max(0,p.hunger-.55);sim.stats.meals++;remember(sim,p,'I ate berries.',1);if(b.fruit===0)remember(sim,p,'The bush was empty after I ate.',4);}
+    else remember(sim,p,'The bush was empty when I came.',5);p.busy=2;break;}
+  case'gather':p.wood++;p.busy=3;if(p.wood===1)remember(sim,p,'I broke off wood from a tree.',2);break;
+  case'build':{const need=6;let have=p.wood;let fromO=0;if(have<need&&Math.hypot(o.x-p.x,o.z-p.z)<3){fromO=Math.min(o.wood,need-have);}
+    if(have+fromO>=need){p.wood=have-(need-fromO);o.wood-=fromO;w.huts.push({x:p.x,z:p.z,built:sim.tick});sim.stats.huts++;remember(sim,p,'I built a hut near the water.',8);remember(sim,o,p.name+' built a hut near the water.',6);
+      logE(sim,p.name+(fromO?' and '+o.name:'')+' built a hut.','');sayIt(sim,p,'A home!');}else{remember(sim,p,'I do not have enough wood yet.',3);}
+    p.busy=4;break;}
+  case'talk':if(o.alive&&Math.hypot(o.x-p.x,o.z-p.z)<2.2)talk(sim,p,o);break;
+  case'pray':remember(sim,p,'I stood by the white stone and spoke to the sky.',6);sayIt(sim,p,p.trait==='curious'?'Are you there?':'If you watch us, help us.');logE(sim,p.name+' speaks to the sky at the white stone.','');p.busy=4;if(p.directive&&p.directive.goal==='pray')p.directive=null;break;
+  case'sleep':p.sleeping=true;break;
+  case'explore':remember(sim,p,'I walked to '+dirName(w,p.x,p.z)+'.',1);break;}
+}
+
+function talk(sim,a,b){const w=sim.w;let shared=[];
+  for(const [x,y] of [[a,b],[b,a]]){
+    for(const k of x.known.bushes)if(!y.known.bushes.has(k)){y.known.bushes.add(k);shared.push(['bush',x,y]);}
+    for(const k of x.known.trees)if(!y.known.trees.has(k)){y.known.trees.add(k);}
+    if(x.known.spring&&!y.known.spring){y.known.spring=true;shared.push(['spring',x,y]);}
+    if(x.known.peak&&!y.known.peak){y.known.peak=true;shared.push(['stone',x,y]);}}
+  const lines=[['Hello. You are here too.','Yes. Let us stay close.'],['Where did you go?','I walked far. I saw things.'],['Are you hungry?','A little. I know a bush.'],['Did you hear the voice?','I did. What does it want?']];
+  const godHeard=a.memories.some(m=>m.kind==='god');const L=godHeard&&w.r()<.5?lines[3]:lines[Math.floor(w.r()*3)];
+  sayIt(sim,a,L[0]);sayIt(sim,b,L[1]);a.social=0;b.social=0;sim.stats.talks++;
+  const told={};for(const [what,x,y] of shared){told[x.name+what]=[what,x,y];}
+  for(const k in told){const [what,x,y]=told[k];const thing=what==='bush'?'where berries grow':what==='spring'?'where the water is':'about the white stone';
+    remember(sim,y,x.name+' told me '+thing+'.',what==='spring'?7:4);remember(sim,x,'I told '+y.name+' '+thing+'.',2);sim.stats.shared++;}
+  logE(sim,a.name+' and '+b.name+' talked'+(Object.keys(told).length?' and shared what they know.':'.'),'');
+  remember(sim,a,'I talked with '+b.name+'.',3);remember(sim,b,'I talked with '+a.name+'.',3);a.busy=3;b.busy=3;b.path=[];b.goal='rest';b.target=null;b.pendingArrive=false;}
+
+const GODMAP=[[/build|home|house|shelter|hut/i,'build'],[/eat|food|berr/i,'eat'],[/together|friend|help|love|each other/i,'talk'],[/pray|worship|stone|kneel|thank/i,'pray'],[/explore|find|look|search|\bgo\b/i,'explore']];
+function godSpeak(sim,text){text=String(text).slice(0,160);sim.stats.godWords++;logE(sim,'The voice says: "'+text+'"','god');
+  let goal=null;for(const [re,g] of GODMAP)if(re.test(text)){goal=g;break;}
+  for(const p of sim.people){if(!p.alive)continue;remember(sim,p,'A voice from the sky said: "'+text+'"',10,'god');
+    p.thought=p.trait==='curious'?'A voice! It came from everywhere. I want to answer it.':'A voice, and no one there. I am afraid. I will be careful.';
+    sayIt(sim,p,p.trait==='curious'?'Who are you?':'Eli... did you hear that?'.replace('Eli',other(sim,p).name));
+    if(goal)p.directive={goal,until:sim.tick+DAY};p.sleeping=false;p.path=[];p.busy=2;p.waiting=false;}
+  return goal;}
+
+function stepPerson(sim,p,decide){if(!p.alive)return;const t=time(sim);
+  p.hunger=Math.min(1,p.hunger+.0042);p.thirst=Math.min(1,p.thirst+.0062);p.social=Math.min(1,p.social+.0035);
+  if(p.sleeping){p.energy=Math.min(1,p.energy+.014);if(p.energy>=.98&&!t.night||p.thirst>.85||p.hunger>.85){p.sleeping=false;remember(sim,p,'I woke up.',1);}}
+  else p.energy=Math.max(0,p.energy-.0032);
+  if(p.hunger>=1||p.thirst>=1){p.health-=.01;if(p.health<=.5&&!p.weakLogged){p.weakLogged=true;logE(sim,p.name+' is weak.','');}}
+  else p.health=Math.min(1,p.health+.004);
+  if(p.health<=0){p.alive=false;p.thought='';logE(sim,p.name+' has died.','god');remember(sim,other(sim,p),p.name+' does not move any more.',10);return;}
+  if(p.sayUntil<=sim.tick)p.say='';
+  if(p.sleeping||p.waiting)return;
+  if(p.busy>0){p.busy--;return;}
+  if(p.pendingArrive){p.pendingArrive=false;arrive(sim,p);if(p.goal!=='sleep')p.goal='rest';return;}
+  if(p.path.length){const n=p.path.shift();p.x=n[0];p.z=n[1];see(sim,p);if(p.goal==='talk'){const o=other(sim,p);if(Math.hypot(o.x-p.x,o.z-p.z)<2.2){p.path=[];arrive(sim,p);p.goal='rest';}}
+    if(!p.path.length&&p.goal!=='rest'){arrive(sim,p);if(p.goal!=='sleep')p.goal='rest';}return;}
+  decide(p);}
+
+function step(sim,decide){sim.tick++;const w=sim.w;
+  for(const b of w.bushes)if(b.fruit<3&&w.r()<w.regrow*.1)b.fruit++;
+  for(const p of sim.people)stepPerson(sim,p,decide);}
+
+/* ===== LOCAL AI MIND (Ollama), used only when chosen ===== */
+const SYS='You are the mind of one person in a tiny island life simulation. Reply with JSON only: {"goal": one of '+JSON.stringify(GOALS)+', "thought": one short sentence in plain English, first person, "say": a few words or empty}. Choose a goal that fits your needs, memories and what you know. You cannot go to a place you do not know.';
+function aiPrompt(sim,p){const o=other(sim,p),t=time(sim);const mem=p.memories.slice().sort((a,b)=>b.t-a.t).slice(0,12).sort((a,b)=>b.imp-a.imp).slice(0,8).map(m=>'- '+m.text).join('\n');
+  return 'You are '+p.name+', a '+p.trait+' person. Time: '+stamp(sim)+(t.night?' (night)':' (day)')+'.\nNeeds from 0 (fine) to 1 (urgent): hunger '+p.hunger.toFixed(2)+', thirst '+p.thirst.toFixed(2)+', tiredness '+(1-p.energy).toFixed(2)+', loneliness '+p.social.toFixed(2)+'.\nYou carry '+p.wood+' wood. Huts built: '+sim.w.huts.length+' (6 wood makes one).\nYou know: '+(p.known.spring?'the spring':'no water yet')+', '+knownBushes(sim,p).length+' bushes with berries, '+p.known.trees.size+' trees'+(p.known.peak?', the white stone':'')+'.\n'+o.name+' is '+(o.alive?Math.round(Math.hypot(o.x-p.x,o.z-p.z))+' steps away.':'dead.')+'\nYour strongest recent memories:\n'+mem+'\nWhat do you do next?';}
+async function aiDecide(sim,p){p.waiting=true;
+  try{const url=sim.ai.endpoint.replace(/\/$/,'')+'/api/chat';const body={model:sim.ai.model,stream:false,format:'json',think:false,options:{temperature:.8},messages:[{role:'system',content:SYS},{role:'user',content:aiPrompt(sim,p)}]};
+    let r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(r.status===400&&!sim.noThink){sim.noThink=true;}
+    if(sim.noThink&&!r.ok){delete body.think;r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});}
+    if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();const d=JSON.parse(j.message.content);
+    if(!GOALS.includes(d.goal))throw new Error('bad goal');p.waiting=false;
+    setGoal(sim,p,{goal:d.goal,thought:String(d.thought||'').slice(0,160),say:String(d.say||'').slice(0,60)});}
+  catch(e){p.waiting=false;sim.aiFails=(sim.aiFails||0)+1;if(sim.aiFails===1||sim.aiFails%20===0)logE(sim,'The local AI did not answer ('+String(e.message||e).slice(0,60)+'). The built-in mind took over for this step.','');setGoal(sim,p,scriptDecide(sim,p));}}
+
+/* ===== 3D VIEW AND UI ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sim,running=false,speed=1,acc=0,last=performance.now();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const stage=$('stage'),canvas=$('world');
+const T=window.THREE;
+let renderer,scene,camera,keyLight,hemi,ground,personMeshes=[],bushMeshes=[],hutGroup,cam={yaw:-.75,pitch:.95,dist:34};
+
+function mat(c,r,m){return new T.MeshStandardMaterial({color:c,roughness:r==null?.7:r,metalness:m||0});}
+function build3D(){
+  if(!T){$('world').setAttribute('aria-label','The 3D view did not load. The panels still show the sim as text.');return;}
+  if(!renderer){renderer=new T.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+    renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;}
+  scene=new T.Scene();scene.background=null;
+  camera=new T.PerspectiveCamera(40,1,.1,300);
+  // One key light: soft box at the viewer's top left. Every shadow, gloss and water glint follows it.
+  keyLight=new T.DirectionalLight(0xfff4e6,2.4);keyLight.castShadow=true;keyLight.shadow.mapSize.set(2048,2048);
+  const sc=keyLight.shadow.camera;sc.left=-20;sc.right=20;sc.top=20;sc.bottom=-20;sc.near=1;sc.far=90;keyLight.shadow.radius=4;keyLight.shadow.bias=-.0006;
+  scene.add(keyLight);scene.add(keyLight.target);
+  hemi=new T.HemisphereLight(0xb8d8ec,0x101014,.35);scene.add(hemi); // fill only: it casts no highlight or shadow
+  const w=sim.w;const off=-N/2+.5;
+  // Sea: low roughness, so the only bright glint on it is the reflection of the key light.
+  const sea=new T.Mesh(new T.CircleGeometry(N*.9,64),new T.MeshStandardMaterial({color:0x0b3550,roughness:.12,metalness:.1,transparent:true,opacity:.92}));
+  sea.rotation.x=-Math.PI/2;sea.position.y=.05;sea.receiveShadow=true;scene.add(sea);
+  const floor=new T.Mesh(new T.CircleGeometry(N*.9,64),mat(0x05080c,.9));floor.rotation.x=-Math.PI/2;floor.position.y=-.6;scene.add(floor);
+  // Land tiles
+  const cnt=w.tiles.length;const geo=new T.BoxGeometry(1,1,1);ground=new T.InstancedMesh(geo,mat(0xffffff,.85),cnt);ground.castShadow=true;ground.receiveShadow=true;
+  const m4=new T.Matrix4(),col=new T.Color();
+  w.tiles.forEach(([x,z],i)=>{const hh=w.h[x][z];const y=hTop(w,x,z);m4.makeScale(1,y+.6,1);m4.setPosition(x+off,(y-.6)/2,z+off);ground.setMatrixAt(i,m4);
+    col.set(hh<.14?0xd8c79a:hh<.42?0x5a9a3a:hh<.62?0x47803a:0x8a8a7e);col.offsetHSL(0,0,(w.r()-.5)*.04);ground.setColorAt(i,col);});
+  scene.add(ground);
+  const sp=w.spring;const spring=new T.Mesh(new T.CylinderGeometry(.42,.42,.06,24),new T.MeshStandardMaterial({color:0x2a8fd0,roughness:.08,metalness:.1}));spring.position.set(sp.x+off,hTop(w,sp.x,sp.z)+.04,sp.z+off);spring.receiveShadow=true;scene.add(spring);
+  const pk=w.peak;const stone=new T.Mesh(new T.BoxGeometry(.45,1.6,.3),mat(0xeef3f6,.35));stone.position.set(pk.x+off,hTop(w,pk.x,pk.z)+.8,pk.z+off);stone.castShadow=true;scene.add(stone);
+  const trunk=mat(0x6b4a2b,.9),leaf=mat(0x2f6b2a,.8);
+  for(const t of w.trees){const g=new T.Group();const a=new T.Mesh(new T.CylinderGeometry(.08,.12,.7,8),trunk);a.position.y=.35;const c=new T.Mesh(new T.ConeGeometry(.42,1.1,10),leaf);c.position.y=1.1;a.castShadow=c.castShadow=true;g.add(a,c);g.position.set(t.x+off,hTop(w,t.x,t.z),t.z+off);scene.add(g);}
+  bushMeshes=[];const bm=mat(0x3d7a2e,.75),berry=new T.MeshStandardMaterial({color:0xe0197d,roughness:.3});
+  for(const b of w.bushes){const g=new T.Group();const s=new T.Mesh(new T.SphereGeometry(.36,14,10),bm);s.position.y=.3;s.scale.y=.8;s.castShadow=true;g.add(s);
+    const bs=[];for(let i=0;i<3;i++){const e=new T.Mesh(new T.SphereGeometry(.08,10,8),berry);const a=i*2.1+.6;e.position.set(Math.cos(a)*.3,.38+i*.05,Math.sin(a)*.3);e.castShadow=true;g.add(e);bs.push(e);}
+    g.position.set(b.x+off,hTop(w,b.x,b.z),b.z+off);scene.add(g);bushMeshes.push(bs);}
+  hutGroup=new T.Group();scene.add(hutGroup);
+  personMeshes=sim.people.map(p=>{const g=new T.Group();const shell=new T.MeshStandardMaterial({color:p.color,roughness:.22,metalness:0});
+    const body=new T.Mesh(new T.CylinderGeometry(.16,.22,.6,16),shell);body.position.y=.3;const head=new T.Mesh(new T.SphereGeometry(.17,20,14),mat(0xf0d2b4,.45));head.position.y=.78;
+    body.castShadow=head.castShadow=true;g.add(body,head);g.position.set(p.x+off,hTop(w,p.x,p.z),p.z+off);scene.add(g);return g;});
+  $('tags').innerHTML=sim.people.map((p,i)=>'<div class="tag" id="tag'+i+'"><span class="s"></span><span class="n">'+esc(p.name)+'</span></div>').join('');
+  resize();}
+function hTop(w,x,z){return Math.max(.15,w.h[x][z]*3.2);}
+
+function placeCamera(){const tx=0,tz=0;camera.position.set(tx+Math.sin(cam.yaw)*Math.cos(cam.pitch)*cam.dist,Math.sin(cam.pitch)*cam.dist,tz+Math.cos(cam.yaw)*Math.cos(cam.pitch)*cam.dist);camera.lookAt(tx,1,tz);
+  // Keep the key light at the viewer's top left, whatever way the camera turns.
+  const toCam=new T.Vector3(camera.position.x,0,camera.position.z).normalize();
+  const right=new T.Vector3().crossVectors(toCam.clone().negate(),new T.Vector3(0,1,0)).normalize();
+  keyLight.position.copy(right.multiplyScalar(-22)).add(toCam.multiplyScalar(14)).add(new T.Vector3(0,30,0));keyLight.target.position.set(0,0,0);}
+function resize(){if(!renderer)return;const r=stage.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(stage);
+
+function draw(alpha){if(!renderer)return;const w=sim.w,off=-N/2+.5,t=time(sim);
+  const m=(sim.tick%DAY)*10;const dl=Math.max(0,Math.sin((m/60-6)/14*Math.PI));const lit=t.night?.18:.35+.65*dl;
+  keyLight.intensity=2.6*lit;keyLight.color.setHSL(.09,.25+.4*(1-dl),.92);hemi.intensity=.12+.3*lit;
+  sim.people.forEach((p,i)=>{const g=personMeshes[i];const tx=p.x+off,tz=p.z+off,ty=hTop(w,p.x,p.z);
+    const k=reduce.matches?1:Math.min(1,.18*speed+.12);g.position.x+=(tx-g.position.x)*k;g.position.z+=(tz-g.position.z)*k;g.position.y+=(ty-g.position.y)*k;
+    g.rotation.z=p.alive?(p.sleeping?Math.PI/2.2:0):Math.PI/2;g.visible=true;});
+  sim.w.bushes.forEach((b,i)=>bushMeshes[i].forEach((e,j)=>e.visible=j<b.fruit));
+  if(hutGroup.children.length!==w.huts.length){for(const h of w.huts.slice(hutGroup.children.length)){const g=new T.Group();const base=new T.Mesh(new T.BoxGeometry(.9,.55,.9),mat(0x8a6a44,.85));base.position.y=.28;
+      const roof=new T.Mesh(new T.ConeGeometry(.78,.55,4),mat(0x6b4a2b,.7));roof.position.y=.83;roof.rotation.y=Math.PI/4;base.castShadow=roof.castShadow=base.receiveShadow=true;g.add(base,roof);g.position.set(h.x+off,hTop(w,h.x,h.z),h.z+off);hutGroup.add(g);}}
+  placeCamera();renderer.render(scene,camera);
+  const r=stage.getBoundingClientRect();sim.people.forEach((p,i)=>{const el=$('tag'+i);if(!el)return;const v=personMeshes[i].position.clone();v.y+=1.25;v.project(camera);
+    el.style.left=((v.x+1)/2*r.width)+'px';el.style.top=((1-v.y)/2*r.height)+'px';el.style.display=v.z<1?'block':'none';el.querySelector('.s').textContent=p.say||'';});}
+
+const NEEDS=[['hunger','Hunger',true],['thirst','Thirst',true],['energy','Energy',false],['social','Lonely',true]];
+const DOING={drink:'Going to drink',eat:'Going to eat',sleep:'Sleeping',explore:'Exploring',gather:'Getting wood',build:'Building a hut',talk:'Going to talk',pray:'Going to the white stone',rest:'Resting'};
+function renderPanels(){const t=time(sim);$('clock').textContent=stamp(sim)+(t.night?' · Night':'');
+  $('people').innerHTML=sim.people.map(p=>'<div class="person"><h3><span class="dot" style="background:'+p.color+'"></span>'+esc(p.name)+'</h3><p class="doing">'+(!p.alive?'Dead':p.waiting?'Thinking':p.sleeping?'Sleeping':DOING[p.goal])+' · '+esc(p.trait)+' · wood '+p.wood+'</p>'+
+    NEEDS.map(([k,l,hi])=>{const v=Math.round(p[k]*100);const bad=hi?v>=55:v<=25;return'<div class="need"><span class="t"><span>'+l+'</span><span>'+v+'%'+(bad?' (urgent)':'')+'</span></span><div class="bar"><i class="'+(bad?'hot':'')+'" style="width:'+v+'%"></i></div></div>';}).join('')+
+    '<p class="thought">'+esc(p.thought||'...')+'</p></div>').join('');
+  const s=sim.stats;$('stats').innerHTML=[['Days',time(sim).day],['Meals',s.meals],['Drinks',s.drinks],['Talks',s.talks],['Facts shared',s.shared],['Huts',s.huts],['Reflections',s.reflections],['God words',s.godWords]].map(([l,v])=>'<div><b>'+v+'</b><span>'+l+'</span></div>').join('');
+  $('log').innerHTML=sim.log.slice(0,60).map(e=>'<li class="'+e.cls+'"><time>'+esc(e.t)+'</time>'+esc(e.text)+'</li>').join('');}
+
+function decideFor(p){if(sim.mind==='ollama')aiDecide(sim,p);else setGoal(sim,p,scriptDecide(sim,p));}
+let liveQ='';
+function start(seed){const sc=$('scenario').value;sim=makeSim(seed,sc);sim.onLog=(text,cls)=>{if(cls==='god'||/found|built|died|weak/.test(text))liveQ=text;};
+  applyMind();$('seedText').textContent='World number '+seed;build3D();renderPanels();}
+function applyMind(){if(!sim)return;sim.mind=$('mindMode').value;sim.ai.endpoint=$('endpoint').value.trim();sim.ai.model=$('model').value.trim();$('mindChip').textContent=sim.mind==='ollama'?'Local AI: '+sim.ai.model:'Built-in minds';}
+
+function loop(now){const dt=Math.min(.5,(now-last)/1000);last=now;
+  if(running){acc+=dt*speed*2.2;let n=0;while(acc>=1&&n<12){acc-=1;n++;step(sim,decideFor);}if(n)renderPanels();}
+  if(liveQ){$('live').textContent=liveQ;liveQ='';}
+  draw();requestAnimationFrame(loop);}
+
+// Controls
+$('play').onclick=()=>{running=!running;$('play').querySelector('span').textContent=running?'Pause Time':'Start Time';};
+[['sp1',1],['sp2',3],['sp3',8]].forEach(([id,v])=>$(id).onclick=()=>{speed=v;['sp1','sp2','sp3'].forEach(i=>$(i).setAttribute('aria-pressed',String(i===id)));});
+$('reset').onclick=()=>{running=false;$('play').querySelector('span').textContent='Start Time';start(Math.floor(Math.random()*90000)+10000);};
+$('scenario').onchange=()=>$('reset').click();
+$('godForm').addEventListener('submit',e=>{e.preventDefault();const v=$('godText').value.trim();if(!v)return;const g=godSpeak(sim,v);$('godText').value='';renderPanels();
+  $('live').textContent='Both people heard you.'+(g?' For one day they lean towards: '+DOING[g].toLowerCase()+'.':'');});
+['mindMode','endpoint','model'].forEach(id=>$(id).addEventListener('change',applyMind));
+$('testAi').onclick=async()=>{applyMind();const st=$('aiStatus');st.textContent='Testing the link...';
+  try{const r=await fetch(sim.ai.endpoint.replace(/\/$/,'')+'/api/tags');const j=await r.json();const names=(j.models||[]).map(m=>m.name);
+    st.textContent=names.length?'Linked. Models on this computer: '+names.slice(0,6).join(', ')+(names.includes(sim.ai.model)?'.':'. The model name above is not in this list.'):'Linked, but no models are installed yet.';}
+  catch(e){st.textContent='No link. Check that Ollama runs, that this page is open as a file on the same computer, and that Ollama lets this page in (see the setup notes).';}};
+// Camera: drag, wheel, pinch and buttons
+let drag=null,pinch=null;const pts=new Map();
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag=[e.clientX,e.clientY];canvas.style.cursor='grabbing';});
+canvas.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)cam.dist=Math.min(60,Math.max(12,cam.dist*pinch/d));pinch=d;return;}
+  if(drag){cam.yaw-=(e.clientX-drag[0])*.008;cam.pitch=Math.min(1.45,Math.max(.25,cam.pitch+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];}});
+const up=e=>{pts.delete(e.pointerId);pinch=null;drag=pts.size?[...pts.values()][0]:null;canvas.style.cursor='grab';};
+canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+canvas.addEventListener('wheel',e=>{e.preventDefault();cam.dist=Math.min(60,Math.max(12,cam.dist*(1+Math.sign(e.deltaY)*.08)));},{passive:false});
+$('camL').onclick=()=>cam.yaw+=.4;$('camR').onclick=()=>cam.yaw-=.4;$('camIn').onclick=()=>cam.dist=Math.max(12,cam.dist*.85);$('camOut').onclick=()=>cam.dist=Math.min(60,cam.dist*1.18);
+
+start(20261227);requestAnimationFrame(loop);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#godText,#endpoint,#model,#mindMode,#scenario').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

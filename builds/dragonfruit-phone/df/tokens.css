@@ -1,0 +1,134 @@
+/* Phosphor DragonFruit (DF) tokens. Aqua theme is the default; set data-theme="launch" for the dark theme. */
+:root, [data-theme="aqua"] {
+  --surface-page: #ffffff;
+  --surface-window: #ececec;
+  --surface-pinstripe: #f4f4f4;
+  --surface-field: #ffffff;
+  --surface-panel: #f7f9fb;
+  --ink: #1a1a1a;
+  --ink-muted: #5c5c5c;
+  --ink-on-gel: #ffffff;
+  --manual-blue: #1478c7;
+  --link-blue: #0e64ad;
+  --gel-highlight: #9ccbf8;
+  --gel-top: #3a83db;
+  --gel-body: #1f69c9;
+  --gel-glow: #3f8fe6;
+  --gel-rim: #0d4a99;
+  --clear-top: #ffffff;
+  --clear-bottom: #dcdcdc;
+  --hairline: #c6c6c6;
+  --control-border: #7a7a7a;
+  --focus-ring: #1e6fd9;
+  --selection: #1f69c9;
+  --selection-quiet: #d4d4d4;
+  --signal-danger: #c4262e;
+  --signal-ok: #2e7d32;
+  --light-close: #ee5a52;
+  --light-min: #f5b93a;
+  --light-zoom: #5ac43f;
+  --metal-light: #dcdee1;
+  --metal-dark: #aeb2b7;
+  --candy-bondi: #0396a6;
+  --candy-blueberry: #1f6fc5;
+  --candy-strawberry: #e0336a;
+  --candy-tangerine: #f28a1e;
+  --candy-lime: #6cbf3f;
+  --candy-grape: #6c3fa3;
+  --candy-graphite: #5f6670;
+  --candy-snow: #eef3f6;
+  --pop-blue: #009ee3;
+  --pop-green: #9bcb3c;
+  --pop-pink: #e0197d;
+  --pop-yellow: #f5c000;
+  --silhouette: #000000;
+  --launch-rim: #2e2e2e;
+  --chrome-light: #e6e6e6;
+  --chrome-dark: #7c7c7c;
+  --pitaya: var(--pop-pink);
+  --pitaya-deep: #a80d5a;
+  --tint-ice: #b8d8ec;
+  --tint-blush: #ffb4c2;
+  --tint-lime: #a8d840;
+  --shadow-window: 0 1px 2px rgba(0,0,0,0.24), 0 10px 26px rgba(0,0,0,0.22), 0 26px 68px rgba(0,0,0,0.14), 0 0 0 1px rgba(0,0,0,0.20);
+  --shadow-contact: 0 2px 4px rgba(0,0,0,0.28), 0 6px 16px rgba(0,0,0,0.12);
+  --shadow-gel: 1px 2px 3px rgba(0,0,0,0.30);
+  --shadow-icon: 2px 3px 6px rgba(0,0,0,0.42);
+  --shadow-shell: 0 2px 4px rgba(0,0,0,0.18), 0 26px 42px rgba(0,0,0,0.20), inset 0 1px 0 rgba(255,255,255,0.7);
+  --shadow-focus: 0 0 0 3px rgba(30,111,217,0.85);
+}
+[data-theme="launch"] {
+  --surface-page: #000000;
+  --surface-window: #141414;
+  --surface-pinstripe: #0b0b0b;
+  --surface-field: #000000;
+  --surface-panel: #0d0d0d;
+  --ink: #f5f5f5;
+  --ink-muted: #a8a8a8;
+  --manual-blue: #4aa3f0;
+  --link-blue: #6cb6ff;
+  --clear-top: #5a5a5a;
+  --clear-bottom: #2c2c2c;
+  --hairline: #333333;
+  --control-border: #8a8a8a;
+  --focus-ring: #6cb6ff;
+  --selection: #2f74d0;
+  --selection-quiet: #3a3a3a;
+  --signal-danger: #ff6b6b;
+  --signal-ok: #7ed37f;
+  --metal-light: #4a4c50;
+  --metal-dark: #2a2b2e;
+  --pitaya-deep: #ff7db9;
+  --shadow-window: 0 1px 2px rgba(0,0,0,0.9), 0 10px 26px rgba(0,0,0,0.7), 0 26px 68px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.14);
+  --shadow-focus: 0 0 0 3px rgba(108,182,255,0.9);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 6px;
+  --space-3: 10px;
+  --space-4: 16px;
+  --space-5: 26px;
+  --space-6: 42px;
+  --space-7: 68px;
+  --space-8: 110px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 13px;
+  --radius-icon: 13px;
+  --radius-shell: 34px;
+  --radius-pill: 999px;
+  --target-min: 44px;
+  --control-height: 36px;
+  --titlebar-height: 30px;
+  --light-size: 14px;
+  --icon-size: 60px;
+  --measure: 640px;
+  --sidebar-width: 220px;
+  --split-major: 61.8%;
+  --split-minor: 38.2%;
+  --opacity-shell: 0.78;
+  --opacity-gloss: 0.55;
+  --opacity-reflection: 0.28;
+  --opacity-texture: 0.14;
+  --opacity-texture-metal: 0.34;
+  --opacity-texture-ground: 0.10;
+  --opacity-vignette: 0.31;
+  --font-humanist: "Source Sans 3", "Myriad Pro", "Segoe UI", system-ui, sans-serif;
+  --font-interface: "Fira Sans", "Lucida Grande", "Lucida Sans Unicode", system-ui, sans-serif;
+}
+.chapter-number { font-family: var(--font-humanist); font-size: 92px; line-height: 92px; font-weight: 700; }
+.chapter-title { font-family: var(--font-humanist); font-size: 35px; line-height: 42px; font-weight: 600; }
+.intro { font-family: var(--font-humanist); font-size: 22px; line-height: 32px; font-weight: 400; }
+.section { font-family: var(--font-humanist); font-size: 22px; line-height: 28px; font-weight: 400; }
+.task { font-family: var(--font-humanist); font-size: 17px; line-height: 28px; font-weight: 600; }
+.body { font-family: var(--font-humanist); font-size: 17px; line-height: 28px; font-weight: 400; }
+.step-number { font-family: var(--font-humanist); font-size: 17px; line-height: 28px; font-weight: 600; }
+.running-footer { font-family: var(--font-humanist); font-size: 13px; line-height: 21px; font-weight: 600; }
+.hero { font-family: var(--font-humanist); font-size: 56px; line-height: 62px; font-weight: 300; }
+.poster { font-family: var(--font-humanist); font-size: 72px; line-height: 72px; font-weight: 700; }
+.feature { font-family: var(--font-humanist); font-size: 28px; line-height: 34px; font-weight: 400; }
+.window-title { font-family: var(--font-interface); font-size: 14px; line-height: 18px; font-weight: 500; }
+.control { font-family: var(--font-interface); font-size: 15px; line-height: 20px; font-weight: 500; }
+.list { font-family: var(--font-interface); font-size: 15px; line-height: 24px; font-weight: 400; }
+.list-heading { font-family: var(--font-interface); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.06em; }
+.icon-label { font-family: var(--font-interface); font-size: 13px; line-height: 16px; font-weight: 500; }

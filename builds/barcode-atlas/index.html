@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barcode Atlas</title>
+<meta name="claude:search" content="An open barcode atlas: scan a product barcode with the phone camera, check how sure the open data is about the item, and add what you see, such as the name, size, shop and price. Column charts explain what the open product databases hold, with plain notes on what each chart means. Styled like a glossy 2000s desktop app window with gel buttons and a pinstripe body.">
+<link rel="stylesheet" href="assets.css">
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#ffffff,#000000);--win:light-dark(#ececec,#141414);--pin:light-dark(#f4f4f4,#0b0b0b);--panel:light-dark(#ffffff,#0d0d0d);--side:light-dark(#f7f9fb,#0d0d0d);
+--ink:light-dark(#1a1a1a,#f5f5f5);--muted:light-dark(#5c5c5c,#a8a8a8);--hair:light-dark(#c6c6c6,#333333);--border:light-dark(#7a7a7a,#8a8a8a);
+--blue:light-dark(#1478c7,#4aa3f0);--link:light-dark(#0e64ad,#6cb6ff);--sel:light-dark(#1f69c9,#2f74d0);--pink-ink:light-dark(#a80d5a,#ff7db9);
+--ctop:light-dark(#ffffff,#5a5a5a);--cbot:light-dark(#dcdcdc,#2c2c2c);--mlight:light-dark(#dcdee1,#4a4c50);--mdark:light-dark(#aeb2b7,#2a2b2e);
+--ok:light-dark(#2e7d32,#7ed37f);--bad:light-dark(#c4262e,#ff6b6b);--warn:light-dark(#8a5a00,#f5c000);
+--focus:light-dark(rgba(30,111,217,.85),rgba(108,182,255,.9));
+--hi:#9ccbf8;--gtop:#3a83db;--gbody:#1f69c9;--glow:#3f8fe6;--grim:#0d4a99;--pitaya:#e0197d;--grape:#6c3fa3;--graphite:#5f6670;--ice:#b8d8ec;
+--hum:"Source Sans 3","Myriad Pro","Segoe UI",system-ui,sans-serif;--ui:"Fira Sans","Lucida Grande","Lucida Sans Unicode",system-ui,sans-serif;
+--shadow-win:0 1px 2px rgba(0,0,0,.24),0 10px 26px rgba(0,0,0,.22),0 26px 68px rgba(0,0,0,.14);--win-rim:rgba(0,0,0,.2);
+--tex:var(--df-tex-marble);--tex-blend:multiply;--tex-op:.10;--vig-op:.35;--gloss:1;--clear-gloss:.6;
+--word:linear-gradient(180deg,#3a3a3e,#1a1a1a 55%,#0a0a0b);--word-fx:drop-shadow(0 1px 0 rgba(255,255,255,.9))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Launch theme values that are not colours */
+:root[data-theme=dark]{--shadow-win:0 1px 2px rgba(0,0,0,.9),0 10px 26px rgba(0,0,0,.7),0 26px 68px rgba(0,0,0,.6);--win-rim:rgba(255,255,255,.14);--tex:var(--df-tex-piano);--tex-blend:normal;--tex-op:.07;--vig-op:1;--gloss:.25;--clear-gloss:.15;--word:linear-gradient(180deg,#fff,#f1f1f4 50%,#cfd0d6 56%,#e9e9ee);--word-fx:drop-shadow(0 2px 1px rgba(0,0,0,.6))}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--shadow-win:0 1px 2px rgba(0,0,0,.9),0 10px 26px rgba(0,0,0,.7),0 26px 68px rgba(0,0,0,.6);--win-rim:rgba(255,255,255,.14);--tex:var(--df-tex-piano);--tex-blend:normal;--tex-op:.07;--vig-op:1;--gloss:.25;--clear-gloss:.15;--word:linear-gradient(180deg,#fff,#f1f1f4 50%,#cfd0d6 56%,#e9e9ee);--word-fx:drop-shadow(0 2px 1px rgba(0,0,0,.6))}}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--hum);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--hum);margin:0}
+a{color:var(--link)}
+:focus-visible{outline:none;box-shadow:0 0 0 3px var(--focus);border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<style>
+.skip{position:absolute;left:16px;top:-60px;z-index:9;padding:10px 16px;background:var(--panel);color:var(--link);border-radius:8px;box-shadow:var(--shadow-win)}
+.skip:focus{top:16px}
+/* Scene ground: one key light from the viewer's top left, a marble floor, a soft vignette. */
+.scene{position:relative;isolation:isolate;min-height:100vh;padding:26px 16px 68px;
+ background:radial-gradient(70% 60% at 22% 8%,light-dark(#ffffff,#1c1c1c),transparent 70%),radial-gradient(60% 50% at 70% 20%,light-dark(color-mix(in srgb,var(--ice) 45%,transparent),color-mix(in srgb,#ffb4c2 14%,transparent)),transparent 70%),linear-gradient(180deg,var(--page) 0 38%,light-dark(#eef3f6,#050505) 100%)}
+.scene::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--tex);background-size:256px;mix-blend-mode:var(--tex-blend);opacity:var(--tex-op);-webkit-mask-image:linear-gradient(180deg,transparent 0 30%,#000 60%);mask-image:linear-gradient(180deg,transparent 0 30%,#000 60%)}
+.scene::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 100% at 30% 20%,transparent 55%,rgba(0,0,0,.31) 100%);opacity:var(--vig-op)}
+@media (prefers-reduced-transparency:reduce),(forced-colors:active),print{.scene::before,.scene::after{display:none}}
+.brand{max-width:1240px;margin:0 auto 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand p{margin:0;font:400 15px/1.4 var(--ui);color:var(--muted)}
+/* Phosphor lockup, DragonFruit finish */
+.logo{--L:40px;display:inline-flex;align-items:center;gap:calc(var(--L)*.32)}
+.logo-mark{position:relative;flex:none;width:var(--L);height:calc(var(--L)*.9);border-radius:calc(var(--L)*.2);overflow:hidden;
+ background:radial-gradient(70% 45% at 60% 104%,rgba(210,184,242,.85),rgba(166,132,216,.18) 60%,rgba(166,132,216,0) 100%),linear-gradient(180deg,#3f1f6b 0,#7f50bb 5%,#7f50bb 31%,#66399c 35%,#66399c 53%,#6e42a6 56%,#7448ad 90%,#a684d8 99%,#3f1f6b 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 1px #34185c,2px 3px 8px rgba(52,24,92,.4)}
+.logo-mark::before{content:"";position:absolute;left:4.7%;right:11.4%;top:2.2%;height:32.5%;border-radius:22% 22% 0 18%/34% 34% 0 22%;background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(255,255,255,.55));clip-path:polygon(0 0,100% 0,100% 12.3%,91.6% 16.4%,83.2% 23.3%,74.8% 45.2%,66.8% 67.1%,58.4% 91.8%,50% 97.3%,41.6% 93.2%,33.2% 89%,25.2% 84.9%,16.8% 82.2%,8.4% 79.5%)}
+.logo-block{position:absolute;left:24%;top:24%;width:22%;height:46%;border-radius:2px;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.75)}
+.logo-cursor{position:absolute;left:55%;top:61%;width:22%;height:9%;border-radius:2px;background:linear-gradient(180deg,#d4ff7a,#8fd12e);box-shadow:0 0 6px rgba(182,240,90,.85)}
+.logo-words{display:inline-flex;flex-direction:column;align-items:flex-end}
+.logo-word{font:600 calc(var(--L)*.55)/1 var(--hum);letter-spacing:.22em;margin-right:-.22em;background:var(--word);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:var(--word-fx)}
+.logo-tag{margin-top:calc(var(--L)*.1);padding:0 .8em;border-radius:999px;font:700 calc(var(--L)*.24)/1.6 var(--hum);letter-spacing:.16em;color:#fff;text-shadow:0 1px 1px rgba(30,11,54,.6);background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.06)) 50% 8%/92% 42% no-repeat,linear-gradient(180deg,#8a5cc4,#6c3fa3 52%,#3f1f6b);box-shadow:inset 0 0 0 1px rgba(52,24,92,.9),0 2px 5px rgba(52,24,92,.35)}
+</style>
+<div class="scene">
+<header class="brand">
+ <span class="logo" role="img" aria-label="Phosphor DragonFruit"><span class="logo-mark" aria-hidden="true"><span class="logo-block"></span><span class="logo-cursor"></span></span><span class="logo-words" aria-hidden="true"><span class="logo-word">PHOSPHOR</span><span class="logo-tag">DRAGONFRUIT</span></span></span>
+ <p>Price tracker research &middot; data layer</p>
+</header>
+
+<style>
+/* Window: glass title bar, decorative lights, pinstripe body */
+.win{max-width:1240px;margin:0 auto;background:var(--win);border:1px solid var(--hair);border-radius:8px 8px 5px 5px;box-shadow:var(--shadow-win),0 0 0 1px var(--win-rim);overflow:clip}
+.bar{position:relative;display:flex;align-items:center;gap:10px;min-height:30px;padding:0 10px;background:linear-gradient(180deg,var(--ctop),var(--cbot));border-bottom:1px solid var(--hair)}
+.bar::after{content:"";position:absolute;inset:0 0 50%;background:linear-gradient(180deg,rgba(255,255,255,.55),transparent);pointer-events:none;opacity:var(--gloss)}
+.lights,.lights-pad{display:flex;gap:8px;flex:0 0 64px;position:relative;z-index:1}
+.light{position:relative;width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.35);box-shadow:inset 0 1px 1px rgba(0,0,0,.25),0 1px 0 rgba(255,255,255,.6)}
+.light::before{content:"";position:absolute;left:21%;right:34%;top:11%;height:30%;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.55))}
+.l1{background:radial-gradient(circle at 64% 76%,#ff8a80,#ee5a52 55%,#b8322b)}.l2{background:radial-gradient(circle at 64% 76%,#ffe08a,#f5b93a 55%,#b9821a)}.l3{background:radial-gradient(circle at 64% 76%,#a6ec8e,#5ac43f 55%,#2f8a22)}
+.lights{gap:2px;flex-basis:72px}.lights-pad{flex-basis:72px}
+.hit{position:relative;display:inline-flex;align-items:center;justify-content:center;width:22px;height:24px;margin:0;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+.hit::after{content:"";position:absolute;inset:-10px -1px}
+.hit .light{display:inline-flex;align-items:center;justify-content:center}
+.glyph{position:relative;font:700 11px/1 var(--ui);color:rgba(0,0,0,.65);opacity:0}
+.lights:hover .glyph,.hit:focus-visible .glyph{opacity:1}
+.hit:focus-visible{box-shadow:none}.hit:focus-visible .light{box-shadow:0 0 0 3px var(--focus)}
+.hit:active .light{filter:brightness(.85)}
+.win{transition:transform .28s ease-in,opacity .28s ease-in;transform-origin:50% 100%}
+.win.going{transform:translateY(40vh) scale(.12);opacity:0}
+.win.zoomed{max-width:none}
+.scene.zoomed{padding-inline:8px}.scene.zoomed .brand,.scene.zoomed .foot{max-width:none}
+.bar h1{flex:1;text-align:center;font:500 14px/18px var(--ui);position:relative;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body{display:grid;grid-template-columns:220px minmax(0,1fr)}
+.main{padding:26px;background:repeating-linear-gradient(180deg,var(--win) 0 2px,var(--pin) 2px 4px);display:grid;gap:26px;align-content:start}
+@media(max-width:900px){.body{grid-template-columns:minmax(0,1fr)}.main{padding:16px}}
+</style>
+<div class="win">
+ <div class="bar"><div class="lights">
+  <button type="button" class="hit" id="w-close" aria-label="Close Barcode Atlas" title="Close"><span class="light l1"><span class="glyph" aria-hidden="true">×</span></span></button>
+  <button type="button" class="hit" id="w-min" aria-label="Minimise Barcode Atlas" title="Minimise"><span class="light l2"><span class="glyph" aria-hidden="true">−</span></span></button>
+  <button type="button" class="hit" id="w-zoom" aria-label="Zoom Barcode Atlas to full width" aria-pressed="false" title="Zoom"><span class="light l3"><span class="glyph" aria-hidden="true">+</span></span></button>
+ </div><h1>Barcode Atlas</h1><div class="lights-pad" aria-hidden="true"></div></div>
+ <div class="body">
+
+<style>
+.src{background:var(--side);border-right:1px solid var(--hair);padding:6px 0 16px}
+.src h2{font:500 12px/16px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 16px 4px}
+.src ul{list-style:none;margin:0;padding:0}
+.src a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;color:inherit;text-decoration:none;font:400 15px/24px var(--ui)}
+.src a:hover{background:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.06))}
+.src a[aria-current]{color:#fff;background:var(--sel);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.src a span:first-child{flex:1}
+.count{min-width:24px;padding:0 7px;border-radius:999px;font-size:12px;line-height:18px;text-align:center;color:#fff;background:var(--graphite)}
+.src a[aria-current] .count{color:var(--sel);background:#fff}
+.src-inner{position:sticky;top:0}
+@media(max-width:900px){.src{border-right:0;border-bottom:1px solid var(--hair);padding:0}.src-inner{position:static;display:flex;overflow-x:auto}.src h2{display:none}.src ul{display:flex}.src ul,.src li,.src a{flex:none}.src a{white-space:nowrap}.src .count{display:none}}
+</style>
+<nav class="src" aria-label="Sections"><div class="src-inner">
+ <h2>Contribute</h2><ul><li><a href="#scan"><span>Scan A Barcode</span></a></li><li><a href="#why"><span>Why Scans Matter</span></a></li><li><a href="#community"><span>Community Scans</span><span class="count" id="n-comm"></span></a></li></ul>
+ <h2>The Data</h2><ul><li><a href="#findings"><span>Key Findings</span></a></li><li><a href="#types"><span>Barcode Types</span></a></li><li><a href="#offices"><span>Issuing Offices</span></a></li><li><a href="#countries"><span>Countries</span></a></li><li><a href="#australia"><span>Australia</span><span class="count" id="n-au"></span></a></li><li><a href="#brands"><span>Brands</span></a></li><li><a href="#categories"><span>Categories</span></a></li><li><a href="#same"><span>Same Item Groups</span></a></li><li><a href="#complete"><span>Record Quality</span></a></li><li><a href="#checks"><span>Barcode Checks</span></a></li><li><a href="#growth"><span>Growth</span></a></li></ul>
+</div></nav>
+
+<main class="main" id="main" tabindex="-1">
+<style>
+.pane{background:linear-gradient(180deg,var(--ctop),var(--panel) 40px);border:1px solid var(--hair);border-radius:13px;padding:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 2px rgba(0,0,0,.12),2px 6px 16px rgba(0,0,0,.08)}
+.pane h2{font:400 22px/28px var(--hum);color:var(--blue);margin-bottom:10px}
+.pane h3{font:600 17px/1.4 var(--hum);margin:16px 0 6px}
+.pane p{margin:0 0 10px;max-width:70ch}
+.note{color:var(--muted);font:400 15px/1.5 var(--ui)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 26px;margin:6px 0 16px}
+.ex p{margin:0;padding-left:12px;border-left:3px solid var(--blue);max-width:none}
+.ex p.means{border-left-color:var(--pitaya)}
+.ex strong{display:block;font:600 15px/1.4 var(--ui);color:var(--ink)}
+/* Gel swatches for legends: the traced recipe */
+.gel{--h:14px;--rim:var(--grim);--body:var(--gbody);--top:var(--gtop);--glw:var(--glow);--hil:var(--hi);position:relative;display:inline-block;width:28px;height:var(--h);border-radius:999px;overflow:hidden;isolation:isolate;
+ --edge:color-mix(in oklab,var(--rim) 70%,#000);background:linear-gradient(180deg,var(--edge) 0%,color-mix(in oklab,var(--body) 55%,var(--rim)) 7%,color-mix(in oklab,var(--body) 88%,var(--rim)) 49.5%,var(--body) 50.5%,var(--body) 70%,var(--top) 78%,var(--glw) 86%,color-mix(in oklab,var(--hil) 60%,var(--glw)) 92%,color-mix(in oklab,var(--hil) 70%,#fff) 96%,var(--edge) 100%);box-shadow:1px 2px 3px rgba(0,0,0,.3)}
+.gel::before{content:"";position:absolute;z-index:-1;top:calc(var(--h)*.06);height:calc(var(--h)*.26);left:calc(var(--h)*.16);right:calc(var(--h)*.34);border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.62))}
+.gel.pink{--rim:#a80d5a;--body:var(--pitaya);--top:#ff5aa8;--glw:#ff4fa0;--hil:#ffb3d6}
+.gel.grey{--rim:#3a3f46;--body:var(--graphite);--top:#7a828c;--glw:#8a929c;--hil:#d4d9df}
+.gel.grape{--rim:#34185c;--body:var(--grape);--top:#8a5cc4;--glw:#9a6fd4;--hil:#d2b8f2}
+.gel.green{--rim:#1b4d1e;--body:#2e7d32;--top:#4a9a4e;--glw:#5aae5e;--hil:#b9e3bb}
+.gel.amber{--rim:#4f3300;--body:#8a5a00;--top:#a8751c;--glw:#b8862c;--hil:#f0d39a}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font:400 15px/1.4 var(--ui);margin:4px 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+/* Column charts: drawn at their own width, every label in clear space */
+.cc{margin:6px 0 0}
+.cc svg{display:block;width:100%;overflow:visible}
+.cc text{font:400 12px var(--ui);fill:var(--muted)}
+.cc text.v{fill:var(--ink);font-weight:500}
+.cc text.hl{fill:var(--ink);font-weight:600}
+.cc line{stroke:var(--hair)}
+.cc rect.col{filter:drop-shadow(1px 2px 1.5px rgba(0,0,0,.28))}
+.cc .cc-note{margin:6px 0 0}
+details{margin-top:6px;font:400 15px/1.5 var(--ui)}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--link)}
+.scroll{overflow-x:auto}
+table.grid{width:100%;border-collapse:collapse;font:400 15px/1.45 var(--ui)}
+table.grid th,table.grid td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+table.grid th{font-weight:500;color:var(--muted);font-size:13px}
+table.grid td.n,table.grid th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.pane{padding:16px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:7em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted)}}
+/* Buttons: blue gel, pitaya gel and clear */
+.btn{display:inline-flex;min-height:44px;padding:4px 2px;border:0;background:none;cursor:pointer;border-radius:999px;text-decoration:none}
+.btn span{--h:36px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;min-width:88px;padding:0 26px;border-radius:999px;overflow:hidden;isolation:isolate;font:500 15px/20px var(--ui)}
+.btn.go span,.btn.pink span{--edge:color-mix(in oklab,var(--rim) 70%,#000);background:linear-gradient(180deg,var(--edge) 0%,color-mix(in oklab,var(--body) 55%,var(--rim)) 7%,color-mix(in oklab,var(--body) 88%,var(--rim)) 49.5%,var(--body) 50.5%,var(--body) 70%,var(--top) 78%,var(--glw) 86%,color-mix(in oklab,var(--hil) 60%,var(--glw)) 92%,color-mix(in oklab,var(--hil) 70%,#fff) 96%,var(--edge) 100%);box-shadow:1px 2px 3px rgba(0,0,0,.3)}
+.btn.go span{color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35);--rim:var(--grim);--body:var(--gbody);--top:var(--gtop);--glw:var(--glow);--hil:var(--hi)}
+.btn.pink span{color:#000;--rim:#a80d5a;--body:var(--pitaya);--top:#ff5aa8;--glw:#ff4fa0;--hil:#ffb3d6}
+.btn span::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:calc(var(--h)*.06);height:calc(var(--h)*.26);left:calc(var(--h)*.16);right:calc(var(--h)*.34);border-radius:calc(var(--h)*.3) calc(var(--h)*.25) calc(var(--h)*.2) calc(var(--h)*.04)/calc(var(--h)*.22) calc(var(--h)*.12) calc(var(--h)*.14) calc(var(--h)*.04);background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.62))}
+.btn.clear span{color:var(--ink);border:1px solid var(--border);background:linear-gradient(180deg,var(--ctop) 0%,var(--ctop) 45%,var(--cbot) 55%,var(--ctop) 100%);box-shadow:1px 1px 2px rgba(0,0,0,.22);padding:0 16px}
+.btn.clear span::before{opacity:var(--clear-gloss)}
+.btn.big span{--h:52px;min-height:52px;padding:0 34px;font-size:18px}
+.btn:hover span{filter:brightness(1.04)}.btn:active span{filter:brightness(.9)}
+.btn:focus-visible{box-shadow:none}.btn:focus-visible span{box-shadow:0 0 0 3px var(--focus)}
+.btn[disabled]{cursor:default}.btn[disabled] span{opacity:.5;filter:saturate(.3)}
+.field{display:grid;gap:4px;flex:1 1 220px}
+.field label,.field legend{font:500 15px/1.4 var(--ui)}
+.field small{font:400 14px/1.4 var(--ui);color:var(--muted)}
+.field input,.field select{min-height:44px;width:100%;padding:8px 14px;font:400 16px/1.4 var(--ui);color:var(--ink);background:light-dark(#fff,#000);border:1px solid var(--border);border-radius:5px;box-shadow:inset 0 1px 2px rgba(0,0,0,.15)}
+.field input[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.err{color:var(--bad);font:500 14px/1.4 var(--ui)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.chip{display:inline-block;padding:0 10px;border-radius:999px;font:500 14px/24px var(--ui);color:#fff;white-space:nowrap}
+.c-Confirmed{background:#2e7d32}.c-Likely{background:#1f69c9}.c-Check{background:#8a5a00}.c-Doubtful{background:#c4262e}
+</style>
+
+<style>
+/* Scan: the first thing on the page */
+.scan{background:radial-gradient(90% 120% at 12% 0%,light-dark(color-mix(in srgb,var(--ice) 55%,#fff),#10243a),transparent 70%),linear-gradient(180deg,var(--ctop),var(--panel) 60px)}
+.scan h2.big{font:300 clamp(32px,4.8vw,48px)/1.08 var(--hum);color:var(--ink);margin-bottom:10px}
+.scan .lede{font:400 20px/1.5 var(--hum);color:var(--blue);max-width:58ch;margin-bottom:16px}
+.scan-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:6px}
+.scan-row .note{margin:0;max-width:44ch}
+.or{display:flex;align-items:center;gap:12px;margin:16px 0 8px;color:var(--muted);font:500 13px/1 var(--ui)}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--hair)}
+.type{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.examples{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}
+.examples p{margin:0 6px 0 0;font:400 15px/1.4 var(--ui);color:var(--muted)}
+.result{border-top:1px solid var(--hair);margin-top:16px;padding-top:16px}
+.result:empty{display:none}
+.score{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.score b{font:300 56px/1 var(--hum);font-variant-numeric:tabular-nums}
+.score small{font:400 15px/1.4 var(--ui);color:var(--muted)}
+.meter{flex:1 1 200px;height:14px;border-radius:999px;border:1px solid var(--border);background:linear-gradient(180deg,light-dark(#c9c9c9,#222),light-dark(#f2f2f2,#333) 60%,light-dark(#fff,#3a3a3a));overflow:hidden}
+.meter i{display:block;height:100%;border-radius:999px}
+.rec{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:10px 0;font:400 15px/1.5 var(--ui)}
+.rec dt{color:var(--muted)}.rec dd{margin:0;overflow-wrap:anywhere}
+.why{margin:6px 0 0;padding-left:20px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 0}
+.matches{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.matches button{width:100%;min-height:44px;text-align:left;padding:8px 12px;border:1px solid var(--hair);border-radius:5px;background:light-dark(#fff,#0b0b0b);color:var(--ink);font:400 15px/1.4 var(--ui);cursor:pointer}
+.matches small{color:var(--muted)}
+.add{margin-top:16px;padding:16px;border-radius:8px;border:1px solid var(--hair);background:light-dark(#f7f9fb,#141414)}
+.add[hidden]{display:none}
+.add h3{margin-top:0}
+.add fieldset{border:0;margin:0 0 10px;padding:0}
+.add fieldset label{display:flex;align-items:center;gap:8px;min-height:44px;font:400 16px/1.4 var(--ui)}
+.add fieldset input{width:20px;height:20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 16px;margin-bottom:10px}
+.price{position:relative}.price input{padding-left:28px}.price::before{content:"$";position:absolute;left:12px;bottom:12px;font:400 16px/1 var(--ui);color:var(--muted)}
+.locked{padding:12px 16px;border-radius:8px;background:var(--ice);color:#1a1a1a;font:400 15px/1.5 var(--ui);margin-top:16px}
+</style>
+<section class="pane scan" id="scan" aria-labelledby="h-scan">
+ <h2 class="big" id="h-scan">Scan A Barcode And Help Everyone</h2>
+ <p class="lede">Scan any product. See what the open data knows about it. Then add what you see: the name, the size, the shop and the price. Every scan makes the data better for everyone.</p>
+ <div class="scan-row">
+  <button class="btn go big" type="button" id="scan-btn"><span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3M8 8v8M11 8v8M13.5 8v8M16 8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Scan a barcode photo</span></button>
+  <p class="note">In the Claude app, this opens your photos. First take a photo of the barcode with your camera, then select it here. Hold the phone 10 to 15 cm from the barcode so the photo is sharp. In a phone browser such as Chrome, this button can open the camera.</p>
+  <input type="file" id="photo" accept="image/*" capture="environment" hidden>
+ </div>
+ <div class="or" aria-hidden="true">OR</div>
+ <form class="type" id="f-check" novalidate>
+  <div class="field"><label for="q">Type a barcode or part of an item name</label><input id="q" autocomplete="off" spellcheck="false" inputmode="search" placeholder="For example 9300633749033 or sunscreen"></div>
+  <button class="btn clear" type="submit"><span>Check</span></button>
+ </form>
+ <div class="examples"><p>Examples:</p>
+  <button class="btn clear" type="button" data-ex="au"><span>Australian item</span></button>
+  <button class="btn clear" type="button" data-ex="store"><span>In-store code</span></button>
+  <button class="btn clear" type="button" data-ex="typo"><span>Wrong check digit</span></button>
+ </div>
+ <div class="result" id="result" role="status" aria-live="polite"></div>
+ <form class="add" id="f-add" hidden novalidate aria-labelledby="add-h">
+  <h3 id="add-h">Add What You See</h3>
+  <fieldset id="agree-set"><legend class="field"><span>Is this record right?</span></legend>
+   <label><input type="radio" name="agree" value="yes" checked> Yes, this is the item</label>
+   <label><input type="radio" name="agree" value="no"> No, something is wrong</label>
+  </fieldset>
+  <div class="grid2">
+   <div class="field"><label for="a-name">Item name</label><input id="a-name" autocomplete="off" maxlength="120"><span class="err" id="e-name" hidden></span></div>
+   <div class="field"><label for="a-brand">Brand</label><input id="a-brand" autocomplete="off" maxlength="80"></div>
+   <div class="field"><label for="a-size">Size</label><input id="a-size" autocomplete="off" maxlength="40" aria-describedby="h-size"><small id="h-size">For example 500 g or 6 x 375 ml</small></div>
+   <div class="field"><label for="a-store">Shop where you saw it</label><select id="a-store"><option value="">Not given</option><option>Kmart</option><option>Big W</option><option>Target</option><option>Woolworths</option><option>Coles</option><option>Aldi</option><option>IGA</option><option>Officeworks</option><option>Chemist Warehouse</option><option>Bunnings</option><option>Amazon</option><option>EB Games</option><option>Other shop</option></select></div>
+   <div class="field price"><label for="a-price">Price you saw (optional)</label><input id="a-price" inputmode="decimal" autocomplete="off" maxlength="9"><span class="err" id="e-price" hidden></span></div>
+  </div>
+  <p class="note">Your scan is shared with everyone who can open this page. Do not add personal details.</p>
+  <button class="btn pink" type="submit" id="save-btn"><span>Save my scan</span></button>
+  <p class="note" id="add-msg" role="status" aria-live="polite"></p>
+ </form>
+</section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:10px 0 16px;padding:0;list-style:none}
+.tiles li{padding:16px;border-radius:13px;border:1px solid var(--hair);background:light-dark(#f7f9fb,#141414)}
+.tiles b{display:block;font:300 28px/1.15 var(--hum);margin-bottom:6px}
+.tiles p{margin:0;font:400 16px/1.5 var(--hum)}
+.goes{margin:0 0 10px;padding-left:20px}
+.goes li{margin-bottom:6px}
+.free{font:600 17px/1.5 var(--hum);color:var(--pink-ink)}
+</style>
+<section class="pane" id="why" aria-labelledby="h-why">
+ <h2 id="h-why">Why Every Scan Matters</h2>
+ <p>Open data gets better when many people add a little. One scan takes a few seconds. Thousands of scans give everyone better matches and better prices.</p>
+ <ul class="tiles">
+  <li><b>Your Scan Confirms</b><p>A scan that agrees with a record is one more source. When two sources agree, the item is Confirmed for everyone.</p></li>
+  <li><b>Your Scan Fills Gaps</b><p id="why-gaps"></p></li>
+  <li><b>Your Scan Shares A Price</b><p>A shop and a price that you see help the next person know when to buy.</p></li>
+ </ul>
+ <h3>Where Your Scan Goes</h3>
+ <ul class="goes">
+  <li><strong>Open Food Facts.</strong> Anyone can add or fix an item there. Barcode Atlas loads that data again each week. Your change then comes back here, and it reaches every other app that uses the open data.</li>
+  <li><strong>Barcode Atlas.</strong> Helpers that the owner invites save shop and price sightings on this page.</li>
+ </ul>
+ <p class="free">Barcode Atlas is free and open. It will stay free.</p>
+</section>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:16px;margin:0 0 16px;padding:0;list-style:none}
+.figs li{padding:16px;border-radius:13px;background:light-dark(#f7f9fb,#141414);border:1px solid var(--hair)}
+.figs b{display:block;font:300 clamp(28px,4vw,38px)/1.1 var(--hum);font-variant-numeric:tabular-nums}
+.figs span{display:block;font:400 15px/1.4 var(--ui);color:var(--muted);margin-top:4px}
+.figs em{font-style:normal;color:var(--ink);font-weight:500}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.feed button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;min-height:44px;text-align:left;padding:10px 12px;border:1px solid var(--hair);border-radius:8px;background:light-dark(#fff,#0b0b0b);color:var(--ink);font:400 15px/1.4 var(--ui);cursor:pointer}
+.feed small{color:var(--muted)}
+.feed .p{font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+<section class="pane" id="community" aria-labelledby="h-comm">
+ <h2 id="h-comm">Community Scans</h2>
+ <p id="comm-text">Scans that people save on this page.</p>
+ <ul class="figs" id="comm-figs"></ul>
+ <h3>Latest Scans</h3>
+ <ul class="feed" id="feed"><li class="note">Loading the shared scans…</li></ul>
+</section>
+
+<section class="pane" id="findings" aria-labelledby="h-find">
+ <h2 id="h-find" style="font:300 clamp(28px,4vw,40px)/1.1 var(--hum);color:var(--ink)">Barcodes Make A Good Key, But Australian Coverage Is Thin</h2>
+ <p class="lede" id="lede" style="font:400 19px/1.5 var(--hum);color:var(--blue)"></p>
+ <ul class="figs" id="figs"></ul>
+</section>
+
+<section class="pane" id="types" aria-labelledby="h-types">
+ <h2 id="h-types">What Number Does Each Item Carry?</h2>
+ <div class="ex" id="x-types"></div>
+ <div class="cc" id="c-types"></div>
+</section>
+
+<section class="pane" id="offices" aria-labelledby="h-off">
+ <h2 id="h-off">Issuing Offices</h2>
+ <div class="ex" id="x-office"></div>
+ <div class="cc" id="c-office"></div>
+</section>
+<section class="pane" id="countries" aria-labelledby="h-cty">
+ <h2 id="h-cty">Countries Where Sold</h2>
+ <div class="ex" id="x-country"></div>
+ <div class="cc" id="c-country"></div>
+</section>
+
+<section class="pane" id="australia" aria-labelledby="h-au">
+ <h2 id="h-au">Australia</h2>
+ <div class="ex" id="x-au"></div>
+ <h3>Your Trusted Stores</h3>
+ <div class="cc" id="c-trust"></div>
+ <h3>Shops Named On Australian Items</h3><div class="cc" id="c-aushop"></div>
+ <h3>Who Issued Their Barcodes</h3><div class="cc" id="c-auoff"></div>
+</section>
+
+<section class="pane" id="brands" aria-labelledby="h-br">
+ <h2 id="h-br">Top Brands</h2>
+ <div class="ex" id="x-brand"></div>
+ <div class="cc" id="c-brand"></div>
+</section>
+<section class="pane" id="categories" aria-labelledby="h-cat">
+ <h2 id="h-cat">Top Categories</h2>
+ <div class="ex" id="x-cat"></div>
+ <div class="cc" id="c-cat"></div>
+</section>
+
+<section class="pane" id="same" aria-labelledby="h-same">
+ <h2 id="h-same">Same Item, Many Barcodes</h2>
+ <div class="ex" id="x-same"></div>
+ <div class="scroll"><table class="grid stack" id="t-same"></table></div>
+</section>
+
+<section class="pane" id="complete" aria-labelledby="h-comp">
+ <h2 id="h-comp">Record Quality</h2>
+ <div class="ex" id="x-comp"></div>
+ <div class="cc" id="c-comp"></div>
+</section>
+
+<section class="pane" id="checks" aria-labelledby="h-chk">
+ <h2 id="h-chk">Barcode Checks</h2>
+ <div class="ex" id="x-chk"></div>
+ <div class="cc" id="c-checks"></div>
+ <h3>How The Score Works</h3>
+ <ul class="why">
+  <li>Each barcode starts at 40 points.</li>
+  <li>Correct check digit: plus 15. Wrong check digit: the score goes down to 20 before the other checks.</li>
+  <li>Number from a GS1 office: plus 10. Book or magazine number: plus 5. In-store code: minus 25. Coupon or receipt number: minus 30.</li>
+  <li>Record has a name, a brand and a size: plus 5. No name: minus 15.</li>
+  <li>Each other source that agrees: plus 10 (20 at most). A source that disagrees: minus 25.</li>
+  <li>Record stays the same between loads: plus 5 for each older load (10 at most). Brand changes: minus 20. Name changes a lot: minus 10. Size changes: minus 5.</li>
+  <li>Each person who confirms the item on this page: plus 10 (20 at most). A person who says that the record is wrong: minus 25.</li>
+  <li>Labels: <span class="chip c-Confirmed">Confirmed</span> 80 to 100, <span class="chip c-Likely">Likely</span> 60 to 79, <span class="chip c-Check">Check</span> 40 to 59, <span class="chip c-Doubtful">Doubtful</span> 0 to 39.</li>
+ </ul>
+</section>
+
+<section class="pane" id="growth" aria-labelledby="h-gr">
+ <h2 id="h-gr">Items Added Each Year</h2>
+ <div class="ex" id="x-gr"></div>
+ <div class="cc" id="c-growth"></div>
+</section>
+</main>
+ </div>
+</div>
+
+<style>
+.away{max-width:640px;margin:68px auto;text-align:center;padding:42px 26px;border-radius:13px;border:1px solid var(--hair);background:linear-gradient(180deg,var(--ctop),var(--panel) 40px);box-shadow:var(--shadow-win)}
+.away[hidden],.dock[hidden]{display:none}
+.scene:has(.dock:not([hidden])){padding-bottom:150px}
+.away h2{font:300 clamp(28px,4vw,35px)/1.2 var(--hum);margin-bottom:10px}
+.away p{margin:0 auto 16px;max-width:46ch;color:var(--muted)}
+.dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;display:flex;align-items:flex-end;padding:8px 16px 6px;border-radius:13px;border:1px solid light-dark(rgba(255,255,255,.7),rgba(255,255,255,.14));background:light-dark(rgba(236,236,236,.72),rgba(20,20,20,.72));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 26px rgba(0,0,0,.22)}
+.dock button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:88px;min-height:44px;padding:4px 8px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer;font:500 13px/16px var(--ui)}
+.tile{position:relative;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:12px;overflow:hidden;color:#fff;
+ background:radial-gradient(70% 42% at 60% 100%,rgba(255,255,255,.40),rgba(255,255,255,0) 100%),linear-gradient(180deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.16) 31%,rgba(0,0,0,.07) 35%,rgba(0,0,0,.07) 52%,rgba(255,255,255,.05) 56%,rgba(255,255,255,.08) 88%,rgba(255,255,255,.26) 100%),#1f69c9;
+ box-shadow:2px 3px 6px rgba(0,0,0,.42),inset 0 1px 1px rgba(0,0,0,.22),inset 0 -1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(0,0,0,.12)}
+.tile::before{content:"";position:absolute;left:5.2%;right:12.7%;top:2.3%;height:33.4%;border-radius:10px 10px 0 7px;background:linear-gradient(160deg,#fff,rgba(255,255,255,.78));opacity:.64;clip-path:polygon(0 0,100% 0,100% 14.1%,91.4% 16.9%,83.4% 23.9%,74.9% 47.9%,66.9% 70.4%,58.3% 95.8%,50.3% 98.6%,41.7% 94.4%,33.1% 90.1%,25.1% 85.9%,16.6% 83.1%,8.6% 81.7%)}
+.tile svg{position:relative;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.dock .run{width:5px;height:5px;border-radius:50%;background:var(--ink);opacity:.7}
+@media (prefers-reduced-transparency:reduce){.dock{background:var(--win);-webkit-backdrop-filter:none;backdrop-filter:none}}
+.foot{max-width:1240px;margin:26px auto 0;font:400 15px/1.6 var(--ui);color:var(--muted)}
+.foot p{margin:0 0 6px;max-width:90ch}
+.scene.zoomed .foot{max-width:none}
+</style>
+<section class="away" id="away" hidden aria-labelledby="away-h">
+ <h2 id="away-h"></h2>
+ <p id="away-p"></p>
+ <button class="btn go" type="button" id="w-back"><span id="w-back-l"></span></button>
+</section>
+<nav class="dock" id="dock" aria-label="Dock" hidden>
+ <button type="button" id="w-tile"><span class="tile" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M3 5v14M6 5v14M8.5 5v14M11.5 5v14M15 5v14M17.5 5v14M21 5v14" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span>Barcode Atlas<span class="run" aria-hidden="true"></span><span class="sr">, minimised. Select to restore.</span></button>
+</nav>
+<p class="sr" id="w-status" role="status" aria-live="polite"></p>
+<footer class="foot">
+ <p id="foot-src"></p>
+ <p>The data loads again each week. The database keeps only the records that change, so it builds its own history. Barcode reading uses ZXing (Apache License 2.0).</p>
+ <p>Look: Phosphor DragonFruit, Aqua and Launch themes. Light: one key light from the top left, from the DragonFruit traced light rules.</p>
+</footer>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="gel-defs"></defs></svg>
+
+<script>
+{
+const D = {"au_offices":[{"office":"Australia","items":58114},{"office":"US","items":7089},{"office":"Germany","items":4831},{"office":"New Zealand","items":2230},{"office":"UK","items":1663},{"office":"France","items":938},{"office":"Japan","items":911},{"office":"China","items":860},{"office":"Italy","items":835},{"office":"Thailand","items":675},{"office":"South Korea","items":562},{"office":"US (medicines)","items":482}],"au_stores":[{"store":"Woolworths","items":5200},{"store":"Coles","items":4052},{"store":"Aldi","items":542},{"store":"Officeworks","items":205},{"store":"Kmart","items":182},{"store":"Bilo","items":135},{"store":"Big W","items":116},{"store":"Costco","items":67},{"store":"IGA","items":52},{"store":"Bunnings","items":27},{"store":"Asian Supermarkets","items":24},{"store":"Drakes","items":19},{"store":"7 Eleven","items":15},{"store":"Chemist Warehouse","items":12},{"store":"OTR","items":12}],"by_brand":[{"brand":"ВкусВилл","items":69796},{"brand":"Carrefour","items":25194},{"brand":"Coop","items":21154},{"brand":"Aldi","items":20264},{"brand":"Lidl","items":19325},{"brand":"U","items":17053},{"brand":"Auchan","items":15557},{"brand":"Nestlé","items":14592},{"brand":"Tesco","items":12318},{"brand":"BonÀrea","items":12299},{"brand":"JUMBO","items":11854},{"brand":"Hacendado","items":11001},{"brand":"Delhaize","items":10950},{"brand":"Albert Heijn","items":10410},{"brand":"Trader Joe's","items":10187},{"brand":"Migros","items":9298},{"brand":"Great Value","items":8352},{"brand":"Wegmans","items":7614},{"brand":"Spar","items":7281},{"brand":"Sainsbury's","items":7227}],"by_category":[{"category":"Beverages","source":"Food","items":39583},{"category":"Snacks","source":"Food","items":35912},{"category":"Cheeses","source":"Food","items":33822},{"category":"Biscuits","source":"Food","items":26688},{"category":"Confectioneries","source":"Food","items":21473},{"category":"Yogurts","source":"Food","items":19232},{"category":"Breads","source":"Food","items":17663},{"category":"Honeys","source":"Food","items":14645},{"category":"Frozen desserts","source":"Food","items":14549},{"category":"Candies","source":"Food","items":14302},{"category":"Sweetened beverages","source":"Food","items":12930},{"category":"Pastas","source":"Food","items":10360},{"category":"Dietary supplements","source":"Food","items":10302},{"category":"Milks","source":"Food","items":10248},{"category":"Pizzas","source":"Food","items":10030},{"category":"Cakes","source":"Food","items":9667},{"category":"Sodas","source":"Food","items":9322},{"category":"Frozen foods","source":"Food","items":9059},{"category":"Cereals and their products","source":"Food","items":8483},{"category":"Waters","source":"Food","items":7992}],"by_country":[{"country":"France","items":1343994},{"country":"United States","items":1022064},{"country":"Germany","items":456941},{"country":"Spain","items":370364},{"country":"Italy","items":277861},{"country":"United Kingdom","items":207197},{"country":"Canada","items":134281},{"country":"Netherlands","items":123885},{"country":"Switzerland","items":109749},{"country":"Belgium","items":107679},{"country":"Australia","items":90051},{"country":"Ireland","items":80899},{"country":"Romania","items":53866},{"country":"Japan","items":49387},{"country":"Poland","items":42469},{"country":"Brazil","items":40117},{"country":"Russia","items":39352},{"country":"Morocco","items":34860},{"country":"Norway","items":31309},{"country":"Sweden","items":30991}],"by_office":[{"office":"US","items":1031048},{"office":"France","items":661078},{"office":"Germany","items":418163},{"office":"Italy","items":290886},{"office":"Spain","items":257776},{"office":"UK","items":186192},{"office":"Netherlands","items":116976},{"office":"Switzerland","items":94596},{"office":"Belgium and Luxembourg","items":84800},{"office":"Australia","items":70390},{"office":"Japan","items":52585},{"office":"Poland","items":47611},{"office":"Austria","items":44392},{"office":"Brazil","items":36344},{"office":"Sweden","items":35834}],"by_source":[{"items":4961414,"with_name":4613121,"with_brand":3190602,"with_size":1576011,"with_category":2125756,"with_photo":3610733,"sold_in_australia":86932,"source":"Food"},{"items":82874,"with_name":55221,"with_brand":46315,"with_size":34532,"with_category":32625,"with_photo":67975,"sold_in_australia":1964,"source":"Beauty"},{"items":51886,"with_name":33914,"with_brand":24197,"with_size":14452,"with_category":25696,"with_photo":36525,"sold_in_australia":1156,"source":"Non-food"}],"checks":[{"label":"Confirmed","items":9155},{"label":"Likely","items":3866828},{"label":"Check","items":336865},{"label":"Doubtful","items":849738}],"growth":[{"year":"2012","source":"Food","items":4234},{"year":"2013","source":"Beauty","items":3},{"year":"2013","source":"Food","items":9487},{"year":"2013","source":"Non-food","items":4},{"year":"2014","source":"Beauty","items":125},{"year":"2014","source":"Food","items":12794},{"year":"2014","source":"Non-food","items":3},{"year":"2015","source":"Beauty","items":212},{"year":"2015","source":"Food","items":33791},{"year":"2015","source":"Non-food","items":25},{"year":"2016","source":"Beauty","items":1897},{"year":"2016","source":"Food","items":44846},{"year":"2016","source":"Non-food","items":62},{"year":"2017","source":"Beauty","items":1378},{"year":"2017","source":"Food","items":279375},{"year":"2017","source":"Non-food","items":105},{"year":"2018","source":"Beauty","items":4412},{"year":"2018","source":"Food","items":318032},{"year":"2018","source":"Non-food","items":2300},{"year":"2019","source":"Beauty","items":3776},{"year":"2019","source":"Food","items":363181},{"year":"2019","source":"Non-food","items":2083},{"year":"2020","source":"Beauty","items":4369},{"year":"2020","source":"Food","items":465214},{"year":"2020","source":"Non-food","items":2211},{"year":"2021","source":"Beauty","items":5961},{"year":"2021","source":"Food","items":510870},{"year":"2021","source":"Non-food","items":2821},{"year":"2022","source":"Beauty","items":5127},{"year":"2022","source":"Food","items":595077},{"year":"2022","source":"Non-food","items":2891},{"year":"2023","source":"Beauty","items":6176},{"year":"2023","source":"Food","items":357236},{"year":"2023","source":"Non-food","items":3734},{"year":"2024","source":"Beauty","items":9211},{"year":"2024","source":"Food","items":547694},{"year":"2024","source":"Non-food","items":3100},{"year":"2025","source":"Beauty","items":17403},{"year":"2025","source":"Food","items":678903},{"year":"2025","source":"Non-food","items":19767},{"year":"2026","source":"Beauty","items":22823},{"year":"2026","source":"Food","items":740680},{"year":"2026","source":"Non-food","items":12780}],"number_types":[{"type":"World barcode (GS1)","items":4167861},{"type":"In-store code","items":620736},{"type":"Wrong check digit","items":133477},{"type":"Wrong length","items":72309},{"type":"Prefix not issued","items":52570},{"type":"Coupon or reserved","items":9770},{"type":"Book or magazine","items":5863}],"overview":[{"items":5062586,"global_codes":4167861,"in_store_codes":620736,"wrong_check_digit":133477,"not_a_gtin":72309,"gs1_offices":118,"brands":410678,"sold_in_australia":89535,"same_item_groups":33045,"barcodes_in_groups":75602,"loaded_at":"2026-12-13 12:17 UTC"}],"same_item":[{"brand":"Red Bull","name":"Red Bull Original Energy Drink","size":"4 * 250 ml","barcodes":41},{"brand":"Utz","name":"Original Potato Chips","size":"28.3 g","barcodes":24},{"brand":"Kettle","name":"Cooked Potato Chips","size":"28 g","barcodes":20},{"brand":"ja!","name":"H-Vollmilch 3,5%","size":"1 Liter","barcodes":19},{"brand":"Lindt","name":"Lindt Mini Pralinés","size":"100 g","barcodes":17},{"brand":"Red Bull","name":"Red Bull Zero","size":"250 mL (8.4 FL OZ)","barcodes":17},{"brand":"Coca cola","name":"Coca Cola Zero 1,5l","size":"6 x 250 ml","barcodes":16},{"brand":"Coca-Cola","name":"Coca cola zéro","size":"500 ml (2 x 250 ml)","barcodes":16},{"brand":"Ja!","name":"Fettarme H-Milch 1,5%","size":"1 l","barcodes":16},{"brand":"Pepsi","name":"Pepsi Max","size":"1 330ml","barcodes":16},{"brand":"Coca-Cola","name":"Coca cola zero zero","size":"330 ml","barcodes":15},{"brand":"Fanta","name":"Fanta orange 33cl","size":"330 mL","barcodes":15},{"brand":"Monster","name":"Monster Energy Zero Sugar","size":"1, 500ml","barcodes":15},{"brand":"Weis","name":"Cheddar Cheese","size":"28 g","barcodes":14},{"brand":"Spartan","name":"Condensed Soup","size":"125 g","barcodes":14}],"trusted_stores":[{"store":"Kmart","items":182},{"store":"Big W","items":116},{"store":"Target","items":0},{"store":"Amazon","items":3},{"store":"EB Games","items":0}]};
+const PREFIX = [[0,19,"GS1 US","global"],[20,29,"In-store code (region)","restricted"],[30,39,"GS1 US (medicines)","global"],[40,49,"In-store code (company)","restricted"],[50,59,"GS1 US (reserved)","reserved"],[60,139,"GS1 US","global"],[200,299,"In-store code (region)","restricted"],[300,379,"GS1 France","global"],[380,380,"GS1 Bulgaria","global"],[383,383,"GS1 Slovenia","global"],[385,385,"GS1 Croatia","global"],[387,387,"GS1 Bosnia and Herzegovina","global"],[389,389,"GS1 Montenegro","global"],[390,390,"GS1 Kosovo","global"],[400,440,"GS1 Germany","global"],[450,459,"GS1 Japan","global"],[460,469,"GS1 Russia","global"],[470,470,"GS1 Kyrgyzstan","global"],[471,471,"GS1 Taiwan","global"],[474,474,"GS1 Estonia","global"],[475,475,"GS1 Latvia","global"],[476,476,"GS1 Azerbaijan","global"],[477,477,"GS1 Lithuania","global"],[478,478,"GS1 Uzbekistan","global"],[479,479,"GS1 Sri Lanka","global"],[480,480,"GS1 Philippines","global"],[481,481,"GS1 Belarus","global"],[482,482,"GS1 Ukraine","global"],[483,483,"GS1 Turkmenistan","global"],[484,484,"GS1 Moldova","global"],[485,485,"GS1 Armenia","global"],[486,486,"GS1 Georgia","global"],[487,487,"GS1 Kazakhstan","global"],[488,488,"GS1 Tajikistan","global"],[489,489,"GS1 Hong Kong","global"],[490,499,"GS1 Japan","global"],[500,509,"GS1 UK","global"],[520,521,"GS1 Greece","global"],[528,528,"GS1 Lebanon","global"],[529,529,"GS1 Cyprus","global"],[530,530,"GS1 Albania","global"],[531,531,"GS1 North Macedonia","global"],[535,535,"GS1 Malta","global"],[539,539,"GS1 Ireland","global"],[540,549,"GS1 Belgium and Luxembourg","global"],[560,560,"GS1 Portugal","global"],[569,569,"GS1 Iceland","global"],[570,579,"GS1 Denmark","global"],[590,590,"GS1 Poland","global"],[594,594,"GS1 Romania","global"],[599,599,"GS1 Hungary","global"],[600,601,"GS1 South Africa","global"],[603,603,"GS1 Ghana","global"],[604,604,"GS1 Senegal","global"],[608,608,"GS1 Bahrain","global"],[609,609,"GS1 Mauritius","global"],[611,611,"GS1 Morocco","global"],[613,613,"GS1 Algeria","global"],[615,615,"GS1 Nigeria","global"],[616,616,"GS1 Kenya","global"],[618,618,"GS1 Ivory Coast","global"],[619,619,"GS1 Tunisia","global"],[620,620,"GS1 Tanzania","global"],[621,621,"GS1 Syria","global"],[622,622,"GS1 Egypt","global"],[623,623,"GS1 Brunei","global"],[624,624,"GS1 Libya","global"],[625,625,"GS1 Jordan","global"],[626,626,"GS1 Iran","global"],[627,627,"GS1 Kuwait","global"],[628,628,"GS1 Saudi Arabia","global"],[629,629,"GS1 United Arab Emirates","global"],[640,649,"GS1 Finland","global"],[690,699,"GS1 China","global"],[700,709,"GS1 Norway","global"],[729,729,"GS1 Israel","global"],[730,739,"GS1 Sweden","global"],[740,740,"GS1 Guatemala","global"],[741,741,"GS1 El Salvador","global"],[742,742,"GS1 Honduras","global"],[743,743,"GS1 Nicaragua","global"],[744,744,"GS1 Costa Rica","global"],[745,745,"GS1 Panama","global"],[746,746,"GS1 Dominican Republic","global"],[750,750,"GS1 Mexico","global"],[754,755,"GS1 Canada","global"],[759,759,"GS1 Venezuela","global"],[760,769,"GS1 Switzerland","global"],[770,771,"GS1 Colombia","global"],[773,773,"GS1 Uruguay","global"],[775,775,"GS1 Peru","global"],[777,777,"GS1 Bolivia","global"],[778,779,"GS1 Argentina","global"],[780,780,"GS1 Chile","global"],[784,784,"GS1 Paraguay","global"],[786,786,"GS1 Ecuador","global"],[789,790,"GS1 Brazil","global"],[800,839,"GS1 Italy","global"],[840,849,"GS1 Spain","global"],[850,850,"GS1 Cuba","global"],[858,858,"GS1 Slovakia","global"],[859,859,"GS1 Czechia","global"],[860,860,"GS1 Serbia","global"],[865,865,"GS1 Mongolia","global"],[867,867,"GS1 North Korea","global"],[868,869,"GS1 Turkey","global"],[870,879,"GS1 Netherlands","global"],[880,880,"GS1 South Korea","global"],[883,883,"GS1 Myanmar","global"],[884,884,"GS1 Cambodia","global"],[885,885,"GS1 Thailand","global"],[888,888,"GS1 Singapore","global"],[890,890,"GS1 India","global"],[893,893,"GS1 Vietnam","global"],[894,894,"GS1 Bangladesh","global"],[896,896,"GS1 Pakistan","global"],[899,899,"GS1 Indonesia","global"],[900,919,"GS1 Austria","global"],[930,939,"GS1 Australia","global"],[940,949,"GS1 New Zealand","global"],[950,951,"GS1 Global Office","global"],[955,955,"GS1 Malaysia","global"],[958,958,"GS1 Macau","global"],[960,969,"GS1 Global Office (short codes)","global"],[977,977,"Magazine (ISSN)","serial"],[978,979,"Book (ISBN)","book"],[980,980,"Refund receipt","refund"],[981,984,"Coupon","coupon"],[990,999,"Coupon","coupon"]];
+const EXAMPLE = '9300633749033';
+const fmt = n => Number(n).toLocaleString('en-AU');
+const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 : 0;
+const cmp = v => v >= 1e6 ? (v / 1e6).toFixed(v >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M' : v >= 1e3 ? (v / 1e3).toFixed(v >= 1e4 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(Math.round(v * 10) / 10);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = id => document.getElementById(id);
+const O = D.overview[0];
+const ORDER = ['Food', 'Non-food', 'Beauty'];
+const SRCS = ORDER.filter(x => D.by_source.some(s => s.source === x));
+const SCLS = { 'Food': 'blue', 'Non-food': 'grey', 'Beauty': 'grape' };
+const listText = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const srcWords = listText(SRCS.map(x => x.toLowerCase()));
+const TRUSTED = ['Kmart', 'Big W', 'Target', 'Amazon', 'EB Games'];
+const sw = c => `<span><i class="gel ${c === 'blue' ? '' : c}"></i>`;
+
+/* Gel gradients for columns: one key light from the top left, so the bright band sits on the left side. */
+const GELS = { blue: ['#0d4a99', '#1f69c9', '#3a83db', '#3f8fe6', '#9ccbf8'], pink: ['#a80d5a', '#e0197d', '#ff5aa8', '#ff4fa0', '#ffb3d6'], grey: ['#3a3f46', '#5f6670', '#7a828c', '#8a929c', '#d4d9df'], grape: ['#34185c', '#6c3fa3', '#8a5cc4', '#9a6fd4', '#d2b8f2'], green: ['#1b4d1e', '#2e7d32', '#4a9a4e', '#5aae5e', '#b9e3bb'], amber: ['#4f3300', '#8a5a00', '#a8751c', '#b8862c', '#f0d39a'] };
+$('gel-defs').innerHTML = Object.entries(GELS).map(([k, [rim, body, top, glow, hi]]) => `<linearGradient id="gg-${k}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${rim}"/><stop offset=".07" stop-color="${top}"/><stop offset=".14" stop-color="${hi}"/><stop offset=".24" stop-color="${top}"/><stop offset=".34" stop-color="${body}"/><stop offset=".78" stop-color="${body}"/><stop offset=".92" stop-color="${glow}"/><stop offset="1" stop-color="${rim}"/></linearGradient>`).join('');
+
+/* Column chart. o: label, series [{key, name, cls}], stacked, val (value text), color (row colour), hl (row is marked), summary, unit */
+function wrap(t, chars) {
+  const words = String(t).split(/\s+/), lines = [''];
+  for (const w of words) {
+    const cur = lines[lines.length - 1];
+    if (!cur) lines[lines.length - 1] = w;
+    else if ((cur + ' ' + w).length <= chars) lines[lines.length - 1] = cur + ' ' + w;
+    else if (lines.length < 2) lines.push(w);
+    else { lines[1] += '…'; break; }
+  }
+  return lines.slice(0, 2).map(l => l.length > chars + 1 ? l.slice(0, chars - 1) + '…' : l);
+}
+function chart(id, rows, o) {
+  const host = $(id), S = o.series;
+  const leg = o.legend ? `<div class="legend" aria-hidden="true">${o.legend}</div>` : '';
+  const head = `<tr><th>${esc(o.head || 'Item')}</th>${S.map(s => `<th class="n">${esc(s.name)}</th>`).join('')}</tr>`;
+  const body = rows.map(r => `<tr><td>${esc(r[o.label])}</td>${S.map(s => `<td class="n">${esc(o.unit === '%' ? r[s.key] + '%' : fmt(r[s.key] || 0))}</td>`).join('')}</tr>`).join('');
+  host.innerHTML = `${leg}<svg role="img" aria-label="${esc(o.summary)}"></svg><p class="note cc-note" hidden></p><details><summary>Show all the data</summary><div class="scroll"><table class="grid"><thead>${head}</thead><tbody>${body}</tbody></table></div></details>`;
+  const svg = host.querySelector('svg'), note = host.querySelector('.cc-note');
+  const grouped = !o.stacked && S.length > 1;
+  const draw = () => {
+    const W = host.clientWidth || 600, H = o.h || 300, L = 46, R = 4, T = 22, B = 40;
+    const minW = grouped ? S.length * 18 + 14 : 48;
+    const n = Math.max(1, Math.min(rows.length, Math.floor((W - L - R) / minW)));
+    const rs = rows.slice(0, n);
+    note.hidden = n >= rows.length;
+    note.textContent = `This chart shows the first ${n} of ${rows.length}. Open "Show all the data" for the rest.`;
+    const tot = r => o.stacked ? S.reduce((a, s) => a + (r[s.key] || 0), 0) : Math.max(...S.map(s => r[s.key] || 0));
+    const m = Math.max(...rs.map(tot), 1), rough = (o.max || m) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough)));
+    const step = o.max ? o.max / 4 : [1, 2, 2.5, 5, 10].find(k => k * mag >= rough) * mag;
+    const top = o.max || step * Math.ceil(m / step), ticks = Math.round(top / step);
+    const y = v => T + (H - T - B) * (1 - v / top);
+    const gw = (W - L - R) / n, chars = Math.max(4, Math.floor(gw / 6.2));
+    let s = '';
+    for (let i = 0; i <= ticks; i++) { const v = step * i; s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${o.unit === '%' ? Math.round(v) + '%' : cmp(v)}</text>`; }
+    rs.forEach((r, i) => {
+      const x0 = L + i * gw, hl = o.hl && o.hl(r);
+      let g = '';
+      if (grouped) {
+        const bw = Math.min(gw * 0.8 / S.length, 44), gx = x0 + (gw - bw * S.length) / 2;
+        S.forEach((sr, j) => { const v = r[sr.key] || 0, x = gx + j * bw + 1; g += `<rect class="col" x="${x}" y="${y(v)}" width="${Math.max(bw - 2, 2)}" height="${Math.max(y(0) - y(v), v ? 1.5 : 0)}" rx="2" fill="url(#gg-${sr.cls})"/>`; if (bw >= 28) g += `<text class="v" x="${x + bw / 2 - 1}" y="${y(v) - 5}" text-anchor="middle">${o.unit === '%' ? Math.round(v) + '%' : cmp(v)}</text>`; });
+      } else {
+        const w = Math.min(gw * 0.68, 56), x = x0 + (gw - w) / 2; let base = 0;
+        S.forEach(sr => { const v = r[sr.key] || 0; if (!v) return; const cls = o.color ? o.color(r, sr) : (hl ? 'pink' : sr.cls); g += `<rect class="col" x="${x}" y="${y(base + v)}" width="${w}" height="${Math.max(y(base) - y(base + v), 1.5)}" rx="2" fill="url(#gg-${cls})"/>`; base += v; });
+        const t = tot(r);
+        g += `<text class="v" x="${x + w / 2}" y="${y(t) - 6}" text-anchor="middle">${esc(o.val ? o.val(r) : cmp(t))}</text>`;
+      }
+      const lines = wrap(r[o.label], chars);
+      g += `<text class="${hl ? 'hl' : ''}" x="${x0 + gw / 2}" y="${H - B + 16}" text-anchor="middle">${lines.map((l, k) => `<tspan x="${x0 + gw / 2}" dy="${k ? 14 : 0}">${esc(l)}</tspan>`).join('')}</text>`;
+      const tip = S.map(sr => `${S.length > 1 ? sr.name + ': ' : ''}${o.unit === '%' ? (r[sr.key] || 0) + '%' : fmt(r[sr.key] || 0)}`).join(', ');
+      s += `<g><title>${esc(r[o.label])}: ${esc(tip)}</title>${g}</g>`;
+    });
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+    svg.innerHTML = s;
+  };
+  draw();
+  const obs = new ResizeObserver(draw); obs.observe(host);
+  charts.push(draw);
+}
+const charts = [];
+function explain(id, shows, means) {
+  $(id).innerHTML = `<p class="shows"><strong>What it shows</strong>${esc(shows)}</p><p class="means"><strong>What it means for the app</strong>${esc(means)}</p>`;
+}
+
+/* ---------- Findings ---------- */
+const au = O.sold_in_australia, all = O.items, S = Object.fromEntries(D.by_source.map(s => [s.source, s]));
+$('lede').textContent = `${fmt(O.global_codes)} of ${fmt(all)} items (${pct(O.global_codes, all)}%) carry a valid world barcode. Only ${fmt(au)} items (${pct(au, all)}%) are marked as sold in Australia. Shop names are rare, so price data must come from the shops and from your scans.`;
+$('figs').innerHTML = [[fmt(all), 'Items loaded', srcWords], [pct(O.global_codes, all) + '%', 'Valid world barcodes', fmt(O.global_codes) + ' items'], [fmt(au), 'Sold in Australia', pct(au, all) + '% of all items'], [fmt(O.same_item_groups), 'Same item groups', fmt(O.barcodes_in_groups) + ' barcodes in them']]
+  .map(f => `<li><b>${esc(f[0])}</b><span>${esc(f[1])}<br><em>${esc(f[2])}</em></span></li>`).join('');
+$('n-au').textContent = cmp(au);
+const food = S['Food'];
+const noSize = food ? Math.round(100 - pct(food.with_size, food.items)) : null;
+$('why-gaps').textContent = `Only ${pct(au, all)}% of items are marked as sold in Australia.` + (noSize ? ` ${noSize}% of food records have no size.` : '') + ' Each scan adds what is missing.';
+
+/* ---------- Barcode types ---------- */
+const SHORT = { 'World barcode (GS1)': 'World barcode', 'In-store code': 'In-store code', 'Wrong check digit': 'Wrong digit', 'Wrong length': 'Wrong length', 'Prefix not issued': 'Not issued', 'Coupon or reserved': 'Coupon', 'Book or magazine': 'Book' };
+const T = D.number_types.map(t => ({ ...t, short: SHORT[t.type] || t.type, share: pct(t.items, all) }));
+const instore = (T.find(t => t.type === 'In-store code') || { items: 0 }).items;
+explain('x-types', `Each item carries one number. ${pct(O.global_codes, all)}% carry a world barcode from a GS1 office. ${pct(instore, all)}% carry an in-store code. The rest carry a faulty number, a coupon code or a book number.`,
+  'Use the world barcode to join the same item across shops. Do not use in-store codes across shops. Each shop uses them for its own items, for example weighed meat, deli food and fruit.');
+chart('c-types', T, { label: 'short', head: 'Number type', series: [{ key: 'items', name: 'Items', cls: 'blue' }], color: r => r.type === 'World barcode (GS1)' ? 'blue' : 'grey', val: r => r.share + '%', summary: `Column chart. ${pct(O.global_codes, all)}% of items carry a world barcode.` });
+
+/* ---------- Offices and countries ---------- */
+const OF = D.by_office;
+explain('x-office', `The first 3 digits of a barcode name the GS1 office that issued the company number. ${OF[0].office} leads with ${fmt(OF[0].items)} items.`,
+  "Do not show 'Made in' from a barcode. A company in Australia can make an item in another country and still use a 93 barcode.");
+chart('c-office', OF, { label: 'office', head: 'Office', series: [{ key: 'items', name: 'Items', cls: 'blue' }], hl: r => r.office === 'Australia', summary: `Column chart of issuing offices. ${OF[0].office} leads.` });
+const C = D.by_country, auRank = C.findIndex(c => c.country === 'Australia');
+const the = c => /^(United |Netherlands|Philippines)/.test(c) ? 'the ' + c : c;
+explain('x-country', `Contributors say where they saw each item for sale. ${the(C[0].country)} and ${the(C[1].country)} hold the most records.` + (auRank >= 0 ? ` Australia is number ${auRank + 1} with ${fmt(C[auRank].items)} items.` : ''),
+  'Each Australian scan adds to a small part of the data. So an Australian scan helps Australian users more than any other scan.');
+chart('c-country', C, { label: 'country', head: 'Country', series: [{ key: 'items', name: 'Items', cls: 'blue' }], hl: r => r.country === 'Australia', legend: `${sw('pink')}Australia</span>`, summary: `Column chart of countries where items are sold. ${C[0].country} leads.` });
+
+/* ---------- Australia ---------- */
+const AO = D.au_offices, auOwn = (AO.find(r => r.office === 'Australia') || { items: 0 }).items;
+const tsum = D.trusted_stores.reduce((a, s) => a + s.items, 0);
+explain('x-au', `${fmt(au)} items are marked as sold in Australia. GS1 Australia issued ${pct(auOwn, au)}% of their barcodes. ${D.au_stores[0].store} and ${D.au_stores[1].store} are the shops named most.`,
+  `Your trusted stores are named on only ${fmt(tsum)} records. The app must get shop data from the shops and from scans. Each scan with a shop and a price adds a fact that the open data does not have.`);
+chart('c-trust', D.trusted_stores, { label: 'store', head: 'Store', series: [{ key: 'items', name: 'Items', cls: 'pink' }], h: 220, val: r => fmt(r.items), summary: `Column chart of Australian records that name your trusted stores: ${D.trusted_stores.map(s => s.store + ' ' + s.items).join(', ')}.` });
+chart('c-aushop', D.au_stores.slice(0, 10), { label: 'store', head: 'Shop', series: [{ key: 'items', name: 'Items', cls: 'blue' }], hl: r => TRUSTED.includes(r.store), legend: `${sw('pink')}Your trusted stores</span>`, summary: 'Column chart of shops named on Australian items.' });
+chart('c-auoff', AO.slice(0, 8), { label: 'office', head: 'Office', series: [{ key: 'items', name: 'Items', cls: 'blue' }], hl: r => r.office === 'Australia', summary: `Column chart. GS1 Australia issued ${fmt(auOwn)} barcodes of Australian items.` });
+
+/* ---------- Brands and categories ---------- */
+explain('x-brand', `The brands with the most items. Many of the top brands belong to supermarket chains, for example ${listText(D.by_brand.slice(1, 4).map(b => b.brand))}.`,
+  "A shop's own brand is sold only in that shop. The app can not compare its price with other shops. It can only track the price over time.");
+chart('c-brand', D.by_brand.slice(0, 15), { label: 'brand', head: 'Brand', series: [{ key: 'items', name: 'Items', cls: 'blue' }], summary: `Column chart of the top brands. ${D.by_brand[0].brand} leads.` });
+const CAT = D.by_category.slice(0, 15), catSrc = [...new Set(CAT.map(c => c.source))];
+explain('x-cat', `The main category of each item. ${listText(CAT.slice(0, 3).map(c => c.category.toLowerCase()))} lead.`,
+  "Use categories for browse pages, and to suggest similar items when a shop has no match.");
+chart('c-cat', CAT, { label: 'category', head: 'Category', series: [{ key: 'items', name: 'Items', cls: 'blue' }], color: r => SCLS[r.source] || 'blue', legend: catSrc.length > 1 ? catSrc.map(x => `${sw(SCLS[x])}${x}</span>`).join('') : '', summary: `Column chart of the top categories. ${CAT[0].category} leads.` });
+
+/* ---------- Same item ---------- */
+explain('x-same', `${fmt(O.same_item_groups)} groups have the same brand, name and size but more than one world barcode (${fmt(O.barcodes_in_groups)} barcodes in all). Possible causes are new packs, regional packs and data errors.`,
+  'One watch must follow every barcode in a group. Then a sale on any pack of the item reaches the user.');
+$('t-same').innerHTML = '<thead><tr><th>Brand</th><th>Item</th><th>Size</th><th class="n">Barcodes</th></tr></thead><tbody>' +
+  D.same_item.map(r => `<tr><td data-l="Brand">${esc(r.brand)}</td><td data-l="Item">${esc(r.name)}</td><td data-l="Size">${esc(r.size)}</td><td class="n" data-l="Barcodes">${fmt(r.barcodes)}</td></tr>`).join('') + '</tbody>';
+
+/* ---------- Record quality ---------- */
+const FIELDS = [['with_name', 'Name'], ['with_brand', 'Brand'], ['with_size', 'Size'], ['with_category', 'Category'], ['with_photo', 'Photo']];
+const QROWS = FIELDS.map(([k, l]) => Object.fromEntries([['detail', l], ...SRCS.map(x => [x, pct(S[x][k], S[x].items)])]));
+explain('x-comp', 'The share of records that have each detail.' + (food ? ` Only ${pct(food.with_size, food.items)}% of food records give a size.` : ''),
+  'Without a size, the app can not compare a 200 g pack with a 400 g pack. This is why the scan form asks for the size.');
+chart('c-comp', QROWS, { label: 'detail', head: 'Detail', unit: '%', max: 100, series: SRCS.map(x => ({ key: x, name: x, cls: SCLS[x] })), legend: SRCS.map(x => `${sw(SCLS[x])}${x}</span>`).join(''), summary: 'Grouped column chart of how complete records are, for each database.' });
+
+/* ---------- Checks ---------- */
+const K = D.checks, ktot = K.reduce((a, r) => a + r.items, 0), conf = (K.find(r => r.label === 'Confirmed') || { items: 0 }).items;
+const KC = { Confirmed: 'green', Likely: 'blue', Check: 'amber', Doubtful: 'pink' };
+explain('x-chk', `The checker gives each barcode a score from 0 to 100. ${fmt(conf)} barcodes are Confirmed, because two databases agree on them. Most items have one source and one load now.`,
+  'Each scan that agrees with a record counts as one more source. Two people who agree make the item Confirmed for everyone.');
+chart('c-checks', K.map(r => ({ ...r, share: pct(r.items, ktot) })), { label: 'label', head: 'Label', series: [{ key: 'items', name: 'Barcodes', cls: 'blue' }], color: r => KC[r.label], val: r => `${cmp(r.items)} (${r.share}%)`, h: 240, summary: `Column chart of check labels. ${pct(conf, ktot)}% Confirmed.` });
+
+/* ---------- Growth ---------- */
+const G = D.growth, years = [...new Set(G.map(g => g.year))].sort();
+const gv = (y, s) => (G.find(g => g.year === y && g.source === s) || { items: 0 }).items;
+const GROWS = years.map(y => Object.fromEntries([['year', y], ...SRCS.map(x => [x, gv(y, x)])]));
+const ytot = r => SRCS.reduce((a, x) => a + r[x], 0), peak = GROWS.reduce((b, r) => ytot(r) > ytot(b) ? r : b, GROWS[0]);
+explain('x-gr', `Items added to the ${srcWords} databases each year, ${years[0]} to ${years[years.length - 1]}. The most came in ${peak.year} (${fmt(ytot(peak))}).`,
+  'The data grows fastest when many people scan. Open data works because each person adds a little.');
+chart('c-growth', GROWS, { label: 'year', head: 'Year', stacked: true, series: SRCS.map(x => ({ key: x, name: x, cls: SCLS[x] })), legend: SRCS.map(x => `${sw(SCLS[x])}${x}</span>`).join(''), summary: `Stacked column chart of items added each year. The most came in ${peak.year}.` });
+
+const SNAME = { 'Food': 'Open Food Facts', 'Non-food': 'Open Products Facts', 'Beauty': 'Open Beauty Facts' };
+$('foot-src').textContent = `Data: ${listText(SRCS.map(x => SNAME[x]))}, under the Open Database License (ODbL). Loaded ${O.loaded_at}.`;
+
+/* ---------- Source list: mark the section in view ---------- */
+const links = [...document.querySelectorAll('.src a')];
+const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) links.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id)); }, { rootMargin: '-20% 0px -70% 0px' });
+links.forEach(a => { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) io.observe(t); });
+
+/* ---------- Window lights: close, minimise and zoom ---------- */
+const win = document.querySelector('.win'), scene = document.querySelector('.scene');
+const away = $('away'), dock = $('dock'), wstat = $('w-status');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let state = 'open', keepY = 0;
+const say = t => { wstat.textContent = ''; setTimeout(() => { wstat.textContent = t; }, 50); };
+function hideWin(next) {
+  keepY = scrollY;
+  const done = () => { win.hidden = true; win.classList.remove('going'); next(); };
+  if (still.matches) return done();
+  win.classList.add('going');
+  win.addEventListener('transitionend', done, { once: true });
+}
+function showWin(focusId) {
+  away.hidden = true; dock.hidden = true; state = 'open'; win.hidden = false;
+  if (!still.matches) { win.classList.add('going'); requestAnimationFrame(() => requestAnimationFrame(() => win.classList.remove('going'))); }
+  scrollTo(0, keepY); $(focusId).focus({ preventScroll: true }); say('Barcode Atlas is open.');
+}
+function minimise() {
+  if (state !== 'open') return; state = 'min';
+  hideWin(() => { $('away-h').textContent = 'Barcode Atlas Is In The Dock'; $('away-p').textContent = 'Select its icon in the dock, or select Restore window.'; $('w-back-l').textContent = 'Restore window'; away.hidden = false; dock.hidden = false; $('w-tile').focus({ preventScroll: true }); say('Barcode Atlas is minimised. Select Barcode Atlas in the dock to restore it.'); });
+}
+function closeWin() {
+  if (state !== 'open') return; state = 'closed';
+  hideWin(() => { $('away-h').textContent = 'Barcode Atlas Is Closed'; $('away-p').textContent = 'Your place on the page is kept. Select Open Barcode Atlas to go back to it.'; $('w-back-l').textContent = 'Open Barcode Atlas'; away.hidden = false; $('w-back').focus({ preventScroll: true }); say('Barcode Atlas is closed.'); });
+}
+function zoom(on, quiet) {
+  win.classList.toggle('zoomed', on); scene.classList.toggle('zoomed', on);
+  const z = $('w-zoom'); z.setAttribute('aria-pressed', on); z.setAttribute('aria-label', on ? 'Zoom Barcode Atlas back to normal width' : 'Zoom Barcode Atlas to full width');
+  try { localStorage.setItem('atlas-zoom', on ? '1' : '0'); } catch (e) {}
+  charts.forEach(d => d());
+  if (!quiet) say(on ? 'The window fills the full width.' : 'The window is back to normal width.');
+}
+$('w-min').addEventListener('click', minimise);
+$('w-close').addEventListener('click', closeWin);
+$('w-zoom').addEventListener('click', () => zoom(!win.classList.contains('zoomed')));
+$('w-tile').addEventListener('click', () => showWin('w-min'));
+$('w-back').addEventListener('click', () => showWin(state === 'closed' ? 'w-close' : 'w-min'));
+try { if (localStorage.getItem('atlas-zoom') === '1') zoom(true, true); } catch (e) {}
+
+/* ---------- Barcode rules (the same as gtin.py and match.py) ---------- */
+const KINDS = { 8: 'GTIN-8', 12: 'UPC-A', 13: 'EAN-13', 14: 'GTIN-14' };
+const checkDigit = b => { let t = 0; for (let i = 0; i < b.length; i++) t += +b[b.length - 1 - i] * (i % 2 === 0 ? 3 : 1); return (10 - t % 10) % 10; };
+function office(p3) { const p = parseInt(p3, 10); for (const [a, b, l, s] of PREFIX) if (p >= a && p <= b) return [l, s]; return ['Not issued', 'unknown']; }
+function classify(raw) {
+  const code = String(raw).replace(/\D/g, ''), n = code.length;
+  const o = { code, kind: KINDS[n] || 'Not a GTIN', ok: false, key: null, office: 'Unknown', scope: 'invalid' };
+  if (!KINDS[n]) return o;
+  o.ok = checkDigit(code.slice(0, -1)) === +code.slice(-1);
+  o.key = code.padStart(14, '0');
+  const p3 = n === 13 ? code.slice(0, 3) : n === 12 ? ('0' + code).slice(0, 3) : n === 14 ? code.slice(1, 4) : code.slice(0, 3);
+  [o.office, o.scope] = (n === 8 && '02'.includes(code[0])) ? ['In-store code (short)', 'restricted'] : office(p3);
+  if (!o.ok) o.scope = 'invalid';
+  return o;
+}
+function numberCheck(c) {
+  if (c.kind === 'Not a GTIN') return { score: 5, reasons: ['The number has a wrong length for a barcode.'] };
+  let score = 40; const r = [];
+  if (!c.ok) { score = 20; r.push('The check digit is wrong. The number is probably mistyped.'); } else { score += 15; r.push('The check digit is correct.'); }
+  if (c.scope === 'restricted') { score -= 25; r.push('This is an in-store code. Each shop can use it for a different item.'); }
+  else if (['coupon', 'refund', 'reserved'].includes(c.scope)) { score -= 30; r.push('This number is for a coupon or receipt, not an item.'); }
+  else if (c.scope === 'global') { score += 10; r.push('A GS1 office issued this number: ' + c.office + '.'); }
+  else if (['book', 'serial'].includes(c.scope)) { score += 5; r.push('This is a ' + c.office.toLowerCase() + ' number.'); }
+  return { score, reasons: r };
+}
+const labelFor = n => n >= 80 ? 'Confirmed' : n >= 60 ? 'Likely' : n >= 40 ? 'Check' : 'Doubtful';
+const toks = t => new Set(String(t || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').split(' ').filter(w => w.length > 1));
+function similar(a, b) {
+  const A = toks(a.n), B = toks(b.n); let i = 0; A.forEach(w => B.has(w) && i++);
+  const name = A.size && B.size ? 2 * i / (A.size + B.size) : 0;
+  const k = x => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const ba = k(a.b), bb = k(b.b), brand = ba && bb ? (ba === bb || ba.includes(bb) || bb.includes(ba) ? 1 : 0) : 0.5;
+  return 0.6 * name + 0.4 * brand;
+}
+
+/* ---------- Australian records: load on first use ---------- */
+let AU = null, byKey = new Map(), loading = null;
+const res = $('result');
+async function getJSON(url) {
+  const r = await fetch(url), rd = r.body.getReader(), parts = []; let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; const n = $('load-note'); if (n) n.textContent = `Loading the Australian records: ${(got / 1048576).toFixed(1)} MB received.`; }
+  return JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+}
+function loadAU() {
+  return loading || (loading = getJSON('au-items.json').then(j => {
+    AU = j.c.map((c, i) => ({ c, n: j.n[i], b: j.brands[j.b[i]] ?? null, s: j.s[i] || null, st: j.stores[j.st[i]] ?? null, src: j.srcs[j.src[i]], o: j.offices[j.o[i]], sc: j.sc[i], sib: j.sib[i], r: j.rsets[j.r[i]].map(k => j.reasons[k]) }));
+    AU.forEach(x => { const k = classify(x.c).key; if (k) byKey.set(k, x); });
+  }).catch(() => { AU = null; }));
+}
+$('q').addEventListener('focus', loadAU, { once: true });
+
+/* ---------- Community scans: shared rows in the page's database ---------- */
+let db = null, user = null, UID = null, canWrite = null, COMM = [], commReady = false;
+const cleanId = s => String(s).replace(/[^A-Za-z0-9_\-.~:@+]/g, '-').slice(0, 120);
+function localId() { try { let v = localStorage.getItem('atlas-id'); if (!v) { v = 'anon-' + Math.random().toString(36).slice(2, 12); localStorage.setItem('atlas-id', v); } return v; } catch (e) { return null; } }
+function judge(key, rec, num) {
+  const comm = COMM.filter(c => c.key === key);
+  const base = rec ? { score: rec.sc, reasons: rec.r.slice() } : numberCheck(num);
+  let score = base.score; const reasons = base.reasons.slice();
+  const named = comm.filter(c => c.name);
+  const ref = rec ? { n: rec.n, b: rec.b } : named[0] ? { n: named[0].name, b: named[0].brand } : null;
+  if (!rec && named[0]) { if (named[0].brand && named[0].size) { score += 5; reasons.push('A helper gave a name, a brand and a size.'); } else reasons.push('A helper gave a name.'); }
+  if (!rec && !named[0]) reasons.push('No record gives a name for this barcode yet.');
+  const agreed = new Set(), wrong = new Set();
+  for (const c of comm) {
+    if (c.agree === false) { wrong.add(c.by); continue; }
+    if (ref && (c.agree === true || (c.name && similar({ n: c.name, b: c.brand }, ref) >= 0.7))) agreed.add(c.by);
+  }
+  if (!rec && named[0]) agreed.delete(named[0].by);
+  if (agreed.size) { score += Math.min(20, 10 * agreed.size); reasons.push(`${agreed.size} ${agreed.size > 1 ? 'people' : 'person'} on this page confirmed this item.`); }
+  if (wrong.size) { score -= 25; reasons.push(`${wrong.size} ${wrong.size > 1 ? 'people say' : 'person says'} that the record is wrong.`); }
+  score = Math.max(0, Math.min(100, score));
+  return { score, label: labelFor(score), reasons, comm, ref };
+}
+function renderCommunity() {
+  const feed = $('feed'), figs = $('comm-figs');
+  if (!db) { figs.innerHTML = ''; feed.innerHTML = '<li class="note">Shared scans show here when you open this page signed in to Claude.</li>'; return; }
+  const keys = new Set(COMM.map(c => c.key)), prices = COMM.filter(c => c.price != null).length, people = new Set(COMM.map(c => c.by)).size;
+  $('n-comm').textContent = COMM.length ? cmp(COMM.length) : '';
+  figs.innerHTML = [[COMM.length, 'Scans saved'], [keys.size, 'Items scanned'], [prices, 'Prices shared'], [people, 'Helpers']].map(f => `<li><b>${fmt(f[0])}</b><span>${f[1]}</span></li>`).join('');
+  if (!commReady) return;
+  if (!COMM.length) { feed.innerHTML = '<li class="note">No scans yet. Scan an item at the top of the page and be the first.</li>'; return; }
+  feed.innerHTML = COMM.slice(0, 8).map((c, i) => {
+    const d = new Date(c.at), when = isNaN(d) ? '' : d.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
+    const what = c.name || 'Barcode ' + c.code;
+    const sub = [c.brand, c.size].filter(Boolean).join(', ');
+    const shop = [c.store, c.price != null ? '$' + Number(c.price).toFixed(2) : ''].filter(Boolean).join(' ');
+    return `<li><button type="button" data-code="${esc(c.code)}"><span>${esc(what)}<br><small>${esc(sub || c.code)}</small></span><span><span class="p">${esc(shop)}</span><br><small>${esc(when)}</small></span></button></li>`;
+  }).join('');
+}
+$('feed').addEventListener('click', e => { const b = e.target.closest('button[data-code]'); if (b) { $('q').value = b.dataset.code; run(b.dataset.code); $('scan').scrollIntoView(); } });
+(async () => {
+  const cl = window.claude;
+  if (!cl || !cl.use) { renderCommunity(); return; }
+  [db, user] = await Promise.all([cl.use('db'), cl.use('user')]);
+  if (user) { try { UID = await user.id(); } catch (e) {} try { canWrite = await user.can('data.write'); } catch (e) { canWrite = null; } }
+  if (!UID) UID = localId();
+  UID = UID && cleanId(UID);
+  renderCommunity();
+  if (!db) return;
+  const timer = setTimeout(() => { if (!commReady) $('feed').innerHTML = '<li class="note">The shared scans can not be reached yet. They show when the connection comes back.</li>'; }, 10000);
+  db.collection('scans').orderBy('at', 'desc').limit(500).onSnapshot(snap => {
+    COMM = snap.docs.map(d => d.data()).filter(Boolean);
+    if (!snap.metadata.fromCache) { commReady = true; clearTimeout(timer); }
+    renderCommunity();
+    if (current) show(current.raw, true);
+  }, () => { clearTimeout(timer); commReady = true; $('feed').innerHTML = '<li class="note">The shared scans did not load. Scanning and checks still work.</li>'; });
+})();
+
+/* ---------- Show a result ---------- */
+let current = null;
+const OFF = { 'Food': 'https://world.openfoodfacts.org/product/', 'Non-food': 'https://world.openproductsfacts.org/product/', 'Beauty': 'https://world.openbeautyfacts.org/product/' };
+function show(raw, quiet) {
+  const num = classify(raw), rec = num.key ? byKey.get(num.key) : null;
+  current = { raw, num, rec };
+  if (num.kind === 'Not a GTIN') {
+    res.innerHTML = `<p><strong class="bad">This is not a barcode number.</strong> ${esc(num.code || raw)} has ${num.code.length} digits. A barcode has 8, 12, 13 or 14 digits.</p>`;
+    $('f-add').hidden = true; return;
+  }
+  const j = judge(num.key, rec, num);
+  const info = rec ? rec : j.ref ? { n: j.ref.n, b: j.ref.b, s: (j.comm.find(c => c.name) || {}).size } : null;
+  const sights = j.comm.filter(c => c.store || c.price != null);
+  const offUrl = (OFF[rec?.src] || OFF.Food) + encodeURIComponent(num.code);
+  res.innerHTML = `<div class="score"><b>${j.score}</b><span class="chip c-${j.label}">${j.label}</span><div class="meter" aria-hidden="true"><i style="width:${Math.max(j.score, 3)}%;background:${{ Confirmed: '#2e7d32', Likely: '#1f69c9', Check: '#8a5a00', Doubtful: '#c4262e' }[j.label]}"></i></div><small>Score out of 100</small></div>
+  <dl class="rec"><dt>Item</dt><dd>${esc(info?.n || 'No name yet')}</dd><dt>Brand</dt><dd>${esc(info?.b || 'Not given')}</dd><dt>Size</dt><dd>${esc(info?.s || 'Not given')}</dd><dt>Barcode</dt><dd>${esc(num.code)} (${esc(num.kind)})</dd><dt>Issued by</dt><dd>${esc(num.office)}</dd>${rec ? `<dt>Shops named</dt><dd>${esc(rec.st || 'None')}</dd><dt>Source</dt><dd>${esc(rec.src)}</dd>` : ''}</dl>
+  <h3>Why This Score</h3><ul class="why">${j.reasons.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+  ${sights.length ? `<h3>Seen In Shops</h3><ul class="why">${sights.slice(0, 6).map(c => `<li>${esc([c.store || 'A shop', c.price != null ? '$' + Number(c.price).toFixed(2) : ''].filter(Boolean).join(': '))}${c.at ? ' (' + esc(new Date(c.at).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' })) + ')' : ''}</li>`).join('')}</ul>` : ''}
+  ${!rec ? `<p class="note">${AU ? 'This barcode is not in the Australian records.' : 'The Australian records did not load, so only the number was checked.'}</p>` : ''}
+  <div class="acts"><a class="btn clear" href="${esc(offUrl)}" rel="noopener"><span>${rec ? 'Fix it on Open Food Facts' : 'Add it on Open Food Facts'}</span></a><span class="note">Opens Open Food Facts. Anyone can add or fix an item there.</span></div>`;
+  if (!quiet) prepareForm(num, rec, j);
+}
+function prepareForm(num, rec, j) {
+  const f = $('f-add');
+  if (num.scope === 'restricted' || num.kind === 'Not a GTIN') { f.hidden = true; return; }
+  if (!num.ok) { f.hidden = true; res.insertAdjacentHTML('beforeend', '<p class="locked" id="locked">Check the number before you save a scan. The check digit is wrong, so one of the digits is probably wrong.</p>'); return; }
+  if (!db || canWrite === false) {
+    f.hidden = true;
+    if (!$('locked')) res.insertAdjacentHTML('beforeend', `<p class="locked" id="locked">${db ? 'Saving scans on this page is for helpers that the owner invites. You can still add or fix the item on Open Food Facts.' : 'To save a scan on this page, open it signed in to Claude. You can still add or fix the item on Open Food Facts.'}</p>`);
+    return;
+  }
+  const mine = j.comm.find(c => c.by === UID);
+  $('agree-set').hidden = !rec && !j.ref;
+  $('add-h').textContent = rec || j.ref ? 'Add What You See' : 'Add This Item';
+  $('a-name').value = mine?.name ?? (rec?.n || j.ref?.n || '');
+  $('a-brand').value = mine?.brand ?? (rec?.b || j.ref?.b || '');
+  $('a-size').value = mine?.size ?? (rec?.s || '');
+  $('a-store').value = mine?.store || '';
+  $('a-price').value = mine?.price != null ? Number(mine.price).toFixed(2) : '';
+  f.querySelector(`input[name=agree][value=${mine && mine.agree === false ? 'no' : 'yes'}]`).checked = true;
+  $('add-msg').textContent = mine ? 'You scanned this item before. Saving again replaces your earlier scan.' : '';
+  ['e-name', 'e-price'].forEach(i => { $(i).hidden = true; }); ['a-name', 'a-price'].forEach(i => $(i).removeAttribute('aria-invalid'));
+  f.hidden = false;
+}
+$('f-add').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!current || !db) return;
+  const { num, rec } = current, agreeOn = !$('agree-set').hidden;
+  const agree = agreeOn ? $('f-add').querySelector('input[name=agree]:checked').value === 'yes' : null;
+  const name = $('a-name').value.trim(), brand = $('a-brand').value.trim(), size = $('a-size').value.trim(), store = $('a-store').value;
+  const ptxt = $('a-price').value.trim().replace(/^\$/, ''), price = ptxt === '' ? null : Number(ptxt);
+  let bad = false;
+  if (!name && (!rec || agree === false)) { $('e-name').textContent = 'Type the item name. It is on the front of the pack.'; $('e-name').hidden = false; $('a-name').setAttribute('aria-invalid', 'true'); bad = true; } else { $('e-name').hidden = true; $('a-name').removeAttribute('aria-invalid'); }
+  if (price !== null && !(price > 0 && price < 100000)) { $('e-price').textContent = 'Type the price as a number, for example 4.50.'; $('e-price').hidden = false; $('a-price').setAttribute('aria-invalid', 'true'); bad = true; } else { $('e-price').hidden = true; $('a-price').removeAttribute('aria-invalid'); }
+  if (bad) { $('add-msg').textContent = 'Fix the field that is marked, then select Save my scan.'; (document.querySelector('#f-add [aria-invalid=true]') || $('a-name')).focus(); return; }
+  const doc = { code: num.code, key: num.key, name: name || null, brand: brand || null, size: size || null, store: store || null, price: price === null ? null : Math.round(price * 100) / 100, agree, at: new Date().toISOString(), by: UID };
+  const btn = $('save-btn'); btn.disabled = true; $('add-msg').textContent = 'Saving your scan…';
+  try {
+    await db.doc(`scans/${num.key}_${UID}`).set(doc);
+    $('add-msg').innerHTML = '<strong class="ok">Saved. Thank you.</strong> Your scan now helps everyone who opens this page.';
+  } catch (err) {
+    const code = err && err.code;
+    if (code === 'invalid_argument') { canWrite = false; $('f-add').hidden = true; res.insertAdjacentHTML('beforeend', '<p class="locked" id="locked">Saving scans on this page is for helpers that the owner invites. You can still add or fix the item on Open Food Facts.</p>'); }
+    else if (code === 'quota_exceeded') $('add-msg').textContent = 'The shared list is full, so the scan was not saved. Tell the page owner.';
+    else $('add-msg').textContent = 'The scan was not saved. Check the connection, then select Save my scan again.';
+  } finally { btn.disabled = false; }
+});
+
+/* ---------- Check what was typed ---------- */
+async function run(q) {
+  q = String(q).trim(); $('locked')?.remove();
+  if (!q) { res.innerHTML = '<p class="bad">Type a barcode or part of an item name, then select Check.</p>'; $('f-add').hidden = true; $('q').focus(); return; }
+  res.innerHTML = '<p class="note" id="load-note">Looking up the barcode…</p>';
+  await loadAU();
+  if (/^[\d\s-]+$/.test(q)) return show(q);
+  $('f-add').hidden = true;
+  if (!AU) { res.innerHTML = '<p class="note">The Australian records did not load. Only barcode numbers can be checked.</p>'; return; }
+  const words = q.toLowerCase().split(/\s+/);
+  const hits = AU.filter(x => { const t = (x.n + ' ' + (x.b || '')).toLowerCase(); return words.every(w => t.includes(w)); }).slice(0, 12);
+  if (!hits.length) { res.innerHTML = `<p>No Australian record matches '${esc(q)}'. Try fewer words, or scan the barcode.</p>`; return; }
+  res.innerHTML = `<p>${hits.length === 12 ? 'The first 12 matches' : fmt(hits.length) + ' match' + (hits.length > 1 ? 'es' : '')}. Select an item to see its check.</p><ul class="matches">${hits.map(x => `<li><button type="button" data-c="${esc(x.c)}">${esc(x.n)} <small>${esc([x.b, x.s].filter(Boolean).join(', '))}</small></button></li>`).join('')}</ul>`;
+}
+$('f-check').addEventListener('submit', e => { e.preventDefault(); run($('q').value); });
+res.addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (b) { $('q').value = b.dataset.c; show(b.dataset.c); } });
+const EX = { au: EXAMPLE, store: '2123456789010', typo: EXAMPLE.slice(0, -1) + ((+EXAMPLE.slice(-1) + 1) % 10) };
+document.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => { const v = EX[b.dataset.ex]; $('q').value = v; run(v); }));
+
+/* ---------- Scan: read the barcode from a photo ---------- */
+let zx = null;
+const loadZX = () => zx || (zx = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'zxing.min.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); }));
+async function readBarcode(file) {
+  const bmp = await createImageBitmap(file);
+  if ('BarcodeDetector' in window) {
+    try { const r = await new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e'] }).detect(bmp); if (r.length) return r[0].rawValue; } catch (e) {}
+  }
+  await loadZX();
+  const Z = window.ZXing;
+  for (const size of [1600, 1000]) for (const rot of [0, 90]) {
+    const k = Math.min(1, size / Math.max(bmp.width, bmp.height)), w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
+    const cv = document.createElement('canvas'); cv.width = rot ? h : w; cv.height = rot ? w : h;
+    const cx = cv.getContext('2d'); if (rot) { cx.translate(h, 0); cx.rotate(Math.PI / 2); } cx.drawImage(bmp, 0, 0, w, h);
+    const hints = new Map(); hints.set(Z.DecodeHintType.TRY_HARDER, true);
+    hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.UPC_E]);
+    const rd = new Z.MultiFormatReader(); rd.setHints(hints);
+    try { return rd.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv)))).getText(); } catch (e) {}
+  }
+  return null;
+}
+$('scan-btn').addEventListener('click', () => { loadAU(); $('photo').click(); });
+$('photo').addEventListener('change', async () => {
+  const f = $('photo').files[0]; if (!f) return;
+  $('f-add').hidden = true; $('locked')?.remove();
+  res.innerHTML = '<p class="note">Reading the barcode in your photo…</p>';
+  let code = null;
+  try { code = await readBarcode(f); } catch (e) { code = null; }
+  $('photo').value = '';
+  if (!code) { res.innerHTML = '<p><strong class="bad">No barcode was found in the photo.</strong> Hold the phone 10 to 15 cm from the barcode. Fill the photo with the barcode, keep it sharp, and try again. Or type the numbers under the bars.</p>'; return; }
+  $('q').value = code;
+  await run(code);
+});
+}
+</script>
+<script>/* Logo goes home: clicking the logo or app name returns to the home screen. */
+(()=>{const B="header.brand .logo",H="top";
+const home=()=>{try{if(H==="reload"){location.href=location.href.split("#")[0];return}
+ if(H.startsWith("hash:")){const x=H.slice(5);if(location.hash!==x)location.hash=x;else dispatchEvent(new HashChangeEvent("hashchange"))}
+ else if(H!=="top"){const t=document.querySelector(H);if(t)t.click()}}catch(e){}
+ scrollTo({top:0,behavior:"smooth"});document.querySelectorAll("main,[role=main]").forEach(m=>{if(m.scrollTop)m.scrollTop=0})};
+const tag=()=>document.querySelectorAll(B).forEach(el=>{if(el.dataset.homeLink)return;el.dataset.homeLink="1";el.style.cursor="pointer";if(!el.title)el.title="Go to the home screen";
+ if(!el.matches("a[href],button")){el.setAttribute("role","link");el.tabIndex=0;el.setAttribute("aria-label",(el.getAttribute("aria-label")||el.textContent.replace(/\s+/g," ").trim())+". Go to the home screen")}});
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(B)){e.preventDefault();e.stopPropagation();home()}},true);
+document.addEventListener("keydown",e=>{const el=e.target.closest&&e.target.closest(B);if(el&&(e.key==="Enter"||(e.key===" "&&!el.matches("a[href]")))){e.preventDefault();e.stopPropagation();home()}},true);
+tag();new MutationObserver(tag).observe(document.documentElement,{childList:true,subtree:true})})();
+</script>
+</body>
+</html>

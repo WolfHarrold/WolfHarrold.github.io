@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Melway Map Wall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a bold workshop sheet in the street-directory house style. Directory-yellow cover band,
+   map-grid texture, then four work areas: shopping list, contacts, trends, and STE task sheets
+   with tickable steps and cautions before the step. */
+:root {
+  --paper: #F3F4F0;
+  --surface: #FFFFFF;
+  --sunken: #E7E9E3;
+  --ink: #121417;
+  --muted: #565D63;
+  --line: #D3D6CF;
+  --cover: #F6C700;
+  --cover-ink: #121417;
+  --road: #D9620A;
+  --suburb: #1D5CA8;
+  --suburb-soft: #DCE7F6;
+  --ok: #12804F;
+  --ok-ink: #FFFFFF;
+  --caution: #F4B000;
+  --caution-bg: #FFF3C7;
+  --caution-ink: #2B1F00;
+  --warning: #C8322A;
+  --warning-ink: #FFFFFF;
+  --f-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+  --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --r: 12px;
+  --gutter: 16px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0C0E10; --surface: #15181B; --sunken: #101315; --ink: #ECEEEA; --muted: #9AA2A8; --line: #2A2F33;
+    --cover: #E9BC00; --cover-ink: #0C0E10; --road: #FF8A3D; --suburb: #6FA6F2; --suburb-soft: #13253C;
+    --ok: #43C98A; --ok-ink: #04130C; --caution: #FFC531; --caution-bg: #2D2307; --caution-ink: #FFE7A3;
+    --warning: #FF6A5C; --warning-ink: #1A0503;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0C0E10; --surface: #15181B; --sunken: #101315; --ink: #ECEEEA; --muted: #9AA2A8; --line: #2A2F33;
+  --cover: #E9BC00; --cover-ink: #0C0E10; --road: #FF8A3D; --suburb: #6FA6F2; --suburb-soft: #13253C;
+  --ok: #43C98A; --ok-ink: #04130C; --caution: #FFC531; --caution-bg: #2D2307; --caution-ink: #FFE7A3;
+  --warning: #FF6A5C; --warning-ink: #1A0503;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--f-body); font-size: 16.5px; line-height: 1.55;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+a { color: var(--suburb); text-underline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--suburb); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; line-height: 1.02; text-wrap: balance; }
+p { margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: var(--gutter); }
+.mono { font-family: var(--f-mono); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 20; background: var(--ink); color: var(--paper); padding-top: env(safe-area-inset-top, 0px); }
+.top-inner { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; padding-block: 9px; }
+.brand { font-family: var(--f-display); font-weight: 800; font-size: 21px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--paper); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+.brand i { width: 18px; height: 18px; background: var(--cover); display: inline-block; border-radius: 3px; box-shadow: inset 0 0 0 2px var(--ink), 0 0 0 2px var(--cover); position: relative; }
+.brand i::after { content: ""; position: absolute; inset: 7px 3px auto 3px; height: 2px; background: var(--road); transform: rotate(-18deg); }
+.tabs { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { font-family: var(--f-display); font-weight: 700; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: var(--paper); opacity: 0.75; padding: 6px 11px; border-radius: 6px; white-space: nowrap; }
+.tab:hover, .tab:focus-visible { opacity: 1; background: rgba(255,255,255,0.1); }
+@media (max-width: 640px) {
+  .tabs { margin-left: 0; width: 100%; justify-content: space-between; }
+  .tab { font-size: 14px; padding: 5px 6px; letter-spacing: 0.04em; }
+}
+
+/* cover band */
+.cover {
+  background-color: var(--cover); color: var(--cover-ink);
+  background-image:
+    linear-gradient(to right, rgba(18,20,23,0.10) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18,20,23,0.10) 1px, transparent 1px);
+  background-size: 56px 56px;
+  border-bottom: 4px solid var(--cover-ink);
+}
+.cover-inner { padding-block: 30px 26px; display: grid; gap: 18px; }
+.kicker { font-family: var(--f-mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+.cover h1 { font-weight: 800; font-size: clamp(46px, 9vw, 92px); text-transform: uppercase; letter-spacing: 0.01em; }
+.cover h1 span { display: inline-block; background: var(--cover-ink); color: var(--cover); padding: 0 0.12em; }
+.lede { font-size: 18px; max-width: 62ch; font-weight: 700; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.tile { background: var(--surface); color: var(--ink); border: 2.5px solid var(--cover-ink); border-radius: 10px; padding: 10px 12px 12px; display: grid; gap: 6px; text-decoration: none; }
+.tile b { font-family: var(--f-display); font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+.tile small { font-family: var(--f-display); font-weight: 700; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.bar { height: 7px; background: var(--sunken); border-radius: 99px; overflow: hidden; }
+.bar > span { display: block; height: 100%; width: 0; background: var(--ok); transition: width 0.25s ease; }
+.cover-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14.5px; }
+.save { display: inline-flex; align-items: center; gap: 8px; background: var(--cover-ink); color: var(--cover); border-radius: 99px; padding: 5px 12px; font-family: var(--f-mono); font-size: 12.5px; }
+.save::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.save[data-mode="account"] { color: #7BE3AE; }
+
+/* sections */
+main { display: grid; gap: 56px; padding-block: 40px 80px; }
+main > section, .method-grid > *, .task, .step-body, .book .body { min-width: 0; }
+.sec-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: end; border-bottom: 3px solid var(--ink); padding-bottom: 10px; margin-bottom: 18px; }
+.sec-no { font-family: var(--f-display); font-weight: 800; font-size: 60px; line-height: 0.8; color: var(--road); font-variant-numeric: tabular-nums; grid-row: span 2; }
+.sec-head h2 { font-size: clamp(30px, 5vw, 42px); text-transform: uppercase; font-weight: 800; letter-spacing: 0.01em; }
+.sec-head p { color: var(--muted); font-size: 15.5px; max-width: 70ch; }
+.intro { max-width: 70ch; margin-bottom: 16px; display: grid; gap: 10px; }
+
+/* chips + filters */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.chip { font: inherit; font-size: 14.5px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 12px; border-radius: 999px; cursor: pointer; line-height: 1.25; }
+.chip:hover { border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tag { display: inline-block; font-family: var(--f-display); font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 8px; border-radius: 5px; background: var(--sunken); color: var(--ink); border: 1px solid var(--line); }
+.tag.hot { background: var(--road); color: #fff; border-color: var(--road); }
+.tag.blue { background: var(--suburb-soft); border-color: transparent; color: var(--ink); }
+
+/* tick boxes */
+.ticks { display: flex; flex-wrap: wrap; gap: 6px; }
+.tick { position: relative; display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--ink); border-radius: 8px; padding: 6px 12px 6px 8px; font-weight: 700; font-size: 14.5px; cursor: pointer; background: var(--surface); user-select: none; }
+.tick input { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; margin: 0; border: 2px solid var(--ink); border-radius: 5px; display: grid; place-items: center; cursor: pointer; background: var(--surface); }
+.tick input::after { content: ""; width: 6px; height: 11px; border: solid var(--ok-ink); border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-1px, -1px); opacity: 0; }
+.tick input:checked { background: var(--ok); border-color: var(--ok); }
+.tick input:checked::after { opacity: 1; }
+.tick:has(input:checked) { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, var(--surface)); }
+.tick input:focus-visible { outline: 3px solid var(--suburb); outline-offset: 2px; }
+
+/* shopping list */
+.books { display: grid; gap: 10px; }
+.book { background: var(--surface); border: 2px solid var(--line); border-radius: var(--r); padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: start; }
+.book.done { border-color: var(--ok); }
+.book h3 { font-size: 23px; font-weight: 800; letter-spacing: 0.01em; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.book .why { color: var(--muted); font-size: 15.5px; }
+.book .lead { font-size: 15.5px; }
+.book .lead b { font-family: var(--f-display); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; color: var(--road); margin-right: 6px; }
+.book .body { display: grid; gap: 6px; min-width: 0; }
+@media (max-width: 640px) { .book { grid-template-columns: 1fr; } }
+
+/* contacts */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+@media (max-width: 400px) { .cards { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 2px solid var(--line); border-radius: var(--r); display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
+.card.done { border-color: var(--ok); }
+.card-top { padding: 12px 14px 8px; display: grid; gap: 4px; border-bottom: 1px solid var(--line); }
+.card-top h3 { font-size: 24px; font-weight: 800; letter-spacing: 0.01em; }
+.card-top .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.facts { margin: 0; padding: 10px 14px; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 6px 10px; font-size: 15px; align-content: start; }
+.facts dt { font-family: var(--f-display); font-weight: 700; font-size: 13.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.facts .num { font-family: var(--f-mono); font-weight: 600; font-size: 14.5px; }
+.card-foot { padding: 10px 14px 12px; display: grid; gap: 8px; background: var(--sunken); }
+.card-foot .note-line { font-size: 14.5px; }
+.empty-msg { color: var(--muted); }
+
+/* listings table */
+.table-wrap { overflow-x: auto; border: 2px solid var(--line); border-radius: var(--r); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 15px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--f-display); font-weight: 700; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); background: var(--sunken); }
+td.price { font-family: var(--f-mono); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+tr.done td { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
+.subhead { font-family: var(--f-display); font-weight: 800; font-size: 24px; text-transform: uppercase; letter-spacing: 0.02em; margin: 26px 0 10px; }
+
+/* trends */
+.trends { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.trend { background: var(--surface); border: 2px solid var(--line); border-radius: var(--r); padding: 14px; display: grid; gap: 8px; align-content: start; border-top: 6px solid var(--suburb); }
+.trend h3 { font-size: 23px; font-weight: 800; }
+.trend ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 15.5px; }
+.choose { margin-top: 18px; }
+.choose td:first-child { font-weight: 700; }
+
+/* method */
+.method-grid { display: grid; gap: 34px; }
+.terms, .kit { background: var(--surface); border: 2px solid var(--ink); border-radius: var(--r); overflow: hidden; }
+.box-head { background: var(--ink); color: var(--paper); font-family: var(--f-display); font-weight: 800; font-size: 18px; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 14px; }
+.terms dl { margin: 0; padding: 12px 14px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; }
+.terms dt { font-weight: 700; }
+.terms dd { margin: 0; }
+@media (max-width: 480px) { .terms dl { grid-template-columns: 1fr; } .terms dd { margin-bottom: 6px; } }
+.kit-list { list-style: none; margin: 0; padding: 12px 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.kit-list .tick { width: 100%; font-weight: 400; }
+.task { display: grid; gap: 14px; }
+.task-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 4px 14px; padding-bottom: 8px; border-bottom: 3px solid var(--ink); }
+.task-no { font-family: var(--f-display); font-weight: 800; font-size: 54px; line-height: 0.8; color: var(--suburb); grid-row: span 2; font-variant-numeric: tabular-nums; }
+.task-head h3 { font-size: clamp(26px, 4vw, 34px); font-weight: 800; text-transform: uppercase; }
+.task-head p { color: var(--muted); font-size: 15px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.step { display: grid; gap: 8px; }
+.step-row { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; align-items: start; }
+.step-no { font: inherit; font-family: var(--f-display); font-weight: 800; font-size: 23px; width: 46px; height: 46px; border-radius: 10px; display: grid; place-items: center; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; padding: 0; }
+.step-no:hover { background: var(--suburb-soft); }
+.step-no[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: var(--ok-ink); }
+.step-body { padding-top: 9px; min-width: 0; display: grid; gap: 8px; }
+.step-body > p { font-size: 17px; }
+.step.done .step-body > p { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: var(--ok); }
+.note { padding: 8px 12px; border-left: 4px solid var(--suburb); background: var(--suburb-soft); border-radius: 0 8px 8px 0; font-size: 15px; }
+.note b, .caution b, .warning b { font-family: var(--f-display); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 8px; }
+.caution, .warning { border-radius: 10px; padding: 11px 14px 11px 24px; position: relative; overflow: hidden; font-weight: 700; font-size: 15.5px; }
+.caution { background: var(--caution-bg); color: var(--caution-ink); border: 2px solid var(--caution); }
+.warning { background: var(--warning); color: var(--warning-ink); border: 2px solid var(--warning); }
+.caution::before, .warning::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 11px; background: repeating-linear-gradient(-45deg, var(--caution) 0 6px, #111 6px 12px); }
+.warning::before { background: repeating-linear-gradient(-45deg, #fff 0 6px, var(--warning) 6px 12px); }
+.pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.pick a { display: grid; gap: 4px; text-decoration: none; color: var(--ink); background: var(--surface); border: 2px solid var(--ink); border-radius: 10px; padding: 10px 12px; }
+.pick a b { font-family: var(--f-display); font-weight: 800; font-size: 20px; text-transform: uppercase; }
+.pick a span { font-size: 14.5px; color: var(--muted); }
+.pick a:hover { background: var(--suburb-soft); }
+.faults { display: grid; gap: 10px; }
+.fault { border: 2px solid var(--line); border-radius: var(--r); background: var(--surface); overflow: hidden; }
+.fault-q { padding: 9px 14px; background: var(--sunken); font-weight: 700; display: flex; gap: 10px; align-items: baseline; }
+.fault-q span { font-family: var(--f-display); font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warning); flex: none; }
+.fault ol { margin: 0; padding: 10px 14px 12px 34px; display: grid; gap: 4px; font-size: 15.5px; }
+
+/* footer, reset */
+.legal { background: var(--surface); border: 2px dashed var(--line); border-radius: var(--r); padding: 12px 14px; font-size: 15px; display: grid; gap: 6px; max-width: 80ch; }
+.sources { columns: 2 320px; column-gap: 28px; margin: 0; padding-left: 18px; font-size: 14.5px; }
+.sources li { break-inside: avoid; margin-bottom: 4px; }
+.foot { border-top: 3px solid var(--ink); padding-block: 18px 30px; font-size: 14px; color: var(--muted); display: grid; gap: 12px; }
+.btn { font: inherit; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 8px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn.danger { border-color: var(--warning); color: var(--warning); }
+.btn.solid-danger { background: var(--warning); border-color: var(--warning); color: var(--warning-ink); }
+.reset-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>Melway Map Wall</a>
+    <nav class="tabs" aria-label="Sections">
+      <a class="tab" href="#list">Books</a>
+      <a class="tab" href="#contacts">Contacts</a>
+      <a class="tab" href="#online">Online</a>
+      <a class="tab" href="#trends">Trends</a>
+      <a class="tab" href="#method">Method</a>
+    </nav>
+  </div>
+</header>
+
+<section class="cover" id="top">
+  <div class="wrap cover-inner">
+    <p class="kicker">Sourcing list · Contacts · Build method · Checked 31 Oct 2026</p>
+    <h1>Melway <span>map wall</span></h1>
+    <p class="lede">Find the books, call the shops, then join the map pages into one large map. Tick each item as you go.</p>
+    <div class="tiles" id="tiles">
+      <a class="tile" href="#list"><small>Books</small><b id="p-b">0/0</b><div class="bar"><span id="pb-b"></span></div></a>
+      <a class="tile" href="#contacts"><small>Contacts</small><b id="p-c">0/0</b><div class="bar"><span id="pb-c"></span></div></a>
+      <a class="tile" href="#online"><small>Listings</small><b id="p-o">0/0</b><div class="bar"><span id="pb-o"></span></div></a>
+      <a class="tile" href="#method"><small>Method</small><b id="p-m">0/0</b><div class="bar"><span id="pb-m"></span></div></a>
+    </div>
+    <div class="cover-meta">
+      <span class="save" id="save" data-mode="device">Ticks saved on this device</span>
+      <span>Prices and stock change fast. Phone before you drive.</span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- 1 BOOKS -->
+  <section id="list" aria-labelledby="h-list">
+    <div class="sec-head">
+      <span class="sec-no">1</span>
+      <h2 id="h-list">Shopping list</h2>
+      <p>The titles to look for, why each one is worth it, and the best lead found on 31 Oct 2026.</p>
+    </div>
+    <div class="intro">
+      <div class="caution"><b>Caution</b>Buy two copies of each edition that you cut up. Two maps that touch can be on the two sides of one sheet.</div>
+    </div>
+    <div class="books" id="books"></div>
+  </section>
+
+  <!-- 2 CONTACTS -->
+  <section id="contacts" aria-labelledby="h-contacts">
+    <div class="sec-head">
+      <span class="sec-no">2</span>
+      <h2 id="h-contacts">Contacts</h2>
+      <p>Melbourne shops and online sellers. Hours and phone numbers are from Google Maps listings, 31 Oct 2026.</p>
+    </div>
+    <div class="intro">
+      <p>Ask each shop for old Melway street directories, especially editions from 1966 to 2000. Ask them to hold any that come in.</p>
+      <div class="note"><b>Note</b>Contact names come from customer reviews and news reports. Ask for the person by first name.</div>
+    </div>
+    <div class="chips" id="area-chips" role="group" aria-label="Filter contacts by area"></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- 3 ONLINE -->
+  <section id="online" aria-labelledby="h-online">
+    <div class="sec-head">
+      <span class="sec-no">3</span>
+      <h2 id="h-online">Online listings</h2>
+      <p>Listings seen in search results on 31 Oct 2026. Some may be sold or ended. Tick each one after you check it.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Checked</th><th scope="col">Title</th><th scope="col">Price</th><th scope="col">Seller / place</th><th scope="col">Link</th></tr></thead>
+        <tbody id="listings"></tbody>
+      </table>
+    </div>
+    <h3 class="subhead">Free scans to look at first</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Looked</th><th scope="col">What</th><th scope="col">Source</th><th scope="col">Link</th></tr></thead>
+        <tbody id="scans"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4 TRENDS -->
+  <section id="trends" aria-labelledby="h-trends">
+    <div class="sec-head">
+      <span class="sec-no">4</span>
+      <h2 id="h-trends">What people do with Melways</h2>
+      <p>Research summary: how the old books get used now, and what that means for your wall.</p>
+    </div>
+    <div class="trends" id="trend-cards"></div>
+    <h3 class="subhead">Which build suits your goal</h3>
+    <div class="table-wrap choose">
+      <table>
+        <thead><tr><th scope="col">Your goal</th><th scope="col">Best way</th><th scope="col">Cost seen</th><th scope="col">Effort</th></tr></thead>
+        <tbody>
+          <tr><td>A vintage, handmade map of an area you know</td><td>Join pages from two copies of one old edition (this page's method)</td><td class="price">$14–$250 per book</td><td>High</td></tr>
+          <tr><td>A large, current map with no joins</td><td>Buy a Melway wall map</td><td class="price">$99.95–$199.95</td><td>Low</td></tr>
+          <tr><td>Your own area at any size</td><td>Melway custom map file, then print it, or a Melways fabric mural</td><td class="price">$165 / $880</td><td>Low</td></tr>
+          <tr><td>Show a rare edition and keep its value</td><td>Frame whole sheets or show the book. Use a scan or the reprint for any cut work.</td><td class="price">Frame cost</td><td>Medium</td></tr>
+          <tr><td>Fewer joins from books</td><td>Use a Large Print edition. Its pages are about A3.</td><td class="price">$31–$170</td><td>High</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5 METHOD -->
+  <section id="method" aria-labelledby="h-method">
+    <div class="sec-head">
+      <span class="sec-no">5</span>
+      <h2 id="h-method">Build method</h2>
+      <p>Task sheets in the ASD-STE100 style: one instruction per step, cautions and warnings before the step. Push a step number to mark it done.</p>
+    </div>
+    <div class="method-grid" id="method-root"></div>
+  </section>
+
+  <section aria-labelledby="h-legal">
+    <h2 id="h-legal" class="subhead" style="margin-top:0">Copyright</h2>
+    <div class="legal">
+      <p>Melway Publishing owns the copyright in the Melway maps. A wall that you make from books that you bought, for your own home, is a normal use.</p>
+      <p>If you want to sell copies, prints or products made from the maps, ask Melway for permission first: custommaps@melway.com. This is general information, not legal advice.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap foot">
+  <div class="reset-row" id="reset-row">
+    <button class="btn danger" type="button" id="reset">Clear all ticks</button>
+  </div>
+  <h2 class="subhead" style="margin:6px 0 0">Sources</h2>
+  <ol class="sources" id="sources"></ol>
+  <p>Not affiliated with Melway Publishing or Ausway. Melway is a trademark of its owner.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- data ---------------- */
+  var BOOKS = [
+    { id: "ed27", title: "Edition 27 (2000)", tags: [["Best value", "hot"]], why: "The last edition with hand-drawn maps. Plenty of copies. Good for a first wall.", lead: "eBay: AU$13.95 (like new) to about AU$55. Op shops often have one.", ticks: ["Copy 1", "Copy 2"] },
+    { id: "ed14", title: "Edition 14 (1982)", tags: [["Award edition", "blue"]], why: "Won the 1982 international cartographic award. Bicycle tracks and Bellarine maps were added.", lead: "eBay: AU$119.99–AU$130. One sold for AU$50 in January, so offer low.", ticks: ["Copy 1", "Copy 2"] },
+    { id: "ed12", title: "Edition 12 (1979)", tags: [["First metric", "blue"]], why: "First edition at the 1:20,000 metric scale with the Australian Map Grid. Later editions keep this scale.", lead: "eBay: AU$144 (Sunbury seller) to AU$249 (East St Kilda). Fusspots at Inglewood had one at $99.", ticks: ["Copy 1", "Copy 2"] },
+    { id: "ed13", title: "Edition 13 (1980)", tags: [], why: "Same metric scale as Edition 12. Bus routes on all metro maps. A cheaper match for Edition 12 era.", lead: "eBay: AU$66.02 or Best Offer, with a cover protector.", ticks: ["Copy 1", "Copy 2"] },
+    { id: "lp-old", title: "Large Print, Editions 33–35 (2006–2008)", tags: [["Fewer joins", "hot"]], why: "Pages are about A3, so each sheet covers more wall.", lead: "eBay: Edition 33 at AU$30.95. Edition 35 at AU$59.95 or Best Offer.", ticks: ["Copy 1", "Copy 2"] },
+    { id: "lp-50", title: "Large Print, Edition 50 (2024)", tags: [["New", "blue"]], why: "Current maps at the largest page size. Clean, flat sheets.", lead: "Melway direct: $149.95, in stock. eBay: AU$169.95.", ticks: ["Copy 1", "Copy 2"] },
+    { id: "ed50", title: "Edition 50 (2024), standard", tags: [["New", "blue"]], why: "The current edition. Edition 51 replaces it in December 2026, so prices may drop.", lead: "Officeworks: $57.07. Supercheap Auto: $69.99.", ticks: ["Copy 1", "Copy 2"] },
+    { id: "ed51", title: "Edition 51 (Dec 2026)", tags: [["Coming", "blue"]], why: "The next edition, flexible cover.", lead: "Melway: $94.95, shown as sold out before release.", ticks: ["Ordered", "Received"] },
+    { id: "reprint", title: "Commemorative 1966 First Edition (reprint, 2013)", tags: [["Collector", "hot"]], why: "A boxed copy of all 106 hand-drawn maps from 1966. Safer to cut than an original.", lead: "Not in Melway's online shop now. Ask Melway Collectors' Corner.", ticks: ["Found", "Bought"] },
+    { id: "ed1", title: "Edition 1 (1966), original", tags: [["Do not cut", "hot"]], why: "The rare original. Keep it whole and frame it or keep it on a shelf.", lead: "None for sale found. Collectors say good copies sell for more than $300, up to about $500.", ticks: ["Found", "Bought"] },
+    { id: "ed2", title: "Edition 2 (1968)", tags: [["Do not cut", "hot"]], why: "Scarce. Same 106 colour maps as Edition 1, plus the first central city map.", lead: "AbeBooks: one copy in Very Good condition. An eBay listing says Edition 1 or 2 at AU$60.", ticks: ["Found", "Bought"] },
+    { id: "lp-18", title: "Large Print, Edition 18 (1988)", tags: [["First Large Print", "blue"]], why: "The first Large Print Melway.", lead: "Seen on eBay as a hardcover Large Print.", ticks: ["Found", "Bought"] },
+    { id: "brisway", title: "Brisway Edition 1 (2005)", tags: [["Sister book", "blue"]], why: "Melway's Brisbane book. Consecutive map numbers from the Sunshine Coast to the Gold Coast, so it tiles cleanly.", lead: "eBay: AU$34.98–AU$43.97.", ticks: ["Copy 1", "Copy 2"] },
+    { id: "sydway", title: "Sydway (1994 onward)", tags: [["Sister book", "blue"]], why: "Melway's Sydney book. Edition 1 has logical page numbering, the easiest layout to tile.", lead: "No Edition 1 found. eBay: three editions (1996–2001) for AU$44.", ticks: ["Found", "Bought"] },
+    { id: "ubd-vic", title: "UBD Victoria Street Directory, 20th ed.", tags: [["Regional", "blue"]], why: "Melway stops at Warburton and Tynong. This one covers regional towns.", lead: "Mapworld and other bookshops. 480 pages, 2021.", ticks: ["Found", "Bought"] }
+  ];
+
+  var AREAS = ["Melbourne and online"];
+
+  var CONTACTS = [
+    { id: "melway", area: "Melbourne and online", name: "Melway (Ausway Publishing)", kind: "Publisher", addr: "32 Ricketts Rd, Mount Waverley VIC 3149", phone: "1300 635 929 (1300 MELWAY)", email: "products@melway.com.au · custommaps@melway.com", web: "https://www.melway.com.au", ask: "Collectors' Corner: back editions at $69.95 each, by phone. Ask about the 1966 reprint. Wall maps and custom maps.", note: "Their own office is in the directory at Map 70 F6." },
+    { id: "wallsticker", area: "Melbourne and online", name: "The Wall Sticker Company", kind: "Murals", phone: "(03) 8774 2139", web: "https://www.thewallstickercompany.com.au/p/melways-wall-mural/", ask: "Custom Melways murals on removable fabric, centred on your address. Price includes the $880 map cost." },
+    { id: "lumbi", area: "Melbourne and online", name: "Lumbi", kind: "Homewares", web: "https://www.lumbi.com.au/cushion-melway-1966-for-most-suburbs.html", ask: "Cushions and tote bags printed with 1966 Edition 1 maps, made under licence. Cushion $49.95." },
+    { id: "fusspots", area: "Melbourne and online", name: "Fusspots at Inglewood", kind: "Vintage books", web: "https://fusspotsatinglewood.com.au/product/greater-melbourne-melway-edition-no-12-1979/", ask: "Had Edition 12 (1979) at $99, now out of stock. Ask if more come in." },
+    { id: "unimelb", area: "Melbourne and online", name: "University of Melbourne Digitised Collections", kind: "Free scans", web: "https://digitised-collections.unimelb.edu.au/items/0c4ad75e-c6d8-4c94-979c-b64cd792f52b", ask: "Open-access scans of old editions, map by map. Pages carry a watermark." }
+  ];
+
+  var LISTINGS = [
+    { id: "l-e12a", t: "Edition 12 (1979), acceptable", p: "AU$249.00", s: "eBay, East St Kilda", u: "https://www.ebay.com.au/itm/184705087925" },
+    { id: "l-e12b", t: "Edition 12 (1979), 'rare'", p: "AU$144.00", s: "eBay, the_cardboard_investor, Sunbury", u: "https://www.ebay.com.au/itm/388029881473" },
+    { id: "l-e12c", t: "Edition 12 (1979), good, taped spine", p: "$99.00", s: "Fusspots at Inglewood (out of stock)", u: "https://fusspotsatinglewood.com.au/product/greater-melbourne-melway-edition-no-12-1979/" },
+    { id: "l-e14a", t: "Edition 14 (1982), good", p: "AU$120.00", s: "eBay", u: "https://www.ebay.com.au/itm/115784939705" },
+    { id: "l-e14b", t: "Edition 14 (1982), very good", p: "AU$130.00", s: "eBay", u: "https://www.ebay.com.au/itm/334084070616" },
+    { id: "l-e14c", t: "Edition 14 (1982), spine damage", p: "AU$119.99", s: "eBay, or Best Offer", u: "https://www.ebay.com/itm/185633131785" },
+    { id: "l-e27a", t: "Edition 27 (2000), like new", p: "AU$13.95", s: "eBay", u: "https://www.ebay.com.au/itm/364291342752" },
+    { id: "l-e27b", t: "Edition 27 (2000), acceptable", p: "AU$32.58", s: "eBay, angelgirl27, or Best Offer", u: "https://www.ebay.com.au/itm/117329580111" },
+    { id: "l-e27c", t: "Edition 27 (2000), good, Geelong", p: "AU$22.95", s: "eBay", u: "https://www.ebay.com.au/itm/395048369317" },
+    { id: "l-lp33", t: "Large Print, Edition 33 (2006)", p: "AU$30.95", s: "eBay", u: "https://www.ebay.com.au/itm/126164473370" },
+    { id: "l-lp50", t: "Large Print, Edition 50 (2024), new", p: "AU$169.95", s: "eBay, Randwick NSW", u: "https://www.ebay.com.au/itm/175810473559" },
+    { id: "l-shop", t: "Melways search: Large Print Ed 35, Ed 18 (1988), 'Ed 1 or 2'", p: "AU$59.95 / ? / AU$60", s: "eBay, several sellers", u: "https://www.ebay.com.au/shop/melways?_nkw=melways" },
+    { id: "l-e13", t: "Melway category page: Edition 13 (1980)", p: "AU$66.02", s: "eBay", u: "https://www.ebay.com.au/b/Melway-Street-Maps-Directories/69496/bn_16541899" },
+    { id: "l-bris", t: "Brisway Edition 1 (2005)", p: "AU$34.98", s: "eBay", u: "https://www.ebay.com.au/b/Maps-Atlases-1st-Edition-2000-2009-Publication-Year/69496/bn_7115930887" },
+    { id: "l-syd", t: "Sydway, three editions 1996–2001", p: "AU$44.00", s: "eBay, antique_books_australia", u: "https://www.ebay.com.au/shop/street-directory-sydney?_nkw=street+directory+sydney" },
+    { id: "l-ed2", t: "Edition 2 (1968), very good", p: "See listing", s: "AbeBooks", u: "https://www.abebooks.com/Melway-Street-Directory-Greater-Melbourne-Edition/32371762764/bd" },
+    { id: "l-abe", t: "Edition 27 as new, Millennium Ed, Ed 36", p: "US$21.80–US$43.61", s: "AbeBooks: Rotary Charity Books (Albert Park), Black Stump Books (Skipton), Lost and Found Books (Healesville)", u: "https://www.abebooks.com/book-search/title/melway-greater-melbourne/" },
+    { id: "l-mel", t: "Melway books page: Large Print Ed 50, Collectors' Corner, Ed 51", p: "$149.95 / $69.95 / $94.95", s: "Melway", u: "https://www.melway.com.au/collections/books" },
+    { id: "l-fb", t: "Facebook Marketplace: search 'Melway' in your area", p: "Varies", s: "Private sellers", u: "https://www.facebook.com/marketplace/" },
+    { id: "l-gum", t: "Gumtree: search 'Melway' in your area", p: "Varies", s: "Private sellers", u: "https://www.gumtree.com.au/" }
+  ];
+
+  var SCANS = [
+    { id: "s-ed1", t: "Edition 1 (1966): every map, clickable key map", s: "Melway, linked from Only Melbourne", u: "https://www.onlymelbourne.com.au/key-map-melway" },
+    { id: "s-1966", t: "Melway 1966", s: "University of Melbourne", u: "https://digitised-collections.unimelb.edu.au/handle/11343/23953" },
+    { id: "s-1979", t: "Melway 1979 (Edition 12)", s: "University of Melbourne", u: "https://digitised-collections.unimelb.edu.au/handle/11343/23962" },
+    { id: "s-1982", t: "Melway 1982 (Edition 14)", s: "University of Melbourne", u: "https://digitised-collections.unimelb.edu.au/handle/11343/23964" },
+    { id: "s-1989", t: "Melway 1989", s: "University of Melbourne", u: "https://digitised-collections.unimelb.edu.au/items/0c4ad75e-c6d8-4c94-979c-b64cd792f52b" },
+    { id: "s-1990", t: "Melway 1990", s: "University of Melbourne", u: "https://digitised-collections.unimelb.edu.au/handle/11343/54914" }
+  ];
+
+  var TRENDS = [
+    { h: "The books are collector items", li: [
+      "Good copies of Edition 1 sell for more than $300, and up to about $500.",
+      "Editions from 1979 to 1982 list at about $66–$250. Editions from the 2000s list at about $14–$55.",
+      "Melway sells back editions by phone at $69.95 each.",
+      "Melway released a boxed reprint of Edition 1 in 2013." ] },
+    { h: "Melway sells the wall version", li: [
+      "Paper or laminated wall maps. The Town and Country map is 1215 × 955 mm.",
+      "Custom area maps: a $165 image at directory scale, or an $880 vector PDF for large prints.",
+      "Custom office walls: one sample is four panels, 2570 × 5400 mm, with installation." ] },
+    { h: "Murals and homewares", li: [
+      "The Wall Sticker Company prints Melways murals on removable fabric, centred on your address.",
+      "Lumbi prints 1966 Edition 1 maps on cushions and tote bags, made in Australia under licence." ] },
+    { h: "Art about the books", li: [
+      "Peter Atkins painted the covers from 1966 to 2008 as his Melway Project (2009).",
+      "The paintings are in the City of Melbourne Art and Heritage Collection." ] },
+    { h: "The archives went online", li: [
+      "Melway put every Edition 1 map online for free.",
+      "The University of Melbourne scanned many old editions. The pages carry a watermark.",
+      "Historical societies keep old editions for local history." ] },
+    { h: "How DIY map walls are made", li: [
+      "Paper map walls go up with wallpaper paste, starch paste or a decoupage medium.",
+      "Starch paste comes off again with water, so it suits a rented home.",
+      "People join map sheets by matching roads, not paper edges, then trim one edge where sheets overlap.",
+      "Smaller pieces go on foam board with spray adhesive. Framers mount very large pieces with a press.",
+      "Archival framing uses acid-free board, top-edge hinges and UV-filtering glazing." ] }
+  ];
+
+  var TERMS = [
+    ["Map", "One numbered Melway map, for example Map 70."],
+    ["Sheet", "One loose leaf from the book. A sheet has a map on each side."],
+    ["Edge line", "The printed line around the map area of a sheet."],
+    ["Join", "The line where two maps touch on the wall."],
+    ["Grid reference", "The map number and grid square, for example 59 K5."],
+    ["Panel", "The board that holds the sheets."]
+  ];
+
+  var KIT = [
+    ["k-books", "Two copies of the same edition"],
+    ["k-rule", "Steel rule, 600 mm or longer"],
+    ["k-knife", "Craft knife and new snap-off blades"],
+    ["k-mat", "Self-healing cutting mat"],
+    ["k-heat", "Hair dryer or heat gun with a low setting"],
+    ["k-tape", "Low-tack masking tape"],
+    ["k-pencil", "Pencil and a large sheet of paper for the plan"],
+    ["k-roller", "Rubber roller (brayer)"],
+    ["k-card", "Bone folder or an old plastic card"],
+    ["k-adh", "Adhesive for your mount: spray adhesive, starch paste or acid-free hinges"],
+    ["k-panel", "Panel: MDF, plywood or foam board (board mount only)"],
+    ["k-mask", "Mask for organic vapours (spray adhesive only)"],
+    ["k-seal", "Matte sealer or clear acrylic (optional)"],
+    ["k-frame", "Acid-free board and UV-filtering acrylic (frame only)"]
+  ];
+
+  /* step: {t, caution, warning, note} */
+  var TASKS = [
+    { id: "t1", no: "1", title: "Plan the wall", sub: "About 1 hour. Do this before you buy the books.", steps: [
+      { t: "Measure the width and the height of the wall area. Write them down in millimetres." },
+      { t: "Measure the map area of one sheet of your edition, inside the edge line.", note: "A standard Melway sheet is about 280 mm × 210 mm. A Large Print sheet is about A3." },
+      { t: "Divide the wall width by the map width. The result is the number of maps across." },
+      { t: "Divide the wall height by the map height. The result is the number of maps down." },
+      { t: "Find your centre map in the street index. For example, use the map of your street." },
+      { t: "Use the key map to find the maps around the centre map. Write the map numbers in a grid on paper.", caution: "Use only maps with the same scale. Inner-city enlargements, touring maps and pre-1979 maps do not align with the 1:20,000 maps." },
+      { t: "Mark each pair of maps in your grid that share one sheet.", note: "One book cannot give you both sides of one sheet. The second copy supplies the other side." },
+      { t: "Write down the sheets that you need from each copy." }
+    ] },
+    { id: "t2", no: "2", title: "Get the books", sub: "Use the shopping list and the contacts on this page.", steps: [
+      { t: "Buy two copies of the same edition.", caution: "Do not mix editions on one wall. Streets, colours and page layouts change between editions." },
+      { t: "Make sure that the two copies have the same edition number. The number is on the cover and the title page." },
+      { t: "Look at each sheet in your plan, in both copies. Make sure that no sheet is torn, marked or missing." },
+      { t: "Keep rare editions whole. Use the 1966 reprint, a scan or a later edition for the wall.", caution: "Do not cut up Edition 1, Edition 2 or any edition before 1979. Cutting a rare edition removes most of its value." }
+    ] },
+    { id: "t3", no: "3", title: "Remove the sheets", sub: "About 2 hours for 20 sheets.", warning: "Hold the heat gun by the handle only. Keep your hands away from the nozzle. Hot air and the hot nozzle can burn your skin.", steps: [
+      { t: "Set the heat gun or hair dryer to its lowest setting.", caution: "Do not use a high setting. A high setting can burn the paper and melt the glue onto the maps." },
+      { t: "Open the book at the first sheet that you need. Put a weight on the other side to hold the book open." },
+      { t: "Move the hot air along the spine for 20 to 30 seconds." },
+      { t: "Hold the sheet near the spine. Pull it slowly away from the spine." },
+      { t: "If you feel resistance, stop. Heat the spine again for a few seconds, then pull again." },
+      { t: "If a sheet does not come free, cut along the spine with the craft knife and the steel rule.", note: "A print shop with a guillotine can cut off the full spine. All the sheets then come free at one time." },
+      { t: "Put a small label of masking tape with the map number on the margin of each sheet." },
+      { t: "Keep the sheets flat between two boards until you use them." }
+    ] },
+    { id: "t4", no: "4", title: "Trim and do a dry layout", sub: "Join the sheets with tape first. Glue nothing yet.", steps: [
+      { t: "Put the sheets on a large flat surface in the order of your plan." },
+      { t: "Look at two maps that touch. Find one road that crosses from one map to the other." },
+      { t: "If the same streets show on both maps, trim one sheet only, on its edge line. Lay it over the other sheet.", caution: "Use a new blade, the steel rule and the cutting mat for each cut. A blunt blade tears the paper and gives a rough join." },
+      { t: "If no streets show on both maps, trim both sheets on the edge line. Put the cut edges against each other." },
+      { t: "Align the sheets by the roads and the map grid, not by the paper edges.", note: "Roads, rivers and railway lines are the easiest points to align." },
+      { t: "Join the sheets on the back with low-tack masking tape." },
+      { t: "Make sure that each road continues across each join with no step." },
+      { t: "Take a photo of the full layout. Use it as your guide when you mount the sheets." }
+    ] },
+    { id: "pick", pick: true },
+    { id: "t5a", no: "5A", title: "Mount on a board", sub: "Permanent. Gives the flattest result. Best for a panel you can move.", warning: "Use spray adhesive outdoors or in a room with good airflow. Wear a mask for organic vapours. The vapour can cause harm when you breathe it.", steps: [
+      { t: "Cut the panel at least 25 mm larger than the layout on all sides." },
+      { t: "Sand the panel smooth. Remove all the dust." },
+      { t: "Put one coat of primer or diluted PVA on a timber panel. Let it dry.", note: "Raw MDF and plywood contain acid that can stain paper over time." },
+      { t: "Draw the grid of your layout on the panel in pencil. Start from the centre map." },
+      { t: "Spray a light coat of adhesive on the area for the centre map only." },
+      { t: "Put one edge of the centre sheet on its pencil lines. Lower the rest of the sheet slowly." },
+      { t: "Roll the sheet with the rubber roller from the centre to the edges." },
+      { t: "Do steps 5 to 7 again for each sheet. Work out from the centre, one sheet at a time." },
+      { t: "Trim the panel edges. Use the knife and rule for foam board, or a saw for timber." }
+    ] },
+    { id: "t5b", no: "5B", title: "Paste on a wall", sub: "Removable with water. Good for a rented home.", steps: [
+      { t: "Test the paste on a spare sheet and on a small area of the wall.", caution: "Thin directory paper stretches, wrinkles or tears when it gets too wet. Do not continue if the test sheet wrinkles." },
+      { t: "Mix wallpaper paste or starch paste to a thin, smooth paste." },
+      { t: "Draw the grid of your layout on the wall in light pencil. Use a spirit level." },
+      { t: "Put a thin coat of paste on the wall, on the area for the centre map only." },
+      { t: "Put the centre sheet on the wall. Smooth it from the centre out with the roller or a soft brush." },
+      { t: "Do steps 4 and 5 again for each sheet. Work out from the centre." },
+      { t: "Let the wall dry fully before you seal it.", note: "To remove the maps later, spray them with water. The starch paste softens and the sheets come off." }
+    ] },
+    { id: "t5c", no: "5C", title: "Frame the sheets", sub: "Keeps each sheet safe and whole. Use this for rare editions.", steps: [
+      { t: "Put each sheet on acid-free backing board.", caution: "Do not glue the map to the board. Glue cannot be removed without damage to the sheet." },
+      { t: "Attach each sheet at its top edge with acid-free hinges or acid-free photo corners.", note: "A top-edge hinge lets the paper move with changes in humidity." },
+      { t: "Put an acid-free window mat or spacers over the sheet. The glazing must not touch the paper." },
+      { t: "Use UV-filtering acrylic or glass in the frame.", note: "Acrylic is lighter than glass and does not shatter. It suits a large frame." }
+    ] },
+    { id: "t6", no: "6", title: "Seal, hang and look after it", sub: "Last task for all three mounts.", steps: [
+      { t: "Test the sealer on a spare sheet before you seal the map.", caution: "Some sealers make the ink run or make the paper darker. Do not continue if the test sheet changes colour." },
+      { t: "Put two thin coats of matte sealer on a board or wall map. Let each coat dry." },
+      { t: "Hang the map out of direct sun.", note: "Light fades the colours and makes the paper yellow and brittle." },
+      { t: "Hang a heavy panel on a French cleat or on wall anchors rated for its weight." },
+      { t: "Put a label on the back with the edition number, the map numbers and the date." }
+    ] }
+  ];
+
+  var FAULTS = [
+    { q: "Roads do not line up at a join.", a: ["Make sure that the two maps have the same scale.", "Make sure that the two sheets come from the same edition.", "Trim the sheet again on its edge line."] },
+    { q: "A gap shows between two sheets.", a: ["The maps overlap and you trimmed both sheets.", "Get the same map from the second copy. Trim one edge only and lay it over the other sheet."] },
+    { q: "A sheet tears at the spine.", a: ["Heat the spine for longer and pull more slowly.", "Cut the next sheets free with the craft knife and the steel rule."] },
+    { q: "Bubbles show under a sheet on a board.", a: ["Roll from the centre to the edges again.", "For a small bubble, make a pin hole and press it flat with the roller."] },
+    { q: "The paper wrinkles when you paste it.", a: ["Use less paste. Put the paste on the wall, not on the paper.", "If it still wrinkles, use the board mount with spray adhesive."] },
+    { q: "The colours fade.", a: ["Move the map out of direct sun.", "Put the map behind UV-filtering acrylic."] }
+  ];
+
+  var SOURCES = [
+    ["Melway Releases (edition history)", "https://www.melway.com.au/pages/melway-releases"],
+    ["Melway Books (prices, Collectors' Corner)", "https://www.melway.com.au/collections/books"],
+    ["Melway wall maps", "https://melway.com.au/products/wall-maps"],
+    ["Melway Town and Country WallMap", "https://www.melway.com.au/products/melway-town-country-wallmap-rolled-laminated"],
+    ["Melway custom mapping", "https://melway.com.au/custom-mapping"],
+    ["Melway custom sample (4-panel wall)", "https://www.melway.com.au/pages/custom-sample"],
+    ["Melway – Wikipedia", "https://en.wikipedia.org/wiki/Melway"],
+    ["Ausway – Wikipedia", "https://en.wikipedia.org/wiki/Ausway"],
+    ["Brisway Releases", "https://www.melway.com.au/pages/brisway-releases"],
+    ["Sydway Releases", "https://www.melway.com.au/pages/sydway-releases"],
+    ["Only Melbourne – Melways contact", "https://onlymelbourne.com.au/melways-greater-melbourne-s-t-reet-directory"],
+    ["Aussie Highways forum – Commemorative 1st Edition", "https://groups.google.com/g/aussie-highways/c/DUNkXwemH90"],
+    ["The Wall Sticker Company – Melways mural", "https://www.thewallstickercompany.com.au/p/melways-wall-mural/"],
+    ["Lumbi – Melway 1966 cushion", "https://www.lumbi.com.au/cushion-melway-1966-for-most-suburbs.html"],
+    ["Peter Atkins – Melway Project", "https://peteratkins.com.au/w/melway-project-2009-10"],
+    ["City of Melbourne – Atkins, Edition #1", "https://citycollection.melbourne.vic.gov.au/edition-1-1966-original-edition-2-50/"],
+    ["The Gazette – Bookcases@Court", "https://www.thegazette.com.au/news/unique-collection-up-for-grabs"],
+    ["Scanning Guide – unbinding with heat", "https://scanning.guide/unbinding"],
+    ["Codidact – joining map sheets", "https://outdoors.codidact.com/q/47571"],
+    ["DocuSlice – match features, not edges", "https://docuslice.com/blog/2026-08-08-How-to-Print-a-Large-Map-Across-Multiple-Pages/"],
+    ["Summit Maps – mounting on foam board", "https://www.summitmaps.com/how-we-frame-a-map"],
+    ["Wheatpaste – Wikipedia", "https://en.wikipedia.org/wiki/Wheatpaste"],
+    ["Hunker – removing wheat paste", "https://www.hunker.com/13415524/how-to-make-adhesives"],
+    ["US National Archives – displaying documents", "https://www.archives.gov/preservation/family-archives/displaying"],
+    ["Library of Congress – matting and framing", "https://www.loc.gov/preserv/care/mat.html"],
+    ["Lowy – archival framing of works on paper", "https://lowy1907.com/a-guide-to-archival-framing-of-your-works-on-paper/"],
+    ["Mapworld – UBD Victoria Street Directory", "https://www.mapworld.com.au/products/victoria-country-cities-townsubd"]
+  ];
+
+  /* ---------------- state ---------------- */
+  var KEY = "melway-map-wall-ticks-v1";
+  var ticks = {};
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); if (o && typeof o === "object" && !Array.isArray(o)) ticks = o; } } catch (e) {}
+  function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(ticks)); } catch (e) {} }
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function tickBox(id, label) {
+    return '<label class="tick"><input type="checkbox" data-tick="' + esc(id) + '"' + (ticks[id] ? " checked" : "") + '><span>' + esc(label) + "</span></label>";
+  }
+
+  /* ---------------- render ---------------- */
+  function renderBooks() {
+    document.getElementById("books").innerHTML = BOOKS.map(function (b) {
+      var tags = b.tags.map(function (t) { return '<span class="tag ' + (t[1] || "") + '">' + esc(t[0]) + "</span>"; }).join(" ");
+      var boxes = b.ticks.map(function (l) { return tickBox("b-" + b.id + "-" + slug(l), l); }).join("");
+      return '<article class="book" data-group="b-' + b.id + '"><div class="body"><h3>' + esc(b.title) + " " + tags + '</h3><p class="why">' + esc(b.why) + '</p><p class="lead"><b>Lead</b>' + esc(b.lead) + '</p></div><div class="ticks">' + boxes + "</div></article>";
+    }).join("");
+  }
+
+  var areaFilter = "All";
+  function renderChips() {
+    var all = ["All"].concat(AREAS);
+    document.getElementById("area-chips").innerHTML = all.map(function (a) {
+      return '<button type="button" class="chip" data-area="' + esc(a) + '" aria-pressed="' + (a === areaFilter ? "true" : "false") + '">' + esc(a) + "</button>";
+    }).join("");
+  }
+  function mapsLink(addr) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr); }
+  function telHref(p) { var d = String(p).replace(/\(1300 MELWAY\)/, "").replace(/[^0-9+]/g, ""); return "tel:" + d; }
+  function renderCards() {
+    var list = CONTACTS.filter(function (c) { return areaFilter === "All" || c.area === areaFilter; });
+    document.getElementById("cards").innerHTML = list.length ? list.map(function (c) {
+      var rows = "";
+      if (c.addr) rows += "<dt>Address</dt><dd><a href=\"" + mapsLink(c.addr) + "\" target=\"_blank\" rel=\"noopener\">" + esc(c.addr) + "</a></dd>";
+      if (c.phone) rows += "<dt>Phone</dt><dd><a class=\"num\" href=\"" + telHref(c.phone) + "\">" + esc(c.phone) + "</a></dd>";
+      if (c.email) rows += "<dt>Email</dt><dd class=\"num\">" + esc(c.email) + "</dd>";
+      if (c.web) rows += "<dt>Website</dt><dd><a href=\"" + esc(c.web) + "\" target=\"_blank\" rel=\"noopener\">" + esc(c.web.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]) + "</a></dd>";
+      if (c.person) rows += "<dt>Contact</dt><dd>" + esc(c.person) + "</dd>";
+      if (c.hours) rows += "<dt>Hours</dt><dd>" + esc(c.hours) + (c.special ? "<br><b>" + esc(c.special) + "</b>" : "") + "</dd>";
+      if (c.ask) rows += "<dt>Ask for</dt><dd>" + esc(c.ask) + "</dd>";
+      var online = c.area === "Melbourne and online";
+      var boxes = online ? tickBox("c-" + c.id + "-contacted", "Contacted") + tickBox("c-" + c.id + "-done", "Done")
+                         : tickBox("c-" + c.id + "-called", "Called") + tickBox("c-" + c.id + "-visited", "Visited");
+      return '<article class="card" data-group="c-' + c.id + '"><div class="card-top"><h3>' + esc(c.name) + '</h3><div class="meta"><span class="tag blue">' + esc(c.area) + '</span><span class="tag">' + esc(c.kind) + '</span></div></div><dl class="facts">' + rows + '</dl><div class="card-foot">' + (c.note ? '<p class="note-line">' + esc(c.note) + "</p>" : "") + '<div class="ticks">' + boxes + "</div></div></article>";
+    }).join("") : '<p class="empty-msg">No contacts in this area.</p>';
+  }
+
+  function renderListings() {
+    document.getElementById("listings").innerHTML = LISTINGS.map(function (l) {
+      return '<tr data-group="o-' + l.id + '"><td>' + tickBox("o-" + l.id, "Checked") + "</td><td>" + esc(l.t) + '</td><td class="price">' + esc(l.p) + "</td><td>" + esc(l.s) + '</td><td><a href="' + esc(l.u) + '" target="_blank" rel="noopener">Open</a></td></tr>';
+    }).join("");
+    document.getElementById("scans").innerHTML = SCANS.map(function (l) {
+      return '<tr data-group="o-' + l.id + '"><td>' + tickBox("o-" + l.id, "Looked") + "</td><td>" + esc(l.t) + "</td><td>" + esc(l.s) + '</td><td><a href="' + esc(l.u) + '" target="_blank" rel="noopener">Open</a></td></tr>';
+    }).join("");
+  }
+
+  function renderTrends() {
+    document.getElementById("trend-cards").innerHTML = TRENDS.map(function (t) {
+      return '<article class="trend"><h3>' + esc(t.h) + "</h3><ul>" + t.li.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></article>";
+    }).join("");
+  }
+
+  function stepHtml(taskId, s, i) {
+    var id = "m-" + taskId + "-" + (i + 1);
+    var out = '<li class="step' + (ticks[id] ? " done" : "") + '" data-step="' + id + '">';
+    if (s.warning) out += '<div class="warning"><b>Warning</b>' + esc(s.warning) + "</div>";
+    if (s.caution) out += '<div class="caution"><b>Caution</b>' + esc(s.caution) + "</div>";
+    out += '<div class="step-row"><button type="button" class="step-no" data-tick-step="' + id + '" aria-pressed="' + (ticks[id] ? "true" : "false") + '" aria-label="Step ' + (i + 1) + ', mark as done">' + (ticks[id] ? "✓" : (i + 1)) + '</button><div class="step-body"><p>' + esc(s.t) + "</p>";
+    if (s.note) out += '<div class="note"><b>Note</b>' + esc(s.note) + "</div>";
+    out += "</div></div></li>";
+    return out;
+  }
+  function renderMethod() {
+    var html = '<div class="terms"><div class="box-head">Terms used on this page</div><dl>' + TERMS.map(function (t) { return "<dt>" + esc(t[0]) + "</dt><dd>" + esc(t[1]) + "</dd>"; }).join("") + "</dl></div>";
+    html += '<div class="kit"><div class="box-head">Materials and tools</div><ul class="kit-list">' + KIT.map(function (k) { return "<li>" + tickBox(k[0], k[1]) + "</li>"; }).join("") + "</ul></div>";
+    TASKS.forEach(function (t) {
+      if (t.pick) {
+        html += '<div class="task"><div class="task-head"><span class="task-no">5</span><h3>Choose a mount</h3><p>Do one of tasks 5A, 5B or 5C. Then do task 6.</p></div><div class="pick">' +
+          '<a href="#task-t5a"><b>5A · Board</b><span>Permanent, flat, can move. Needs a panel and spray adhesive.</span></a>' +
+          '<a href="#task-t5b"><b>5B · Wall paste</b><span>Removable with water. Paper can wrinkle. Test first.</span></a>' +
+          '<a href="#task-t5c"><b>5C · Frame</b><span>No glue on the map. Best for rare editions.</span></a></div></div>';
+        return;
+      }
+      var label = t.no;
+      html += '<div class="task" id="task-' + t.id + '"><div class="task-head"><span class="task-no">' + label + "</span><h3>" + esc(t.title) + "</h3><p>" + esc(t.sub) + "</p></div>";
+      if (t.warning) html += '<div class="warning"><b>Warning</b>' + esc(t.warning) + "</div>";
+      html += '<ol class="steps">' + t.steps.map(function (s, i) { return stepHtml(t.id, s, i); }).join("") + "</ol></div>";
+    });
+    html += '<div class="task" id="faults"><div class="task-head"><span class="task-no">?</span><h3>If a problem occurs</h3><p>Find the fault. Do the actions in order.</p></div><div class="faults">' +
+      FAULTS.map(function (f) { return '<div class="fault"><div class="fault-q"><span>Fault</span>' + esc(f.q) + "</div><ol>" + f.a.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ol></div>"; }).join("") + "</div></div>";
+    document.getElementById("method-root").innerHTML = html;
+  }
+
+  function renderSources() {
+    document.getElementById("sources").innerHTML = SOURCES.map(function (s) { return '<li><a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a></li>"; }).join("");
+  }
+
+  /* ---------------- progress ---------------- */
+  function allIds(prefix) {
+    var ids = [];
+    if (prefix === "b") BOOKS.forEach(function (b) { b.ticks.forEach(function (l) { ids.push("b-" + b.id + "-" + slug(l)); }); });
+    if (prefix === "c") CONTACTS.forEach(function (c) { if (c.area === "Melbourne and online") ids.push("c-" + c.id + "-contacted"); else ids.push("c-" + c.id + "-called"); });
+    if (prefix === "o") LISTINGS.concat(SCANS).forEach(function (l) { ids.push("o-" + l.id); });
+    if (prefix === "m") { KIT.forEach(function (k) { ids.push(k[0]); }); TASKS.forEach(function (t) { if (t.steps) t.steps.forEach(function (s, i) { ids.push("m-" + t.id + "-" + (i + 1)); }); }); }
+    return ids;
+  }
+  function updateProgress() {
+    ["b", "c", "o", "m"].forEach(function (p) {
+      var ids = allIds(p); var done = ids.filter(function (id) { return ticks[id]; }).length;
+      document.getElementById("p-" + p).textContent = done + "/" + ids.length;
+      document.getElementById("pb-" + p).style.width = (ids.length ? Math.round(done / ids.length * 100) : 0) + "%";
+    });
+    document.querySelectorAll("[data-group]").forEach(function (el) {
+      var boxes = el.querySelectorAll("input[data-tick]");
+      if (!boxes.length) return;
+      var any = false; boxes.forEach(function (b) { if (b.checked) any = true; });
+      el.classList.toggle("done", any);
+    });
+  }
+  function applyTicks() {
+    document.querySelectorAll("input[data-tick]").forEach(function (el) { el.checked = !!ticks[el.getAttribute("data-tick")]; });
+    document.querySelectorAll("[data-tick-step]").forEach(function (b) {
+      var id = b.getAttribute("data-tick-step"); var on = !!ticks[id];
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      var li = b.closest(".step"); var n = Array.prototype.indexOf.call(li.parentNode.children, li) + 1;
+      b.textContent = on ? "✓" : String(n);
+      li.classList.toggle("done", on);
+    });
+    updateProgress();
+  }
+
+  /* ---------------- remote save (per person, private) ---------------- */
+  var ref = null, writing = false, dirty = false, wtimer = null, saveEl = document.getElementById("save");
+  function setSave(mode) {
+    saveEl.setAttribute("data-mode", mode);
+    saveEl.textContent = mode === "account" ? "Ticks saved to your account" : "Ticks saved on this device";
+  }
+  function scheduleRemote() { dirty = true; if (!ref) return; clearTimeout(wtimer); wtimer = setTimeout(flush, 700); }
+  function flush() {
+    if (!ref || writing || !dirty) return;
+    writing = true; dirty = false;
+    var body = { ticks: JSON.parse(JSON.stringify(ticks)) };
+    ref.set(body).then(function () { writing = false; if (dirty) wtimer = setTimeout(flush, 700); },
+      function (e) { writing = false; if (e && (e.code === "invalid_argument" || e.code === "revoked" || e.code === "not_granted")) { ref = null; setSave("device"); } else if (dirty) { wtimer = setTimeout(flush, 1500); } });
+  }
+  function connect() {
+    if (!window.claude || typeof window.claude.use !== "function") return;
+    Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (r) {
+      var db = r[0], user = r[1];
+      if (!db || !user) return;
+      return user.id().then(function (uid) {
+        if (!uid) return;
+        var r2 = db.collection("data/users/" + uid).doc("melway-map-wall");
+        var settled = false;
+        var timer = setTimeout(function () { settled = true; }, 10000);
+        r2.onSnapshot(function (snap) {
+          if (snap.metadata && snap.metadata.hasPendingWrites) return;
+          clearTimeout(timer);
+          if (!ref) { ref = r2; setSave("account"); }
+          var remote = snap.exists ? ((snap.data() || {}).ticks || {}) : null;
+          if (remote === null) { if (Object.keys(ticks).length) scheduleRemote(); return; }
+          if (dirty || writing) return;
+          ticks = JSON.parse(JSON.stringify(remote)); saveLocal(); applyTicks();
+        }, function () { clearTimeout(timer); ref = null; setSave("device"); });
+      });
+    }).catch(function () {});
+  }
+
+  /* ---------------- events ---------------- */
+  document.addEventListener("change", function (e) {
+    var el = e.target;
+    if (!el.matches || !el.matches("input[data-tick]")) return;
+    var id = el.getAttribute("data-tick");
+    if (el.checked) ticks[id] = true; else delete ticks[id];
+    saveLocal(); updateProgress(); scheduleRemote();
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-tick-step]") : null;
+    if (b) {
+      var id = b.getAttribute("data-tick-step");
+      if (ticks[id]) delete ticks[id]; else ticks[id] = true;
+      saveLocal(); applyTicks(); scheduleRemote(); return;
+    }
+    var chip = e.target.closest ? e.target.closest("[data-area]") : null;
+    if (chip) { areaFilter = chip.getAttribute("data-area"); renderChips(); renderCards(); updateProgress(); return; }
+  });
+
+  var resetRow = document.getElementById("reset-row");
+  function showReset() {
+    resetRow.innerHTML = '<button class="btn danger" type="button" id="reset">Clear all ticks</button>';
+    document.getElementById("reset").addEventListener("click", function () {
+      resetRow.innerHTML = '<span>Clear every tick on this page?</span><button class="btn solid-danger" type="button" id="reset-yes">Yes, clear</button><button class="btn" type="button" id="reset-no">No</button>';
+      document.getElementById("reset-yes").addEventListener("click", function () { ticks = {}; saveLocal(); applyTicks(); scheduleRemote(); showReset(); });
+      document.getElementById("reset-no").addEventListener("click", showReset);
+    });
+  }
+
+  renderBooks(); renderChips(); renderCards(); renderListings(); renderTrends(); renderMethod(); renderSources();
+  applyTicks(); showReset(); connect();
+})();
+</script>
+</body>
+</html>

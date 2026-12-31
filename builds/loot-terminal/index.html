@@ -1,0 +1,2713 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-ph="amber">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loot Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=Roboto:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* Loot Terminal — Phosphor design system (one hue, four tiers, fixed zones).
+   Layout idea: header tabs + sub-tab row + scrolling content + fixed footer cells, on black. */
+:root {
+  --bg: #000000;
+  --t1: #00ff00; --t2: #00be00; --t3: #007f00; --t4: #003f00;
+  --alert: #c72d04;
+  --vignette: inset 0 0 2rem #00ff0040;
+  --focus: 0 0 0 1px #000000, 0 0 0 2px #00ff00;
+  --f-tab: "Roboto Condensed", "Arial Narrow", sans-serif;
+  --f-list: Roboto, Arial, sans-serif;
+  --f-mono: "Share Tech Mono", ui-monospace, monospace;
+  --rule: 1px; --gap: 2px; --grid: 0.5rem;
+  color-scheme: dark;
+  font-size: clamp(15px, 2.1vw, 19px);
+}
+html[data-ph="amber"] { --t1:#ffbf00; --t2:#be8e00; --t3:#7f5f00; --t4:#3f2f00; --vignette: inset 0 0 2rem #ffbf0040; --focus: 0 0 0 1px #000, 0 0 0 2px #ffbf00; }
+html[data-ph="blue"]  { --t1:#007fff; --t2:#007fff; --t3:#003f7f; --t4:#001f3f; --vignette: inset 0 0 2rem #007fff40; --focus: 0 0 0 1px #000, 0 0 0 2px #007fff; }
+html[data-ph="white"] { --t1:#ffffff; --t2:#bebebe; --t3:#7f7f7f; --t4:#3f3f3f; --vignette: inset 0 0 2rem #ffffff40; --focus: 0 0 0 1px #000, 0 0 0 2px #ffffff; }
+
+* { box-sizing: border-box; border-radius: 0; }
+html, body { height: 100%; margin: 0; background: var(--bg); color: var(--t1); }
+body { font-family: var(--f-list); font-weight: 700; overflow: hidden; }
+button, input, select { font: inherit; color: inherit; background: none; border: 0; }
+:focus-visible { outline: none; box-shadow: var(--focus); }
+.glow { text-shadow: 0 0 0.4rem; }
+
+/* ---------- zones ---------- */
+/* Height comes from window.visualViewport (set in JS as --vvh): the area the browser really shows. */
+.screen { position: fixed; top: var(--vvt, 0px); left: 0; right: 0; height: var(--vvh, 100dvh); display: grid; grid-template-rows: auto auto auto minmax(0, 1fr) auto; max-width: 1100px; margin: 0 auto;
+  padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px, env(safe-area-inset-left)); }
+.brand { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--f-mono); font-size: 0.72rem; color: var(--t2); padding: 0.4rem 0 0.1rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.brand b { color: var(--t1); font-weight: 400; }
+
+nav.tabs { position: relative; display: flex; justify-content: space-between; padding: 0 1.1rem; border-bottom: var(--rule) solid var(--t1); height: 2rem; align-items: flex-end; }
+nav.tabs::before, nav.tabs::after { content: ""; position: absolute; bottom: calc(-1 * var(--gap) - 1px); width: var(--rule); height: var(--gap); background: var(--t1); }
+nav.tabs::before { left: 0; } nav.tabs::after { right: 0; }
+.tab { position: relative; font-family: var(--f-tab); font-size: 1.05rem; line-height: 1.6rem; text-transform: uppercase; cursor: pointer; padding: 0 0.15rem; color: var(--t1); }
+.tab.on::before { content: ""; position: absolute; left: -4px; right: -3px; bottom: -1px; height: 1px; background: var(--bg); }
+.tab.on::after { content: ""; position: absolute; left: -4px; right: -3px; bottom: -1px; height: 0.7rem; border-left: 1px solid var(--t1); border-right: 1px solid var(--t1);
+  background: linear-gradient(var(--t1), var(--t1)) left top / 3px 1px no-repeat, linear-gradient(var(--t1), var(--t1)) right top / 3px 1px no-repeat; }
+
+.subtabs { display: flex; gap: 1rem; justify-content: center; justify-content: safe center; height: 1.9rem; align-items: center; margin-top: var(--gap); overflow-x: auto; scrollbar-width: none; }
+.subtabs:empty { height: 0.4rem; }
+@media (max-width: 480px) { .subtabs { gap: 0.7rem; } .sub { font-size: 0.88rem; } }
+@media (max-width: 380px) { .subtabs { gap: 0.5rem; } .sub { font-size: 0.8rem; } }
+.sub { font-family: var(--f-tab); font-size: 0.95rem; text-transform: uppercase; color: var(--t3); cursor: pointer; white-space: nowrap; transition: color calc(120ms * var(--speed, 1)) linear; }
+.sub.on { color: var(--t1); }
+
+main { overflow-y: auto; overflow-x: hidden; padding: 0.5rem 0 0.75rem; scrollbar-color: var(--t3) transparent; scrollbar-width: thin; }
+
+footer.foot { display: grid; gap: var(--gap); grid-auto-flow: column; grid-auto-columns: 1fr; margin: 0.35rem 0 0.5rem; }
+.cell { background: var(--t4); color: var(--t1); font-family: var(--f-tab); font-size: 0.82rem; text-transform: uppercase; padding: 0.2rem 0.5rem; display: flex; gap: 0.5rem; align-items: center; justify-content: space-between; min-height: 1.5rem; white-space: nowrap; overflow: hidden; }
+.cell .xp { flex: 1; height: 0.45rem; border: 1px solid var(--t1); max-width: 6rem; }
+.cell .xp i { display: block; height: 100%; background: var(--t1); }
+
+/* ---------- content parts ---------- */
+.prompt { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-family: var(--f-mono); text-transform: uppercase; margin-bottom: 0.75rem; }
+.prompt label { color: var(--t2); }
+.prompt input[type=text] { flex: 1 1 9rem; min-width: 0; border-bottom: 1px solid var(--t1); padding: 0.2rem 0.1rem; font-family: var(--f-mono); text-transform: none; }
+.btn { font-family: var(--f-tab); text-transform: uppercase; border: 1px solid var(--t1); padding: 0.15rem 0.6rem; cursor: pointer; }
+.btn:hover, .btn.on { background: var(--t1); color: var(--t4); text-shadow: none; }
+.btn:disabled { color: var(--t3); border-color: var(--t3); background: none; cursor: default; }
+.seg { display: inline-flex; border: 1px solid var(--t1); }
+.seg button { padding: 0.15rem 0.5rem; font-family: var(--f-tab); text-transform: uppercase; cursor: pointer; }
+.seg button.on { background: var(--t1); color: var(--t4); text-shadow: none; }
+
+.split { display: grid; grid-template-columns: 58% 1fr; gap: 1rem; align-items: start; }
+@media (max-width: 640px) { .split { grid-template-columns: 1fr; } }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.row { position: relative; display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.18rem 0.5rem 0.18rem 1.3rem; cursor: pointer; line-height: 1.35; }
+.row .r { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row.cur { background: var(--t1); color: var(--t4); text-shadow: none; }
+.row.act::before { content: ""; position: absolute; left: 0.45rem; top: 50%; width: 4px; height: 4px; margin-top: -2px; background: currentColor; }
+.row.dim { color: var(--t3); cursor: default; }
+.row .s { color: var(--t2); font-size: 0.82rem; }
+.row.cur .s { color: var(--t4); }
+
+.cards { display: grid; gap: 1px; }
+.card { background: var(--t4); padding: 0.3rem 0.55rem; display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.card.hi { outline: 1px solid var(--t1); outline-offset: -1px; }
+.card .k { color: var(--t1); text-transform: uppercase; font-family: var(--f-tab); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.5rem; }
+.fig { border: 1px solid var(--t3); padding: 0.45rem 0.6rem; }
+.fig .k { font-family: var(--f-tab); font-size: 0.75rem; color: var(--t2); text-transform: uppercase; }
+.fig .v { font-family: var(--f-tab); font-size: 1.65rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.fig .n { font-size: 0.75rem; color: var(--t2); }
+
+.h { font-family: var(--f-tab); text-transform: uppercase; font-size: 0.95rem; margin: 0.9rem 0 0.4rem; display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--t3); padding-bottom: 0.15rem; }
+.h:first-child { margin-top: 0; }
+.h .s { color: var(--t2); }
+.p { font-size: 0.88rem; color: var(--t2); max-width: 65ch; line-height: 1.45; margin: 0.3rem 0; font-weight: 700; }
+.p b { color: var(--t1); }
+.big { font-family: var(--f-tab); font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+
+.bar { height: 0.55rem; border: 1px solid currentColor; min-width: 3rem; flex: 1; }
+.bar i { display: block; height: 100%; background: currentColor; }
+.barrow { display: flex; align-items: center; gap: 0.6rem; }
+
+.tint { position: relative; background: var(--t1); overflow: hidden; aspect-ratio: 1; display: grid; place-items: center; }
+.tint img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.15); display: block; }
+.tint.wide { aspect-ratio: 16/9; }
+.ph { background: var(--t4); aspect-ratio: 1; display: grid; place-items: center; font-family: var(--f-mono); color: var(--t1); font-size: 1.4rem; border: 1px solid var(--t3); }
+.ph.wide { aspect-ratio: 16/9; font-size: 0.9rem; }
+/* Square item pictures stay small; wide (news/map) pictures may fill the width. */
+.tint:not(.wide):not(.map), .ph:not(.wide) { max-width: 11rem; width: 100%; margin: 0 auto; }
+
+.field { display: grid; gap: 0.25rem; margin: 0.6rem 0; }
+.field label { font-family: var(--f-tab); text-transform: uppercase; font-size: 0.85rem; color: var(--t2); }
+.field input[type=text], .field input[type=password], .field input[type=number], .field input[type=url] { border: 1px solid var(--t3); padding: 0.3rem 0.45rem; font-family: var(--f-mono); width: 100%; max-width: 28rem; }
+.field .hint { font-size: 0.78rem; color: var(--t2); max-width: 60ch; }
+.inline { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+.msg { font-family: var(--f-mono); text-transform: uppercase; padding: 0.4rem 0; }
+/* HCD-100 6.6: 44 x 44 CSS px targets on the newer controls */
+.tall, .tall button { min-height: 44px; min-width: 44px; }
+.demo-note { font-family: var(--f-mono); font-size: 0.75rem; color: var(--t2); padding: 0 0 0.45rem; overflow-wrap: anywhere; }
+.demo-note .glink { color: var(--t1); }
+.alert { animation: blink calc(1s * var(--speed, 1)) steps(1) infinite; }
+@keyframes blink { 50% { color: var(--alert); } }
+.cursor::after { content: "▮"; animation: blink2 0.3s steps(1) infinite; }
+@keyframes blink2 { 50% { opacity: 0; } }
+
+svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+svg.chart text { fill: var(--t2); font-family: var(--f-tab); font-size: 10px; }
+canvas.map { width: 100%; height: auto; display: block; border: 1px solid var(--t3); }
+
+/* ---------- guide ---------- */
+.gsec { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.gline { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--t4); font-size: 0.9rem; line-height: 1.4; }
+.gtag { flex: none; font-family: var(--f-tab); font-size: 0.7rem; text-transform: uppercase; color: var(--t2); border: 1px solid var(--t2); padding: 0 0.3rem; margin-top: 0.15rem; }
+.gtag-doubt { border-style: dashed; }
+.glink { color: var(--t1); text-decoration: underline; text-underline-offset: 2px; }
+.sched { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--t4); font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+.sched .r { font-family: var(--f-tab); font-size: 0.78rem; color: var(--t2); text-align: right; }
+.sched-next { outline: 1px solid var(--t1); outline-offset: -1px; }
+.sched-live { background: var(--t1); color: var(--t4); text-shadow: none; }
+.sched-live .r { color: var(--t4); }
+.sched .s { font-family: var(--f-tab); font-size: 0.78rem; color: var(--t2); }
+.sched-live .s, .sched-live .gtag { color: var(--t4); border-color: var(--t4); }
+.sched .gtag { align-self: flex-start; }
+.sched-past { color: var(--t3); }
+.sched-past .s, .sched-past .gtag { color: var(--t3); border-color: var(--t3); }
+
+/* ---------- squad + overlay link ---------- */
+.sq-metrics { margin-bottom: 0.6rem; }
+.sq-metrics .seg { flex-wrap: wrap; }
+.ovl-link { font-family: var(--f-mono); font-size: 0.8rem; color: var(--t1); border: 1px solid var(--t3); padding: 0.3rem 0.45rem; word-break: break-all; user-select: all; max-width: 40rem; }
+
+/* ---------- effects (top layers, never hide data) ---------- */
+.fx { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+.fx.scan { background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.35) 0 1px, transparent 1px 2px); }
+.fx.band { background: linear-gradient(to bottom, transparent 0, color-mix(in srgb, var(--t1) 6%, transparent) 50%, transparent 100%); height: 18vh; animation: roll calc(8s * var(--speed, 1)) linear infinite; }
+@keyframes roll { from { transform: translateY(-20vh); } to { transform: translateY(110vh); } }
+.fx.vig { box-shadow: var(--vignette); }
+body.nofx .fx { display: none; }
+body.nofx .glow { text-shadow: none; }
+.jolt { animation: jolt 180ms steps(3) 1; }
+@keyframes jolt { 0% { transform: translateY(3px); filter: brightness(1.5) blur(0.6px); } 50% { transform: translateY(-2px); } 100% { transform: none; filter: none; } }
+
+.boot { position: fixed; inset: 0; z-index: 20; background: var(--bg); padding: 1.2rem; font-family: var(--f-mono); text-transform: uppercase; font-size: 0.8rem; color: var(--t1); overflow: hidden; cursor: pointer; }
+.boot .hex { color: var(--t2); font-size: 0.6rem; line-height: 1.15; white-space: pre; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx.band { display: none; }
+  .alert, .cursor::after { animation: none; }
+  .jolt { animation: none; }
+  .sub { transition: none; }
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body class="glow">
+<div class="screen" id="screen">
+  <div class="brand"><b>LOOT TERMINAL</b><span id="modeTag">DEMO</span></div>
+  <nav class="tabs" id="tabs" aria-label="Main tabs"></nav>
+  <div class="subtabs" id="subtabs" role="tablist" aria-label="Sub tabs"></div>
+  <main id="content" tabindex="-1" aria-live="polite"></main>
+  <footer class="foot" id="footer"></footer>
+</div>
+<div id="safeProbe" aria-hidden="true" style="position:fixed;left:0;top:0;width:0;height:0;padding-bottom:env(safe-area-inset-bottom);visibility:hidden"></div>
+<div class="fx band" aria-hidden="true"></div>
+<div class="fx scan" aria-hidden="true"></div>
+<div class="fx vig" aria-hidden="true"></div>
+<script>
+(() => {
+  // src/http.js
+  var FortniteKitError = class extends Error {
+    constructor(message, { status = 0, source = "", url = "", body = null } = {}) {
+      super(message);
+      this.name = "FortniteKitError";
+      this.status = status;
+      this.source = source;
+      this.url = url;
+      this.body = body;
+    }
+  };
+  function buildUrl(base, path, params = {}) {
+    const url = new URL(path.replace(/^\//, ""), base.endsWith("/") ? base : base + "/");
+    for (const [k, v] of Object.entries(params)) {
+      if (v === void 0 || v === null || v === "") continue;
+      url.searchParams.set(k, String(v));
+    }
+    return url.toString();
+  }
+  async function getJson(url, { headers = {}, timeoutMs = 15e3, fetch: f = globalThis.fetch, source = "" } = {}) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    let res;
+    try {
+      res = await f(url, { headers: { Accept: "application/json", ...headers }, signal: ctrl.signal });
+    } catch (err) {
+      throw new FortniteKitError(`Network error: ${err.message}`, { source, url });
+    } finally {
+      clearTimeout(timer);
+    }
+    if (res.status === 204) return null;
+    const text = await res.text();
+    let body = null;
+    try {
+      body = text ? JSON.parse(text) : null;
+    } catch {
+      body = text;
+    }
+    if (!res.ok) {
+      const msg = body && (body.error || body.message) || res.statusText || "Request failed";
+      throw new FortniteKitError(`${source} ${res.status}: ${msg}`, { status: res.status, source, url, body });
+    }
+    return body;
+  }
+
+  // src/sources/fortniteApiCom.js
+  var BASE = "https://fortnite-api.com";
+  function createFortniteApiCom({ apiKey = "", language = "en", fetch: fetch2, timeoutMs } = {}) {
+    const headers = apiKey ? { Authorization: apiKey } : {};
+    const get = (path, params = {}) => getJson(buildUrl(BASE, path, params), { headers, fetch: fetch2, timeoutMs, source: "fortnite-api.com" }).then((r) => r?.data ?? r);
+    return {
+      source: "fortnite-api.com",
+      // ---- Player stats (key required) ----
+      // timeWindow: 'season' | 'lifetime'   accountType: 'epic' | 'psn' | 'xbl'
+      // image: 'none' | 'all' | 'keyboardMouse' | 'gamepad' | 'touch' (returns a stats card image URL)
+      statsByName: (name, { timeWindow = "season", accountType = "epic", image = "none" } = {}) => get("/v2/stats/br/v2", { name, accountType, timeWindow, image }),
+      statsById: (accountId, { timeWindow = "season", image = "none" } = {}) => get(`/v2/stats/br/v2/${encodeURIComponent(accountId)}`, { timeWindow, image }),
+      // ---- Game content (no key) ----
+      shop: () => get("/v2/shop", { language }),
+      news: (mode) => get(mode ? `/v2/news/${mode}` : "/v2/news", { language }),
+      // mode: br | stw | creative
+      cosmeticsAll: ({ responseFlags } = {}) => get("/v2/cosmetics", { language, responseFlags }),
+      cosmeticsBr: ({ responseFlags } = {}) => get("/v2/cosmetics/br", { language, responseFlags }),
+      cosmeticsNew: () => get("/v2/cosmetics/new", { language }),
+      cosmeticById: (id, { responseFlags } = {}) => get(`/v2/cosmetics/br/${encodeURIComponent(id)}`, { language, responseFlags }),
+      cosmeticSearch: (params) => get("/v2/cosmetics/br/search", { language, ...params }),
+      cosmeticSearchAll: (params) => get("/v2/cosmetics/br/search/all", { language, ...params }),
+      cosmeticsByIds: (ids) => get("/v2/cosmetics/br/search/ids", { language, id: ids.join(",") }),
+      cosmeticsCars: () => get("/v2/cosmetics/cars", { language }),
+      cosmeticsInstruments: () => get("/v2/cosmetics/instruments", { language }),
+      cosmeticsTracks: () => get("/v2/cosmetics/tracks", { language }),
+      // Festival jam tracks
+      cosmeticsLego: () => get("/v2/cosmetics/lego", { language }),
+      cosmeticsLegoKits: () => get("/v2/cosmetics/lego/kits", { language }),
+      cosmeticsBeans: () => get("/v2/cosmetics/beans", { language }),
+      // Fall Guys beans
+      map: () => get("/v1/map", { language }),
+      // current map image + POIs
+      playlists: () => get("/v1/playlists", { language }),
+      playlistById: (id) => get(`/v1/playlists/${encodeURIComponent(id)}`, { language }),
+      banners: () => get("/v1/banners", { language }),
+      bannerColors: () => get("/v1/banners/colors"),
+      creatorCode: (name) => get("/v2/creatorcode", { name }),
+      aes: () => get("/v2/aes")
+      // game file keys + current build/version
+    };
+  }
+
+  // src/sources/epicStatus.js
+  var BASE2 = "https://status.epicgames.com/api/v2";
+  function createEpicStatus({ fetch: fetch2, timeoutMs } = {}) {
+    const get = (p) => getJson(`${BASE2}/${p}`, { fetch: fetch2, timeoutMs, source: "epic-status" });
+    return {
+      source: "epic-status",
+      summary: () => get("summary.json"),
+      unresolvedIncidents: () => get("incidents/unresolved.json"),
+      upcomingMaintenance: () => get("scheduled-maintenances/upcoming.json"),
+      // Only the Fortnite components, as { name: status }
+      async fortnite() {
+        const s = await get("summary.json");
+        const out = { overall: s?.status?.description ?? "unknown", components: {} };
+        const all = s?.components ?? [];
+        const groupIds = new Set(all.filter((c) => c.group && /fortnite/i.test(c.name)).map((c) => c.id));
+        for (const c of all) {
+          if (c.group) continue;
+          if (groupIds.has(c.group_id) || /fortnite/i.test(c.name)) out.components[c.name] = c.status;
+        }
+        return out;
+      }
+    };
+  }
+
+  // src/normalize.js
+  var COUNT_FIELDS = ["matches", "wins", "kills", "deaths", "minutesPlayed", "score", "playersOutlived", "top3", "top5", "top6", "top10", "top12", "top25"];
+  var round = (n2, dp = 2) => Math.round(n2 * 10 ** dp) / 10 ** dp;
+  function emptyBlock() {
+    return Object.fromEntries(COUNT_FIELDS.map((f) => [f, 0]));
+  }
+  function finishBlock(b) {
+    if (!b) return null;
+    const out = { ...emptyBlock(), ...b };
+    if (!b.deaths) out.deaths = Math.max(out.matches - out.wins, 0);
+    out.winRate = out.matches ? round(out.wins / out.matches * 100) : 0;
+    out.kd = round(out.kills / Math.max(out.deaths, 1));
+    out.killsPerMatch = out.matches ? round(out.kills / out.matches) : 0;
+    out.killsPerMin = out.minutesPlayed ? round(out.kills / out.minutesPlayed, 3) : 0;
+    out.scorePerMatch = out.matches ? round(out.score / out.matches) : 0;
+    out.hoursPlayed = round(out.minutesPlayed / 60, 1);
+    return out;
+  }
+  function pickBlock(raw) {
+    if (!raw) return null;
+    const b = {};
+    for (const f of COUNT_FIELDS) b[f] = Number(raw[f] ?? 0);
+    return finishBlock(b);
+  }
+  function fromFortniteApiCom(data, { timeWindow = "season" } = {}) {
+    const s = data?.stats ?? {};
+    const modes = (group) => ({
+      solo: pickBlock(group?.solo),
+      duo: pickBlock(group?.duo),
+      trio: pickBlock(group?.trio),
+      squad: pickBlock(group?.squad),
+      ltm: pickBlock(group?.ltm)
+    });
+    return {
+      source: "fortnite-api.com",
+      timeWindow,
+      fetchedAt: (/* @__PURE__ */ new Date()).toISOString(),
+      account: { id: data?.account?.id ?? null, name: data?.account?.name ?? null },
+      battlePass: data?.battlePass ?? null,
+      image: data?.image ?? null,
+      overall: pickBlock(s.all?.overall) ?? finishBlock(emptyBlock()),
+      byMode: modes(s.all),
+      byInput: {
+        keyboardMouse: pickBlock(s.keyboardMouse?.overall),
+        gamepad: pickBlock(s.gamepad?.overall),
+        touch: pickBlock(s.touch?.overall)
+      },
+      byBuild: null,
+      ranked: null,
+      lastModified: s.all?.overall?.lastModified ?? null
+    };
+  }
+
+  // src/squad.js
+  var SQUAD_METRICS = {
+    wins: { label: "WINS", get: (o) => o.wins, fmt: 0 },
+    kd: { label: "K/D", get: (o) => o.kd, fmt: 2 },
+    winRate: { label: "WIN %", get: (o) => o.winRate, fmt: 2, suffix: "%" },
+    kills: { label: "KILLS", get: (o) => o.kills, fmt: 0 },
+    minutesPlayed: { label: "TIME", get: (o) => o.minutesPlayed, time: true },
+    matches: { label: "MATCHES", get: (o) => o.matches, fmt: 0 }
+  };
+  var SQUAD_MAX = 8;
+  function rankSquad(entries, metric = "wins") {
+    const m = SQUAD_METRICS[metric] ?? SQUAD_METRICS.wins;
+    const scored = entries.map((e) => {
+      const o = e.stats?.overall;
+      const ok = !e.error && o && o.matches > 0;
+      return { ...e, value: ok ? m.get(o) : null };
+    });
+    const good = scored.filter((e) => e.value != null).sort((a, b) => b.value - a.value || a.name.localeCompare(b.name));
+    const bad = scored.filter((e) => e.value == null);
+    let rank = 0;
+    let prev = null;
+    const ranked = good.map((e, i) => {
+      if (e.value !== prev) {
+        rank = i + 1;
+        prev = e.value;
+      }
+      return { ...e, rank };
+    });
+    return [...ranked, ...bad.map((e) => ({ ...e, rank: null }))];
+  }
+  function cleanSquadNames(names) {
+    const seen = /* @__PURE__ */ new Set();
+    const out = [];
+    for (const raw of names ?? []) {
+      const n2 = String(raw ?? "").trim();
+      if (!/^[\p{L}\p{N} _.\-#]{2,32}$/u.test(n2)) continue;
+      const k = n2.toLowerCase();
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push(n2);
+      if (out.length >= SQUAD_MAX) break;
+    }
+    return out;
+  }
+
+  // src/odds.js
+  var clamp01 = (x) => Math.min(1, Math.max(0, x));
+  var perTry = (odds, multiplier = 1) => clamp01(multiplier / odds);
+  function chanceAtLeastOneMixed(odds, segments) {
+    let logNone = 0;
+    for (const { tries = 0, multiplier = 1 } of segments) {
+      const p = perTry(odds, multiplier);
+      if (p === 1 && tries > 0) return 1;
+      logNone += tries * Math.log1p(-p);
+    }
+    return 1 - Math.exp(logNone);
+  }
+  var expectedDrops = (odds, tries, multiplier = 1) => tries * perTry(odds, multiplier);
+  var pct = (x, dp = 2) => `${(x * 100).toFixed(dp)}%`;
+
+  // src/treasure.js
+  function resolveChestModel(event, { chestsPerMatch, chestsPerMinute } = {}) {
+    if (chestsPerMatch != null) {
+      const rate = typeof chestsPerMatch === "number" ? chestsPerMatch : event.chestsPerMatch?.[chestsPerMatch];
+      if (typeof rate !== "number") throw new Error(`Unknown chests-per-match preset: ${chestsPerMatch}`);
+      return { method: "matches", rate };
+    }
+    return { method: "minutes", rate: chestsPerMinute ?? event.chestsPerMinute ?? 2 };
+  }
+  function timedStates(list, now = /* @__PURE__ */ new Date()) {
+    const t = +now;
+    let nextMarked = false;
+    return [...list].sort((a, b) => Date.parse(a.start) - Date.parse(b.start)).map((s) => {
+      const start2 = Date.parse(s.start);
+      const end = s.end ? Date.parse(s.end) : start2;
+      let state = "upcoming";
+      if (t >= end) state = "past";
+      else if (t >= start2) state = "live";
+      else if (!nextMarked) {
+        state = "next";
+        nextMarked = true;
+      }
+      return { ...s, state, startsInMs: Math.max(0, start2 - t), endsInMs: Math.max(0, end - t) };
+    });
+  }
+  function seasonResults({
+    event,
+    minutesPlayed = 0,
+    matches = 0,
+    chestsPerMatch,
+    chestsPerMinute,
+    finalHourMinutes = 0,
+    squad = 1,
+    session
+  }) {
+    const model = resolveChestModel(event, { chestsPerMatch, chestsPerMinute });
+    const perMinute = model.method === "minutes" ? model.rate : minutesPlayed && matches ? model.rate * matches / minutesPlayed : 0;
+    const own = Math.round(model.method === "minutes" ? minutesPlayed * model.rate : matches * model.rate);
+    const s = session === void 0 ? (event.treasureHours ?? []).find((x) => x.name === "Final") ?? null : session;
+    const boosted = Math.min(own, Math.round(Math.max(0, finalHourMinutes) * perMinute));
+    const party = Math.min(Math.max(Math.round(squad) || 1, 1), 4);
+    const normal = (own - boosted) * party;
+    const hour = boosted * party;
+    return {
+      method: model.method,
+      rate: model.rate,
+      chests: own,
+      finalHourChests: boosted,
+      squad: party,
+      partyChests: own * party,
+      rewards: event.rewards.map((r) => {
+        const mult = s?.multipliers?.[r.id] ?? 1;
+        const segments = [{ tries: normal, multiplier: 1 }, { tries: hour, multiplier: mult }];
+        return {
+          id: r.id,
+          name: r.name,
+          odds: r.odds,
+          scope: r.scope,
+          repeatable: r.repeatable,
+          finalHourMultiplier: mult,
+          chance: chanceAtLeastOneMixed(r.odds, segments),
+          expected: expectedDrops(r.odds, normal) + expectedDrops(r.odds, hour, mult)
+        };
+      })
+    };
+  }
+
+  // src/season.js
+  var DAY = 864e5;
+  function seasonProgress(season, now = /* @__PURE__ */ new Date()) {
+    const start2 = Date.parse(season.start);
+    const end = Date.parse(season.end);
+    const t = +now;
+    const totalDays = Math.max(1, Math.round((end - start2) / DAY));
+    const day = Math.min(totalDays, Math.max(1, Math.floor((t - start2) / DAY) + 1));
+    return {
+      started: t >= start2,
+      ended: t >= end,
+      day,
+      totalDays,
+      daysLeft: Math.max(0, Math.ceil((end - t) / DAY)),
+      share: Math.min(1, Math.max(0, (t - start2) / (end - start2)))
+    };
+  }
+
+  // src/content.js
+  function normalizeShop(data) {
+    const entries = data?.entries ?? [];
+    return entries.map((e) => {
+      const br = e.brItems ?? [];
+      const first = br[0] ?? e.tracks?.[0] ?? e.cars?.[0] ?? e.instruments?.[0] ?? e.legoKits?.[0] ?? {};
+      const kind = e.bundle ? "Bundle" : br.length ? br[0]?.type?.displayValue ?? "Item" : e.tracks?.length ? "Jam Track" : e.cars?.length ? "Car" : e.instruments?.length ? "Instrument" : e.legoKits?.length ? "LEGO Kit" : "Item";
+      const image = e.newDisplayAsset?.renderImages?.[0]?.image ?? e.bundle?.image ?? br[0]?.images?.featured ?? br[0]?.images?.icon ?? e.tracks?.[0]?.albumArt ?? e.cars?.[0]?.images?.large ?? e.instruments?.[0]?.images?.large ?? e.legoKits?.[0]?.images?.large ?? null;
+      return {
+        id: e.offerId ?? e.devName ?? first.id ?? first.name,
+        name: e.bundle?.name ?? first.name ?? first.title ?? "Unknown",
+        kind,
+        rarity: br[0]?.rarity?.displayValue ?? null,
+        price: e.finalPrice ?? null,
+        regularPrice: e.regularPrice ?? null,
+        onSale: e.finalPrice != null && e.regularPrice != null && e.finalPrice < e.regularPrice,
+        image,
+        section: e.layout?.name ?? null,
+        inDate: e.inDate ?? null,
+        outDate: e.outDate ?? null,
+        items: br.length + (e.tracks?.length ?? 0) + (e.cars?.length ?? 0) + (e.instruments?.length ?? 0) + (e.legoKits?.length ?? 0)
+      };
+    });
+  }
+  function normalizeNews(data) {
+    const list = data?.motds ?? data?.messages ?? [];
+    return list.filter((m) => !m.hidden).sort((a, b) => (b.sortingPriority ?? 0) - (a.sortingPriority ?? 0)).map((m) => ({ id: m.id ?? m.title, title: m.title ?? m.tabTitle ?? "", body: m.body ?? "", image: m.image ?? null, tileImage: m.tileImage ?? null }));
+  }
+  function normalizeMap(data) {
+    return {
+      image: data?.images?.pois ?? null,
+      imageBlank: data?.images?.blank ?? null,
+      pois: (data?.pois ?? []).map((p) => ({
+        id: p.id,
+        name: p.name,
+        x: p.location?.x ?? 0,
+        y: p.location?.y ?? 0,
+        named: /\.POI\./i.test(p.id ?? "")
+        // named POI vs landmark
+      }))
+    };
+  }
+
+  // src/cache.js
+  function createCache({ ttlMs = 20 * 6e4, store = /* @__PURE__ */ new Map(), now = () => Date.now() } = {}) {
+    const read = async (k) => {
+      const raw = await store.get(k);
+      if (raw == null) return null;
+      return typeof raw === "string" ? JSON.parse(raw) : raw;
+    };
+    const write = async (k, entry) => store.set(k, store instanceof Map ? entry : JSON.stringify(entry));
+    return {
+      // Get fresh value or run loader. Returns { value, cached, savedAt, refreshAvailableAt }.
+      // While the entry is fresh, a refresh is refused (cooldown) — same rule FUNAGLET uses.
+      async getOrLoad(key, loader) {
+        const hit = await read(key);
+        const fresh = hit && now() - hit.savedAt < ttlMs;
+        if (fresh) {
+          return { value: hit.value, cached: true, savedAt: new Date(hit.savedAt).toISOString(), refreshAvailableAt: new Date(hit.savedAt + ttlMs).toISOString() };
+        }
+        const value = await loader();
+        const savedAt = now();
+        await write(key, { value, savedAt });
+        return { value, cached: false, savedAt: new Date(savedAt).toISOString(), refreshAvailableAt: new Date(savedAt + ttlMs).toISOString() };
+      }
+    };
+  }
+
+  // data/treasure-hunters-2026.json
+  var treasure_hunters_2026_default = {
+    id: "treasure-hunters-2026",
+    name: "Fortnite Treasure Hunters",
+    notes: "Chapter 7 mini-season. Odds are per eligible chest. Chest estimate = alive minutes played x chestsPerMinute (Wolf Harrold's observed rate: one chest every 30 s). Week boundary time is an assumption (00:00 UTC on the start date); change weekResetUtc if Epic's weekly rotation uses another hour.",
+    start: "2026-11-01",
+    end: "2026-12-05",
+    weekResetUtc: "00:00",
+    weekLengthDays: 7,
+    chestsPerMinute: 2,
+    chestsPerMatch: {
+      funaglet: 50,
+      _why: "Per-match presets. 'funaglet' copies FUNAGLET's 50 chests per Solo match. Pass chestsPerMatch to use one; otherwise the kit uses alive minutes x chestsPerMinute."
+    },
+    rewards: [
+      {
+        id: "pirate-shop-access",
+        name: "Pirate Shop Access",
+        odds: 137500,
+        scope: "season",
+        repeatable: false,
+        treasureHourMultipliers: [
+          1.5,
+          2
+        ]
+      },
+      {
+        id: "weekly-gold-outfit",
+        name: "Weekly Gold Outfit",
+        odds: 1562500,
+        scope: "week",
+        repeatable: false,
+        treasureHourMultipliers: [
+          7.5,
+          10
+        ]
+      },
+      {
+        id: "weekly-vehicle-decal",
+        name: "Weekly Vehicle & Decal",
+        odds: 7813,
+        scope: "week",
+        repeatable: false,
+        treasureHourMultipliers: [
+          10
+        ]
+      },
+      {
+        id: "weekly-pickaxe-backbling",
+        name: "Weekly Pickaxe or Back Bling",
+        odds: 568,
+        scope: "week",
+        repeatable: false,
+        treasureHourMultipliers: []
+      },
+      {
+        id: "weekly-jam-track",
+        name: "Weekly Jam Track",
+        odds: 391,
+        scope: "week",
+        repeatable: false,
+        treasureHourMultipliers: []
+      },
+      {
+        id: "weekly-loading-screen",
+        name: "Weekly Loading Screen",
+        odds: 272,
+        scope: "week",
+        repeatable: false,
+        treasureHourMultipliers: []
+      },
+      {
+        id: "gizmo",
+        name: "Gizmo (any)",
+        odds: 127,
+        scope: "season",
+        repeatable: true,
+        treasureHourMultipliers: []
+      }
+    ],
+    sources: [
+      {
+        title: "Epic \u2014 Fortnite Status post, 7 Nov 2026 (as reported by Playnews)",
+        url: "https://www.playnews.gg/en/news/fortnite-pirate-shop-access-odds-1-in-137-500-per-chest-2x-in-treasure-hours"
+      },
+      {
+        title: "Epic help: Pirate Treasure drop rates",
+        url: "https://www.epicgames.com/help/c-34254770/c-33726977/a14361627"
+      },
+      {
+        title: "Prima Games: schedule (1 Nov - 5 Dec)",
+        url: "https://primagames.com/gaming/complete-fortnite-treasure-chest-rewards-odds-schedule"
+      },
+      {
+        title: "FN Token Odds: Treasure Hours (checked 2 Dec 2026)",
+        url: "https://fntokenodds.com/fortnite-treasure-hours"
+      },
+      {
+        title: "Timesaver: Golden Week odds",
+        url: "https://timesaver.gg/blog/fortnite-golden-week"
+      },
+      {
+        title: "Beebom: Out of Time live event",
+        url: "https://beebom.com/how-to-watch-fortnite-out-of-time-live-event/"
+      },
+      {
+        title: "Fortnite: Out of Time Chapter Finale Event (28 Nov 2026)",
+        url: "https://www.fortnite.com/news/out-of-time-chapter-finale-event-or-december-5"
+      },
+      {
+        title: "games.gg: Pirate Shop Access deadline",
+        url: "https://games.gg/fortnite/guides/fortnite-pirate-shop-explained/"
+      },
+      {
+        title: "Wikipedia: Pirate Shop Token",
+        url: "https://en.wikipedia.org/wiki/Pirate_Shop_Token"
+      }
+    ],
+    treasureHours: [
+      {
+        start: "2026-11-07T19:00:00Z",
+        end: "2026-11-07T21:00:00Z",
+        status: "official",
+        multipliers: {
+          "pirate-shop-access": 1.5,
+          "weekly-gold-outfit": 7.5,
+          "weekly-vehicle-decal": 10
+        }
+      },
+      {
+        start: "2026-11-08T02:00:00Z",
+        end: "2026-11-08T04:00:00Z",
+        status: "official",
+        multipliers: {
+          "pirate-shop-access": 2,
+          "weekly-gold-outfit": 10,
+          "weekly-vehicle-decal": 10
+        }
+      },
+      {
+        start: "2026-11-14T19:00:00Z",
+        end: "2026-11-14T23:00:00Z",
+        status: "official",
+        name: "Cursed"
+      },
+      {
+        start: "2026-11-15T02:00:00Z",
+        end: "2026-11-15T04:00:00Z",
+        status: "official",
+        name: "Cursed"
+      },
+      {
+        start: "2026-11-21T19:00:00Z",
+        end: "2026-11-21T21:00:00Z",
+        status: "reported"
+      },
+      {
+        start: "2026-11-22T02:00:00Z",
+        end: "2026-11-22T04:00:00Z",
+        status: "reported"
+      },
+      {
+        start: "2026-11-28T19:00:00Z",
+        end: "2026-11-28T21:00:00Z",
+        status: "reported",
+        name: "Golden Week",
+        multipliers: {
+          "pirate-shop-access": 1.5,
+          "weekly-gold-outfit": 15,
+          "weekly-vehicle-decal": 10
+        }
+      },
+      {
+        start: "2026-11-29T02:00:00Z",
+        end: "2026-11-29T04:00:00Z",
+        status: "reported",
+        name: "Golden Week",
+        multipliers: {
+          "pirate-shop-access": 1.5,
+          "weekly-gold-outfit": 15,
+          "weekly-vehicle-decal": 10
+        }
+      },
+      {
+        start: "2026-12-05T16:20:00Z",
+        end: "2026-12-05T18:20:00Z",
+        status: "official",
+        name: "Final",
+        multipliers: {
+          "pirate-shop-access": 10,
+          "weekly-gold-outfit": 20,
+          "weekly-vehicle-decal": 10
+        }
+      }
+    ],
+    treasureHoursNote: "Times in UTC. official = Epic notice. reported = Epic post quoted by trusted sites, or a third-party schedule. expected = pattern only. Multipliers are per reward id and already include any Golden Week boost. Final session (5 Dec): one 2-hour session only, gold outfit 20x (10x with the 2x Golden Week boost).",
+    endsAt: "2026-12-05T18:20:00Z",
+    endsAtNote: "Reported: the token stops when the final Treasure Hour ends and the Out of Time doors open (1:20 PM ET). Epic-made playlists close when the pre-show starts.",
+    boosts: [
+      {
+        id: "golden-week",
+        name: "Golden Week",
+        status: "official",
+        start: "2026-11-28T14:00:00Z",
+        end: "2026-12-05T18:20:00Z",
+        multipliers: {
+          "weekly-gold-outfit": 2
+        },
+        note: "Epic: gold outfits 2x all week; any treasure in a chest 1 in 21 (was 1 in 62). Other items keep their rates. Treasure Hour boosts already include the 2x."
+      }
+    ],
+    results: {
+      status: "ended",
+      endedAt: "2026-12-05T18:20:00Z",
+      checked: "2026-12-13",
+      pirateShop: {
+        deadline2026: "2026-12-16T00:00:00Z",
+        deadlineNote: "Activate a 2026 Pirate Shop Access token by 15 Dec 2026, 7 pm US Eastern time (reported in-game deadline).",
+        window2027: "1 Jan to 15 Dec 2027",
+        tag: "REPORTED"
+      },
+      summary: [
+        {
+          t: "Treasure Hunters ended on 5 Dec 2026. The Out of Time live event closed Chapter 7.",
+          tag: "EPIC"
+        },
+        {
+          t: "The event showed that Captain X was Drake.",
+          tag: "REPORTED"
+        },
+        {
+          t: "The Pirate Shop Token is vaulted. No treasure drops now.",
+          tag: "REPORTED"
+        },
+        {
+          t: "Pirate Shop Access gives two 14-day free Item Shop windows: one in 2026 and one in 2027.",
+          tag: "REPORTED"
+        },
+        {
+          t: "2026 token: activate it by 15 Dec 2026, 7 pm US Eastern time. 2027 token: activate it from 1 Jan to 15 Dec 2027.",
+          tag: "REPORTED"
+        },
+        {
+          t: "Items you claim in the Pirate Shop stay in your Locker after the 14 days.",
+          tag: "REPORTED"
+        },
+        {
+          t: "Odds were 1 in 137,500 per chest for Pirate Shop Access. Every player in the party got each reward.",
+          tag: "REPORTED"
+        }
+      ],
+      lastReadings: [
+        {
+          name: "LilAvlis",
+          at: "2026-12-03T08:58:58Z",
+          matches: 642,
+          wins: 133,
+          kills: 1726,
+          minutesPlayed: 7537,
+          note: "Last reading before the season ended (live Worker, 3 Dec). Play on 3 to 5 Dec is not in it."
+        }
+      ],
+      statsNote: "Season stats reset when Fortnite Infinite Season 1 started. No source we can read keeps last season's numbers, so enter your final alive minutes if you know them."
+    }
+  };
+
+  // data/guide-infinite-s1.json
+  var guide_infinite_s1_default = {
+    event: "infinite-s1",
+    title: "Fortnite Infinite Season 1",
+    checked: "2026-12-13",
+    tags: {
+      EPIC: "Said by Epic",
+      REPORTED: "Reported by trusted Fortnite sites",
+      TIP: "Our advice from the data",
+      MYTH: "Claim with no support",
+      RUMOUR: "Not confirmed"
+    },
+    sections: [
+      {
+        id: "now",
+        label: "This Season",
+        timeline: [
+          {
+            t: "Season 1 starts (update v44.00). New map: Barrier Bay.",
+            start: "2026-12-06T00:55:00Z",
+            tag: "EPIC"
+          },
+          {
+            t: "Mjolnir unlocked for everyone after the first 22-win Infinite Run.",
+            date: "2026-12-06",
+            tag: "REPORTED"
+          },
+          {
+            t: "Sprites back: Air, Seven, Aura and Zero Point.",
+            date: "2026-12-12",
+            tag: "REPORTED"
+          },
+          {
+            t: "Infinite Hours, session 1: everyone starts with an Infinite Stampede SMG.",
+            start: "2026-12-12T19:00:00Z",
+            end: "2026-12-12T21:00:00Z",
+            tag: "REPORTED"
+          },
+          {
+            t: "Infinite Hours, session 2.",
+            start: "2026-12-13T02:00:00Z",
+            end: "2026-12-13T04:00:00Z",
+            tag: "REPORTED"
+          },
+          {
+            t: "Last day to activate a 2026 Pirate Shop Access token (7 pm US Eastern time).",
+            start: "2026-12-16T00:00:00Z",
+            tag: "REPORTED"
+          },
+          {
+            t: "Winterfest 2026 begins: free presents in the lodge.",
+            date: "2026-12-17",
+            tag: "EPIC"
+          },
+          {
+            t: "Winterfest ends (reported as 7 or 8 Jan).",
+            date: "2027-01-07",
+            tag: "REPORTED"
+          },
+          {
+            t: "Season 1 ends (date on the Battle Pass screen).",
+            date: "2027-03-03",
+            tag: "REPORTED"
+          }
+        ],
+        lines: [
+          {
+            t: "No drop-odds event runs this season, so LOOT has no live odds. Last season's results are in LOOT > RESULTS.",
+            tag: "TIP"
+          },
+          {
+            t: "Infinite Hours replace Treasure Hours: Saturday sessions with boosts, 2 pm to 4 pm and 9 pm to 11 pm US Eastern time. In Australia that is Sunday 6 am to 8 am and 1 pm to 3 pm.",
+            tag: "REPORTED"
+          },
+          {
+            t: "12 Dec Infinite Hours: everyone started with an Infinite Stampede SMG and 3 Shockwave Grenades. Infinite Level started at 5, so rarer Infinite Sprites spawned.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Epic posts each Infinite Hours on X and in the game news. Check before you plan a session.",
+            tag: "TIP"
+          },
+          {
+            t: "Season 1 runs about 90 days.",
+            tag: "REPORTED"
+          }
+        ]
+      },
+      {
+        id: "runs",
+        label: "Infinite Runs",
+        lines: [
+          {
+            t: "Win a Battle Royale match to become an Infinite. Continue Run drops you into a match in progress with your loadout and extra Shield.",
+            tag: "EPIC"
+          },
+          {
+            t: "Each win raises your Infinite Level. A higher level means better loot in the match you land in.",
+            tag: "REPORTED"
+          },
+          {
+            t: "When an Infinite lands, that match's Infinite Vaults and Towers open for everyone. Vaults need no keys this season.",
+            tag: "REPORTED"
+          },
+          {
+            t: "One elimination ends the Run. An Infinite Anchor Gizmo keeps your Run level and starting loadout for that one match.",
+            tag: "EPIC"
+          },
+          {
+            t: "An Anchor is used up even if you win. Save it for a long Run.",
+            tag: "REPORTED"
+          },
+          {
+            t: "In a squad, only the player with the Anchor keeps their level. Many players protect long Runs in Solo.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Pause Run takes you to the lobby and keeps your Run for later.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Every 10 Infinite eliminations unlocks a reward, including Infinite Anchors. Check Season > Infinite Royale.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Runs count in Battle Royale, Zero Build and First-Person.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Players in your match can see the vault markers you open. Take the vault loot fast, then move.",
+            tag: "TIP"
+          }
+        ]
+      },
+      {
+        id: "land",
+        label: "Where To Land",
+        lines: [
+          {
+            t: "Most chest spots within 250 m: Hungry Heights 90, Rifted Relics 80, Weeping Waters 76, Wallside Watch 71, Bluebell Bluffs 63.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Hungry Heights has the most chests. It suits a full squad.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Rifted Relics has the most ammo boxes (69) and sits near two Infinite Ruins.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Free specialists to hire: Rosie at Weeping Waters, Vexx at Slurp Station.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Boss weapons: Wall Warden Peely at Peely's Point (Wall Warden DMR). Brite Warden at Pitcher's Pit (Epic shotgun).",
+            tag: "REPORTED"
+          },
+          {
+            t: "Biters Bay has the most rare-chest spots (2).",
+            tag: "REPORTED"
+          },
+          {
+            t: "Chest spots are places a chest can spawn. Not every spot has a chest every match.",
+            tag: "TIP"
+          }
+        ]
+      },
+      {
+        id: "quiet",
+        label: "Quieter Routes",
+        lines: [
+          {
+            t: "Smaller towns: Ruins Reef (30 chest spots), Ripe Retreat (35), Biters Bay (38), Burdies (45). Fewer chests, usually fewer players.",
+            tag: "TIP"
+          },
+          {
+            t: "Land away from the Battle Bus path. Big towns on the path fill first.",
+            tag: "TIP"
+          },
+          {
+            t: "The Storm can split the map into separate safe zones, each with its own winner. Pick the zone with fewer players.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Loot normal gear first. Go to vault or tower icons when they open, and check the Storm before you travel.",
+            tag: "REPORTED"
+          }
+        ]
+      },
+      {
+        id: "loadout",
+        label: "Weapons And Healing",
+        lines: [
+          {
+            t: "Best mid-range gun: Crown Holder AR (assault rifle). Most players agree, early in the season.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Suggested loadout: Crown Holder AR, Thunder Shotgun, Stampede SMG, Wall Walkers, Small Shield Potions.",
+            tag: "TIP"
+          },
+          {
+            t: "Open ground: swap the Thunder Shotgun for the Shatterpoint. Endgame: swap the Stampede for the Wall Warden DMR.",
+            tag: "TIP"
+          },
+          {
+            t: "Infinite rarity is above Mythic. Find it in Infinite Vaults and Towers. You carry one Infinite item, or two with the Fin Sprite.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Small Shield Potions now go past 50 Shield. Bandages now go past 75 Health.",
+            tag: "EPIC"
+          },
+          {
+            t: "You cannot carry Victory Crowns. When you pick one up, it fully restores your Health and Shield.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Marvel items: Thor's Stormbreaker (flight, slam), Gambit's Deck (homing cards, double jump), Cyclops' Visor (optic blast).",
+            tag: "REPORTED"
+          },
+          {
+            t: "Mjolnir: only players on an Infinite Run can lift it.",
+            tag: "REPORTED"
+          }
+        ]
+      },
+      {
+        id: "sprites",
+        label: "Sprites",
+        lines: [
+          {
+            t: "10 new Sprites: Fin, Nox, Stitchup, Fixem, Dirk, Maddival, Specks, Burdie, Durrry and Cammo.",
+            tag: "EPIC"
+          },
+          {
+            t: "Fin (Mythic): as a max-level Infinite, carry 2 Infinite rarity items. Rarest: it appears after a level-10 Infinite lands.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Nox: shorter cooldowns and recharge times. Stitchup: healing heals more. Dirk: cloak after you stay crouched. Fixem: tougher vehicles, less fuel use. Specks: shares Sprite XP.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Infinite variants also earn Sprite Dust at Infinite places on the map. An Infinite Sprite Chest always gives an Infinite variant.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Back since launch: Water, Ghost, Peeky Peely (5 Dec); Air, Seven, Aura, Zero Point (12 Dec).",
+            tag: "REPORTED"
+          },
+          {
+            t: "Returning Sprites level 10% faster while equipped. A Sprite you maxed before comes back maxed.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Pick by plan: fights and abilities, Nox. Long fights, Stitchup. Quiet routes, Dirk. Infinite Runs, Fin.",
+            tag: "TIP"
+          }
+        ]
+      },
+      {
+        id: "modes",
+        label: "Modes",
+        lines: [
+          {
+            t: "Battle Royale First-Person: limited-time, 100 players, Zero Build only. You can become an Infinite in it.",
+            tag: "EPIC"
+          },
+          {
+            t: "Season guides list Reload, Blitz and LEGO Fortnite. Fortnite OG ended on 5 Dec with the Chapter 7 finale.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Ranked: full reset to Bronze. Unreal can now be demoted.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Battle Pass: 800 V-Bucks or with Fortnite Crew. Rosie unlocks on purchase. Doomsday Thor at level 85.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Weekly quests give 10,000 XP each. Level 1 to 2 needs 80,000 XP.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Fastest XP: weekly quests first, then double-XP days when Epic runs them.",
+            tag: "TIP"
+          }
+        ]
+      },
+      {
+        id: "myths",
+        label: "Myths And Rumours",
+        lines: [
+          {
+            t: "You need keys for vaults. False this season: vaults open when an Infinite lands in your match.",
+            tag: "MYTH"
+          },
+          {
+            t: "Treasure tokens still drop. False: the Pirate Shop Token was vaulted on 5 Dec.",
+            tag: "MYTH"
+          },
+          {
+            t: "Epic's patch notes give no Infinite Level cap.",
+            tag: "REPORTED"
+          },
+          {
+            t: "Epic has not said if a loss that an Anchor covers breaks a streak goal, like Mjolnir's 22 wins.",
+            tag: "RUMOUR"
+          },
+          {
+            t: "Winterfest free skins include a Santa Peter Griffin. Epic has not confirmed this.",
+            tag: "RUMOUR"
+          },
+          {
+            t: "Sites report Fortnite x Final Fantasy VII Remake for January 2027.",
+            tag: "RUMOUR"
+          }
+        ]
+      },
+      {
+        id: "sources",
+        label: "Sources",
+        links: [
+          {
+            title: "Outputlag: Fortnite Infinite Season 1 guide",
+            url: "https://outputlag.com/guides/fortnite-infinite-guide/"
+          },
+          {
+            title: "The Click: landing spots and chest counts",
+            url: "https://www.theclick.gg/fortnite-infinite-landing-spots/"
+          },
+          {
+            title: "The Click: Infinite Hours, 12 Dec",
+            url: "https://www.theclick.gg/fortnite-infinite-hours/"
+          },
+          {
+            title: "Neon Lights Media: best weapons",
+            url: "https://www.neonlightsmedia.com/blog/fortnite-infinite-season-1-best-weapons"
+          },
+          {
+            title: "Beebom: new Sprites",
+            url: "https://beebom.com/fortnite-infinite-season-1-new-sprites/"
+          },
+          {
+            title: "Beebom: Infinite Royale guide",
+            url: "https://beebom.com/fortnite-infinite-royale-guide/"
+          },
+          {
+            title: "Rosenberry Rooms: Infinite Anchors",
+            url: "https://www.rosenberryrooms.com/how-to-get-and-use-infinite-anchors-in-fortnite/"
+          },
+          {
+            title: "Timesaver: Winterfest 2026",
+            url: "https://timesaver.gg/blog/fortnite-winterfest"
+          },
+          {
+            title: "Fortnite on YouTube: Winterfest 2026 trailer",
+            url: "https://www.youtube.com/watch?v=c-cwALLuNqs"
+          },
+          {
+            title: "The Spike: Fortnite Infinite launch",
+            url: "https://www.thespike.gg/fortnite/beginner-guides/fortnite-infinite-guide"
+          }
+        ]
+      }
+    ]
+  };
+
+  // data/season-infinite-s1.json
+  var season_infinite_s1_default = {
+    id: "infinite-s1",
+    name: "Fortnite Infinite Season 1",
+    short: "INFINITE S1",
+    update: "v44.00",
+    map: "Barrier Bay",
+    start: "2026-12-06T00:55:00Z",
+    startNote: "Epic marked the v44.00 downtime complete at 00:55 UTC on 6 Dec (5 Dec in the US).",
+    end: "2027-03-03T00:00:00Z",
+    endStatus: "reported",
+    endNote: "3 Mar 2027 is the date on the in-game Battle Pass screen (reported). Epic has not given an end time.",
+    dropOddsEvent: null,
+    checked: "2026-12-13",
+    sources: [
+      {
+        title: "Outputlag: Fortnite Infinite Season 1 guide",
+        url: "https://outputlag.com/guides/fortnite-infinite-guide/"
+      },
+      {
+        title: "The Spike: Fortnite Infinite launch",
+        url: "https://www.thespike.gg/fortnite/beginner-guides/fortnite-infinite-guide"
+      }
+    ]
+  };
+
+  // src/rarity.js
+  var DAY2 = 864e5;
+  var BR_LABELS = {
+    outfit: "Outfits",
+    backpack: "Back Blings",
+    petcarrier: "Back Blings",
+    pickaxe: "Pickaxes",
+    glider: "Gliders",
+    emote: "Emotes",
+    emoji: "Emoticons",
+    spray: "Sprays",
+    toy: "Toys",
+    banner: "Banners",
+    shoe: "Kicks",
+    wrap: "Wraps",
+    music: "Lobby Music",
+    contrail: "Contrails",
+    loadingscreen: "Loading Screens",
+    sidekick: "Sidekicks",
+    aura: "Auras"
+  };
+  var GROUP_LABELS = {
+    body: "Cars",
+    skin: "Decals",
+    wheel: "Wheels",
+    booster: "Boosts",
+    drifttrail: "Drift Trails",
+    guitar: "Guitars",
+    bass: "Basses",
+    drum: "Drums",
+    keyboard: "Keytars",
+    mic: "Microphones"
+  };
+  var ORDER = [
+    "Outfits",
+    "Back Blings",
+    "Pickaxes",
+    "Gliders",
+    "Emotes",
+    "Contrails",
+    "Emoticons",
+    "Sprays",
+    "Toys",
+    "Banners",
+    "Kicks",
+    "Wraps",
+    "Lobby Music",
+    "Loading Screens",
+    "Sidekicks",
+    "Auras",
+    "Cars",
+    "Decals",
+    "Wheels",
+    "Boosts",
+    "Drift Trails",
+    "Jam Tracks",
+    "Guitars",
+    "Basses",
+    "Drums",
+    "Keytars",
+    "Microphones",
+    "Builds",
+    "Decor Bundles"
+  ];
+  var plural = (s) => s ? /s$/i.test(s) ? s : `${s}s` : "Other";
+  var dayKey = (iso) => String(iso).slice(0, 10);
+  var dayMs = (key) => Date.parse(`${key}T00:00:00Z`);
+  function labelFor(group, item) {
+    const v = item?.type?.value?.toLowerCase?.();
+    if (group === "tracks") return "Jam Tracks";
+    if (group === "legoKits") return /decor/i.test(item?.type?.displayValue ?? item?.type?.value ?? "") ? "Decor Bundles" : "Builds";
+    if (group === "br") return BR_LABELS[v] ?? plural(item?.type?.displayValue);
+    return GROUP_LABELS[v] ?? plural(item?.type?.displayValue);
+  }
+  function imageFor(group, item) {
+    if (group === "br") return item.images?.smallIcon ?? item.images?.icon ?? null;
+    if (group === "tracks") return item.albumArt ?? null;
+    return item.images?.small ?? item.images?.large ?? null;
+  }
+  function shopStats(history) {
+    const days = [...new Set((history ?? []).map(dayKey))].sort();
+    let stints = 0;
+    let prev = null;
+    for (const d of days) {
+      if (prev == null || dayMs(d) - dayMs(prev) > 1.5 * DAY2) stints += 1;
+      prev = d;
+    }
+    return { days, stints, firstSeen: days[0] ?? null, lastSeen: days[days.length - 1] ?? null };
+  }
+  function computeRarity(all, shop, { now = /* @__PURE__ */ new Date(), perCategory = 25, top = 12, minDaysAway = 500 } = {}) {
+    const today = dayKey(shop?.date ?? now.toISOString());
+    const todayMs = dayMs(today);
+    const groups = ["br", "tracks", "instruments", "cars", "legoKits"];
+    const byId = /* @__PURE__ */ new Map();
+    for (const g of groups) {
+      for (const item of all?.[g] ?? []) {
+        const st = shopStats(item.shopHistory);
+        if (!st.days.length) continue;
+        byId.set(item.id, {
+          id: item.id,
+          name: item.name ?? item.title ?? item.id,
+          type: g === "tracks" ? "Jam Track" : item.type?.displayValue ?? null,
+          category: labelFor(g, item),
+          rarity: item.rarity?.displayValue ?? null,
+          series: item.series?.value ?? null,
+          set: item.set?.value ?? null,
+          group: g,
+          image: imageFor(g, item),
+          firstSeen: st.firstSeen,
+          lastSeen: st.lastSeen,
+          daysInShop: st.days.length,
+          stints: st.stints,
+          daysAway: Math.max(0, Math.floor((todayMs - dayMs(st.lastSeen)) / DAY2)),
+          _days: st.days
+        });
+      }
+    }
+    const shopIds = /* @__PURE__ */ new Set();
+    for (const e of shop?.entries ?? []) {
+      for (const list of [e.brItems, e.tracks, e.instruments, e.cars, e.legoKits]) for (const it of list ?? []) shopIds.add(it.id);
+    }
+    const todayItems = [];
+    for (const id of shopIds) {
+      const it = byId.get(id);
+      if (!it) continue;
+      const before = it._days.filter((d) => d < today);
+      const prev = before[before.length - 1] ?? null;
+      todayItems.push({
+        id,
+        name: it.name,
+        type: it.type,
+        category: it.category,
+        rarity: it.rarity,
+        series: it.series,
+        image: it.image,
+        isNew: !prev,
+        lastSeenBefore: prev,
+        daysAway: prev ? Math.floor((todayMs - dayMs(prev)) / DAY2) : null,
+        stints: it.stints
+      });
+    }
+    todayItems.sort((a, b) => (b.daysAway ?? -1) - (a.daysAway ?? -1));
+    const clean = ({ _days, group, ...rest }) => rest;
+    const away = [...byId.values()].filter((it) => !shopIds.has(it.id) && it.daysAway >= minDaysAway).sort((a, b) => b.daysAway - a.daysAway || a.name.localeCompare(b.name));
+    const cats = /* @__PURE__ */ new Map();
+    for (const it of away) {
+      const list = cats.get(it.category) ?? [];
+      list.push(it);
+      cats.set(it.category, list);
+    }
+    const rank = (l) => {
+      const i = ORDER.indexOf(l);
+      return i < 0 ? ORDER.length : i;
+    };
+    const categories = [...cats.entries()].sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].localeCompare(b[0])).map(([label, list]) => ({ label, total: list.length, items: list.slice(0, perCategory).map(clean) }));
+    return {
+      generatedAt: now.toISOString(),
+      shopDate: today,
+      source: "fortnite-api.com /v2/cosmetics shopHistory",
+      minDaysAway,
+      top12: pickTop(away, top).map(clean),
+      categories,
+      today: todayItems.filter((t) => t.isNew || t.daysAway > 1).map((t) => ({ ...t, rare: !t.isNew && t.daysAway >= minDaysAway }))
+    };
+  }
+  function pickTop(sorted, n2) {
+    const out = [];
+    for (const it of sorted) {
+      if (out.length >= n2) break;
+      const isBackBling = it.category === "Back Blings";
+      const bundled = isBackBling && it.set && out.some((o) => o.category === "Outfits" && o.set === it.set && o.lastSeen === it.lastSeen);
+      if (!bundled) out.push(it);
+    }
+    return out;
+  }
+
+  // ui/demo-data.js
+  var blk = (matches, wins, kills, minutesPlayed, extra = {}) => ({
+    score: 0,
+    scorePerMin: 0,
+    scorePerMatch: 0,
+    wins,
+    kills,
+    killsPerMin: minutesPlayed ? kills / minutesPlayed : 0,
+    killsPerMatch: matches ? kills / matches : 0,
+    deaths: matches - wins,
+    kd: kills / Math.max(matches - wins, 1),
+    matches,
+    winRate: matches ? wins / matches * 100 : 0,
+    minutesPlayed,
+    playersOutlived: 0,
+    lastModified: "2026-11-18T00:40:00Z",
+    ...extra
+  });
+  var statsPayload = ({ all, solo, duo, squad, ltm, kbm, pad: pad2, touch, bp }) => ({
+    account: { id: "0123456789abcdef0123456789abcdef", name: "LilAvlis" },
+    battlePass: bp,
+    image: null,
+    stats: {
+      all: { overall: all, solo, duo, trio: null, squad, ltm },
+      keyboardMouse: kbm ? { overall: kbm } : null,
+      gamepad: pad2 ? { overall: pad2 } : null,
+      touch: touch ? { overall: touch } : null
+    }
+  });
+  var DEMO = {
+    season: statsPayload({
+      all: blk(350, 73, 940, 4055, { top10: 180, top25: 290 }),
+      solo: blk(180, 30, 520, 2050, { top10: 92, top25: 150 }),
+      duo: blk(110, 28, 280, 1300, { top5: 55, top12: 80 }),
+      squad: blk(60, 15, 140, 705, { top3: 24, top6: 38 }),
+      ltm: null,
+      kbm: blk(300, 66, 830, 3480),
+      pad: blk(50, 7, 110, 575),
+      touch: null,
+      bp: { level: 87, progress: 42 }
+    }),
+    lifetime: statsPayload({
+      all: blk(2140, 301, 5120, 24800, { top10: 910, top25: 1530 }),
+      solo: blk(1020, 120, 2700, 11900),
+      duo: blk(640, 98, 1500, 7400),
+      squad: blk(410, 70, 820, 4800),
+      ltm: blk(70, 13, 100, 700),
+      kbm: blk(1700, 250, 4300, 19800),
+      pad: blk(400, 45, 760, 4600),
+      touch: blk(40, 6, 60, 400),
+      bp: { level: 87, progress: 42 }
+    }),
+    shop: {
+      date: "2026-11-18T00:00:00Z",
+      entries: [
+        { offerId: "demo-1", finalPrice: 1500, regularPrice: 1500, layout: { name: "Treasure Hunt" }, outDate: "2026-11-20T23:59:59Z", brItems: [{ name: "Tidewalker Captain", type: { displayValue: "Outfit" }, rarity: { displayValue: "Epic" } }] },
+        { offerId: "demo-2", finalPrice: 800, regularPrice: 1e3, layout: { name: "Treasure Hunt" }, outDate: "2026-11-20T23:59:59Z", brItems: [{ name: "Brass Compass", type: { displayValue: "Back Bling" }, rarity: { displayValue: "Rare" } }] },
+        { offerId: "demo-3", finalPrice: 2200, regularPrice: 2800, layout: { name: "Featured" }, bundle: { name: "Deep Salvage Set" }, outDate: "2026-11-19T23:59:59Z", brItems: [{ name: "Salvage Diver", type: { displayValue: "Outfit" } }, { name: "Anchor Hook", type: { displayValue: "Pickaxe" } }, { name: "Kelp Wrap", type: { displayValue: "Wrap" } }] },
+        { offerId: "demo-4", finalPrice: 500, regularPrice: 500, layout: { name: "Featured" }, brItems: [{ name: "Sextant Swing", type: { displayValue: "Pickaxe" }, rarity: { displayValue: "Uncommon" } }] },
+        { offerId: "demo-5", finalPrice: 300, regularPrice: 300, layout: { name: "Emotes" }, brItems: [{ name: "Shanty Stomp", type: { displayValue: "Emote" }, rarity: { displayValue: "Rare" } }] },
+        { offerId: "demo-6", finalPrice: 500, regularPrice: 500, layout: { name: "Jam Tracks" }, tracks: [{ title: "Low Tide Signal", artist: "Sample Artist" }] },
+        { offerId: "demo-7", finalPrice: 1200, regularPrice: 1200, layout: { name: "Rides" }, cars: [{ name: "Harbour Runner" }] },
+        { offerId: "demo-8", finalPrice: 800, regularPrice: 800, layout: { name: "Featured" }, brItems: [{ name: "Gull Glider", type: { displayValue: "Glider" }, rarity: { displayValue: "Rare" } }] }
+      ]
+    },
+    news: {
+      motds: [
+        { id: "n1", title: "Treasure Hour Tonight", body: "Boosted odds for one hour. Open as many chests as you can.", sortingPriority: 100 },
+        { id: "n2", title: "Weekly Rewards Rotated", body: "A new set of weekly treasure is in chests now.", sortingPriority: 90 },
+        { id: "n3", title: "New Jam Tracks", body: "Three new tracks are in the shop this week.", sortingPriority: 80 }
+      ]
+    },
+    map: {
+      images: { pois: null, blank: null },
+      pois: [
+        { id: "Athena.Location.POI.Demo.01", name: "Signal Ridge", location: { x: 52e3, y: -38e3 } },
+        { id: "Athena.Location.POI.Demo.02", name: "Salt Flats", location: { x: 18e3, y: 41e3 } },
+        { id: "Athena.Location.POI.Demo.03", name: "Old Pier", location: { x: -61e3, y: 22e3 } },
+        { id: "Athena.Location.POI.Demo.04", name: "Cinder Mill", location: { x: -15e3, y: -52e3 } },
+        { id: "Athena.Location.POI.Demo.05", name: "Sunken Market", location: { x: 4e3, y: 3e3 } },
+        { id: "Athena.Location.POI.Demo.06", name: "Pine Hollow", location: { x: 4e4, y: 8e3 } },
+        { id: "Athena.Location.POI.Demo.07", name: "Dockside", location: { x: -42e3, y: -12e3 } },
+        { id: "Athena.Location.UnNamedPOI.Demo.08", name: "Lighthouse Rock", location: { x: 7e4, y: 5e4 } }
+      ]
+    },
+    status: {
+      overall: "Minor Service Outage",
+      components: { "Game Services": "operational", Login: "operational", Matchmaking: "operational", Parties: "operational", "Item Shop": "degraded_performance" }
+    }
+  };
+  var run = (start2, n2) => Array.from({ length: n2 }, (_, i) => new Date(Date.parse(`${start2}T00:00:00Z`) + i * 864e5).toISOString());
+  var demoCosmetics = {
+    br: [
+      { id: "d-o1", name: "Brine Admiral", type: { value: "outfit", displayValue: "Outfit" }, rarity: { displayValue: "Legendary" }, set: { value: "Brine" }, shopHistory: [...run("2019-03-02", 2)] },
+      { id: "d-b0", name: "Brine Cape", type: { value: "backpack", displayValue: "Back Bling" }, rarity: { displayValue: "Legendary" }, set: { value: "Brine" }, shopHistory: [...run("2019-03-02", 2)] },
+      { id: "d-o2", name: "Lantern Keeper", type: { value: "outfit", displayValue: "Outfit" }, rarity: { displayValue: "Epic" }, shopHistory: [...run("2020-06-10", 3), ...run("2021-01-05", 2)] },
+      { id: "d-o3", name: "Reef Runner", type: { value: "outfit", displayValue: "Outfit" }, rarity: { displayValue: "Rare" }, shopHistory: [...run("2023-08-01", 2), ...run("2026-11-18", 1)] },
+      { id: "d-o4", name: "Tidewalker Captain", type: { value: "outfit", displayValue: "Outfit" }, rarity: { displayValue: "Epic" }, shopHistory: run("2026-11-18", 1) },
+      { id: "d-b1", name: "Barnacle Pack", type: { value: "backpack", displayValue: "Back Bling" }, rarity: { displayValue: "Rare" }, shopHistory: run("2019-11-20", 2) },
+      { id: "d-p1", name: "Anchor Axe", type: { value: "pickaxe", displayValue: "Harvesting Tool" }, rarity: { displayValue: "Uncommon" }, shopHistory: [...run("2018-12-01", 1), ...run("2022-02-02", 1)] },
+      { id: "d-g1", name: "Gull Glider", type: { value: "glider", displayValue: "Glider" }, rarity: { displayValue: "Rare" }, shopHistory: [...run("2021-05-05", 2), ...run("2026-11-18", 1)] },
+      { id: "d-e1", name: "Shanty Stomp", type: { value: "emote", displayValue: "Emote" }, rarity: { displayValue: "Rare" }, shopHistory: run("2020-02-14", 1) },
+      { id: "d-e2", name: "Plank Walk", type: { value: "emote", displayValue: "Emote" }, rarity: { displayValue: "Uncommon" }, shopHistory: run("2024-09-09", 2) },
+      { id: "d-w1", name: "Kelp Wrap", type: { value: "wrap", displayValue: "Wrap" }, rarity: { displayValue: "Rare" }, shopHistory: run("2022-07-07", 3) }
+    ],
+    tracks: [
+      { id: "d-t1", title: "Low Tide Signal", shopHistory: run("2024-01-10", 2) },
+      { id: "d-t2", title: "Harbour Lights", shopHistory: [...run("2024-03-03", 1), ...run("2026-11-18", 1)] }
+    ],
+    cars: [{ id: "d-c1", name: "Harbour Runner", type: { value: "body", displayValue: "Car Body" }, rarity: { displayValue: "Epic" }, shopHistory: run("2024-02-20", 2) }],
+    instruments: [{ id: "d-i1", name: "Driftwood Bass", type: { value: "bass", displayValue: "Bass" }, rarity: { displayValue: "Rare" }, shopHistory: run("2024-05-05", 1) }],
+    legoKits: []
+  };
+  var demoShop = { date: "2026-11-18T00:00:00Z", entries: [{ brItems: [{ id: "d-o3" }, { id: "d-o4" }, { id: "d-g1" }] }, { tracks: [{ id: "d-t2" }] }] };
+  DEMO.rarest = computeRarity(demoCosmetics, demoShop, { now: /* @__PURE__ */ new Date("2026-11-18T01:00:00Z") });
+
+  // ui/app.js
+  var LS = "lt.";
+  var RAREST_URL = "https://raw.githubusercontent.com/WolfHarrold/Fortnite-Kit/main/data/rarest.json";
+  var ls = (k, d = null) => {
+    try {
+      const v = localStorage.getItem(LS + k);
+      return v == null ? d : v;
+    } catch {
+      return d;
+    }
+  };
+  var lsSet = (k, v) => {
+    try {
+      v == null ? localStorage.removeItem(LS + k) : localStorage.setItem(LS + k, String(v));
+    } catch {
+    }
+  };
+  var lsStore = { get: (k) => ls("c." + k), set: (k, v) => lsSet("c." + k, v) };
+  var TABS = [
+    { id: "stat", label: "STAT", subs: ["SEASON", "CAREER", "MODES", "INPUT", "SQUAD"] },
+    { id: "loot", label: "LOOT", subs: ["GUIDE", "RESULTS", "METHOD"] },
+    { id: "shop", label: "SHOP", subs: ["ITEMS", "RARE", "NEWS"] },
+    { id: "map", label: "MAP", subs: [] },
+    { id: "sys", label: "SYS", subs: ["STATUS", "SETTINGS"] }
+  ];
+  var S = {
+    tab: 0,
+    sub: { stat: 0, loot: 0, shop: 0, map: 0, sys: 0 },
+    cur: {},
+    mode: ls("mode", "auto"),
+    resolved: "demo",
+    key: ls("key", ""),
+    worker: ls("worker", ""),
+    theme: ls("theme", "amber"),
+    fx: ls("fx", "on") === "on",
+    sound: ls("sound", "on") === "on",
+    boot: ls("boot", "on") === "on",
+    player: ls("player", ""),
+    acct: ls("acct", "epic"),
+    window: "season",
+    chest: { method: ls("chestMethod", "minutes"), rate: +ls("chestRate", treasure_hunters_2026_default.chestsPerMinute ?? 2) },
+    res: lastReading(),
+    // LOOT > RESULTS inputs: last season's numbers
+    rare: { view: "today", cat: 0 },
+    // cat 0 = TOP 12, then the categories
+    squad: { names: cleanSquadNames((() => {
+      try {
+        return JSON.parse(ls("squad", "[]"));
+      } catch {
+        return [];
+      }
+    })()), metric: ls("squadMetric", "wins"), data: {}, busy: false },
+    data: { career: null, shop: null, news: null, map: null, status: null, rarest: null },
+    busy: {},
+    err: {},
+    list: null
+    // { key, len } for the view on screen
+  };
+  var $ = (id) => document.getElementById(id);
+  var esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  var n = (x, dp = 0) => x == null || Number.isNaN(+x) ? "\u2014" : (+x).toLocaleString("en-AU", { maximumFractionDigits: dp, minimumFractionDigits: dp });
+  var hm = (min) => {
+    const m = Math.round(min || 0);
+    return `${Math.floor(m / 60)}H ${String(m % 60).padStart(2, "0")}M`;
+  };
+  var pad = (x) => String(x).padStart(2, "0");
+  function dDate(iso) {
+    return String(iso).slice(0, 10).split("-").reverse().join(".");
+  }
+  var dmy = (d) => {
+    const x = new Date(d);
+    return Number.isNaN(+x) ? "\u2014" : `${pad(x.getDate())}.${pad(x.getMonth() + 1)}.${x.getFullYear()}`;
+  };
+  var t12 = (d) => {
+    const x = new Date(d);
+    let h = x.getHours();
+    const ap = h >= 12 ? "PM" : "AM";
+    h = h % 12 || 12;
+    return `${pad(h)}:${pad(x.getMinutes())}${ap}`;
+  };
+  var bar = (f) => `<span class="bar"><i style="width:${Math.max(0, Math.min(1, f || 0)) * 100}%"></i></span>`;
+  var reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  var tabId = () => TABS[S.tab].id;
+  var subName = () => TABS[S.tab].subs[S.sub[tabId()]] ?? "";
+  var curOf = (key, len) => {
+    const i = S.cur[key] ?? 0;
+    return Math.max(0, Math.min(i, Math.max(len - 1, 0)));
+  };
+  function friendly(err) {
+    const st = err?.status ?? 0;
+    if (st === 400) return "BAD REQUEST. CHECK THE NAME AND PLATFORM.";
+    if (st === 401) return "API KEY REFUSED. CHECK THE KEY IN SYS > SETTINGS.";
+    if (st === 403) return "PRIVATE STATS OR WRONG KEY. IN FORTNITE, TURN ON SHOW ON CAREER LEADERBOARD (ACCOUNT AND PRIVACY).";
+    if (st === 404) return "PLAYER NOT FOUND OR NO STATS. CHECK THE NAME AND PLATFORM.";
+    if (st === 429) return "TOO MANY REQUESTS. WAIT ONE MINUTE.";
+    if (st === 0) return "NETWORK BLOCKED OR OFFLINE. IN THE CLAUDE APP ONLY DEMO WORKS. OPEN THE PAGE FROM YOUR WORKER.";
+    return String(err?.message ?? "ERROR").toUpperCase();
+  }
+  var demoApi = {
+    label: "DEMO DATA",
+    async career() {
+      return { season: fromFortniteApiCom(DEMO.season, { timeWindow: "season" }), lifetime: fromFortniteApiCom(DEMO.lifetime, { timeWindow: "lifetime" }), demo: true };
+    },
+    // Sample squad members: LilAvlis's season, scaled by a hash of the name so each one differs.
+    async seasonStats(name) {
+      const base = fromFortniteApiCom(DEMO.season, { timeWindow: "season" });
+      if (name.toLowerCase() === "lilavlis") return base;
+      let h = 0;
+      for (const ch of name) h = h * 31 + ch.charCodeAt(0) >>> 0;
+      const f = 0.4 + h % 120 / 100;
+      const g = 0.5 + (h >> 7) % 100 / 100;
+      const k = 0.6 + (h >> 3) % 80 / 100;
+      const o = base.overall;
+      return { ...base, account: { id: null, name }, battlePass: null, overall: finishBlock({ matches: Math.round(o.matches * f), wins: Math.round(o.wins * f * g), kills: Math.round(o.kills * f * k), minutesPlayed: Math.round(o.minutesPlayed * f) }) };
+    },
+    shop: async () => normalizeShop(DEMO.shop),
+    news: async () => normalizeNews(DEMO.news),
+    map: async () => normalizeMap(DEMO.map),
+    status: async () => DEMO.status,
+    rarest: async () => DEMO.rarest
+  };
+  function directApi() {
+    if (!S.key) throw Object.assign(new Error("No API key"), { status: 401 });
+    const fapi = createFortniteApiCom({ apiKey: S.key });
+    const cache = createCache({ ttlMs: 20 * 6e4, store: lsStore });
+    const stats = async (name, timeWindow) => {
+      const r = await cache.getOrLoad(`${S.acct}:${timeWindow}:${name.toLowerCase()}`, async () => fromFortniteApiCom(await fapi.statsByName(name, { timeWindow, accountType: S.acct }), { timeWindow }));
+      return { ...r.value, cache: { cached: r.cached, savedAt: r.savedAt, refreshAvailableAt: r.refreshAvailableAt } };
+    };
+    return {
+      label: "FORTNITE-API.COM",
+      career: async (name) => {
+        const [season, lifetime] = await Promise.all([stats(name, "season"), stats(name, "lifetime")]);
+        return { season, lifetime };
+      },
+      seasonStats: (name) => stats(name, "season"),
+      shop: async () => normalizeShop(await fapi.shop()),
+      news: async () => normalizeNews(await fapi.news("br")),
+      map: async () => normalizeMap(await fapi.map()),
+      status: () => createEpicStatus().fortnite(),
+      // Rarest list is built daily on GitHub; raw.githubusercontent.com allows browser reads.
+      rarest: () => getJson(RAREST_URL, { source: "github" })
+    };
+  }
+  function workerApi() {
+    const base = (S.worker || "").replace(/\/+$/, "");
+    const j = (p) => getJson(`${base}${p}`, { source: "worker" });
+    return {
+      label: "WORKER",
+      career: (name) => j(`/api/career/${encodeURIComponent(name)}?accountType=${S.acct}`),
+      seasonStats: (name) => j(`/api/stats/${encodeURIComponent(name)}?window=season&accountType=${S.acct}`),
+      shop: async () => normalizeShop(await j("/api/shop")),
+      news: async () => normalizeNews(await j("/api/news/br")),
+      map: async () => normalizeMap(await j("/api/map")),
+      status: () => j("/api/status"),
+      rarest: () => j("/api/rarest")
+    };
+  }
+  var api = () => S.resolved === "demo" ? demoApi : S.resolved === "direct" ? directApi() : workerApi();
+  async function resolveMode() {
+    if (S.mode !== "auto") {
+      S.resolved = S.mode;
+      return;
+    }
+    S.resolved = "demo";
+    if (!/^https?:$/.test(location.protocol)) return;
+    try {
+      const ctrl = new AbortController();
+      setTimeout(() => ctrl.abort(), 2500);
+      const r = await fetch("/api/health", { signal: ctrl.signal });
+      const body = r.ok ? await r.json() : null;
+      if (body?.ok) {
+        S.resolved = "worker";
+        S.worker = "";
+      }
+    } catch {
+    }
+  }
+  async function load(what, ...args) {
+    S.busy[what] = true;
+    S.err[what] = null;
+    render();
+    try {
+      S.data[what] = await api()[what](...args);
+    } catch (e) {
+      S.err[what] = friendly(e);
+      S.data[what] = null;
+    } finally {
+      S.busy[what] = false;
+      render();
+    }
+  }
+  function scan(name) {
+    const nm = (name ?? "").trim() || (S.resolved === "demo" ? "LilAvlis" : "");
+    if (!nm) {
+      S.err.career = "TYPE AN EPIC NAME FIRST.";
+      render();
+      return;
+    }
+    S.player = nm;
+    lsSet("player", nm);
+    return load("career", nm);
+  }
+  var DEMO_SQUAD = ["LilAvlis", "Reef Runner", "Tide Caller", "Salt Dog"];
+  function saveSquad() {
+    if (S.resolved !== "demo") lsSet("squad", JSON.stringify(S.squad.names));
+  }
+  async function loadSquad(force = false) {
+    if (S.squad.busy) return;
+    S.squad.busy = true;
+    render();
+    for (const name of S.squad.names) {
+      const k = name.toLowerCase();
+      if (!force && (S.squad.data[k]?.stats || S.squad.data[k]?.error)) continue;
+      try {
+        S.squad.data[k] = { stats: await api().seasonStats(name), error: null };
+      } catch (e) {
+        S.squad.data[k] = { stats: null, error: friendly(e) };
+      }
+      if (subName() === "SQUAD") render();
+    }
+    S.squad.busy = false;
+    render();
+  }
+  function resetData() {
+    S.data = { career: null, shop: null, news: null, map: null, status: null, rarest: null };
+    S.err = {};
+    S.squad.data = {};
+  }
+  function lastReading() {
+    const r = treasure_hunters_2026_default.results?.lastReadings?.[0];
+    return { minutes: r?.minutesPlayed ?? 0, matches: r?.matches ?? 0, hour: 0, squad: 1, label: r ? `${r.name} \xB7 LAST READING ${dDate(r.at)}` : "YOUR NUMBERS", edited: false };
+  }
+  function results() {
+    try {
+      return seasonResults({
+        event: treasure_hunters_2026_default,
+        minutesPlayed: S.res.minutes,
+        matches: S.res.matches,
+        chestsPerMatch: S.chest.method === "funaglet" ? "funaglet" : void 0,
+        chestsPerMinute: S.chest.rate,
+        finalHourMinutes: S.res.hour,
+        squad: S.res.squad
+      });
+    } catch {
+      return null;
+    }
+  }
+  var methodLabel = () => S.chest.method === "funaglet" ? `FUNAGLET ${treasure_hunters_2026_default.chestsPerMatch.funaglet}/MATCH` : `${n(S.chest.rate, 1)} PER ALIVE MIN`;
+  var actx = null;
+  function click() {
+    if (!S.sound) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const t = actx.currentTime;
+      const len = Math.floor(actx.sampleRate * 0.03);
+      const buf = actx.createBuffer(1, len, actx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3;
+      const src = actx.createBufferSource();
+      src.buffer = buf;
+      const g = actx.createGain();
+      g.gain.value = 0.2;
+      const f = actx.createBiquadFilter();
+      f.type = "bandpass";
+      f.frequency.value = 1800;
+      src.connect(f).connect(g).connect(actx.destination);
+      src.start(t);
+      if (Math.random() < 0.7) {
+        const b2 = actx.createBufferSource();
+        b2.buffer = buf;
+        const g2 = actx.createGain();
+        g2.gain.value = 0.06;
+        b2.playbackRate.value = 0.4;
+        b2.connect(g2).connect(actx.destination);
+        b2.start(t + 0.01);
+      }
+    } catch {
+    }
+  }
+  function jolt() {
+    if (!S.fx || reducedMotion()) return;
+    const el = $("content");
+    el.classList.remove("jolt");
+    void el.offsetWidth;
+    el.classList.add("jolt");
+  }
+  function renderTabs() {
+    $("tabs").innerHTML = TABS.map((t, i) => `<button class="tab${i === S.tab ? " on" : ""}" data-tab="${i}" aria-current="${i === S.tab ? "page" : "false"}">${t.label}</button>`).join("");
+    const subs = TABS[S.tab].subs;
+    $("subtabs").innerHTML = subs.map((s, i) => `<button class="sub${i === S.sub[tabId()] ? " on" : ""}" role="tab" aria-selected="${i === S.sub[tabId()]}" data-sub="${i}">${s}</button>`).join("");
+    $("subtabs").querySelector(".sub.on")?.scrollIntoView?.({ block: "nearest", inline: "center" });
+    const src = S.resolved === "demo" ? "DEMO DATA" : S.resolved === "direct" ? "DIRECT \xB7 YOUR KEY" : "WORKER";
+    $("modeTag").textContent = `${src}${S.mode === "auto" ? " \xB7 AUTO" : ""}`;
+  }
+  function cell(label, value, extra = "") {
+    return `<div class="cell"><span>${label}</span>${extra}<span>${value}</span></div>`;
+  }
+  function renderFooter() {
+    const c = S.data.career;
+    const s = c?.season?.overall;
+    const now = /* @__PURE__ */ new Date();
+    let html = "";
+    switch (tabId()) {
+      case "stat": {
+        const bp = c?.season?.battlePass;
+        html = cell("WINS", s ? `${n(s.wins)}/${n(s.matches)}` : "\u2014") + cell("BP", bp ? `LVL ${bp.level}` : "\u2014", bp ? `<span class="xp"><i style="width:${bp.progress}%"></i></span>` : "") + cell("K/D", s ? n(s.kd, 2) : "\u2014");
+        break;
+      }
+      case "loot": {
+        const p = seasonProgress(season_infinite_s1_default, now);
+        html = cell("SEASON", "S1") + cell("DAY", `${p.day}/${p.totalDays}`) + cell("LEFT", `${p.daysLeft} D`);
+        break;
+      }
+      case "shop": {
+        const items = S.data.shop;
+        const sale = items ? items.filter((i) => i.onSale).length : 0;
+        html = cell("ITEMS", items ? n(items.length) : "\u2014") + cell("ON SALE", items ? n(sale) : "\u2014");
+        break;
+      }
+      case "map":
+        html = cell("", dmy(now)) + cell("", t12(now)) + cell("POI", S.data.map ? n(S.data.map.pois.length) : "\u2014");
+        break;
+      case "sys":
+        html = cell("MODE", S.resolved.toUpperCase()) + cell("SERVERS", S.data.status ? Object.values(S.data.status.components ?? {}).every((v) => v === "operational") ? "OK" : "CHECK" : "\u2014");
+        break;
+    }
+    $("footer").innerHTML = html;
+  }
+  function stateLine(what, emptyText) {
+    if (S.busy[what]) return `<div class="msg">SCANNING<span class="cursor"></span></div>`;
+    if (S.err[what]) return `<div class="msg alert" role="alert">ERROR: ${esc(S.err[what])}</div>`;
+    if (!S.data[what] && emptyText) return `<div class="msg">${emptyText}</div>`;
+    return "";
+  }
+  function playerPrompt() {
+    const acct = ["epic", "psn", "xbl"].map((a) => `<button class="${a === S.acct ? "on" : ""}" data-acct="${a}">${a.toUpperCase()}</button>`).join("");
+    return `<form class="prompt" id="scanForm" autocomplete="off">
+    <label for="playerName">\u276F PLAYER</label>
+    <input type="text" id="playerName" value="${esc(S.player || (S.resolved === "demo" ? "LilAvlis" : ""))}" placeholder="Epic name" spellcheck="false" autocapitalize="off">
+    <span class="seg" role="group" aria-label="Platform">${acct}</span>
+    <button class="btn" type="submit">SCAN</button>
+  </form>`;
+  }
+  function cacheNote(season) {
+    const ch = season?.cache;
+    if (!ch) return S.data.career?.demo ? "SAMPLE DATA" : "";
+    const mins = Math.max(0, Math.ceil((Date.parse(ch.refreshAvailableAt) - Date.now()) / 6e4));
+    return `UPDATED ${t12(ch.savedAt)}${mins ? ` \xB7 REFRESH IN ${mins} MIN` : " \xB7 REFRESH READY"}`;
+  }
+  var MODE_ROWS = [["solo", "Solo"], ["duo", "Duos"], ["trio", "Trios"], ["squad", "Squads"], ["ltm", "Limited Modes"]];
+  var INPUT_ROWS = [["keyboardMouse", "Keyboard and Mouse"], ["gamepad", "Controller"], ["touch", "Touch"]];
+  function blockCards(b) {
+    if (!b) return '<div class="cards"><div class="card"><span>NO DATA</span></div></div>';
+    const tops = ["top3", "top5", "top6", "top10", "top12", "top25"].filter((k) => b[k]).map((k) => [k.replace("top", "TOP "), n(b[k])]);
+    const rows = [
+      ["MATCHES", n(b.matches)],
+      ["WINS", n(b.wins)],
+      ["WIN RATE", `${n(b.winRate, 2)}%`],
+      ["KILLS", n(b.kills)],
+      ["K/D", n(b.kd, 2)],
+      ["KILLS/MATCH", n(b.killsPerMatch, 2)],
+      ["TIME ALIVE", hm(b.minutesPlayed)],
+      ...tops
+    ];
+    return `<div class="cards">${rows.map(([k, v], i) => `<div class="card${i === 2 ? " hi" : ""}"><span class="k">${k}</span><span>${v}</span></div>`).join("")}</div>`;
+  }
+  function listView(key, rows, detail) {
+    const i = curOf(key, rows.length);
+    S.list = { key, len: rows.length };
+    const lis = rows.map((row, k) => `<li class="row${k === i ? " cur" : ""}${row.dim ? " dim" : ""}${row.act ? " act" : ""}" data-list="${key}" data-i="${k}" aria-selected="${k === i}">
+      <span>${esc(row.l)}${row.s ? ` <span class="s">${esc(row.s)}</span>` : ""}</span><span class="r">${row.r ?? ""}</span></li>`).join("");
+    return `<div class="split"><ul class="list" role="listbox" aria-label="${key}">${lis}</ul><div>${detail(i)}</div></div>`;
+  }
+  function windowToggle() {
+    return `<div class="inline" style="margin-bottom:0.6rem"><span class="seg" role="group" aria-label="Time window">
+    <button data-window="season" class="${S.window === "season" ? "on" : ""}">SEASON</button>
+    <button data-window="lifetime" class="${S.window === "lifetime" ? "on" : ""}">LIFETIME</button></span></div>`;
+  }
+  var views = {
+    "stat/SEASON"() {
+      const c = S.data.career;
+      const s = c?.season;
+      let out = playerPrompt() + stateLine("career", "TYPE AN EPIC NAME AND PRESS SCAN.");
+      if (!s || S.busy.career) return out;
+      const o = s.overall;
+      const bp = s.battlePass;
+      out += `<div class="h"><span>${esc(s.account.name)}</span><span class="s">${esc(cacheNote(s))}</span></div>`;
+      out += `<div class="grid">
+      ${fig("MATCHES", n(o.matches))}
+      ${fig("WINS", n(o.wins), `${n(o.winRate, 2)}% WIN RATE`)}
+      ${fig("KILLS", n(o.kills), `${n(o.killsPerMatch, 2)} PER MATCH`)}
+      ${fig("K/D", n(o.kd, 2))}
+      ${fig("TIME ALIVE", hm(o.minutesPlayed), `${n(o.minutesPlayed ? o.minutesPlayed / Math.max(o.matches, 1) : 0, 1)} MIN PER MATCH`)}
+      ${placementFigs(o)}
+      ${fig("BATTLE PASS", bp ? `LVL ${bp.level}` : "\u2014", bp ? `${bp.progress}% TO NEXT` : "")}
+    </div>`;
+      out += `<div class="h"><span>WIN RATE</span><span class="s">${n(o.wins)}/${n(o.matches)}</span></div><div class="barrow">${bar(o.winRate / 100)}<span>${n(o.winRate, 2)}%</span></div>`;
+      out += seasonBlock();
+      return out;
+    },
+    "stat/CAREER"() {
+      const c = S.data.career;
+      let out = stateLine("career", "SCAN A PLAYER ON STAT > SEASON FIRST.");
+      if (!c || S.busy.career) return out;
+      const s = c.season.overall;
+      const l = c.lifetime.overall;
+      const rows = [
+        ["MATCHES", s.matches, l.matches, 0],
+        ["WINS", s.wins, l.wins, 0],
+        ["KILLS", s.kills, l.kills, 0],
+        ["TIME ALIVE (H)", s.minutesPlayed / 60, l.minutesPlayed / 60, 1],
+        ["WIN RATE %", s.winRate, l.winRate, 2],
+        ["K/D", s.kd, l.kd, 2],
+        ["KILLS/MATCH", s.killsPerMatch, l.killsPerMatch, 2]
+      ];
+      out += `<div class="h"><span>${esc(c.season.account.name)} \xB7 CAREER</span><span class="s">SEASON / LIFETIME</span></div>`;
+      out += `<div class="cards">${rows.map(([k, a, b, dp], i) => {
+        const share = i < 4 && b ? a / b : null;
+        const trend = i >= 4 ? a > b ? "ABOVE CAREER" : a < b ? "BELOW CAREER" : "SAME" : `${n((share ?? 0) * 100, 1)}% THIS SEASON`;
+        return `<div class="card"><span class="k">${k}</span><span>${n(a, dp)} / ${n(b, dp)} <span class="s" style="color:var(--t2)">${trend}</span></span></div>`;
+      }).join("")}</div>`;
+      out += `<div class="h"><span>SEASON SHARE OF CAREER MATCHES</span><span class="s">${n(s.matches)}/${n(l.matches)}</span></div><div class="barrow">${bar(l.matches ? s.matches / l.matches : 0)}<span>${n(l.matches ? s.matches / l.matches * 100 : 0, 1)}%</span></div>`;
+      return out;
+    },
+    "stat/MODES"() {
+      return splitStats("modes", MODE_ROWS, "byMode");
+    },
+    "stat/INPUT"() {
+      return splitStats("input", INPUT_ROWS, "byInput");
+    },
+    "stat/SQUAD"() {
+      const sq = S.squad;
+      const full = sq.names.length >= SQUAD_MAX;
+      const metricSeg = Object.entries(SQUAD_METRICS).map(([k, m2]) => `<button data-sqmetric="${k}" class="${sq.metric === k ? "on" : ""}">${m2.label}</button>`).join("");
+      let out = `<form class="prompt" id="squadForm" autocomplete="off">
+      <label for="squadName">\u276F ADD</label>
+      <input type="text" id="squadName" placeholder="${full ? "Squad full" : "Epic name"}" spellcheck="false" autocapitalize="off" ${full ? "disabled" : ""}>
+      <button class="btn" type="submit" ${full ? "disabled" : ""}>ADD</button>
+      <button class="btn" type="button" data-action="squadScan" ${sq.busy || !sq.names.length ? "disabled" : ""}>${sq.busy ? "SCANNING" : "SCAN ALL"}</button>
+    </form>
+    <div class="inline sq-metrics"><span class="seg" role="group" aria-label="Rank by">${metricSeg}</span></div>`;
+      if (!sq.names.length) return out + `<div class="msg">ADD UP TO ${SQUAD_MAX} EPIC NAMES. THEY ARE SAVED ON THIS DEVICE.</div>`;
+      const m = SQUAD_METRICS[sq.metric] ?? SQUAD_METRICS.wins;
+      const fmtV = (v) => v == null ? "\u2014" : m.time ? hm(v) : `${n(v, m.fmt)}${m.suffix ?? ""}`;
+      const ranked = rankSquad(sq.names.map((name) => ({ name, ...sq.data[name.toLowerCase()] ?? { stats: null, error: null } })), sq.metric);
+      const rankedCount = ranked.filter((e) => e.rank).length;
+      out += `<div class="h"><span>SQUAD \xB7 SEASON</span><span class="s">RANKED BY ${m.label}${sq.busy ? " \xB7 SCANNING" : ""}</span></div>`;
+      out += listView("squad", ranked.map((e) => ({
+        l: `${e.rank ? `#${e.rank}` : "\u2014"} ${e.name}`,
+        r: e.error ? "ERROR" : e.stats ? fmtV(e.value) : sq.busy ? "\u2026" : "\u2014",
+        dim: !e.stats,
+        act: e.rank === 1
+      })), (i) => {
+        const e = ranked[i];
+        let d = `<div class="h"><span>${esc(e.name)}</span><span class="s">${e.rank ? `RANK ${e.rank}/${rankedCount}` : ""}</span></div>`;
+        if (e.error) d += `<div class="msg alert" role="alert">ERROR: ${esc(e.error)}</div>`;
+        else if (!e.stats) d += `<div class="msg">${sq.busy ? 'SCANNING<span class="cursor"></span>' : "NOT SCANNED. PRESS SCAN ALL."}</div>`;
+        else d += blockCards(e.stats.overall);
+        d += `<div class="inline" style="margin-top:0.6rem"><button class="btn" data-sqremove="${esc(e.name)}">REMOVE ${esc(e.name.toUpperCase())}</button></div>`;
+        return d;
+      });
+      out += `<p class="p">Each name is one lookup, cached 20 minutes. ${S.resolved === "demo" ? "Sample squad in DEMO mode." : "Names are saved on this device only."}</p>`;
+      return out;
+    },
+    "loot/RESULTS"() {
+      const R = treasure_hunters_2026_default.results;
+      const now = Date.now();
+      let out = `<div class="h"><span>${esc(treasure_hunters_2026_default.name.replace(/^Fortnite /, "").toUpperCase())} \xB7 RESULTS</span><span class="s">ENDED ${dmy(R.endedAt)}</span></div>`;
+      const dl = Date.parse(R.pirateShop.deadline2026);
+      if (now < dl) out += `<div class="msg alert" role="status">FOUND PIRATE SHOP ACCESS? ACTIVATE THE 2026 TOKEN BY ${dmy(dl)} ${t12(dl)} (IN ${dhm(dl - now)}).</div>`;
+      const fin = (treasure_hunters_2026_default.treasureHours ?? []).find((x) => x.name === "Final");
+      const boosts = fin ? treasure_hunters_2026_default.rewards.filter((w) => fin.multipliers?.[w.id]).map((w) => `${w.name} \xD7${fin.multipliers[w.id]}`).join(", ") : "";
+      out += `<div class="h"><span>YOUR FINAL CHANCES</span><span class="s" id="resLabel">${esc(S.res.label.toUpperCase())}</span></div>
+      <div class="field"><label for="rMin">SEASON TIME ALIVE (MIN)</label><input class="tall" type="number" id="rMin" min="0" step="10" value="${S.res.minutes}">
+        <span class="hint" id="rMinHint">${hm(S.res.minutes)} alive.</span></div>
+      <div class="field"><label for="rMatch">SEASON MATCHES</label><input class="tall" type="number" id="rMatch" min="0" step="1" value="${S.res.matches}">
+        <span class="hint">Only the FUNAGLET 50/match method uses this (LOOT > METHOD).</span></div>
+      <div class="field"><label for="rHour">TIME ALIVE IN THE FINAL TREASURE HOUR (MIN)</label><input class="tall" type="number" id="rHour" min="0" max="120" step="10" value="${S.res.hour}">
+        <span class="hint">5 Dec, 2 hours: ${esc(boosts)}.</span></div>
+      <div class="field"><label>SQUAD SIZE</label><span class="seg tall" role="group" aria-label="Squad size">${[1, 2, 3, 4].map((v) => `<button data-squad="${v}" aria-pressed="${S.res.squad === v}" class="${S.res.squad === v ? "on" : ""}">${v}</button>`).join("")}</span>
+        <span class="hint">Every player in the party got the treasure. More players means more chests, if each player opened as many chests as you.</span></div>
+      <div id="resOut" aria-live="polite">${resOut(results())}</div>
+      <div class="inline"><button class="btn tall" data-reading="1">USE LAST READING</button></div>
+      <p class="p">${esc(R.statsNote)}</p>
+      <div class="h"><span>WHAT HAPPENED</span><span class="s">CHECKED ${dDate(R.checked)}</span></div>
+      <ul class="gsec">${R.summary.map(gLine).join("")}</ul>`;
+      return out;
+    },
+    "loot/METHOD"() {
+      const minutesOn = S.chest.method === "minutes";
+      let out = `<div class="h"><span>CHEST ESTIMATE</span><span class="s">${methodLabel()}</span></div>
+      <span class="seg" role="group" aria-label="Chest method">
+        <button data-method="minutes" class="${minutesOn ? "on" : ""}">ALIVE MINUTES</button>
+        <button data-method="funaglet" class="${!minutesOn ? "on" : ""}">FUNAGLET 50/MATCH</button></span>
+      <div class="field"><label for="rate">CHESTS PER ALIVE MINUTE</label>
+        <input type="number" id="rate" min="0.1" max="10" step="0.1" value="${S.chest.rate}" ${minutesOn ? "" : "disabled"}>
+        <span class="hint">2 = one chest every 30 seconds. Epic counts alive minutes only, so an early death adds few chests.</span></div>`;
+      {
+        const calc = (opts) => {
+          try {
+            return seasonResults({ event: treasure_hunters_2026_default, minutesPlayed: S.res.minutes, matches: S.res.matches, ...opts });
+          } catch {
+            return null;
+          }
+        };
+        const a = calc({ chestsPerMinute: S.chest.rate });
+        const b = calc({ chestsPerMatch: "funaglet" });
+        out += `<div class="h"><span>COMPARE: ${esc(S.res.label.toUpperCase())}</span><span class="s">${n(S.res.matches)} MATCHES \xB7 ${hm(S.res.minutes)}</span></div>
+        <div class="cards">
+          <div class="card${minutesOn ? " hi" : ""}"><span class="k">ALIVE \xD7 ${n(S.chest.rate, 1)}</span><span>${a ? `${n(a.chests)} CHESTS \xB7 ${pct(a.rewards[0].chance)}` : "\u2014"}</span></div>
+          <div class="card${!minutesOn ? " hi" : ""}"><span class="k">FUNAGLET</span><span>${b ? `${n(b.chests)} CHESTS \xB7 ${pct(b.rewards[0].chance)}` : "\u2014"}</span></div>
+        </div><p class="p">Percent = Pirate Shop Access, 1 in ${n(treasure_hunters_2026_default.rewards[0].odds)} per chest. Numbers come from LOOT > RESULTS.</p>`;
+      }
+      out += `<div class="h"><span>THE MATHS</span></div>
+      <p class="p">Chance of at least one drop = 1 \u2212 (1 \u2212 1/odds)<sup>chests</sup>. Weekly items count over the whole season, because every week had the same odds. Final Treasure Hour chests use that session's boosted odds. Squad size multiplies chests, because treasure was shared with the party.</p>`;
+      return out;
+    },
+    "loot/GUIDE"() {
+      const secs = guide_infinite_s1_default.sections;
+      let out = `<div class="h"><span>${esc(guide_infinite_s1_default.title)} \xB7 FIELD GUIDE</span><span class="s">CHECKED ${dDate(guide_infinite_s1_default.checked)}</span></div>`;
+      out += listView("guide", secs.map((s) => ({ l: s.label, r: s.timeline ? nextTimelineBadge(s.timeline) : "" })), (i) => {
+        const s = secs[i];
+        let d = `<div class="h"><span>${esc(s.label.toUpperCase())}</span>${s.timeline ? '<span class="s">YOUR LOCAL TIME</span>' : ""}</div>`;
+        if (s.timeline) d += timelineHtml(s.timeline);
+        if (s.lines) {
+          d += `<ul class="gsec">${s.lines.map(gLine).join("")}</ul>`;
+        }
+        if (s.links) {
+          d += `<ul class="gsec">${s.links.map((l) => `<li class="gline"><a class="glink" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a></li>`).join("")}</ul>`;
+        }
+        return d;
+      });
+      out += `<p class="p">${Object.entries(guide_infinite_s1_default.tags).map(([k, v]) => `<b>${k}</b>: ${esc(v)}`).join(" \xB7 ")}.</p>`;
+      return out;
+    },
+    "shop/ITEMS"() {
+      let out = stateLine("shop", "NO SHOP DATA.");
+      const items = S.data.shop;
+      if (!items || S.busy.shop) return out;
+      const rows = items.map((it) => ({ l: it.name, s: it.kind, r: `${n(it.price)}${it.onSale ? " \u25BC" : ""}` }));
+      out += `<div class="h"><span>ITEM SHOP</span><span class="s">${n(items.length)} OFFERS \xB7 V-BUCKS</span></div>`;
+      out += listView("shop", rows, (i) => {
+        const it = items[i];
+        return `${img(it.image, it.kind)}
+        <div class="h" style="margin-top:0.6rem"><span>${esc(it.name)}</span></div>
+        <div class="cards">
+          <div class="card"><span class="k">TYPE</span><span>${esc(it.kind)}${it.items > 1 ? ` (${it.items})` : ""}</span></div>
+          ${it.rarity ? `<div class="card"><span class="k">RARITY</span><span>${esc(it.rarity)}</span></div>` : ""}
+          <div class="card hi"><span class="k">PRICE</span><span>${n(it.price)} V-BUCKS${it.onSale ? ` (WAS ${n(it.regularPrice)})` : ""}</span></div>
+          ${it.section ? `<div class="card"><span class="k">SECTION</span><span>${esc(it.section)}</span></div>` : ""}
+          ${it.outDate ? `<div class="card"><span class="k">LEAVES</span><span>${dmy(it.outDate)}</span></div>` : ""}
+        </div>`;
+      });
+      return out;
+    },
+    "shop/RARE"() {
+      let out = stateLine("rarest", "NO RARITY DATA.");
+      const r = S.data.rarest;
+      if (!r || S.busy.rarest) return out;
+      if (!r.generatedAt) return out + '<div class="msg">NO DATA YET. THE LIST IS BUILT ONCE A DAY, AFTER THE SHOP RESETS.</div>';
+      const seg = `<div class="inline" style="margin-bottom:0.6rem"><span class="seg" role="group" aria-label="Rare view">
+      <button data-rareview="today" class="${S.rare.view === "today" ? "on" : ""}">BACK TODAY</button>
+      <button data-rareview="rarest" class="${S.rare.view === "rarest" ? "on" : ""}">RAREST</button></span></div>`;
+      out += `<div class="h"><span>RARE SHOP ITEMS</span><span class="s">UPDATED ${dmy(r.generatedAt)}${S.resolved === "demo" ? " \xB7 SAMPLE" : ""}</span></div>` + seg;
+      if (S.rare.view === "today") {
+        const list = r.today ?? [];
+        if (!list.length) return out + `<div class="msg">NO RARE RETURNS IN TODAY'S SHOP.</div>`;
+        out += `<p class="p">Items in the shop on ${dmy(r.shopDate)}, longest away first. A square marks a rare return (away ${n(r.minDaysAway ?? 500)}+ days).</p>`;
+        out += listView("rareToday", list.map((it) => ({ l: it.name, s: it.type ?? "", r: it.isNew ? "NEW" : `${n(it.daysAway)} D`, act: it.rare })), (i) => {
+          const it = list[i];
+          return `${img(it.image, it.type ?? "ITEM")}<div class="h" style="margin-top:0.6rem"><span>${esc(it.name)}</span></div>
+          <div class="cards">
+            <div class="card hi"><span class="k">AWAY FOR</span><span>${it.isNew ? "FIRST TIME IN SHOP" : `${n(it.daysAway)} DAYS${it.rare ? " \xB7 RARE RETURN" : ""}`}</span></div>
+            ${it.lastSeenBefore ? `<div class="card"><span class="k">LAST SEEN BEFORE</span><span>${dmy(it.lastSeenBefore)}</span></div>` : ""}
+            <div class="card"><span class="k">TYPE</span><span>${esc(it.type ?? it.category)}</span></div>
+            ${it.rarity ? `<div class="card"><span class="k">RARITY</span><span>${esc(it.rarity)}</span></div>` : ""}
+            ${it.series ? `<div class="card"><span class="k">SERIES</span><span>${esc(seriesName(it.series))}</span></div>` : ""}
+            <div class="card"><span class="k">TIMES IN SHOP</span><span>${n(it.stints)}</span></div>
+          </div>`;
+        });
+        return out;
+      }
+      const cats = [{ label: "Top 12", items: r.top12, total: r.top12.length, top: true }, ...r.categories];
+      const ci = Math.max(0, Math.min(S.rare.cat, cats.length - 1));
+      const cat = cats[ci];
+      out += `<div class="inline" style="margin-bottom:0.5rem"><button class="btn" data-rarecat="-1" aria-label="Previous category" ${ci === 0 ? "disabled" : ""}>\u25C0</button>
+      <span class="h" style="margin:0;border:0;flex:1;justify-content:center">${esc(cat.label.toUpperCase())} <span class="s">${cat.top ? "" : `${n(cat.total)} RARE \xB7 `}${ci + 1}/${cats.length}</span></span>
+      <button class="btn" data-rarecat="1" aria-label="Next category" ${ci === cats.length - 1 ? "disabled" : ""}>\u25B6</button></div>`;
+      out += listView(`rare-${ci}`, cat.items.map((it) => ({ l: it.name, s: ci === 0 ? it.category : "", r: `${n(it.daysAway)} D` })), (i) => {
+        const it = cat.items[i];
+        if (!it) return "";
+        return `${img(it.image, it.type ?? "ITEM")}<div class="h" style="margin-top:0.6rem"><span>${esc(it.name)}</span></div>
+        <div class="cards">
+          <div class="card hi"><span class="k">AWAY FOR</span><span>${n(it.daysAway)} DAYS</span></div>
+          <div class="card"><span class="k">LAST SEEN</span><span>${dmy(it.lastSeen)}</span></div>
+          <div class="card"><span class="k">FIRST SEEN</span><span>${dmy(it.firstSeen)}</span></div>
+          <div class="card"><span class="k">TIMES IN SHOP</span><span>${n(it.stints)}</span></div>
+          <div class="card"><span class="k">DAYS IN SHOP</span><span>${n(it.daysInShop)}</span></div>
+          <div class="card"><span class="k">TYPE</span><span>${esc(it.type ?? it.category)}</span></div>
+          ${it.rarity ? `<div class="card"><span class="k">RARITY</span><span>${esc(it.rarity)}</span></div>` : ""}
+          ${it.series ? `<div class="card"><span class="k">SERIES</span><span>${esc(seriesName(it.series))}</span></div>` : ""}
+        </div>`;
+      });
+      out += `<p class="p">Rare = not in the Item Shop for ${n(r.minDaysAway ?? 500)}+ days (Fortnite Wiki rule). Top 12 leaves out Back Blings that came with an Outfit in the list. ${cat.total > cat.items.length ? `Showing ${cat.items.length} of ${n(cat.total)}.` : ""}</p>`;
+      return out;
+    },
+    "shop/NEWS"() {
+      let out = stateLine("news", "NO NEWS.");
+      const list = S.data.news;
+      if (!list || S.busy.news) return out;
+      out += listView("news", list.map((m) => ({ l: m.title })), (i) => {
+        const m = list[i];
+        return `${img(m.image, "NEWS", true)}<div class="h" style="margin-top:0.6rem"><span>${esc(m.title)}</span></div><p class="p">${esc(m.body)}</p>`;
+      });
+      return out;
+    },
+    "map/"() {
+      let out = stateLine("map", "NO MAP DATA.");
+      const m = S.data.map;
+      if (!m || S.busy.map) return out;
+      const pois = [...m.pois].sort((a, b) => b.named - a.named || a.name.localeCompare(b.name));
+      const visual = m.image ? img(m.image, "MAP", false, "map") : `<canvas class="map" id="mapCanvas" width="640" height="640" aria-label="Schematic map with ${pois.length} places"></canvas>`;
+      out += listView("map", pois.map((p) => ({ l: p.name, s: p.named ? "" : "LANDMARK", act: true })), () => visual);
+      out += m.image ? '<p class="p">Live map image. Place names are on the image.</p>' : '<p class="p">Schematic of sample places. The cursor place is marked.</p>';
+      return out;
+    },
+    "sys/STATUS"() {
+      let out = stateLine("status", "NO STATUS DATA.");
+      const st = S.data.status;
+      if (!st || S.busy.status) return out;
+      const comps = Object.entries(st.components ?? {});
+      out += `<div class="h"><span>EPIC SERVER STATUS</span><span class="s">${S.resolved === "demo" ? "SAMPLE" : t12(/* @__PURE__ */ new Date())}</span></div><div class="big" style="font-size:1.6rem">${esc(String(st.overall).toUpperCase())}</div>`;
+      out += `<ul class="list" style="margin-top:0.6rem">${comps.map(([k, v]) => {
+        const ok = v === "operational";
+        return `<li class="row"><span>${esc(k)}</span><span class="r${ok ? "" : " alert"}">${ok ? "ONLINE" : `WARNING: ${esc(v.replace(/_/g, " ").toUpperCase())}`}</span></li>`;
+      }).join("") || '<li class="row dim"><span>NO FORTNITE COMPONENTS LISTED</span></li>'}</ul>`;
+      out += `<div class="h"><span>DATA LINK</span></div><div class="cards">
+      <div class="card"><span class="k">MODE</span><span>${S.resolved.toUpperCase()}${S.mode === "auto" ? " (AUTO)" : ""}</span></div>
+      <div class="card"><span class="k">STATS</span><span>${S.resolved === "demo" ? "SAMPLE DATA" : "FORTNITE-API.COM"}</span></div>
+      <div class="card"><span class="k">CACHE</span><span>20 MIN PER PLAYER</span></div></div>`;
+      return out;
+    },
+    "sys/SETTINGS"() {
+      const seg = (name, opts, cur) => `<span class="seg" role="group" aria-label="${name}">${opts.map(([v, l]) => `<button data-set="${name}" data-val="${v}" class="${String(cur) === String(v) ? "on" : ""}">${l}</button>`).join("")}</span>`;
+      return `
+      <div class="field"><label>DATA MODE</label>${seg("mode", [["auto", "AUTO"], ["demo", "DEMO"], ["direct", "DIRECT"], ["worker", "WORKER"]], S.mode)}
+        <span class="hint">Now: ${S.resolved.toUpperCase()}. AUTO uses the Worker when this page comes from your Worker, else DEMO.</span></div>
+      <div class="field"><label for="apiKey">FORTNITE-API.COM KEY (DIRECT MODE)</label>
+        <div class="inline"><input type="password" id="apiKey" value="${esc(S.key)}" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off" spellcheck="false">
+        <button class="btn" data-action="saveKey">SAVE</button><button class="btn" data-action="clearKey">CLEAR</button></div>
+        <span class="hint">Stays in this browser only. Never put the key in the page code. With the Worker you do not need it here.</span></div>
+      <div class="field"><label for="workerUrl">WORKER URL (WORKER MODE)</label>
+        <div class="inline"><input type="url" id="workerUrl" value="${esc(S.worker)}" placeholder="https://fortnite-kit.you.workers.dev">
+        <button class="btn" data-action="saveWorker">SAVE</button></div>
+        <span class="hint">Leave empty when this page is served by the Worker.</span></div>
+      <div class="field"><label>THEME</label>${seg("theme", [["amber", "AMBER"], ["green", "GREEN"], ["blue", "BLUE"], ["white", "WHITE"]], S.theme)}</div>
+      <div class="field"><label>STREAM OVERLAY (OBS)</label>${overlayField()}</div>
+      <div class="field"><label>EFFECTS</label>${seg("fx", [["on", "ON"], ["off", "OFF"]], S.fx ? "on" : "off")}</div>
+      <div class="field"><label>SOUND</label>${seg("sound", [["on", "ON"], ["off", "OFF"]], S.sound ? "on" : "off")}</div>
+      <div class="field"><label>BOOT SEQUENCE</label>${seg("boot", [["on", "ON"], ["off", "OFF"]], S.boot ? "on" : "off")}</div>
+      <div class="field"><label>LOCAL DATA</label><div class="inline"><button class="btn" data-action="wipe">CLEAR SAVED SETTINGS AND CACHE</button></div></div>
+      <div class="field"><label>SCREEN</label><span class="hint" id="screenInfo">${screenInfo()}</span>
+        <span class="hint">Send this line if the footer is cut off. FOOTER must be no more than VISUAL.</span></div>`;
+    }
+  };
+  var dhm = (ms) => {
+    const m = Math.round(ms / 6e4);
+    const d = Math.floor(m / 1440);
+    const h = Math.floor(m % 1440 / 60);
+    return `${d ? `${d}D ` : ""}${h}H ${String(m % 60).padStart(2, "0")}M`;
+  };
+  function gLine(ln) {
+    return `<li class="gline"><span>${esc(ln.t)}</span><span class="gtag${ln.tag === "MYTH" || ln.tag === "RUMOUR" ? " gtag-doubt" : ""}" title="${esc(guide_infinite_s1_default.tags[ln.tag] ?? "")}">${esc(ln.tag)}</span></li>`;
+  }
+  var withStart = (items) => items.map((x) => x.date && !x.start ? { ...x, start: `${x.date}T12:00:00Z` } : x);
+  function timelineHtml(items) {
+    const states = timedStates(withStart(items), /* @__PURE__ */ new Date());
+    const all = [...states.filter((x) => x.state !== "past"), ...states.filter((x) => x.state === "past")];
+    const rows = all.map((x) => {
+      const when = x.date ? dDate(x.date) : `${dmy(x.start)} ${t12(x.start)}${x.end ? `\u2013${dmy(x.end) === dmy(x.start) ? "" : `${dmy(x.end)} `}${t12(x.end)}` : ""}`;
+      const state = x.state === "live" ? x.end ? `ON NOW \xB7 ENDS IN ${dhm(x.endsInMs)}` : "NOW" : x.state === "next" ? `NEXT \xB7 IN ${dhm(x.startsInMs)}` : x.state === "past" ? "DONE" : `IN ${dhm(x.startsInMs)}`;
+      const cls = x.state === "live" ? " sched-live" : x.state === "next" ? " sched-next" : x.state === "past" ? " sched-past" : "";
+      return `<li class="sched${cls}"><span>${esc(x.t)}<br><span class="s">${when}</span>${x.state !== "past" ? `<br><b>${state}</b>` : ""}</span>
+      <span class="gtag${x.tag === "RUMOUR" ? " gtag-doubt" : ""}" title="${esc(guide_infinite_s1_default.tags[x.tag] ?? "")}">${x.state === "past" ? "DONE" : esc(x.tag)}</span></li>`;
+    }).join("");
+    return `<ul class="gsec">${rows}</ul>`;
+  }
+  function nextTimelineBadge(items) {
+    const x = timedStates(withStart(items), /* @__PURE__ */ new Date()).find((y) => y.state === "live" || y.state === "next");
+    if (!x) return "DONE";
+    return x.state === "live" ? "ON NOW" : `IN ${dhm(x.startsInMs)}`;
+  }
+  function seasonBlock() {
+    const p = seasonProgress(season_infinite_s1_default);
+    if (!p.started) return "";
+    return `<div class="h"><span>${esc(season_infinite_s1_default.name.toUpperCase())}</span><span class="s">DAY ${p.day}/${p.totalDays}</span></div>
+    <div class="barrow">${bar(p.share)}<span>${p.ended ? "ENDED" : `${p.daysLeft} DAYS LEFT`}</span></div>
+    <p class="p">Map: ${esc(season_infinite_s1_default.map)}. Ends ${dDate(season_infinite_s1_default.end)}${season_infinite_s1_default.endStatus === "reported" ? " (date on the Battle Pass screen)" : ""}. Season guide: LOOT > GUIDE.</p>`;
+  }
+  function resOut(r) {
+    if (!r || !r.chests) return '<div class="msg alert">ENTER YOUR SEASON TIME ALIVE.</div>';
+    return `<div class="cards">
+      <div class="card"><span class="k">YOUR CHESTS</span><span>${n(r.chests)}</span></div>
+      ${r.squad > 1 ? `<div class="card"><span class="k">PARTY CHESTS (\xD7${r.squad})</span><span>${n(r.partyChests)}</span></div>` : ""}
+      ${r.finalHourChests ? `<div class="card"><span class="k">FINAL HOUR CHESTS</span><span>${n(r.finalHourChests)}</span></div>` : ""}
+    </div>
+    ${r.rewards.map((w) => `<div class="barrow"><span>${esc(w.name.toUpperCase())}</span>${bar(Math.min(1, w.chance))}<span>${w.repeatable ? `${n(w.expected, 1)} EXP` : pct(w.chance)}</span></div>`).join("")}
+    <p class="p">Chance of at least one over the whole season. Weekly items: at least one in any week. Gizmo: expected number (EXP).</p>`;
+  }
+  function overlayUrl() {
+    const base = S.resolved === "worker" ? S.worker || location.origin : S.worker;
+    if (!base || !S.player) return null;
+    const u = new URL("/overlay", base);
+    u.searchParams.set("name", S.player);
+    if (S.acct !== "epic") u.searchParams.set("acct", S.acct);
+    u.searchParams.set("theme", S.theme);
+    u.searchParams.set("fields", "wins,kd,winrate,kills");
+    return u.toString();
+  }
+  function overlayField() {
+    const url = overlayUrl();
+    if (!url) return `<span class="hint">${S.player ? "Open this page from your Worker to get the link." : "Scan a player first."}</span>`;
+    return `<div class="ovl-link" id="ovlUrl">${esc(url)}</div>
+    <div class="inline"><button class="btn" data-action="copyOverlay">COPY LINK</button><span class="hint" id="ovlCopied"></span></div>
+    <span class="hint">In OBS: Sources > + > Browser. Paste the link. Width 640, height 140. Change fields= in the link to pick cells: wins, kd, winrate, kills, matches, time, kpm.</span>`;
+  }
+  var seriesName = (s) => String(s).replace(/([a-z])([A-Z])/g, "$1 $2").replace(/\bSeries\b/i, "Series").trim();
+  function placementFigs(o) {
+    const order = ["top10", "top25", "top5", "top3", "top6", "top12"];
+    const picks = order.filter((k) => (o[k] ?? 0) > 0).slice(0, 2);
+    const tiles = picks.map((k) => fig(k.replace("top", "TOP "), n(o[k]), `${n(o[k] / Math.max(o.matches, 1) * 100, 1)}% OF MATCHES`));
+    if (tiles.length < 2) tiles.push(fig("DEATHS", n(o.deaths)));
+    if (tiles.length < 2) tiles.push(fig("SCORE", n(o.score)));
+    return tiles.join("");
+  }
+  function fig(k, v, note = "") {
+    return `<div class="fig"><div class="k">${k}</div><div class="v">${v}</div>${note ? `<div class="n">${note}</div>` : ""}</div>`;
+  }
+  function img(url, label, wide = false, extra = "") {
+    const initials = esc(String(label).split(/\s+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase());
+    if (!url || S.resolved === "demo") return `<div class="ph${wide ? " wide" : ""}" aria-hidden="true">${initials}</div>`;
+    return `<div class="tint${wide ? " wide" : ""} ${extra}" data-ph="${initials}"><img src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`;
+  }
+  function splitStats(key, defs, field) {
+    let out = stateLine("career", "SCAN A PLAYER ON STAT > SEASON FIRST.");
+    const c = S.data.career;
+    if (!c || S.busy.career) return out;
+    const ps = S.window === "season" ? c.season : c.lifetime;
+    const blocks = defs.map(([id]) => ps[field]?.[id] ?? null);
+    const max = Math.max(1, ...blocks.map((b) => b?.matches ?? 0));
+    out += windowToggle();
+    const rows = defs.map(([, label], k) => ({ l: label, r: blocks[k] ? n(blocks[k].matches) : "\u2014", dim: !blocks[k]?.matches }));
+    out += listView(key, rows, (i) => `<div class="h"><span>${defs[i][1]}</span><span class="s">${S.window.toUpperCase()}</span></div>
+    <div class="barrow" style="margin-bottom:0.5rem"><span class="s" style="color:var(--t2)">SHARE</span>${bar((blocks[i]?.matches ?? 0) / max)}</div>${blockCards(blocks[i])}`);
+    return out;
+  }
+  function drawMap() {
+    const cv = $("mapCanvas");
+    const m = S.data.map;
+    if (!cv || !m) return;
+    const ctx = cv.getContext("2d");
+    const W = cv.width;
+    const H = cv.height;
+    const css = getComputedStyle(document.documentElement);
+    const t1 = css.getPropertyValue("--t1").trim();
+    const t3 = css.getPropertyValue("--t3").trim();
+    const t4 = css.getPropertyValue("--t4").trim();
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = t4;
+    ctx.lineWidth = 1;
+    for (let k = 0; k <= 8; k++) {
+      const p = k / 8 * W;
+      ctx.beginPath();
+      ctx.moveTo(p, 0);
+      ctx.lineTo(p, H);
+      ctx.moveTo(0, p);
+      ctx.lineTo(W, p);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    for (let a = 0; a <= 64; a++) {
+      const th = a / 64 * Math.PI * 2;
+      const r = W * (0.36 + 0.05 * Math.sin(th * 3) + 0.03 * Math.cos(th * 7));
+      const x = W / 2 + Math.cos(th) * r;
+      const y = H / 2 + Math.sin(th) * r;
+      a ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = t4;
+    ctx.fill();
+    ctx.strokeStyle = t1;
+    ctx.stroke();
+    const pois = [...m.pois].sort((a, b) => b.named - a.named || a.name.localeCompare(b.name));
+    const ext = Math.max(...pois.map((p) => Math.max(Math.abs(p.x), Math.abs(p.y))), 1) * 1.25;
+    const cur = curOf("map", pois.length);
+    ctx.font = '700 15px "Roboto Condensed", sans-serif';
+    ctx.textAlign = "center";
+    pois.forEach((p, k) => {
+      const x = W / 2 + p.y / ext * (W / 2);
+      const y = H / 2 - p.x / ext * (H / 2);
+      const on = k === cur;
+      const s = on ? 10 : p.named ? 6 : 4;
+      ctx.fillStyle = on ? t1 : t3;
+      ctx.fillRect(x - s / 2, y - s / 2, s, s);
+      if (on) {
+        ctx.strokeStyle = t1;
+        ctx.strokeRect(x - 9, y - 9, 18, 18);
+      }
+      ctx.fillStyle = on ? t1 : t3;
+      ctx.fillText(p.name.toUpperCase(), x, y - 12);
+    });
+  }
+  function render() {
+    document.documentElement.dataset.ph = S.theme;
+    document.body.classList.toggle("nofx", !S.fx);
+    S.list = null;
+    renderTabs();
+    const key = `${tabId()}/${subName()}`;
+    $("content").innerHTML = demoNote(key) + (views[key] ?? (() => ""))();
+    renderFooter();
+    if (key === "map/") drawMap();
+  }
+  var LIVE_URL = "https://fortnite-kit.wolfharrold.workers.dev";
+  var DEMO_NOTE_VIEWS = /* @__PURE__ */ new Set(["stat", "shop", "map", "sys/STATUS"]);
+  function demoNote(key) {
+    if (S.resolved !== "demo" || location.origin === LIVE_URL) return "";
+    if (!DEMO_NOTE_VIEWS.has(key.split("/")[0]) && !DEMO_NOTE_VIEWS.has(key)) return "";
+    return `<div class="demo-note">SAMPLE DATA. LIVE DATA: <a class="glink" href="${LIVE_URL}" target="_blank" rel="noopener noreferrer">${LIVE_URL.replace("https://", "").toUpperCase()}</a></div>`;
+  }
+  function ensureData() {
+    const t = tabId();
+    if (t === "shop" && subName() === "ITEMS" && !S.data.shop && !S.busy.shop && !S.err.shop) load("shop");
+    if (t === "shop" && subName() === "NEWS" && !S.data.news && !S.busy.news && !S.err.news) load("news");
+    if (t === "shop" && subName() === "RARE" && !S.data.rarest && !S.busy.rarest && !S.err.rarest) load("rarest");
+    if (t === "map" && !S.data.map && !S.busy.map && !S.err.map) load("map");
+    if (t === "stat" && subName() === "SQUAD") {
+      const sq = S.squad;
+      if (!sq.names.length && S.resolved === "demo") sq.names = [...DEMO_SQUAD];
+      if (!sq.names.length && S.player && !ls("squadInit")) {
+        sq.names = cleanSquadNames([S.player]);
+        lsSet("squadInit", "1");
+        saveSquad();
+      }
+      if (!sq.busy && sq.names.some((nm) => !sq.data[nm.toLowerCase()])) loadSquad();
+    }
+    if (t === "sys" && subName() === "STATUS" && !S.data.status && !S.busy.status && !S.err.status) load("status");
+  }
+  function goTab(i) {
+    S.tab = (i + TABS.length) % TABS.length;
+    click();
+    jolt();
+    render();
+    ensureData();
+    $("content").scrollTop = 0;
+  }
+  function goSub(i) {
+    const subs = TABS[S.tab].subs;
+    if (!subs.length) return;
+    const v = Math.max(0, Math.min(subs.length - 1, i));
+    if (v === S.sub[tabId()]) return;
+    S.sub[tabId()] = v;
+    click();
+    render();
+    ensureData();
+    $("content").scrollTop = 0;
+  }
+  function moveCursor(d) {
+    if (!S.list) return;
+    const { key, len } = S.list;
+    const v = Math.max(0, Math.min(len - 1, curOf(key, len) + d));
+    S.cur[key] = v;
+    render();
+    document.querySelector(".row.cur")?.scrollIntoView({ block: "nearest" });
+  }
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("button, .row");
+    if (!el) return;
+    const d = el.dataset;
+    if (d.tab != null) return goTab(+d.tab);
+    if (d.sub != null) return goSub(+d.sub);
+    if (d.list != null) {
+      S.cur[d.list] = +d.i;
+      click();
+      return render();
+    }
+    if (d.acct) {
+      e.preventDefault();
+      S.acct = d.acct;
+      lsSet("acct", d.acct);
+      return render();
+    }
+    if (d.window) {
+      S.window = d.window;
+      return render();
+    }
+    if (d.squad) {
+      S.res.squad = +d.squad;
+      click();
+      return render();
+    }
+    if (d.reading) {
+      S.res = lastReading();
+      click();
+      return render();
+    }
+    if (d.method) {
+      S.chest.method = d.method;
+      lsSet("chestMethod", d.method);
+      return render();
+    }
+    if (d.rareview) {
+      S.rare.view = d.rareview;
+      click();
+      return render();
+    }
+    if (d.sqmetric) {
+      S.squad.metric = d.sqmetric;
+      lsSet("squadMetric", d.sqmetric);
+      click();
+      return render();
+    }
+    if (d.sqremove) {
+      S.squad.names = S.squad.names.filter((x) => x !== d.sqremove);
+      delete S.squad.data[d.sqremove.toLowerCase()];
+      S.cur.squad = 0;
+      saveSquad();
+      click();
+      return render();
+    }
+    if (d.action === "squadScan") {
+      click();
+      loadSquad(true);
+      return;
+    }
+    if (d.rarecat) {
+      S.rare.cat = Math.max(0, S.rare.cat + +d.rarecat);
+      click();
+      return render();
+    }
+    if (d.set) {
+      const v = d.val;
+      if (d.set === "mode") {
+        S.mode = v;
+        lsSet("mode", v);
+        resetData();
+        resolveMode().then(() => {
+          render();
+          if (S.player || S.resolved === "demo") scan(S.player);
+        });
+        return;
+      }
+      if (d.set === "theme") {
+        S.theme = v;
+        lsSet("theme", v);
+      }
+      if (d.set === "fx") {
+        S.fx = v === "on";
+        lsSet("fx", v);
+      }
+      if (d.set === "sound") {
+        S.sound = v === "on";
+        lsSet("sound", v);
+      }
+      if (d.set === "boot") {
+        S.boot = v === "on";
+        lsSet("boot", v);
+      }
+      click();
+      return render();
+    }
+    if (d.action === "saveKey") {
+      S.key = $("apiKey").value.trim();
+      lsSet("key", S.key || null);
+      resetData();
+      return render();
+    }
+    if (d.action === "clearKey") {
+      S.key = "";
+      lsSet("key", null);
+      resetData();
+      return render();
+    }
+    if (d.action === "copyOverlay") {
+      const url = overlayUrl();
+      const out = $("ovlCopied");
+      navigator.clipboard?.writeText(url).then(() => {
+        out.textContent = "COPIED";
+      }, () => {
+        out.textContent = "COPY BLOCKED. SELECT THE LINK AND COPY IT.";
+      });
+      return;
+    }
+    if (d.action === "saveWorker") {
+      S.worker = $("workerUrl").value.trim();
+      lsSet("worker", S.worker || null);
+      resetData();
+      return render();
+    }
+    if (d.action === "wipe") {
+      try {
+        Object.keys(localStorage).filter((k) => k.startsWith(LS)).forEach((k) => localStorage.removeItem(k));
+      } catch {
+      }
+      location.reload();
+    }
+  });
+  document.addEventListener("submit", (e) => {
+    if (e.target.id === "scanForm") {
+      e.preventDefault();
+      click();
+      scan($("playerName").value);
+    }
+    if (e.target.id === "squadForm") {
+      e.preventDefault();
+      const nm = $("squadName").value.trim();
+      const next = cleanSquadNames([...S.squad.names, nm]);
+      if (next.length === S.squad.names.length) {
+        $("squadName").value = "";
+        return;
+      }
+      S.squad.names = next;
+      saveSquad();
+      click();
+      loadSquad();
+    }
+  });
+  document.addEventListener("input", (e) => {
+    const id = e.target.id;
+    if (id === "rate") {
+      const v = +e.target.value;
+      if (v > 0) {
+        S.chest.rate = v;
+        lsSet("chestRate", v);
+        renderFooter();
+      }
+      return;
+    }
+    if (["rMin", "rMatch", "rHour"].includes(id)) {
+      const v = Math.max(0, +e.target.value || 0);
+      if (id === "rMin") S.res.minutes = v;
+      if (id === "rMatch") S.res.matches = v;
+      if (id === "rHour") S.res.hour = Math.min(120, v);
+      if (!S.res.edited) {
+        S.res.edited = true;
+        S.res.label = "YOUR NUMBERS";
+        const l = $("resLabel");
+        if (l) l.textContent = "YOUR NUMBERS";
+      }
+      const h = $("rMinHint");
+      if (h) h.textContent = `${hm(S.res.minutes)} alive.`;
+      $("resOut").innerHTML = resOut(results());
+    }
+  });
+  document.addEventListener("change", (e) => {
+    if (e.target.id === "rate") render();
+  });
+  document.addEventListener("error", (e) => {
+    if (e.target.tagName === "IMG") {
+      const box = e.target.closest(".tint");
+      if (box) box.outerHTML = `<div class="ph${box.classList.contains("wide") ? " wide" : ""}">${box.dataset.ph ?? ""}</div>`;
+    }
+  }, true);
+  document.addEventListener("keydown", (e) => {
+    const tag = e.target.tagName;
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") {
+      if (e.key === "Escape") e.target.blur();
+      return;
+    }
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key.toLowerCase();
+    if (k === "arrowleft") {
+      e.preventDefault();
+      goTab(S.tab - 1);
+    } else if (k === "arrowright") {
+      e.preventDefault();
+      goTab(S.tab + 1);
+    } else if (k === "a" || k === "q") goSub(S.sub[tabId()] - 1);
+    else if (k === "d" || k === "e") goSub(S.sub[tabId()] + 1);
+    else if (k === "arrowup") {
+      e.preventDefault();
+      moveCursor(-1);
+    } else if (k === "arrowdown") {
+      e.preventDefault();
+      moveCursor(1);
+    }
+  });
+  function bootSequence() {
+    return new Promise((done) => {
+      let seen = false;
+      try {
+        seen = sessionStorage.getItem("lt.booted") === "1";
+        sessionStorage.setItem("lt.booted", "1");
+      } catch {
+      }
+      if (!S.boot || seen || reducedMotion()) return done();
+      const el = document.createElement("div");
+      el.className = "boot";
+      el.setAttribute("aria-hidden", "true");
+      el.innerHTML = '<div class="hex"></div><div class="typed"></div>';
+      document.body.appendChild(el);
+      const hex = el.querySelector(".hex");
+      const typed = el.querySelector(".typed");
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        el.remove();
+        done();
+      };
+      el.addEventListener("click", finish);
+      let line = 0;
+      const hexTimer = setInterval(() => {
+        const addr = (164 + line * 16).toString(16).toUpperCase().padStart(6, "0");
+        hex.textContent += `0X${addr} ${Array.from({ length: 4 }, () => Math.floor(Math.random() * 65535).toString(16).toUpperCase().padStart(4, "0")).join(" ")}
+`;
+        if (++line >= 14) {
+          clearInterval(hexTimer);
+          const text = `
+LOOT TERMINAL
+\u276F DATA LINK ........ ${S.resolved.toUpperCase()}
+\u276F EVENT ............ ${treasure_hunters_2026_default.name.toUpperCase()}
+\u276F READY`;
+          let c = 0;
+          const typeTimer = setInterval(() => {
+            typed.textContent = text.slice(0, ++c);
+            if (c >= text.length) {
+              clearInterval(typeTimer);
+              setTimeout(finish, 350);
+            }
+          }, 17);
+        }
+      }, 30);
+    });
+  }
+  function fitViewport() {
+    const vv = window.visualViewport;
+    const h = vv ? vv.height : window.innerHeight;
+    const top = vv ? vv.offsetTop : 0;
+    document.documentElement.style.setProperty("--vvh", `${Math.round(h)}px`);
+    document.documentElement.style.setProperty("--vvt", `${Math.round(top)}px`);
+  }
+  function screenInfo() {
+    const vv = window.visualViewport;
+    const f = $("footer")?.getBoundingClientRect();
+    const safe = parseFloat(getComputedStyle($("safeProbe")).paddingBottom) || 0;
+    return `INNER ${window.innerHeight} \xB7 VISUAL ${vv ? Math.round(vv.height) : "\u2014"} \xB7 SAFE ${Math.round(safe)} \xB7 FOOTER ${f ? Math.round(f.bottom) : "\u2014"} \xB7 DPR ${window.devicePixelRatio}`;
+  }
+  fitViewport();
+  window.visualViewport?.addEventListener("resize", fitViewport);
+  window.visualViewport?.addEventListener("scroll", fitViewport);
+  window.addEventListener("resize", fitViewport);
+  window.addEventListener("orientationchange", () => setTimeout(fitViewport, 300));
+  (async function start() {
+    render();
+    await resolveMode();
+    await bootSequence();
+    render();
+    if (S.resolved === "demo") {
+      await scan("LilAvlis");
+    } else if (S.player) {
+      scan(S.player);
+    }
+  })();
+})();
+
+</script>
+<script>/* Logo goes home: clicking the logo or app name returns to the home screen. */
+(()=>{const B=".screen > .brand",H="#tabs button";
+const home=()=>{try{if(H==="reload"){location.href=location.href.split("#")[0];return}
+ if(H.startsWith("hash:")){const x=H.slice(5);if(location.hash!==x)location.hash=x;else dispatchEvent(new HashChangeEvent("hashchange"))}
+ else if(H!=="top"){const t=document.querySelector(H);if(t)t.click()}}catch(e){}
+ scrollTo({top:0,behavior:"smooth"});document.querySelectorAll("main,[role=main]").forEach(m=>{if(m.scrollTop)m.scrollTop=0})};
+const tag=()=>document.querySelectorAll(B).forEach(el=>{if(el.dataset.homeLink)return;el.dataset.homeLink="1";el.style.cursor="pointer";if(!el.title)el.title="Go to the home screen";
+ if(!el.matches("a[href],button")){el.setAttribute("role","link");el.tabIndex=0;el.setAttribute("aria-label",(el.getAttribute("aria-label")||el.textContent.replace(/\s+/g," ").trim())+". Go to the home screen")}});
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(B)){e.preventDefault();e.stopPropagation();home()}},true);
+document.addEventListener("keydown",e=>{const el=e.target.closest&&e.target.closest(B);if(el&&(e.key==="Enter"||(e.key===" "&&!el.matches("a[href]")))){e.preventDefault();e.stopPropagation();home()}},true);
+tag();new MutationObserver(tag).observe(document.documentElement,{childList:true,subtree:true})})();
+</script>
+</body>
+</html>

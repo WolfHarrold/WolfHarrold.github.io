@@ -1,0 +1,167 @@
+/* Wolf Harrold: Tools And Builds
+   Look: Phosphor DragonFruit (Aqua by day, Launch at night).
+   Light: one traced key light, a soft box above, in front and to the left.
+   Every highlight sits top left, every glow pools low, every shadow falls down and to the right.
+   Gloss shapes come from the DragonFruit light tools (tools/light/fit.json, tile). */
+
+@font-face { font-family: "Source Sans 3"; src: url("../fonts/SourceSans3-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("../fonts/SourceSans3-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("../fonts/SourceSans3-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Fira Sans"; src: url("../fonts/FiraSans-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#ececec, #050505);
+  --stripe: light-dark(#f4f4f4, #0b0b0b);
+  --card-top: light-dark(#ffffff, #262628);
+  --card-bottom: light-dark(#f4f4f4, #161617);
+  --ink: light-dark(#1a1a1a, #f5f5f5);
+  --muted: light-dark(#4b4b55, #b4b4b4);
+  --hairline: light-dark(#c6c6c6, #3a3a3a);
+  --stage-mix: light-dark(#ffffff, #141414);
+  --stage-amount: light-dark(16%, 34%);
+  --key: light-dark(rgba(255,255,255,0.95), rgba(255,255,255,0.10));
+  --vignette: light-dark(rgba(0,0,0,0.10), rgba(0,0,0,0.55));
+  --shadow: light-dark(rgba(0,0,0,0.20), rgba(0,0,0,0.75));
+  --sheen: light-dark(rgba(255,255,255,0.75), rgba(255,255,255,0.10));
+  --focus: light-dark(#1a1a1a, #ffffff);
+  --focus-gap: light-dark(#ffffff, #000000);
+  --humanist: "Source Sans 3", "Myriad Pro", "Segoe UI", system-ui, sans-serif;
+  --interface: "Fira Sans", "Lucida Grande", "Segoe UI", system-ui, sans-serif;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font: 17px/1.55 var(--humanist);
+  overflow-x: clip;
+  /* Key light falls on the top left of the page. The far corner sits in shade. */
+  background:
+    radial-gradient(120% 80% at 0% 0%, var(--key), transparent 60%),
+    radial-gradient(140% 100% at 100% 100%, var(--vignette), transparent 55%),
+    repeating-linear-gradient(180deg, var(--stripe) 0 2px, var(--page) 2px 4px);
+  background-attachment: fixed;
+}
+
+.skip { position: absolute; left: 16px; top: -60px; z-index: 9; padding: 10px 16px; border-radius: 8px; background: var(--ink); color: var(--page); font: 500 15px/24px var(--interface); text-decoration: none; }
+.skip:focus { top: 16px; }
+
+a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 2px var(--focus-gap); }
+
+.wrap { width: min(1200px, 100%); margin: 0 auto; padding: 0 16px; }
+@media (min-width: 600px) { .wrap { padding: 0 24px; } }
+
+/* ---------- Header ---------- */
+header { padding: 42px 0 26px; }
+.brand { display: flex; align-items: center; gap: 16px; }
+.mark { width: 64px; height: 60px; flex: none; }
+h1 { margin: 0; font-weight: 600; font-size: clamp(34px, 7vw, 52px); line-height: 1.05; letter-spacing: -0.01em; }
+.tagline { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; }
+.intro { margin: 0; max-width: 60ch; color: var(--muted); font-size: 19px; line-height: 1.5; }
+
+/* Grape gel tag, same profile as the DragonFruit logo tag */
+.pill {
+  --gel-h: 30px;
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; height: var(--gel-h); padding: 0 16px;
+  border-radius: 999px; color: #fff;
+  font: 500 14px/1 var(--interface); letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #1c0a36 0, #522d82 7%, #653a9a 49.5%, #6c3fa3 50.5%, #6c3fa3 70%, #8a5cc4 78%, #9a6fd4 86%, #bb9be6 92%, #dfcdf6 96%, #1c0a36 100%);
+  box-shadow: inset 0 0 0 1px #34185c, 1px 2px 4px rgba(52,24,92,0.35);
+}
+.pill::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: calc(var(--gel-h) * 0.06); height: calc(var(--gel-h) * 0.26);
+  left: calc(var(--gel-h) * 0.16); right: calc(var(--gel-h) * 0.34);
+  border-radius: calc(var(--gel-h) * 0.30) calc(var(--gel-h) * 0.25) calc(var(--gel-h) * 0.20) calc(var(--gel-h) * 0.04) / calc(var(--gel-h) * 0.22) calc(var(--gel-h) * 0.12) calc(var(--gel-h) * 0.14) calc(var(--gel-h) * 0.04);
+  background: linear-gradient(180deg, rgba(255,255,255,0.74), rgba(255,255,255,0.62));
+}
+.count { color: var(--muted); font: 500 15px/1 var(--interface); }
+
+/* ---------- Grid ---------- */
+main { padding-bottom: 68px; }
+h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 600px) { .grid { gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 359px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.grid li { display: flex; }
+
+.card {
+  position: relative; flex: 1; display: flex; flex-direction: column;
+  border-radius: 13px; overflow: hidden;
+  color: inherit; text-decoration: none;
+  background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
+  /* Contact shadow, then the soft cast shadow. Both fall down and to the right. */
+  box-shadow: 0 0 0 1px var(--hairline), 1px 2px 3px var(--shadow), 6px 12px 26px -6px var(--shadow);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--hairline), 2px 4px 6px var(--shadow), 10px 20px 36px -8px var(--shadow); }
+.card:active { transform: translateY(0); }
+
+/* The stage: a tinted bay that holds the icon. The soft box shows as a sheen at its top left. */
+.stage {
+  position: relative; display: grid; place-items: center; aspect-ratio: 16 / 11;
+  background:
+    radial-gradient(90% 90% at 18% 10%, var(--sheen), transparent 60%),
+    radial-gradient(80% 70% at 85% 105%, rgba(0,0,0,0.10), transparent 70%),
+    color-mix(in oklab, var(--tone) var(--stage-amount), var(--stage-mix));
+  border-bottom: 1px solid var(--hairline);
+}
+/* Floor shadow under the tile, cast down and to the right */
+.stage::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 46%; height: 12%;
+  transform: translate(-36%, 240%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0,0,0,0.28), transparent);
+  filter: blur(2px);
+}
+
+/* Gloss icon tile (DragonFruit GlossIcon, ray-traced) */
+.gloss {
+  --size: clamp(64px, 38%, 92px);
+  position: relative; z-index: 1; display: grid; place-items: center;
+  width: var(--size); aspect-ratio: 1; border-radius: 22%;
+  background:
+    radial-gradient(70% 42% at 60% 100%, rgba(255,255,255,0.40), rgba(255,255,255,0) 100%),
+    linear-gradient(180deg, rgba(255,255,255,0.16) 0, rgba(255,255,255,0.16) 31%, rgba(0,0,0,0.07) 35%, rgba(0,0,0,0.07) 52%, rgba(255,255,255,0.05) 56%, rgba(255,255,255,0.08) 88%, rgba(255,255,255,0.26) 100%),
+    var(--tone);
+  box-shadow: 2px 3px 6px rgba(0,0,0,0.42), inset 0 1px 1px rgba(0,0,0,0.22), inset 0 -1px 0 rgba(255,255,255,0.35), inset 0 0 0 1px rgba(0,0,0,0.12);
+}
+.gloss::before {
+  content: ""; position: absolute; z-index: 2; pointer-events: none;
+  left: 5.2%; right: 12.7%; top: 2.3%; height: 33.4%;
+  border-radius: 18% 18% 0 13%;
+  background: linear-gradient(160deg, rgba(255,255,255,1), rgba(255,255,255,0.78));
+  opacity: 0.55;
+  clip-path: polygon(0 0, 100% 0, 100% 14.1%, 91.4% 16.9%, 83.4% 23.9%, 74.9% 47.9%, 66.9% 70.4%, 58.3% 95.8%, 50.3% 98.6%, 41.7% 94.4%, 33.1% 90.1%, 25.1% 85.9%, 16.6% 83.1%, 8.6% 81.7%);
+}
+.gloss svg { position: relative; z-index: 1; width: 62%; height: 62%; filter: drop-shadow(1px 1px 0 rgba(0,0,0,0.25)); }
+
+.text { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 16px; }
+.tag { align-self: flex-start; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--hairline); color: var(--muted); font: 500 13px/18px var(--interface); }
+.name { margin-top: 4px; font-weight: 700; font-size: 19px; line-height: 1.2; }
+.line { color: var(--muted); font-size: 16px; line-height: 1.45; }
+@media (max-width: 599px) { .name { font-size: 17px; } .line { font-size: 16px; } .text { padding: 10px 12px 14px; } }
+
+/* ---------- Footer ---------- */
+footer { padding: 26px 0 42px; border-top: 1px solid var(--hairline); color: var(--muted); font-size: 16px; }
+footer p { margin: 0 0 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .card:hover { transition: none; transform: none; }
+}
+
+/* Wide feature card (the Wolf Den) */
+.grid li.wide { grid-column: span 2; }
+.grid li.wide .stage { aspect-ratio: 16 / 7.5; background:
+    radial-gradient(70% 90% at 16% 8%, rgba(255,240,215,0.40), transparent 60%),
+    radial-gradient(80% 70% at 85% 105%, rgba(0,0,0,0.35), transparent 70%),
+    linear-gradient(180deg, #2a2440, #120d22); }
+.grid li.wide .gloss { --size: clamp(64px, 20%, 96px); }
+.grid li.wide .name { font-size: 22px; }
+@media (max-width: 359px) { .grid li.wide { grid-column: auto; } }

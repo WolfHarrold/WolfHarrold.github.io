@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-pd-theme="aqua" data-tint="pitaya" data-finish="gel">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World3-03 Climate, AI Grid &amp; Water Explorer (1970 To 2100)</title>
+<meta name="description" content="An interactive World3-03 model with climate, AI power grid and fresh water sectors, from 1970 to 2100.">
+<meta name="claude:search" content="World3 Limits to Growth model explorer with climate, AI data centre power and water scenarios">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700;800&amp;family=Source+Sans+3:wght@600;700;800&amp;display=swap">
+<style>
+/* Phosphor DragonFruit v2 tokens. One key light: a soft box at the top left.
+   Highlights sit top left. Shadows fall down and to the right. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; overflow-x: hidden; }
+:root {
+  --pd-s1: 4px; --pd-s2: 6px; --pd-s3: 10px; --pd-s4: 16px; --pd-s5: 26px; --pd-s6: 42px; --pd-s7: 68px;
+  --pd-radius: 14px; --pd-pill: 999px;
+  --pd-font-head: "Source Sans 3", "Source Sans Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --pd-font-ui: "Fira Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --pd-tint: #e11d74; --pd-on-tint: #ffffff;
+  --pd-safe: #1e6fd9; --pd-risk: #f2b705; --pd-up: #2e7d32; --pd-down: #c4262e; --pd-steady: #7a8494;
+  --pd-zone-good: rgba(46, 125, 50, 0.10); --pd-zone-strain: rgba(242, 183, 5, 0.14); --pd-zone-hard: rgba(196, 38, 46, 0.12);
+}
+:root[data-pd-theme="aqua"] {
+  color-scheme: light;
+  --pd-bg: #eef2f7; --pd-panel: #ffffff; --pd-panel-2: #f5f7fb; --pd-ink: #1a1a1a; --pd-ink-muted: #5c5c5c;
+  --pd-line: #8a94a3; --pd-line-soft: #d5dbe4; --pd-focus: #1e6fd9; --pd-danger: #c4262e; --pd-ok: #2e7d32; --pd-warn: #7a5200;
+  --pd-shadow: 3px 5px 14px rgba(20, 30, 50, 0.16), 1px 2px 3px rgba(20, 30, 50, 0.10);
+  --pd-shadow-in: inset 2px 2px 4px rgba(20, 30, 50, 0.14);
+  --pd-hi: rgba(255, 255, 255, 0.75);
+  --pd-stage: repeating-linear-gradient(0deg, rgba(20, 40, 80, 0.035) 0 1px, transparent 1px 4px), #eef2f7;
+  --pd-grid: rgba(30, 40, 60, 0.12); --pd-zone-text: rgba(26, 26, 26, 0.62);
+}
+:root[data-pd-theme="launch"] {
+  color-scheme: dark;
+  --pd-bg: #0b0e14; --pd-panel: #141923; --pd-panel-2: #1b2130; --pd-ink: #f5f5f5; --pd-ink-muted: #a8a8a8;
+  --pd-line: #7d8799; --pd-line-soft: #2c3445; --pd-focus: #6cb6ff; --pd-danger: #ff6b6b; --pd-ok: #7ed37f; --pd-warn: #ffcf5c;
+  --pd-shadow: 3px 5px 16px rgba(0, 0, 0, 0.55), 1px 2px 3px rgba(0, 0, 0, 0.5);
+  --pd-shadow-in: inset 2px 2px 5px rgba(0, 0, 0, 0.5);
+  --pd-hi: rgba(255, 255, 255, 0.12);
+  --pd-stage: radial-gradient(1200px 700px at 0% 0%, rgba(108, 182, 255, 0.07), transparent 60%), #0b0e14;
+  --pd-grid: rgba(220, 230, 255, 0.10); --pd-zone-text: rgba(245, 245, 245, 0.66);
+  --pd-zone-good: rgba(126, 211, 127, 0.10); --pd-zone-strain: rgba(255, 207, 92, 0.11); --pd-zone-hard: rgba(255, 107, 107, 0.11);
+  --pd-safe: #4d9bff; --pd-up: #46b04a; --pd-down: #ff5a5a; --pd-steady: #8d97a8;
+}
+:root[data-tint="pitaya"] { --pd-tint: #e11d74; --pd-on-tint: #ffffff; }
+:root[data-tint="bondi"] { --pd-tint: #0ea5e9; --pd-on-tint: #0b0e14; }
+:root[data-tint="tangerine"] { --pd-tint: #f97316; --pd-on-tint: #0b0e14; }
+:root[data-tint="kiwi"] { --pd-tint: #16a34a; --pd-on-tint: #0b0e14; }
+:root[data-tint="graphite"] { --pd-tint: #64748b; --pd-on-tint: #ffffff; }
+
+body {
+  font-family: var(--pd-font-ui); font-size: 17px; line-height: 28px; color: var(--pd-ink);
+  background: var(--pd-stage); min-height: 100vh;
+}
+h1, h2, h3, h4 { font-family: var(--pd-font-head); line-height: 1.25; margin: 0 0 var(--pd-s3); }
+h2 { font-size: 1.45rem; } h3 { font-size: 1.15rem; }
+p { margin: 0 0 var(--pd-s4); }
+a { color: var(--pd-focus); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 8px; top: -60px; z-index: 50; background: var(--pd-panel); color: var(--pd-ink); padding: 10px 16px; border-radius: 10px; box-shadow: var(--pd-shadow); }
+.skip:focus { top: 8px; }
+:focus-visible { outline: 3px solid var(--pd-focus); outline-offset: 2px; }
+button, select, input { font: inherit; color: inherit; }
+* { min-width: 0; }
+
+/* Panels */
+.panel {
+  background: var(--pd-panel); border-radius: var(--pd-radius); box-shadow: var(--pd-shadow);
+  border: 1px solid var(--pd-line-soft); padding: var(--pd-s4); position: relative;
+}
+.panel::before { /* soft box highlight, top left */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(135deg, var(--pd-hi), transparent 38%);
+}
+:root[data-finish="flat"] .panel::before { display: none; }
+.chart-panel::before { bottom: auto; height: 140px; background: linear-gradient(160deg, var(--pd-hi), transparent 70%); }
+.chart-panel.full::before { display: none; }
+
+/* Buttons: pill controls, 44px targets */
+.btn {
+  min-height: 44px; min-width: 44px; padding: 8px 18px; border-radius: var(--pd-pill); cursor: pointer;
+  border: 1.5px solid var(--pd-line); background: var(--pd-panel-2); color: var(--pd-ink);
+  font-weight: 600; font-size: 0.95rem; line-height: 1.2; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  position: relative; box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.12); text-align: center;
+}
+.btn:hover { border-color: var(--pd-ink-muted); }
+.btn:active { box-shadow: var(--pd-shadow-in); transform: translate(1px, 1px); }
+.btn.primary, .btn[aria-pressed="true"], .btn[aria-selected="true"], .btn[aria-checked="true"] {
+  background: var(--pd-tint); color: var(--pd-on-tint); border-color: var(--pd-tint);
+}
+:root[data-finish="gel"] .btn::after {
+  content: ""; position: absolute; left: 8%; right: 18%; top: 6%; height: 32%; border-radius: var(--pd-pill);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.05)); pointer-events: none;
+}
+:root[data-finish="gel"] .btn { box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.18), inset -1px -2px 3px rgba(0, 0, 0, 0.10); }
+:root[data-finish="metal"] .btn {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.10)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, rgba(0, 0, 0, 0.03) 1px 3px);
+}
+:root[data-finish="flat"] .btn { box-shadow: none; }
+:root[data-pd-theme="launch"][data-finish="gel"] .btn::after { background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0)); }
+
+/* Title bar: two rows, wraps */
+.titlebar { padding: var(--pd-s4) var(--pd-s4) 0; max-width: 1480px; margin: 0 auto; }
+.titlebar .row1 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pd-s3) var(--pd-s4); }
+.logo { width: 42px; height: 42px; flex: none; border-radius: 12px; background: var(--pd-tint); box-shadow: var(--pd-shadow); position: relative; overflow: hidden; }
+.logo::after { content: ""; position: absolute; left: 10%; right: 25%; top: 6%; height: 32%; border-radius: 10px; background: linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,0)); }
+.titlebar h1 { font-size: clamp(1.25rem, 1rem + 1.4vw, 1.9rem); margin: 0; flex: 1 1 260px; }
+.titlebar .sub { color: var(--pd-ink-muted); font-size: 0.95rem; margin: 0; flex: 1 1 100%; }
+.titlebar .row2 { display: grid; grid-template-columns: 1fr auto; gap: var(--pd-s3); margin-top: var(--pd-s3); align-items: center; }
+.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pd-s2); background: var(--pd-panel); padding: 5px; border-radius: var(--pd-pill); box-shadow: var(--pd-shadow-in); border: 1px solid var(--pd-line-soft); }
+.tabs .btn { box-shadow: none; padding: 8px 10px; border-color: transparent; background: transparent; }
+.tabs .btn[aria-selected="true"] { background: var(--pd-tint); color: var(--pd-on-tint); }
+@media (max-width: 560px) {
+  .titlebar .row2 { grid-template-columns: 1fr; }
+  .tabs .btn { font-size: 0.85rem; padding: 6px 4px; }
+}
+
+main { max-width: 1480px; margin: 0 auto; padding: var(--pd-s4); }
+[role="tabpanel"][hidden] { display: none; }
+
+/* Explorer layout */
+.explorer { display: flex; flex-direction: column; gap: var(--pd-s4); }
+.rail { display: contents; }
+.a-scen { order: 1; } .a-verdict { order: 2; } .a-live { order: 3; } .a-chart { order: 4; } .a-chips { order: 5; } .a-dock { order: 6; }
+@media (min-width: 1024px) {
+  .explorer { display: grid; grid-template-columns: 340px minmax(0, 1fr); align-items: start; }
+  .rail { display: flex; flex-direction: column; gap: var(--pd-s4); grid-column: 1; grid-row: 1 / span 4; position: sticky; top: var(--pd-s4); max-height: calc(100vh - 32px); overflow-y: auto; padding: 2px 6px 8px 2px; }
+  .a-verdict, .a-live, .a-chart, .a-chips { grid-column: 2; }
+}
+.field-label { display: block; font-weight: 700; font-size: 0.95rem; margin-bottom: var(--pd-s2); }
+.select {
+  width: 100%; min-height: 48px; border-radius: 12px; border: 1.5px solid var(--pd-line); background: var(--pd-panel-2);
+  padding: 8px 12px; font-size: 1rem; box-shadow: var(--pd-shadow-in);
+}
+.scen-note { color: var(--pd-ink-muted); font-size: 0.92rem; line-height: 1.45; margin: var(--pd-s3) 0 0; }
+#storyIntro { margin-bottom: var(--pd-s4); }
+
+.verdict { display: flex; gap: var(--pd-s3); align-items: center; border-left: 8px solid var(--pd-zone-color, var(--pd-tint)); }
+.verdict .zone-tag { flex: none; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.04em; padding: 4px 10px; border-radius: var(--pd-pill); border: 1.5px solid var(--pd-zone-color); }
+.verdict p { margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.45; }
+@media (max-width: 480px) { .verdict { flex-direction: column; align-items: flex-start; } }
+
+.live { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--pd-s3); padding: 0; }
+.card {
+  background: var(--pd-panel); border: 1px solid var(--pd-line-soft); border-radius: 12px; box-shadow: var(--pd-shadow);
+  padding: 10px 12px; display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; position: relative; overflow: hidden;
+}
+.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--series); }
+.card .lab { font-size: 0.82rem; color: var(--pd-ink-muted); font-weight: 600; line-height: 1.3; }
+.card .val { font-size: 1.2rem; font-weight: 800; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.card .unit { font-size: 0.78rem; color: var(--pd-ink-muted); font-weight: 600; }
+.card .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.card .chev { grid-column: 2; grid-row: 1; align-self: center; }
+.card .stat { font-size: 0.76rem; font-weight: 700; color: var(--pd-ink-muted); line-height: 1.3; }
+
+/* Chart */
+.chart-panel { padding: var(--pd-s3) var(--pd-s3) var(--pd-s4); }
+.chart-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pd-s2) var(--pd-s3); padding: 0 var(--pd-s2) var(--pd-s2); }
+.chart-head h2 { font-size: 1.15rem; margin: 0; flex: 1 1 200px; }
+.badge { font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: var(--pd-pill); background: var(--pd-tint); color: var(--pd-on-tint); }
+.badge[hidden] { display: none; }
+.chart-box { position: relative; height: clamp(300px, 52vh, 560px); width: 100%; }
+/* Phone on its side: fit the whole chart in the screen height */
+@media (max-height: 520px) and (orientation: landscape) { .chart-box { height: max(220px, calc(100vh - 24px)); } }
+.chart-box canvas { display: block; }
+.chart-foot { font-size: 0.86rem; color: var(--pd-ink-muted); line-height: 1.45; padding: var(--pd-s3) var(--pd-s2) 0; }
+.chart-foot p { margin: 0 0 6px; }
+.chart-panel.full { position: fixed; inset: 0; z-index: 40; border-radius: 0; display: flex; flex-direction: column; overflow: auto; }
+.chart-panel.full .chart-box { height: auto; flex: 1 1 auto; min-height: 260px; }
+@media (max-height: 520px) and (orientation: landscape) {
+  .chart-panel.full { padding: 4px 8px; overflow: hidden; }
+  .chart-panel.full .chart-head { padding: 0; gap: 8px; }
+  .chart-panel.full .chart-head h2 { font-size: 0.9rem; }
+  .chart-panel.full .chart-head .btn { min-height: 44px; padding: 4px 14px; }
+  .chart-panel.full .chart-box { min-height: 0; }
+  .chart-panel.full .chart-foot { display: none; }
+}
+body.has-full { overflow: hidden; }
+
+.tooltip {
+  position: absolute; pointer-events: none; z-index: 30; background: var(--pd-panel); color: var(--pd-ink); border: 1px solid var(--pd-line);
+  border-radius: 12px; box-shadow: var(--pd-shadow); padding: 8px 10px; font-size: 0.82rem; line-height: 1.35; width: max-content; max-width: 260px; opacity: 0; transition: opacity 0.12s;
+}
+.tooltip .tt-year { font-weight: 800; font-size: 0.92rem; margin-bottom: 4px; }
+.tooltip .tt-row { display: grid; grid-template-columns: 12px 1fr auto 18px; gap: 6px; align-items: center; }
+.tooltip .sw { width: 12px; height: 4px; border-radius: 2px; }
+.tooltip.compact { font-size: 0.72rem; line-height: 1.25; padding: 5px 7px; max-width: 62%; }
+.tooltip.compact .tt-year { font-size: 0.78rem; margin-bottom: 2px; }
+.tooltip.compact .tt-row { grid-template-columns: 8px 1fr auto 13px; gap: 4px; }
+.tooltip.compact .sw { width: 8px; }
+
+/* Chips */
+.chips { display: flex; flex-wrap: wrap; gap: var(--pd-s2); }
+.chip { min-height: 44px; padding: 6px 14px 6px 10px; font-size: 0.88rem; }
+.chip .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--series, var(--pd-steady)); border: 2px solid rgba(255,255,255,.7); flex: none; }
+.chip[aria-pressed="false"] .dot { opacity: 0.45; }
+.chip[aria-pressed="true"] .dot { border-color: var(--pd-on-tint); }
+.chip .tick { display: none; font-weight: 800; }
+.chip[aria-pressed="true"] .tick { display: inline; }
+.chip[aria-pressed="false"] { background: transparent; }
+.chips-label { font-weight: 700; font-size: 0.9rem; width: 100%; margin: 0; }
+
+/* Dock */
+.dock-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-bottom: var(--pd-s4); background: var(--pd-panel-2); border-radius: var(--pd-pill); padding: 4px; box-shadow: var(--pd-shadow-in); }
+.dock-tabs .btn { box-shadow: none; font-size: 0.82rem; padding: 6px 6px; border-color: transparent; background: transparent; line-height: 1.15; }
+.dock-tabs .btn[aria-selected="true"] { background: var(--pd-tint); color: var(--pd-on-tint); }
+.decades { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: var(--pd-s2); }
+.decade { font-size: 0.88rem; padding: 6px 8px; justify-content: flex-start; }
+.zdot { width: 12px; height: 12px; border-radius: 50%; flex: none; border: 2px solid var(--pd-panel); box-shadow: 0 0 0 1px var(--pd-line); }
+.zdot.good { background: var(--pd-ok); } .zdot.strain { background: #e0a800; } .zdot.hard { background: var(--pd-danger); }
+.zdot.good::after, .zdot.strain::after, .zdot.hard::after { content: none; }
+.playbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pd-s2); margin-top: var(--pd-s4); }
+.year-out { margin-top: var(--pd-s3); font-weight: 700; }
+.presets { display: grid; gap: var(--pd-s2); }
+.preset { justify-content: flex-start; text-align: left; border-radius: 14px; padding: 8px 14px; font-size: 0.92rem; }
+.preset small { display: block; font-weight: 500; font-size: 0.8rem; opacity: 0.9; }
+.slider { margin-top: var(--pd-s4); }
+.slider label { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; font-size: 0.92rem; }
+.slider output { font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; height: 44px; accent-color: var(--pd-tint); background: transparent; }
+.seg { display: flex; flex-wrap: wrap; gap: var(--pd-s2); margin-bottom: var(--pd-s4); }
+.seg .btn { font-size: 0.86rem; padding: 6px 12px; }
+.swatch { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,.8); box-shadow: 0 0 0 1px rgba(0,0,0,.35); flex: none; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-weight: 700; font-size: 0.92rem; margin-bottom: var(--pd-s2); padding: 0; }
+
+/* Chevron key */
+.chev-key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8rem; color: var(--pd-ink-muted); align-items: center; line-height: 1.3; }
+.chev-key span { display: inline-flex; align-items: center; gap: 4px; }
+.chev-key svg { width: 12px; height: 15px; }
+svg.chev { width: 24px; height: 30px; flex: none; display: block; }
+
+/* Flowchart */
+.flow-wrap { overflow: hidden; }
+#flowSvg { width: 100%; height: auto; display: block; }
+#flowSvg .node rect { fill: var(--pd-panel-2); stroke: var(--pd-line); stroke-width: 1.5; }
+#flowSvg .node { cursor: pointer; }
+#flowSvg .node:focus { outline: none; }
+#flowSvg .node:focus rect, #flowSvg .node.sel rect { stroke: var(--pd-focus); stroke-width: 3; }
+#flowSvg text { fill: var(--pd-ink); font-family: var(--pd-font-ui); }
+#flowSvg .stage { fill: var(--pd-ink-muted); font-weight: 700; }
+#flowSvg .link { fill: none; stroke: var(--pd-tint); opacity: 0.5; }
+.flow-grid { display: grid; gap: var(--pd-s4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1024px) { .flow-grid { grid-template-columns: minmax(0, 1fr) 340px; } }
+.inspector h3 { display: flex; align-items: center; gap: 8px; }
+.inline-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 var(--pd-s4); }
+
+/* Decade table */
+.dtable { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.35; }
+.dtable th, .dtable td { padding: 8px 6px; border-bottom: 1px solid var(--pd-line-soft); text-align: right; vertical-align: middle; }
+.dtable th:first-child, .dtable td:first-child { text-align: left; }
+.dtable thead th { font-size: 0.8rem; color: var(--pd-ink-muted); position: sticky; top: 0; background: var(--pd-panel); }
+.dtable .cell { display: inline-flex; align-items: center; gap: 4px; justify-content: flex-end; }
+.dtable .cell svg.chev { width: 16px; height: 20px; }
+.dtable .yr-btn { min-width: 44px; min-height: 44px; padding: 0 6px; font: inherit; font-weight: 700; color: var(--pd-ink); background: none; border: 1px solid transparent; border-radius: 10px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
+.dtable .yr-btn:hover { border-color: var(--pd-line-soft); }
+.dtable .yr-btn:focus-visible { outline: 3px solid var(--pd-focus, currentColor); outline-offset: 2px; }
+.dtable tr.sel td { background: color-mix(in srgb, var(--pd-tint) 12%, transparent); }
+.dtable .zone-w { font-weight: 700; font-size: 0.78rem; white-space: nowrap; }
+@media (max-width: 860px) {
+  .dtable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .dtable, .dtable tbody, .dtable tr, .dtable td { display: block; width: 100%; }
+  .dtable tr { border: 1px solid var(--pd-line-soft); border-radius: 12px; margin-bottom: var(--pd-s3); padding: 6px 10px; background: var(--pd-panel-2); }
+  .dtable td { display: flex; justify-content: space-between; text-align: right; border: 0; padding: 4px 0; }
+  .dtable td::before { content: attr(data-label); font-weight: 600; color: var(--pd-ink-muted); text-align: left; padding-right: 8px; }
+  .dtable td:first-child { font-size: 1.05rem; font-weight: 800; }
+}
+
+/* World Story */
+.story { margin-top: var(--pd-s6); }
+.story-head { display: flex; flex-wrap: wrap; gap: var(--pd-s3); align-items: center; justify-content: space-between; }
+.attr-bar { display: flex; height: 34px; border-radius: var(--pd-pill); overflow: hidden; box-shadow: var(--pd-shadow-in); margin: var(--pd-s2) 0; border: 1px solid var(--pd-line-soft); }
+.attr-bar div { display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800; color: #0b0e14; white-space: nowrap; overflow: hidden; }
+.attr-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.85rem; }
+.attr-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.attr-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.delta-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: var(--pd-s3); margin: var(--pd-s4) 0; }
+.delta { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; }
+.delta h3 { font-size: 1rem; margin: 0; }
+.delta .nums { font-size: 0.9rem; line-height: 1.4; color: var(--pd-ink-muted); }
+.delta .big { font-size: 1.25rem; font-weight: 800; color: var(--pd-ink); }
+.delta .chev { grid-column: 2; grid-row: 1 / span 3; }
+.chapters { display: grid; gap: var(--pd-s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.chapters p { line-height: 1.6; margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--pd-s3); margin-top: var(--pd-s4); }
+.csv-panel textarea { width: 100%; height: 180px; font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; background: var(--pd-panel-2); color: var(--pd-ink); border: 1px solid var(--pd-line); border-radius: 10px; padding: 8px; }
+.status { min-height: 28px; font-weight: 700; color: var(--pd-ok); }
+.notes { font-size: 0.92rem; line-height: 1.55; }
+.notes summary { cursor: pointer; font-weight: 800; font-family: var(--pd-font-head); font-size: 1.15rem; min-height: 44px; display: flex; align-items: center; }
+.notes ul { padding-left: 1.2em; }
+.notes li { margin-bottom: 6px; }
+footer { color: var(--pd-ink-muted); font-size: 0.85rem; text-align: center; padding: var(--pd-s5) var(--pd-s4); }
+
+@media (max-width: 420px) {
+  main { padding: var(--pd-s3); }
+  .titlebar { padding: var(--pd-s3) var(--pd-s3) 0; }
+  .panel { padding: var(--pd-s3); }
+  body { font-size: 16px; line-height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="titlebar">
+  <div class="row1">
+    <div class="logo" aria-hidden="true"></div>
+    <h1>World3-03 Climate, AI Grid &amp; Water Explorer (1970 To 2100)</h1>
+    <p class="sub">Use the Limits to Growth model to see how people, resources, industry, pollution, climate, AI power and water change together.</p>
+  </div>
+  <div class="row2">
+    <div class="tabs" role="tablist" aria-label="Main views">
+      <button class="btn" role="tab" id="tab-explorer" aria-controls="panel-explorer" aria-selected="true">Explorer</button>
+      <button class="btn" role="tab" id="tab-flow" aria-controls="panel-flow" aria-selected="false" tabindex="-1">Flowchart</button>
+      <button class="btn" role="tab" id="tab-table" aria-controls="panel-table" aria-selected="false" tabindex="-1">Decade Table</button>
+    </div>
+    <button class="btn primary" id="jumpStory" type="button">Read World Story</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- EXPLORER -->
+  <section role="tabpanel" id="panel-explorer" aria-labelledby="tab-explorer">
+    <div class="explorer">
+      <div class="rail">
+        <div class="panel a-scen">
+          <label class="field-label" for="scenSelect">Scenario</label>
+          <select class="select" id="scenSelect"></select>
+          <p class="scen-note" id="scenNote"></p>
+        </div>
+        <div class="panel a-dock">
+          <div class="dock-tabs" role="tablist" aria-label="Controls">
+            <button class="btn" role="tab" id="dtab-dec" aria-controls="dpanel-dec" aria-selected="true">Decades</button>
+            <button class="btn" role="tab" id="dtab-scen" aria-controls="dpanel-scen" aria-selected="false" tabindex="-1">Scenarios &amp; Sliders</button>
+            <button class="btn" role="tab" id="dtab-setup" aria-controls="dpanel-setup" aria-selected="false" tabindex="-1">Chart Setup</button>
+          </div>
+          <div role="tabpanel" id="dpanel-dec" aria-labelledby="dtab-dec">
+            <div class="decades" id="decades" role="group" aria-label="Select a decade"></div>
+            <div class="playbar">
+              <button class="btn" type="button" id="prevBtn">Previous</button>
+              <button class="btn" type="button" id="playBtn" aria-pressed="false">Play</button>
+              <button class="btn" type="button" id="nextBtn">Next</button>
+            </div>
+            <div class="slider"><label for="yearRange"><span>Selected year</span><output id="yearOut" for="yearRange"></output></label>
+              <input type="range" id="yearRange" min="1970" max="2100" step="1" value="2026"></div>
+            <div class="chev-key" id="chevKey1"></div>
+          </div>
+          <div role="tabpanel" id="dpanel-scen" aria-labelledby="dtab-scen" hidden>
+            <fieldset>
+              <legend>Scenarios</legend>
+              <div class="presets" id="presetList"></div>
+            </fieldset>
+            <h3 style="margin-top:26px">Calibration Weights</h3>
+            <p class="scen-note">Move a slider to change how strong a limit is. The four weights always add up to 100%.</p>
+            <div id="sliders"></div>
+            <button class="btn" type="button" id="resetWeights" style="margin-top:16px">Reset Weights</button>
+          </div>
+          <div role="tabpanel" id="dpanel-setup" aria-labelledby="dtab-setup" hidden>
+            <fieldset><legend>Theme</legend><div class="seg" id="segTheme"></div></fieldset>
+            <fieldset><legend>Tint</legend><div class="seg" id="segTint"></div></fieldset>
+            <fieldset><legend>Finish</legend><div class="seg" id="segFinish"></div></fieldset>
+            <fieldset><legend>Scale</legend><div class="seg" id="segScale"></div></fieldset>
+            <fieldset><legend>Years</legend><div class="seg" id="segRange"></div></fieldset>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel verdict a-verdict" id="verdict" role="status" aria-live="polite">
+        <span class="zone-tag" id="verdictTag"></span>
+        <p id="verdictText"></p>
+      </div>
+
+      <div class="live a-live" id="liveStrip" aria-label="Live values for the selected year"></div>
+
+      <div class="panel chart-panel a-chart" id="chartPanel">
+        <div class="chart-head">
+          <h2 id="chartTitle">World Curves</h2>
+          <span class="badge" id="autoFit" hidden>Auto-Fit Scale</span>
+          <button class="btn" type="button" id="expandBtn" aria-pressed="false">Expand Chart</button>
+        </div>
+        <div class="chart-box" id="chartBox">
+          <canvas id="chart" role="img" aria-label="World curves chart"></canvas>
+          <div class="tooltip" id="tooltip" aria-hidden="true"></div>
+        </div>
+        <div class="chart-foot">
+          <p id="chartSummary"></p>
+          <p id="axisNote"></p>
+          <div class="chev-key" id="chevKey2"></div>
+        </div>
+      </div>
+
+      <div class="panel a-chips">
+        <p class="chips-label" id="chipsLabel">Curves and layers</p>
+        <div class="chips" id="chips" role="group" aria-labelledby="chipsLabel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOWCHART -->
+  <section role="tabpanel" id="panel-flow" aria-labelledby="tab-flow" hidden>
+    <div class="flow-grid">
+      <div class="panel flow-wrap">
+        <h2>How The Model Works</h2>
+        <p class="scen-note">Weights go into the coupled sectors. The delta engine compares the result with BAU and with today. Select a node to read about it.</p>
+        <svg id="flowSvg" role="group" aria-label="Model flowchart"></svg>
+        <div class="chev-key" id="chevKey3"></div>
+      </div>
+      <div class="panel inspector" id="inspector" aria-live="polite">
+        <h3 id="inspTitle">Inspector</h3>
+        <p id="inspText">Select a node in the flowchart.</p>
+        <p id="inspValue"></p>
+        <h3 style="margin-top:26px">Weights</h3>
+        <div class="inline-sliders" id="sliders2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DECADE TABLE -->
+  <section role="tabpanel" id="panel-table" aria-labelledby="tab-table" hidden>
+    <div class="panel">
+      <h2 id="tableTitle">Decade Table</h2>
+      <p class="scen-note" id="tableNote"></p>
+      <div class="chev-key" id="chevKey4"></div>
+      <table class="dtable" id="dtable" aria-describedby="tableNote"></table>
+    </div>
+  </section>
+
+  <!-- WORLD STORY -->
+  <section class="story" id="story" aria-labelledby="storyTitle">
+    <div class="panel">
+      <div class="story-head">
+        <h2 id="storyTitle" tabindex="-1">World Story</h2>
+        <div class="seg" id="segCompare" role="group" aria-label="Compare with" style="margin:0"></div>
+      </div>
+      <p class="scen-note" id="storyIntro"></p>
+      <h3>Weighted Calibration Attribution</h3>
+      <p class="scen-note">This bar shows which limit pushes the result most in the selected year. The weights change the shares.</p>
+      <div class="attr-bar" id="attrBar" role="img"></div>
+      <div class="attr-legend" id="attrLegend"></div>
+      <h3 style="margin-top:26px" id="thenNowTitle">Then And Now</h3>
+      <div class="chev-key" id="chevKey5"></div>
+      <div class="delta-grid" id="deltaGrid"></div>
+      <div class="chapters" id="chapters"></div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="copyStory">Copy Story</button>
+        <button class="btn" type="button" id="exportCsv">Export CSV</button>
+        <button class="btn" type="button" id="resetAll">Reset To BAU</button>
+      </div>
+      <p class="status" id="actionStatus" role="status" aria-live="polite"></p>
+      <div class="csv-panel" id="csvPanel" hidden>
+        <label class="field-label" for="csvText">CSV data (select all and copy if the download does not start)</label>
+        <textarea id="csvText" readonly></textarea>
+        <div class="actions">
+          <button class="btn" type="button" id="copyCsv">Copy CSV</button>
+          <button class="btn" type="button" id="closeCsv">Close CSV</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <details class="notes" id="notes">
+        <summary>Model Notes And Sources</summary>
+        <h3>About This Model</h3>
+<ul>
+  <li>This app uses the full World3-03 model from Limits to Growth: The 30-Year Update (2004). All its equations, constants and table functions are as published. The model has no extra tuning.</li>
+  <li>The four World3 scenarios change only the policy switches of World3-03: BAU is Scenario 1, BAU2 is Scenario 2, Strong Tech is Scenario 6 and Stable World is Scenario 9.</li>
+  <li>The climate, AI power grid and fresh water sectors are extra layers. They read the World3 results. At the default weights (25% each), they do not change World3.</li>
+  <li>Use the app to learn and to compare scenarios. It does not predict the future.</li>
+  <li>The model steps every half year from 1900 to 2100. The chart shows one point for each year.</li>
+  <li>Eight sectors connect: population, non-renewable resources, industry and services, food and land, persistent pollution, climate, AI power grid and fresh water.</li>
+</ul>
+<h3>Values From The Prompt Kit</h3>
+<ul>
+  <li>The AI parameters and the real-world dots come from the World3 Rebuilder Prompt Kit v2.</li>
+  <li>The kit also gives the two targets for 2026: +1.52 °C of warming and 565 TWh of AI data centre load.</li>
+  <li>The AI extension follows Guliyeva et al. (2025), as the kit gives it. AI carbon and e-waste go into the pollution stock from 2020 in the three AI scenarios.</li>
+  <li>The kit formula for AI pollution intensity multiplies by the number of years after 2020. Thus the intensity grows each year. The app uses the formula as written.</li>
+</ul>
+<h3>Calibration</h3>
+<ul>
+  <li>BAU warming is +1.52 °C in 2026 above the 1850 to 1900 average.</li>
+  <li>AI data centre load is 565 TWh in 2026.</li>
+  <li>Fossil CO2 emissions are about 35.5 Gt in 2020.</li>
+  <li>Up to 2026, world electricity use and data centre load follow real data. World electricity is 26,800 TWh in 2020 and about 32,900 TWh in 2026. Data centre load is about 260 TWh in 2020 and 565 TWh in 2026.</li>
+  <li>After 2026, electricity use and data centre load follow World3 output. Each scenario starts from the real 2026 values. In BAU, World3 industrial output falls after 2026, thus electricity use falls too.</li>
+  <li>Between two data points, the value changes at a steady rate.</li>
+  <li>The calibration changes only the climate, power and AI layers. It does not change World3.</li>
+  <li>All scenarios use the same calibration. A scenario changes only its own policy values.</li>
+</ul>
+<h3>Assumptions Made For This App</h3>
+<ul>
+  <li>AI energy use for each unit of AI output falls by 3% each year. It falls by 6% in Clean AI Policy and by 2% in Fast AI Growth.</li>
+  <li>The AI load figure is the load of all data centres, not only AI. Before 2010, it grows from 1990 on an adoption curve. AI pollution starts in 2020, as in the kit.</li>
+  <li>Strong Tech and Stable World also cut water use and fossil fuel use by a small amount each year from 2002.</li>
+  <li>A weight above 25% adds a feedback from its layer into World3. For example, a high Climate Sensitivity weight lets warming cut crop yields and life expectancy. A weight at 25% or below adds no feedback.</li>
+  <li>Water stress uses the FAO scale for SDG indicator 6.4.2. There is no stress when the world uses less than 25% of its fresh water supply.</li>
+  <li>The health score adds welfare, food, temperature, water, pollution, grid strain and footprint. GOOD TIMES is a score of 0.72 or more. HARD TIMES is a score below 0.50.</li>
+</ul>
+<h3>Known Gaps</h3>
+<ul>
+  <li>Model population in 2020 is about 7.3 billion. The real value is 7.8 billion. World3-03 was set up with data to 2000, so it does not follow the real world exactly.</li>
+  <li>In BAU, life expectancy falls to about 28 years in 2100. This is the World3-03 standard run. It is not a forecast.</li>
+  <li>Life expectancy jumps in 1941. World3-03 uses a stronger health services table after 1940, for modern medicine.</li>
+  <li>Before about 1955, the health score shows STRAIN TIMES. Life expectancy was below 47 years and the welfare index was below 0.43.</li>
+  <li>Model water use in 2020 is about 4,900 km3. This is higher than the FAO AQUASTAT total of about 4,000 km3 each year.</li>
+</ul>
+<h3>How To Read The Chart</h3>
+<ul>
+  <li>Relative % shows each curve as a percent of its highest BAU value from 1900 to 2100. A curve can go above 100% in other scenarios. The scale then grows, and the Auto-Fit Scale badge shows.</li>
+  <li>Real Units shows each curve in its own unit. Large values use the left scale. Small values use the right scale.</li>
+  <li>The top chevron shows status. Blue means safe, or better than BAU. Yellow means at risk, or worse than BAU.</li>
+  <li>The bottom chevron shows the change over the last 5 years. Green means a good direction. Red means a bad direction. A grey bar means steady (a change of less than 1.5%).</li>
+  <li>For pollution, temperature and grid strain, a fall is a good direction.</li>
+  <li>Resources show the percent that is left of the starting stock of the scenario. BAU2 starts with two times the BAU stock, so it also starts at 100%.</li>
+  <li>The AI Grid card shows the AI load in TWh. Its chevrons follow grid strain, which the card also shows.</li>
+</ul>
+<h3>Sources For Real-World Data</h3>
+<ul>
+  <li>Population dots: United Nations, World Population Prospects 2024.</li>
+  <li>Temperature dots: the kit values. They are close to NASA GISTEMP v4, Berkeley Earth and the WMO State of the Global Climate reports.</li>
+  <li>CO2 check: NOAA Global Monitoring Laboratory, Mauna Loa annual mean CO2.</li>
+  <li>World electricity: IEA Key World Energy Statistics 2019 (1973), Ember Global Electricity Review 2025 and 2026 (2000 to 2025) and the IEA Electricity Mid-Year Update 2026 forecast (2026).</li>
+  <li>Data centre load: Masanet et al. (2020), Science (2010 and 2018), and IEA, Energy and AI (2025) (2024). The 2026 value is the kit value.</li>
+  <li>Water: FAO AQUASTAT and Shiklomanov, World Water Resources.</li>
+  <li>Model base: Meadows, Meadows, Randers and Behrens, The Limits to Growth (1972), and Meadows, Randers and Meadows, Limits to Growth: The 30-Year Update (2004), which gives World3-03.</li>
+  <li>Model code: the World3 (2004 edition) model in the Modelica SystemDynamics library, by Francois Cellier and the Modelica Association, BSD 3-Clause licence.</li>
+  <li>Model check: the welfare index and ecological footprint of BAU match the STELLA World3-03 values in the PyWorld3-03 validation file (Tim Schell and others, CeCILL 2.1 licence). The app uses that file only as a check.</li>
+  <li>Scenario checks: Herrington (2021), Update to Limits to Growth, Journal of Industrial Ecology.</li>
+</ul>
+
+      </details>
+    </div>
+  </section>
+</main>
+<footer>World3-03 Climate, AI Grid &amp; Water Explorer. A model to learn from. It is not a forecast.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+/* World3-03 Climate, AI Grid and Water Explorer: model engine.
+   Base model: the full World3-03 model (Meadows, Randers and Meadows 2004, Limits to Growth: The 30-Year Update),
+   with every equation, constant and table function as in the Modelica SystemDynamics library
+   (World3 2004 edition, BSD 3-Clause, Modelica Association). Scenarios change only World3's own policy switches.
+   Delays start at the value of their input (the STELLA convention, as in PyWorld3-03).
+   Layers on top: Guliyeva et al. (2025) AI extension (prompt kit Tables 6 and 7), and the climate, power grid and
+   fresh water sectors. The layers read World3 outputs. At the default (equal) weights, no layer feeds back into
+   World3, so BAU is the standard run. dt = 0.5 yr, 1900 to 2100. */
+var W3 = (function () {
+  'use strict';
+  var DT = 0.5, T0 = 1900, T1 = 2100;
+
+  function tab(xs, ys, x) {
+    var n = xs.length;
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[n - 1]) return ys[n - 1];
+    for (var i = 1; i < n; i++) {
+      if (x < xs[i]) { var f = (x - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[i - 1] + f * (ys[i] - ys[i - 1]); }
+    }
+    return ys[n - 1];
+  }
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function c01(x) { return clamp(x, 0, 1); }
+
+  /* World3-03 table functions (Modelica SystemDynamics World3, 2004 edition) */
+  var TB = {
+    Assim_Half_Life_Mlt: [[-249,1,251,501,751,1001], [1,1,11,21,31,41]],
+    Capital_Util_Fr: [[-1,1,3,5,7,9,11], [1,1,0.9,0.7,0.3,0.1,0.1]],
+    Compl_Mlt_Perc_Lifet: [[0,10,20,30,40,50,60,70,80,90], [3,2.1,1.6,1.4,1.3,1.2,1.1,1.05,1,1]],
+    Crowd_Mult_Ind: [[0,200,400,600,800,1000,1200,1400,1600], [0.5,0.05,-0.1,-0.08,-0.02,0.05,0.1,0.15,0.2]],
+    Dev_Cost_Per_Hect: [[0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1], [100000,7400,5200,3500,2400,1500,750,300,150,75,50]],
+    Education_Index: [[0,1000,2000,3000,4000,5000,6000,7000], [0,0.81,0.88,0.92,0.95,0.98,0.99,1]],
+    Fam_Resp_To_Soc_Norm: [[-0.2,-0.1,0,0.1,0.2], [0.5,0.6,0.7,0.85,1]],
+    Fecundity_Mult: [[0,10,20,30,40,50,60,70,80,90], [0,0.2,0.4,0.6,0.7,0.75,0.79,0.84,0.87,0.87]],
+    Fert_Cont_Eff_Table: [[0,0.5,1,1.5,2,2.5,3,15], [0.75,0.85,0.9,0.95,0.98,0.99,1,1]],
+    Fr_Inp_Al_Land_Dev: [[0,0.25,0.5,0.75,1,1.25,1.5,1.75,2], [0,0.05,0.15,0.3,0.5,0.7,0.85,0.95,1]],
+    Fr_Pop_Urban: [[0,2e+09,4e+09,6e+09,8e+09,1e+10,1.2e+10,1.4e+10,1.6e+10], [0,0.2,0.4,0.5,0.58,0.65,0.72,0.78,0.8]],
+    Fr_Serv_Al_Fert_Cont: [[0,2,4,6,8,10], [0,0.005,0.015,0.025,0.03,0.035]],
+    GDP_Per_Capita: [[0,200,400,600,800,1000], [120,600,1200,1800,2500,3200]],
+    Hlth_Serv_Al_PC: [[0,250,500,750,1000,1250,1500,1750,2000], [0,20,50,95,140,175,200,220,230]],
+    Ind_Cap_Out_Ratio_2: [[0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,2], [3.75,3.6,3.47,3.36,3.25,3.16,3.1,3.06,3.02,3.01,3,3]],
+    Jobs_Per_Hect: [[0,2,6,10,14,18,22,26,30,10000], [2,2,0.5,0.4,0.3,0.27,0.24,0.2,0.2,0.2]],
+    Jobs_Per_Ind_Cap_Unit: [[-100,50,200,350,500,650,800], [0.00037,0.00037,0.00018,0.00012,9e-05,7e-05,6e-05]],
+    Jobs_Per_Serv_Cap_Unit: [[0,50,200,350,500,650,800,1200], [0.0011,0.0011,0.0006,0.00035,0.0002,0.00015,0.00015,0.00015]],
+    Land_Fert_Degr_Rt: [[0,10,20,30,100], [0,0.1,0.3,0.5,0.5]],
+    Land_Fert_Regen_Time: [[0,0.02,0.04,0.06,0.08,0.1], [20,13,8,4,2,2]],
+    Land_Yield_Mlt_Cap: [[0,40,80,120,160,200,240,280,320,360,400,440,480,520,560,600,640,680,720,760,800,840,880,920,960,1000,10000], [1,3,4.5,5,5.3,5.6,5.9,6.1,6.35,6.6,6.9,7.2,7.4,7.6,7.8,8,8.2,8.4,8.6,8.8,9,9.2,9.4,9.6,9.8,10,10]],
+    Life_Expectancy_Index: [[0,25,35,45,55,65,75,85,95], [0,0,0.16,0.33,0.5,0.67,0.84,1,1]],
+    Lifet_Mlt_Food: [[0,1,2,3,4,5], [0,1,1.43,1.5,1.5,1.5]],
+    Lifet_Mlt_Hlth_Serv_1: [[0,20,40,60,80,100,200], [1,1.1,1.4,1.6,1.7,1.8,1.8]],
+    Lifet_Mlt_Hlth_Serv_2: [[0,20,40,60,80,100,200], [1,1.5,1.9,2,2,2,2]],
+    Lifet_Mlt_PPoll: [[0,10,20,30,40,50,60,70,80,90,100], [1,0.99,0.97,0.95,0.9,0.85,0.75,0.65,0.55,0.4,0.2]],
+    Marg_Land_Yield_Mlt_Cap: [[0,40,80,120,160,200,240,280,320,360,400,440,480,520,560,600,10000], [0.075,0.03,0.015,0.011,0.009,0.008,0.007,0.006,0.005,0.005,0.005,0.005,0.005,0.005,0.005,0.005,0.005]],
+    Mort_0_14: [[20,30,40,50,60,70,80,90], [0.0567,0.0366,0.0243,0.0155,0.0082,0.0023,0.001,0.001]],
+    Mort_15_44: [[20,30,40,50,60,70,80,90], [0.0266,0.0171,0.011,0.0065,0.004,0.0016,0.0008,0.0008]],
+    Mort_45_64: [[20,30,40,50,60,70,80,90], [0.0562,0.0373,0.0252,0.0171,0.0118,0.0083,0.006,0.006]],
+    Mort_65p: [[20,30,40,50,60,70,80,90], [0.13,0.11,0.09,0.07,0.06,0.05,0.04,0.04]],
+    PC_Res_Use_Mlt: [[0,200,400,600,800,1000,1200,1400,1600], [0,0.85,2.6,3.4,3.8,4.1,4.4,4.7,5]],
+    PPoll_Tech_Mult_Icor_COPM: [[0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,2], [1.25,1.2,1.15,1.11,1.08,1.05,1.03,1.02,1.01,1,1,1]],
+    P_FIOA_Cons_Var: [[0,0.2,0.4,0.6,0.8,1,1.2,1.4,1.6,1.8,2], [0.3,0.32,0.34,0.36,0.38,0.43,0.73,0.77,0.81,0.82,0.83]],
+    P_Fr_Cap_Al_Obt_Res_1: [[0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1], [1,0.9,0.7,0.5,0.2,0.1,0.05,0.05,0.05,0.05,0.05]],
+    P_Fr_IO_Al_Agr_1: [[0,0.5,1,1.5,2,2.5], [0.4,0.2,0.1,0.025,0,0]],
+    P_Fr_IO_Al_Agr_2: [[0,0.5,1,1.5,2,2.5], [0.4,0.2,0.1,0.025,0,0]],
+    P_Fr_IO_Al_Serv_1: [[0,0.5,1,1.5,2,5], [0.3,0.2,0.1,0.05,0,0]],
+    P_Fr_IO_Al_Serv_2: [[0,0.5,1,1.5,2,5], [0.3,0.2,0.1,0.05,0,0]],
+    P_Fr_Inp_For_Land_Maint: [[0,1,2,3,4], [0,0.04,0.07,0.09,0.1]],
+    P_Indic_Food_PC_1: [[0,200,400,600,800,1000,1200,1400,1600], [230,480,690,850,970,1070,1150,1210,1250]],
+    P_Indic_Food_PC_2: [[0,200,400,600,800,1000,1200,1400,1600], [230,480,690,850,970,1070,1150,1210,1250]],
+    P_Indic_Serv_PC_1: [[0,200,400,600,800,1000,1200,1400,1600], [40,300,640,1000,1220,1450,1650,1800,2000]],
+    P_Indic_Serv_PC_2: [[0,200,400,600,800,1000,1200,1400,1600], [40,300,640,1000,1220,1450,1650,1800,2000]],
+    P_Land_Life_Mlt_Yield_1: [[0,1,2,3,4,5,6,7,8,9,50], [1.2,1,0.63,0.36,0.16,0.055,0.04,0.025,0.015,0.01,0.01]],
+    P_Land_Life_Mlt_Yield_2: [[0,1,2,3,4,5,6,7,8,9,50], [1.2,1,0.63,0.36,0.29,0.26,0.24,0.22,0.21,0.2,0.2]],
+    P_Yield_Mlt_Air_Poll_1: [[0,10,20,30], [1,1,0.7,0.4]],
+    P_Yield_Mlt_Air_Poll_2: [[0,10,20,30], [1,1,0.98,0.95]],
+    Soc_Fam_Size_Norm: [[0,200,400,600,800], [1.25,0.94,0.715,0.59,0.5]],
+    Urb_Ind_Land_PC: [[0,200,400,600,800,1000,1200,1400,1600], [0.005,0.008,0.015,0.025,0.04,0.055,0.07,0.08,0.09]],
+    Yield_Tech_Mult_Icor_COYM: [[0,1,1.2,1.4,1.6,1.8,2,50], [1,1,1.05,1.12,1.25,1.35,1.5,1.5]]
+  };
+  function TF(name, x) { var q = TB[name]; return tab(q[0], q[1], x); }
+
+  /* Scenario switches (Modelica World3 Scenario_1, _2, _6 and _9). Only these change between scenarios. */
+  var X10 = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1];
+  var SCEN = {
+    s1: { nri: 1e12, tFcaor: 4000, tPolicy: 4000, tLandLife: 4000, tFertCont: 4000, tIndEquil: 4000, tZeroPop: 4000, tPopEquil: 4000, tAirPoll: 4000,
+      fcaor2: [1, 0.2, 0.1, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05], ppTech: [0, 0, 0, 0], resTech: [0, 0, 0, 0], yTech: [0, 0, 0, 0],
+      iopcDes: 400, alai2: 2, alic2: 14, alsc2: 20 },
+    s2: { nri: 2e12, tFcaor: 2002, tPolicy: 4000, tLandLife: 4000, tFertCont: 4000, tIndEquil: 4000, tZeroPop: 4000, tPopEquil: 4000, tAirPoll: 4000,
+      fcaor2: [1, 0.1, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05], ppTech: [0, 0, 0, 0], resTech: [0, 0, 0, 0], yTech: [0, 0, 0, 0],
+      iopcDes: 400, alai2: 2, alic2: 14, alsc2: 20 },
+    s6: { nri: 2e12, tFcaor: 2002, tPolicy: 2002, tLandLife: 2002, tFertCont: 4000, tIndEquil: 4000, tZeroPop: 4000, tPopEquil: 4000, tAirPoll: 4000,
+      fcaor2: [1, 0.1, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05], ppTech: [-0.04, -0.04, 0, 0], resTech: [-0.04, -0.04, 0, 0], yTech: [0, 0, 0.04, 0.04],
+      iopcDes: 400, alai2: 2, alic2: 14, alsc2: 20 },
+    s9: { nri: 2e12, tFcaor: 2002, tPolicy: 2002, tLandLife: 2002, tFertCont: 2002, tIndEquil: 2002, tZeroPop: 2002, tPopEquil: 4000, tAirPoll: 4000,
+      fcaor2: [1, 0.1, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05], ppTech: [-0.04, -0.04, 0, 0], resTech: [-0.04, -0.04, 0, 0], yTech: [0, 0, 0.04, 0.04],
+      iopcDes: 350, alai2: 2.5, alic2: 18, alsc2: 25 }
+  };
+  var LYCMx = [-2, 0, 1, 2], NRCMx = [-10, -1, 0, 1], POLGFMx = [-100, -1, 0, 1];
+
+  /* Guliyeva et al. (2025) Table 6 parameters, from the prompt kit */
+  var AI = {
+    co2_to_persist: 2.3e-4, ai_co2_intensity_2020: 0.15, ai_ewaste_intensity_2020: 3.5e-4,
+    frac_io_ai_2020: 0.013, frac_io_ai_2050: 0.06, base_ai_efficiency: 0.25,
+    ai_efficiency_slowdown_rate: 0.04, ai_ewaste_improvement_rate: 0.03
+  };
+
+  var PRESETS = [
+    { id: 'bau', name: 'BAU (Standard Run)', short: 'BAU', scen: 's1',
+      note: 'World3-03 Scenario 1, the standard run. The world keeps its 20th century habits. AI uses power, but AI pollution does not go into the pollution stock.' },
+    { id: 'bau2', name: 'BAU2 (Double Resources)', short: 'BAU2', scen: 's2',
+      note: 'World3-03 Scenario 2. The world finds twice the resources, and from 2002 they cost less capital to get. Industry grows longer and makes more pollution.' },
+    { id: 'ct', name: 'Strong Tech (CT)', short: 'Strong Tech', scen: 's6', tech: true, cleanMax: 0.9, cleanMid: 2030,
+      note: 'World3-03 Scenario 6. Double resources and new technology from 2002. Factories use fewer resources and make less pollution. Farms grow more food and lose less land.' },
+    { id: 'sw', name: 'Stable World (SW)', short: 'Stable World', scen: 's9', tech: true, cleanMax: 0.9, cleanMid: 2030,
+      note: 'World3-03 Scenario 9. The Scenario 6 technology plus, from 2002, two children for each family and a limit on goods for each person.' },
+    { id: 'bauai', name: 'BAU + AI Data Centres', short: 'BAU + AI', scen: 's1', aiPol: true,
+      note: 'BAU with the Guliyeva et al. (2025) AI extension. AI carbon and e-waste go into the pollution stock from 2020.' },
+    { id: 'fastai', name: 'Fast AI Growth', short: 'Fast AI', scen: 's1', aiPol: true, aiFrac2050: 0.12, aiMid: 2032, aiGain: 0.02,
+      note: 'AI takes 12 percent of industry by 2050. Efficiency gains are smaller. Power use, water use and pollution go up.' },
+    { id: 'cleanai', name: 'Clean AI Policy', short: 'Clean AI', scen: 's1', aiPol: true, aiGain: 0.06, aiCleanBoost: 0.35, ewasteRate: 0.06, cleanMax: 0.9, cleanMid: 2031,
+      note: 'AI grows as in BAU + AI, but data centres buy clean power, reuse hardware and get more efficient each year.' }
+  ];
+
+  /* Layer scale factors. The calibrate function sets them. They never change World3. */
+  var CAL = { forcing: 1, aiTWh: 1, elec: 1, other: 1, capR: 1 / 1.3, esR: 1 };
+  /* Real power data up to 2026 (layer only; World3 is not changed).
+     World power use, TWh: IEA Key World Energy Statistics 2019 for 1973, Ember Global Electricity Review 2025 and 2026 (2000, 2015 from its growth figures, 2021 to 2025),
+     the kit value for 2020, and the IEA Electricity Mid-Year Update 2026 growth forecast (+3.6%) for 2026.
+     Data centre load, TWh: Masanet et al. 2020 (Science) for 2010 and 2018, IEA Energy and AI (2025) for 2024,
+     and the kit value of 565 TWh for 2026. Between points the values change at a steady rate. */
+  var REAL = {
+    elec: [[1973, 6131], [2000, 15278], [2015, 24150], [2020, 26800], [2021, 28336], [2023, 29684], [2024, 30930], [2025, 31779], [2026, 32923]],
+    dc: [[2010, 194], [2018, 205], [2024, 415], [2026, 565]]
+  };
+  function realAt(pts, y) {
+    for (var j = 0; j < pts.length - 1; j++) {
+      if (y >= pts[j][0] && y <= pts[j + 1][0]) {
+        var f = (y - pts[j][0]) / (pts[j + 1][0] - pts[j][0]);
+        return pts[j][1] * Math.pow(pts[j + 1][1] / pts[j][1], f);
+      }
+    }
+    return null;
+  }
+  /* RS: the real series for each year up to 2026. Before the first real point it keeps the BAU layer shape,
+     scaled to meet that point (World3 output is the same in all scenarios before 2002). */
+  var RS = { e: null, d: null };
+  function kAt(arr, t) {
+    if (!arr) return 1;
+    var x = t - 1900, i0 = Math.max(0, Math.min(arr.length - 1, Math.floor(x))), i1 = Math.min(arr.length - 1, i0 + 1), f = x - i0;
+    return arr[i0] + (arr[i1] - arr[i0]) * Math.max(0, Math.min(1, f));
+  }
+
+  /* Logistic share of industrial output for AI (kit Table 7) */
+  function fracLog(t, f50, mid) {
+    return AI.frac_io_ai_2020 + (f50 - AI.frac_io_ai_2020) / (1 + Math.exp(-(t - mid) / 5));
+  }
+  /* All presets share the kit curve to 2026 (today). A preset curve then blends in over 6 years. */
+  function fracAI(t, p) {
+    var base = fracLog(t, AI.frac_io_ai_2050, 2035);
+    if (!p.aiFrac2050 && !p.aiMid) return base;
+    var own = fracLog(t, p.aiFrac2050 || AI.frac_io_ai_2050, p.aiMid || 2035);
+    return base + (own - base) * c01((t - 2026) / 6);
+  }
+  /* ai_pollution_intensity, written exactly as in the kit (Table 7) */
+  function aiPolIntensity(t, p) {
+    var d = Math.max(0, t - 2020);
+    var ew = p.ewasteRate || AI.ai_ewaste_improvement_rate;
+    var op = AI.ai_co2_intensity_2020 * (1 + Math.exp(-AI.base_ai_efficiency * (1 - d * AI.ai_efficiency_slowdown_rate))) * d;
+    var waste = t < 2070 ? Math.max(2e-5, AI.ai_ewaste_intensity_2020 * (1 - ew * d)) : 2e-5;
+    return (op + waste) * AI.co2_to_persist;
+  }
+
+  function normWeights(w) {
+    var s = w.reduce(function (a, b) { return a + b; }, 0) || 1;
+    return w.map(function (x) { return x / s; });
+  }
+
+  /* Third-order information delay (SMTH3 / DLINF3), started at its input. */
+  function S3(tau) { return { a: null, b: 0, c: 0, tau: tau }; }
+  function s3out(d, x) { if (d.a === null) { d.a = d.b = d.c = x; } return d.c; }
+  function s3step(d, x) { var k = 3 / d.tau; var a = d.a, b = d.b; d.a += DT * k * (x - a); d.b += DT * k * (a - b); d.c += DT * k * (b - d.c); }
+
+  function run(presetId, weightsRaw) {
+    var p = PRESETS.filter(function (q) { return q.id === presetId; })[0] || PRESETS[0];
+    var S = SCEN[p.scen];
+    var wn = normWeights(weightsRaw || [25, 25, 25, 25]);
+    var rw = 4 * wn[0], cw = 4 * wn[1], aw = 4 * wn[2], ww = 4 * wn[3];
+    /* A weight changes World3 only when it is above its equal share (25 percent). */
+    var rwF = Math.max(1, rw), cwF = Math.max(0, cw - 1), wwF = Math.max(0, ww - 1);
+
+    /* World3 stocks (Modelica initial values) */
+    var P1 = 6.5e8, P2 = 7.0e8, P3 = 1.9e8, P4 = 6.0e7;
+    var NR = S.nri, IC = 2.1e11, SC = 1.44e11;
+    var AL = 9e8, PAL = 2.3e9, UIL = 8.2e6, LFERT = 600, AIN = 5e9, PFR = 1, LUFD = 1;
+    var PPOL = 2.5e7, YT = 1, RT = 1, PPT = 1;
+    var EHSPC = null, AIOPC = null;
+    var dDIOPC = S3(20), dPLE = S3(20), dFCFPC = S3(20), dPPAPR = S3(20), dLYF = S3(20), dNRUF = S3(20), dPPGF = S3(20);
+    /* layer stocks */
+    var CO2 = 296, Ts = 0.0, Td = 0.0;
+    var clean = 0.22, cap = 0, elecS = 0, ioRef = 0, sE = null, sD = null;
+
+    var out = { t: [], pop: [], nr: [], iopc: [], io: [], ppolx: [], fpc: [], hwi: [], hef: [], temp: [], co2: [],
+      emis: [], elec: [], dc: [], aiShare: [], strain: [], clean: [], wd: [], wAg: [], wInd: [], wCity: [], wAI: [], water: [],
+      le: [], tf: [], eElec: [], eOth: [], al: [], aiph: [], ly: [], fioaa: [], ppgi: [], ppga: [], nrfr: [], lmhs: [], lmf: [], fioai: [], aiPol: [], score: [], sopc: [],
+      uil: [], cbr: [], cdr: [], capR: [], esR: [] };
+
+    var n = Math.round((T1 - T0) / DT);
+    for (var i = 0; i <= n; i++) {
+      var t = T0 + i * DT;
+      var POP = P1 + P2 + P3 + P4;
+      var policy = t > S.tPolicy;
+      var T = Ts;
+      var dT = Math.max(0, T - 1.0);
+
+      /* ---- World3-03: resources ---- */
+      var nrfr = NR / S.nri;
+      var fcaor = t > S.tFcaor ? tab(X10, S.fcaor2, nrfr) : TF('P_Fr_Cap_Al_Obt_Res_1', nrfr);
+      /* Resource Limits weight above its share: resources cost more capital (layer option, off at default) */
+      if (rwF > 1) fcaor = clamp(fcaor * Math.pow(rwF, 0.6), 0, 0.97);
+      var nruf = policy ? s3out(dNRUF, RT) : (s3out(dNRUF, RT), 1);
+      var lyf = policy ? s3out(dLYF, YT) : (s3out(dLYF, YT), 1);
+      var ppgf = policy ? s3out(dPPGF, PPT) : (s3out(dPPGF, PPT), 1);
+
+      /* ---- capital ---- */
+      var cuf = TF('Capital_Util_Fr', LUFD);
+      var icor = policy ? TF('Ind_Cap_Out_Ratio_2', nruf) * TF('Yield_Tech_Mult_Icor_COYM', lyf) * TF('PPoll_Tech_Mult_Icor_COPM', ppgf) : 3;
+      var IO = IC * (1 - fcaor) * cuf / icor;
+      var iopc = IO / POP;
+      var SO = SC * cuf / 1.0, sopc = SO / POP;
+      var alic = policy ? S.alic2 : 14, alsc = policy ? S.alsc2 : 20, alai = policy ? S.alai2 : 2;
+
+      /* ---- pollution index and climate multipliers ---- */
+      var ppolx = PPOL / 1.36e8;
+      var cropM = cwF > 0 ? Math.max(0.35, 1 - cwF * 0.07 * Math.pow(dT, 1.4)) : 1;
+      var lifeM = cwF > 0 ? Math.max(0.55, 1 - cwF * 0.025 * Math.pow(Math.max(0, T - 1.2), 1.6)) : 1;
+      var wearM = cwF > 0 ? 1 + cwF * 0.035 * Math.pow(dT, 1.5) : 1;
+
+      /* ---- water layer (reads World3 land, output and population) ---- */
+      var irr = 0.06 + 0.22 / (1 + Math.exp(-(t - 1965) / 17));
+      var wAg = AL * irr * 6.2e-6;
+      var wInd = IO * 7.0e-10 * (0.55 + 0.45 * Math.exp(-Math.max(0, t - 1980) / 60));
+      if (p.tech && t > 2002) { var wEff = Math.exp(-0.02 * (t - 2002)); wAg *= 0.5 + 0.5 * wEff; wInd *= wEff; }
+      var urb = 0.15 + 0.55 / (1 + Math.exp(-(t - 2000) / 30));
+      var wCity = POP * urb * 7.5e-8;
+
+      /* ---- AI and power grid layer ---- */
+      var fr_ai = fracAI(t, p);
+      var aiOutAll = fr_ai * IO;
+      var aiOutKit = t >= 2020 ? aiOutAll : 0;
+      var adopt = t >= 2020 ? 1 : Math.pow(clamp((t - 1990) / 30, 0, 1), 1.5);
+      var gain = t < 2026 ? 0.03 : (p.aiGain || 0.03);
+      var aiW = 1 + (aw - 1) * clamp((t - 2026) / 20, 0, 1);
+      var dcModel = aiOutAll * 1e-9 * CAL.aiTWh * Math.exp(-gain * (t - 2026)) * adopt * aiW;
+      var elecShare = 1 / (1 + Math.exp(-(t - 1968) / 17));
+      var ebModel = IO * 1e-9 * 30 * CAL.elec * elecShare;
+      /* Up to 2026 every scenario shows the real power data. After 2026 each scenario changes at the rate of its own
+         World3 output, starting from the 2026 real value, so there is no jump at the hand-over. */
+      var dc, elecBase;
+      if (!RS.e || t <= 2026) {
+        dc = RS.d ? kAt(RS.d, t) : dcModel; elecBase = RS.e ? kAt(RS.e, t) : ebModel;
+      } else {
+        if (sE === null) { sE = kAt(RS.e, 2026) / ebModel; sD = dcModel > 0 ? kAt(RS.d, 2026) / dcModel : 1; }
+        dc = dcModel * sD; elecBase = ebModel * sE;
+      }
+      var elec = elecBase + dc;
+      /* The grid starts in step with its 1910 growth path, so 1900 shows no false strain. */
+      if (i === 0) { cap = elec / CAL.capR; elecS = elec / CAL.esR; ioRef = IO; }
+      var aiClean = Math.min(1, clean + (p.aiCleanBoost || 0));
+      var wAI = dc * 1.8e-3 * (p.aiCleanBoost ? 0.7 : 1);
+      var wd = wAg + wInd + wCity + wAI;
+      var supply = 12500 * Math.max(0.5, 1 - cw * 0.03 * Math.max(0, T - 0.8)) * (1 - 0.06 * c01(ppolx / 12));
+      var water = 100 * c01(1 - wd / supply);
+      /* Water stress uses the FAO SDG 6.4.2 scale: no stress below 25% of supply withdrawn, full stress at 100%. */
+      var wStress = c01((wd / supply - 0.25) / 0.75);
+      var irrM = wwF > 0 ? Math.max(0.5, 1 - wwF * 0.35 * wStress) : 1;
+
+      /* ---- agriculture ---- */
+      var falm = TF('P_Fr_Inp_For_Land_Maint', PFR);
+      var aiph = AIN * (1 - falm) / AL;
+      var lymc = TF('Land_Yield_Mlt_Cap', aiph);
+      var lymap = t > S.tAirPoll ? TF('P_Yield_Mlt_Air_Poll_2', IO / 7.9e11) : TF('P_Yield_Mlt_Air_Poll_1', IO / 7.9e11);
+      var ly = lyf * LFERT * lymc * lymap * cropM * irrM;
+      var F = ly * AL * 0.7 * (1 - 0.1);
+      var fpc = F / POP;
+      var frat = fpc / 230;
+      var ifpc = policy ? TF('P_Indic_Food_PC_2', iopc) : TF('P_Indic_Food_PC_1', iopc);
+      var fioaa = policy ? TF('P_Fr_IO_Al_Agr_2', fpc / ifpc) : TF('P_Fr_IO_Al_Agr_1', fpc / ifpc);
+      var tai = IO * fioaa;
+      var dcph = TF('Dev_Cost_Per_Hect', PAL / 3.2e9);
+      var mpld = ly / (dcph * 0.07);
+      var mlymc = TF('Marg_Land_Yield_Mlt_Cap', aiph);
+      var mpai = alai * ly * mlymc / lymc;
+      var fiald = TF('Fr_Inp_Al_Land_Dev', mpld / mpai);
+      var ldr = tai * fiald / dcph;
+      var cai = tai * (1 - fiald);
+      var kLL = t > S.tLandLife ? Math.pow(0.95, t - S.tLandLife) : 1;
+      var llmy = kLL * TF('P_Land_Life_Mlt_Yield_1', ly / 600) + (1 - kLL) * TF('P_Land_Life_Mlt_Yield_2', ly / 600);
+      var ler = AL / (1000 * llmy);
+      var lrui = (TF('Urb_Ind_Land_PC', iopc) * POP - UIL) / 10;
+      var lfr = (600 - LFERT) / TF('Land_Fert_Regen_Time', falm);
+      var lfd = LFERT * TF('Land_Fert_Degr_Rt', ppolx);
+
+      /* ---- service sector ---- */
+      var isopc = policy ? TF('P_Indic_Serv_PC_2', iopc) : TF('P_Indic_Serv_PC_1', iopc);
+      var fioas = policy ? TF('P_Fr_IO_Al_Serv_2', sopc / isopc) : TF('P_Fr_IO_Al_Serv_1', sopc / isopc);
+      var fioac = t > S.tIndEquil ? TF('P_FIOA_Cons_Var', iopc / S.iopcDes) : 0.43;
+      var fioai = 1 - fioaa - fioas - fioac;
+
+      /* ---- labour ---- */
+      var jobs = TF('Jobs_Per_Ind_Cap_Unit', iopc) * IC + TF('Jobs_Per_Serv_Cap_Unit', sopc) * SC + TF('Jobs_Per_Hect', aiph) * AL;
+      var luf = jobs / ((P2 + P3) * 0.75);
+
+      /* ---- population ---- */
+      var hsapc = TF('Hlth_Serv_Al_PC', sopc);
+      if (EHSPC === null) EHSPC = hsapc;
+      var lmhs = t > 1940 ? TF('Lifet_Mlt_Hlth_Serv_2', EHSPC) : TF('Lifet_Mlt_Hlth_Serv_1', EHSPC);
+      var lmf = TF('Lifet_Mlt_Food', frat);
+      var lmc = 1 - TF('Crowd_Mult_Ind', iopc) * TF('Fr_Pop_Urban', POP);
+      var lmp = TF('Lifet_Mlt_PPoll', ppolx);
+      var waterLife = wwF > 0 ? 1 - wwF * 0.04 * wStress : 1;
+      var LE = 28 * lmf * lmhs * lmp * lmc * lifeM * waterLife;
+      var m1 = TF('Mort_0_14', LE), m2 = TF('Mort_15_44', LE), m3 = TF('Mort_45_64', LE), m4 = TF('Mort_65p', LE);
+      var deaths = P1 * m1 + P2 * m2 + P3 * m3 + P4 * m4;
+      if (AIOPC === null) AIOPC = iopc;
+      var diopc = s3out(dDIOPC, iopc);
+      var ple = s3out(dPLE, LE);
+      var fie = (iopc - AIOPC) / AIOPC;
+      var sfsn = TF('Soc_Fam_Size_Norm', diopc);
+      var frsn = TF('Fam_Resp_To_Soc_Norm', fie);
+      var dcfs = t > S.tZeroPop ? 2 : 3.8 * frsn * sfsn;
+      var dtf = dcfs * TF('Compl_Mlt_Perc_Lifet', ple);
+      var mtf = 12 * TF('Fecundity_Mult', LE);
+      var nfc = mtf / dtf - 1;
+      var fcapc = TF('Fr_Serv_Al_Fert_Cont', nfc) * sopc;
+      var fcfpc = s3out(dFCFPC, fcapc);
+      var fce = t > S.tFertCont ? 1 : TF('Fert_Cont_Eff_Table', fcfpc);
+      var tf = Math.min(mtf, mtf * (1 - fce) + dtf * fce);
+      var births = t > S.tPopEquil ? deaths : 0.5 * tf * P2 / 30;
+
+      /* ---- resources use ---- */
+      var pcrum = TF('PC_Res_Use_Mlt', iopc);
+      var nrur = POP * pcrum * nruf;
+
+      /* ---- persistent pollution, with the AI flow (kit Table 7) in AI presets only ---- */
+      var ppgi = pcrum * POP * 0.02 * 0.1 * 10;
+      var ppga = aiph * AL * 0.001 * 1;
+      var aiTech = Math.min(5, Math.max(0.7 / ppgf, 0.3 * (1 + 0.1 * (t - 2020))));
+      var ppgAI = (p.aiPol && t >= 2020 && t <= 2100) ? aiOutKit * aiPolIntensity(t, p) / aiTech * aw * (1 - (p.aiCleanBoost ? 0.3 : 0)) : 0;
+      var ppgr = (ppgi + ppga) * ppgf + ppgAI;
+      var ppapr = s3out(dPPAPR, ppgr);
+      var ahl = 1.5 * TF('Assim_Half_Life_Mlt', ppolx);
+      var ppasr = PPOL / (1.4 * ahl);
+
+      /* ---- technology change rates (policy scenarios only) ---- */
+      var ytcr = policy ? tab(LYCMx, S.yTech, 2 - frat) * YT : 0;
+      var rtcr = policy ? tab(NRCMx, S.resTech, 1 - nrur / 4.8e9) * RT : 0;
+      var pptcr = policy ? tab(POLGFMx, S.ppTech, 1 - ppolx / 1.2) * PPT : 0;
+
+      /* ---- World3 indices ---- */
+      var gdppc = TF('GDP_Per_Capita', iopc);
+      var lei = TF('Life_Expectancy_Index', LE);
+      var ei = TF('Education_Index', gdppc);
+      var gdpi = (Math.log(gdppc) - Math.log(24)) / (Math.log(9508) - Math.log(24));
+      var hwiW3 = (lei + ei + gdpi) / 3;
+      var hwi = wwF > 0 ? hwiW3 * (1 - wwF * 0.06 * wStress) : hwiW3;
+      var hef = (AL / 1e9 + UIL / 1e9 + ppgr * 4e-9) / 1.91;
+
+      /* ---- climate layer ---- */
+      var decarb = Math.exp(-0.0075 * (t - 1900));
+      if (p.tech && t > 2002) decarb *= Math.exp(-0.025 * (t - 2002) - 0.03 * Math.max(0, t - 2026));
+      var eElec = (elecBase * (1 - clean) + dc * (1 - aiClean)) * 0.00078;
+      var eOther = IO * 1e-9 * 0.1 * CAL.other * decarb;
+      var eLand = 2.4 + 1.6 * Math.exp(-Math.pow((t - 1965) / 45, 2));
+      var ePerm = cw * 1.6 * Math.max(0, T - 1.8);
+      var emis = eElec + eOther + eLand + ePerm;
+      var Ftot = 5.35 * Math.log(CO2 / 280) * 1.12 * CAL.forcing;
+
+      /* ---- grid strain ---- */
+      var strain = clamp((elec / cap - 0.62) / 0.38 * 100, 0, 100);
+
+      /* ---- health score: Good, Strain or Hard Times ---- */
+      var sc = 0.24 * c01((hwi - 0.35) / 0.4) + 0.2 * c01((fpc / 230 - 1) / 1.2) + 0.14 * c01((2.7 - T) / 1.7)
+        + 0.14 * c01((water - 35) / 30) + 0.14 * c01((12 - ppolx) / 10) + 0.07 * c01((90 - strain) / 60) + 0.07 * c01((1.7 - hef) / 0.8);
+
+      if (i % 2 === 0) {
+        out.t.push(t); out.pop.push(POP); out.nr.push(NR); out.iopc.push(iopc); out.io.push(IO); out.ppolx.push(ppolx);
+        out.fpc.push(fpc); out.hwi.push(hwi); out.hef.push(hef); out.temp.push(T); out.co2.push(CO2); out.emis.push(emis);
+        out.elec.push(elec); out.dc.push(dc); out.aiShare.push(100 * dc / elec); out.strain.push(strain); out.clean.push(100 * clean);
+        out.wd.push(wd); out.wAg.push(wAg); out.wInd.push(wInd); out.wCity.push(wCity); out.wAI.push(wAI); out.water.push(water);
+        out.le.push(LE); out.eElec.push(eElec); out.al.push(AL); out.aiph.push(aiph); out.ly.push(ly); out.fioaa.push(fioaa); out.ppgi.push(ppgi); out.ppga.push(ppga); out.nrfr.push(nrfr); out.eOth.push(eOther); out.lmhs.push(lmhs); out.lmf.push(lmf); out.fioai.push(fioai); out.tf.push(tf); out.aiPol.push(ppgAI); out.score.push(sc); out.sopc.push(sopc);
+        out.uil.push(UIL); out.capR.push(elec / cap); out.esR.push(elec / elecS); out.cbr.push(1000 * births / POP); out.cdr.push(1000 * deaths / POP);
+      }
+      if (i === n) break;
+
+      /* ---- integrate World3 (Euler, dt = 0.5) ---- */
+      var mat1 = P1 * (1 - m1) / 15, mat2 = P2 * (1 - m2) / 30, mat3 = P3 * (1 - m3) / 20;
+      P1 += DT * (births - P1 * m1 - mat1);
+      P2 += DT * (mat1 - P2 * m2 - mat2);
+      P3 += DT * (mat2 - P3 * m3 - mat3);
+      P4 += DT * (mat3 - P4 * m4);
+      NR -= DT * nrur;
+      IC += DT * (IO * fioai - IC / alic * wearM);
+      SC += DT * (IO * fioas - SC / alsc * wearM);
+      AL += DT * (ldr - ler - lrui);
+      PAL -= DT * ldr;
+      UIL += DT * lrui;
+      LFERT += DT * (lfr - lfd);
+      AIN += DT * (cai - AIN) / alai;
+      PFR += DT * (frat - PFR) / 2;
+      LUFD += DT * (luf - LUFD) / 2;
+      PPOL += DT * (ppapr - ppasr);
+      EHSPC += DT * (hsapc - EHSPC) / 20;
+      AIOPC += DT * (iopc - AIOPC) / 3;
+      s3step(dDIOPC, iopc); s3step(dPLE, LE); s3step(dFCFPC, fcapc); s3step(dPPAPR, ppgr);
+      s3step(dLYF, YT); s3step(dNRUF, RT); s3step(dPPGF, PPT);
+      YT += DT * ytcr; RT += DT * rtcr; PPT += DT * pptcr;
+
+      /* ---- integrate layers ---- */
+      CO2 += DT * (0.47 * emis / 7.81 - (CO2 - 280) / 400);
+      Ts += DT * (Ftot - 1.2 * Ts - 0.7 * (Ts - Td)) / 8;
+      Td += DT * 0.7 * (Ts - Td) / 100;
+      var cmax = p.cleanMax || 0.72, cmid = p.cleanMid || 2033;
+      var target = 0.22 + (cmax - 0.22) / (1 + Math.exp(-(t - cmid) / 14));
+      if (t < 2026) ioRef = IO;
+      var capF = t < 2026 ? 1 : clamp(IO / ioRef, 0.3, 1.2);
+      clean += DT * (target - clean) / 4 * capF;
+      var grow = Math.max(0, (elec - elecS) / (3 * elecS));
+      elecS += DT * (elec - elecS) / 3;
+      var invest = clamp(fioai / 0.22, 0.4, 1.3);
+      cap += DT * ((1.3 * elec * (1 + 5 * grow) - cap) / 3 * invest - cap * cw * 0.004 * dT);
+    }
+    out.preset = p; out.weights = wn;
+    return out;
+  }
+
+  /* Calibration of the layers only: BAU forcing so that 2026 is +1.52 degC, power use and data centre load on the
+     real data up to 2026, and 2020 CO2 emissions 35.5 Gt. World3 is not changed. */
+  function idx(o, y) { return Math.round(y - T0); }
+  function kCurve(model, pts) {
+    var first = pts[0][0], last = pts[pts.length - 1][0], arr = [];
+    for (var y = 1900; y <= 2100; y++) {
+      var yy = Math.min(Math.max(y, first), last), m = model[yy - 1900];
+      arr.push(m > 0 ? realAt(pts, yy) / m : 1);
+    }
+    return arr;
+  }
+  function calibrate() {
+    CAL.forcing = 1; CAL.aiTWh = 1; CAL.elec = 1; CAL.other = 1; CAL.capR = 1 / 1.3; CAL.esR = 1;
+    RS.e = null; RS.d = null;
+    var b0 = run('bau'), base = b0.elec.map(function (e, j) { return e - b0.dc[j]; });
+    var kd = kCurve(b0.dc, REAL.dc);
+    var dReal = b0.dc.map(function (v, j) { return v * kd[j]; });
+    /* Real power use includes data centres, so the rest of the grid is the real total less the data centre load. */
+    var rest = REAL.elec.map(function (q) { return [q[0], q[1] - dReal[q[0] - 1900]]; });
+    var ke = kCurve(base, rest);
+    RS.d = dReal; RS.e = base.map(function (v, j) { return v * ke[j]; });
+    for (var k = 0; k < 6; k++) {
+      var b = run('bau');
+      var i = idx(b, 2026), i20 = idx(b, 2020);
+      CAL.forcing *= 1.52 / b.temp[i];
+      CAL.other *= (35.5 - b.eElec[i20]) / b.eOth[i20];
+      CAL.capR = b.capR[10]; CAL.esR = b.esR[10];
+    }
+  }
+  calibrate();
+
+  var OBS = {
+    years: [1970, 1980, 1990, 2000, 2010, 2020, 2026],
+    pop: [3.70, 4.44, 5.32, 6.14, 6.96, 7.84, 8.28],
+    temp: [0.30, 0.45, 0.62, 0.78, 0.98, 1.25, 1.52],
+    co2: [325.7, 338.9, 354.4, 369.7, 389.9, 414.2, null]
+  };
+
+  return { calibrate: calibrate, run: run, PRESETS: PRESETS, SCEN: SCEN, AI: AI, OBS: OBS, CAL: CAL, T0: T0, T1: T1, idx: idx, fracAI: fracAI, aiPolIntensity: aiPolIntensity, normWeights: normWeights };
+})();
+if (typeof module !== 'undefined') module.exports = W3;
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var W3 = window.W3;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var T0 = 1900, T1 = 2100;
+  var DEF_W = [25, 25, 25, 25];
+  var GOOD = 0.72, STRAIN = 0.50;
+  var DECADES = [1970, 1980, 1990, 2000, 2010, 2020, 2030, 2040, 2050, 2060, 2070, 2080, 2090, 2100];
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- State ---------- */
+  var state = {
+    preset: 'bau', weights: DEF_W.slice(), year: 2026,
+    theme: (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'launch' : 'aqua',
+    tint: 'pitaya', finish: 'gel', scale: 'rel', range: '1970', compare: '2026',
+    show: { pop: true, nr: true, iopc: true, ppolx: true, fpc: false, hwi: false, hef: false, temp: false, ai: false, water: false },
+    dots: false, base: false, zones: true, playing: false, node: null
+  };
+  try {
+    var saved = JSON.parse(localStorage.getItem('w3x-setup') || 'null');
+    if (saved) ['theme', 'tint', 'finish', 'scale', 'range'].forEach(function (k) { if (saved[k]) state[k] = saved[k]; });
+  } catch (e) { /* storage is not available */ }
+  function saveSetup() {
+    try { localStorage.setItem('w3x-setup', JSON.stringify({ theme: state.theme, tint: state.tint, finish: state.finish, scale: state.scale, range: state.range })); } catch (e) { }
+  }
+
+  /* ---------- Runs ---------- */
+  var runs = { cur: null, bau: null, def: W3.run('bau', DEF_W) };
+  var P70 = runs.def.ppolx[70] || 1;
+  function rerun() {
+    var w = state.weights.reduce(function (a, b) { return a + b; }, 0) > 0 ? state.weights : DEF_W;
+    runs.cur = W3.run(state.preset, w);
+    runs.bau = state.preset === 'bau' ? runs.cur : W3.run('bau', w);
+  }
+  function ix(y) { return Math.max(0, Math.min(T1 - T0, Math.round(y) - T0)); }
+  function preset() { return W3.PRESETS.filter(function (p) { return p.id === state.preset; })[0]; }
+
+  /* ---------- Metrics ---------- */
+  var M = [
+    { k: 'pop', label: 'Population', unit: 'billion', dec: 2, get: function (r, i) { return r.pop[i] / 1e9; },
+      top: function (r, i) { return r.le[i]; }, topHarm: false, thr: 60, harm: false, risk: 'life expectancy is low', topName: 'life expectancy' },
+    { k: 'nr', label: 'Resources', unit: '% left', dec: 0, get: function (r, i) { return 100 * r.nr[i] / r.nr[0]; }, thr: 50, harm: false, risk: 'resources are low' },
+    { k: 'iopc', label: 'Industry', unit: '$ per person', dec: 0, get: function (r, i) { return r.iopc[i]; }, thr: 200, harm: false, risk: 'industry output is low' },
+    { k: 'ppolx', label: 'Pollution', unit: '× 1970 level', dec: 1, get: function (r, i) { return r.ppolx[i] / P70; }, thr: 5, harm: true, risk: 'pollution is high' },
+    { k: 'fpc', label: 'Food', unit: 'kg per person', dec: 0, get: function (r, i) { return r.fpc[i]; }, thr: 300, harm: false, risk: 'food is short' },
+    { k: 'hwi', label: 'Welfare', unit: 'points', dec: 0, get: function (r, i) { return 100 * r.hwi[i]; }, thr: 50, harm: false, risk: 'human welfare is low' },
+    { k: 'hef', label: 'Footprint', unit: '% of Earth', dec: 0, get: function (r, i) { return 100 * r.hef[i]; }, thr: 100, harm: true, risk: 'the footprint is larger than the Earth can carry' },
+    { k: 'temp', label: 'Global Temp', unit: '°C', dec: 2, get: function (r, i) { return r.temp[i]; }, thr: 1.5, harm: true, risk: 'the climate is more than 1.5 °C warmer' },
+    { k: 'ai', label: 'AI Grid', unit: 'TWh', dec: 0, get: function (r, i) { return r.dc[i]; },
+      top: function (r, i) { return r.strain[i]; }, topHarm: true, thr: 50, harm: true, dirFromTop: true, risk: 'the power grid is under stress', topName: 'grid strain' },
+    { k: 'water', label: 'Fresh Water', unit: '% safe', dec: 0, get: function (r, i) { return r.water[i]; }, thr: 55, harm: false, risk: 'safe fresh water is short' }
+  ];
+  var MK = {}; M.forEach(function (m) { MK[m.k] = m; });
+  var PEAK = {};
+  M.forEach(function (m) { var mx = 0; for (var i = 0; i <= T1 - T0; i++) mx = Math.max(mx, m.get(runs.def, i)); PEAK[m.k] = mx || 1; });
+
+  function topVal(m, r, i) { return m.top ? m.top(r, i) : m.get(r, i); }
+  function topHarm(m) { return m.top ? !!m.topHarm : m.harm; }
+  function isSafe(m, r, i) { var v = topVal(m, r, i); return topHarm(m) ? v <= m.thr : v >= m.thr; }
+  /* Top chevron: vs BAU in other scenarios, vs a safe limit in BAU */
+  function topStatus(m, i) {
+    var r = runs.cur;
+    if (state.preset !== 'bau') {
+      var a = topVal(m, r, i), b = topVal(m, runs.bau, i), d = (a - b) / (Math.abs(b) || 1);
+      if (Math.abs(d) > 0.01) {
+        var better = topHarm(m) ? a < b : a > b;
+        return { safe: better, word: better ? 'Better than BAU' : 'Worse than BAU' };
+      }
+    }
+    var s = isSafe(m, r, i);
+    return { safe: s, word: s ? 'Safe' : 'At risk' };
+  }
+  /* Bottom chevron: change over 5 years, or between two years */
+  function dirBetween(m, r, i0, i1) {
+    var get = m.dirFromTop ? function (j) { return topVal(m, r, j); } : function (j) { return m.get(r, j); };
+    var harm = m.dirFromTop ? topHarm(m) : m.harm;
+    var a = get(i0), b = get(i1), base = Math.max(Math.abs(a), Math.abs(b), 1e-9);
+    if (m.dirFromTop) base = Math.max(base, 10);
+    var ch = (b - a) / base;
+    if (Math.abs(ch) < 0.015) return { dir: 'steady', good: null, word: 'Steady' };
+    var up = ch > 0, good = harm ? !up : up;
+    return { dir: up ? 'up' : 'down', good: good, word: (up ? 'Up' : 'Down') + (good ? ' (good)' : ' (bad)') };
+  }
+  function trend(m, i) { return dirBetween(m, runs.cur, Math.max(0, i - 5), i); }
+
+  function zoneOf(score) { return score >= GOOD ? 'good' : score >= STRAIN ? 'strain' : 'hard'; }
+  var ZONE_TAG = { good: 'GOOD TIMES', strain: 'STRAIN TIMES', hard: 'HARD TIMES' };
+  var ZONE_WORD = { good: 'good times', strain: 'strain times', hard: 'hard times' };
+
+  /* ---------- Formatting ---------- */
+  function fmt(v, dec) {
+    if (v === null || v === undefined || isNaN(v)) return 'No data';
+    return Number(v).toLocaleString('en-AU', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+  function yr(y) { return String(Math.round(y)); } /* years never take commas */
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ---------- Chevron badge (24 x 30) ---------- */
+  function chevSvg(top, dir, cls) {
+    var tc = top.safe ? 'var(--pd-safe)' : 'var(--pd-risk)';
+    var bc = dir.dir === 'steady' ? 'var(--pd-steady)' : (dir.good ? 'var(--pd-up)' : 'var(--pd-down)');
+    var bottom;
+    if (dir.dir === 'up') bottom = '<polygon points="2,23 12,13 22,23 22,28 12,18 2,28" fill="' + bc + '"/>';
+    else if (dir.dir === 'down') bottom = '<polygon points="4,17 12,24 20,17 20,22 12,29 4,22" fill="' + bc + '"/>';
+    else bottom = '<rect x="3" y="19" width="18" height="5" rx="2" fill="' + bc + '"/>';
+    var label = top.word + '. ' + dir.word + '.';
+    return '<svg class="chev ' + (cls || '') + '" viewBox="0 0 24 30" role="img" aria-label="' + esc(label) + '"><title>' + esc(label) + '</title>' +
+      '<g stroke="rgba(10,14,20,0.6)" stroke-width="0.9" stroke-linejoin="round">' +
+      '<polygon points="2,12 12,2 22,12 22,17 12,7 2,17" fill="' + tc + '"/>' + bottom + '</g></svg>';
+  }
+  function chevFor(m, i) { return chevSvg(topStatus(m, i), trend(m, i)); }
+  function keyHtml() {
+    var s = function (t, d) { return chevSvg(t, d).replace('class="chev ', 'class="chev k '); };
+    return '<span>' + s({ safe: true, word: 'Safe' }, { dir: 'steady', word: 'Steady' }) + 'Top blue: safe or better than BAU</span>' +
+      '<span>' + s({ safe: false, word: 'At risk' }, { dir: 'steady', word: 'Steady' }) + 'Top yellow: at risk or worse than BAU</span>' +
+      '<span>' + s({ safe: true, word: 'Safe' }, { dir: 'up', good: true, word: 'Up (good)' }) + 'Bottom green: good direction</span>' +
+      '<span>' + s({ safe: true, word: 'Safe' }, { dir: 'down', good: false, word: 'Down (bad)' }) + 'Bottom red: bad direction</span>' +
+      '<span>' + s({ safe: true, word: 'Safe' }, { dir: 'steady', word: 'Steady' }) + 'Grey bar: steady</span>';
+  }
+
+  /* ---------- Colours ---------- */
+  var PAL = {
+    aqua: { pop: '#1f5fbf', nr: '#8a5a00', iopc: '#6b3fa0', ppolx: '#b3261e', fpc: '#2e7d32', hwi: '#00796b', hef: '#555f6d', temp: '#c2410c', ai: '#a21caf', water: '#0369a1',
+      zg: '#2e7d32', zs: '#d49b00', zh: '#c4262e', ink: '#1a1a1a', muted: '#5c5c5c', grid: 'rgba(30,40,60,0.12)', zoneText: 'rgba(26,26,26,0.62)',
+      zfill: { good: 'rgba(46,125,50,0.09)', strain: 'rgba(212,155,0,0.12)', hard: 'rgba(196,38,46,0.10)' } },
+    launch: { pop: '#6cb6ff', nr: '#f2b84b', iopc: '#c4a1ff', ppolx: '#ff7b72', fpc: '#7ed37f', hwi: '#4dd0c1', hef: '#b0bac8', temp: '#ff9a5c', ai: '#f07ad8', water: '#5cc8ff',
+      zg: '#46b04a', zs: '#ffcf5c', zh: '#ff5a5a', ink: '#f5f5f5', muted: '#a8a8a8', grid: 'rgba(220,230,255,0.10)', zoneText: 'rgba(245,245,245,0.66)',
+      zfill: { good: 'rgba(126,211,127,0.09)', strain: 'rgba(255,207,92,0.10)', hard: 'rgba(255,107,107,0.10)' } }
+  };
+  var DASH = { pop: [], nr: [10, 5], iopc: [], ppolx: [5, 4], fpc: [12, 4, 3, 4], hwi: [], hef: [7, 3], temp: [], ai: [3, 3], water: [10, 3, 2, 3] };
+  var TINTS = { pitaya: '#e11d74', bondi: '#0ea5e9', tangerine: '#f97316', kiwi: '#16a34a', graphite: '#64748b' };
+  function pal() { return PAL[state.theme]; }
+
+  function applySetup() {
+    root.setAttribute('data-pd-theme', state.theme);
+    root.setAttribute('data-tint', state.tint);
+    root.setAttribute('data-finish', state.finish);
+    document.querySelectorAll('.chip').forEach(function (c) { if (c.dataset.k && PAL[state.theme][c.dataset.k]) c.style.setProperty('--series', PAL[state.theme][c.dataset.k]); });
+  }
+
+  /* ---------- Generic helpers ---------- */
+  function segButtons(el, items, current, onPick) {
+    el.innerHTML = '';
+    items.forEach(function (it) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn'; b.setAttribute('aria-pressed', String(it.v === current));
+      b.innerHTML = (it.sw ? '<span class="swatch" style="background:' + it.sw + '"></span>' : '') + esc(it.t);
+      b.addEventListener('click', function () {
+        el.querySelectorAll('.btn').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true'); onPick(it.v);
+      });
+      el.appendChild(b);
+    });
+  }
+  function setupTabs(list, onChange) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    function select(t, focus) {
+      tabs.forEach(function (x) {
+        var on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+        $(x.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) t.focus();
+      if (onChange) onChange(t.id);
+    }
+    tabs.forEach(function (t, n) {
+      t.addEventListener('click', function () { select(t, false); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, j = null;
+        if (k === 'ArrowRight') j = (n + 1) % tabs.length; else if (k === 'ArrowLeft') j = (n - 1 + tabs.length) % tabs.length;
+        else if (k === 'Home') j = 0; else if (k === 'End') j = tabs.length - 1;
+        if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+      });
+    });
+    return select;
+  }
+
+  /* ---------- Scenario controls ---------- */
+  var scenSel = $('scenSelect');
+  W3.PRESETS.forEach(function (p) { var o = document.createElement('option'); o.value = p.id; o.textContent = p.name; scenSel.appendChild(o); });
+  scenSel.addEventListener('change', function () { setPreset(scenSel.value); });
+  function renderPresets() {
+    var el = $('presetList'); el.innerHTML = '';
+    W3.PRESETS.forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn preset'; b.setAttribute('aria-pressed', String(p.id === state.preset));
+      b.innerHTML = '<span>' + esc(p.name) + '<small>' + esc(p.note.split('. ')[0].replace(/\.$/, '')) + '.</small></span>';
+      b.addEventListener('click', function () { setPreset(p.id); });
+      el.appendChild(b);
+    });
+  }
+  function setPreset(id) { state.preset = id; rerun(); renderAll(); }
+
+  var WNAMES = ['Resource Limits', 'Climate Sensitivity', 'AI Power & Carbon', 'Water Stress'];
+  var WCOL = ['#f2b84b', '#ff9a5c', '#f07ad8', '#5cc8ff'];
+  function wShares() {
+    var s = state.weights.reduce(function (a, b) { return a + b; }, 0);
+    return s > 0 ? state.weights.map(function (w) { return w / s; }) : [0.25, 0.25, 0.25, 0.25];
+  }
+  function buildSliders(el, prefix) {
+    el.innerHTML = '';
+    WNAMES.forEach(function (n, j) {
+      var d = document.createElement('div'); d.className = 'slider';
+      d.innerHTML = '<label for="' + prefix + j + '"><span>' + esc(n) + '</span><output id="' + prefix + 'o' + j + '" for="' + prefix + j + '"></output></label>' +
+        '<input type="range" min="0" max="100" step="1" id="' + prefix + j + '" value="' + state.weights[j] + '">';
+      el.appendChild(d);
+      var inp = d.querySelector('input');
+      inp.addEventListener('input', function () { state.weights[j] = +inp.value; syncSliders(); scheduleRun(); });
+    });
+  }
+  function syncSliders() {
+    var sh = wShares();
+    ['w', 'fw'].forEach(function (pfx) {
+      for (var j = 0; j < 4; j++) {
+        var inp = $(pfx + j), o = $(pfx + 'o' + j);
+        if (inp && +inp.value !== state.weights[j]) inp.value = state.weights[j];
+        if (o) o.textContent = Math.round(sh[j] * 100) + '%';
+        if (inp) inp.setAttribute('aria-valuetext', WNAMES[j] + ' ' + Math.round(sh[j] * 100) + ' percent of the total');
+      }
+    });
+  }
+  var runTimer = null;
+  function scheduleRun() { clearTimeout(runTimer); runTimer = setTimeout(function () { rerun(); renderAll(); }, 60); }
+  $('resetWeights').addEventListener('click', function () { state.weights = DEF_W.slice(); syncSliders(); rerun(); renderAll(); });
+
+  /* ---------- Year controls ---------- */
+  function setYear(y, from) {
+    var lo = state.range === '1900' ? 1900 : 1970;
+    state.year = Math.max(lo, Math.min(2100, Math.round(y)));
+    renderYear();
+  }
+  function decadeOf(y) { return y >= 2100 ? 2100 : Math.floor(y / 10) * 10; }
+  function renderDecades() {
+    var el = $('decades'); el.innerHTML = '';
+    var r = runs.cur;
+    DECADES.forEach(function (d) {
+      var s = 0, n = 0;
+      for (var y = d; y <= Math.min(d + 9, 2100); y++) { s += r.score[ix(y)]; n++; }
+      var z = zoneOf(s / n);
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn decade'; b.dataset.d = d;
+      b.setAttribute('aria-pressed', String(decadeOf(state.year) === d));
+      b.setAttribute('aria-label', (d === 2100 ? '2100' : d + 's') + ', ' + ZONE_WORD[z]);
+      b.innerHTML = '<span class="zdot ' + z + '" aria-hidden="true"></span>' + (d === 2100 ? '2100' : d + 's');
+      b.addEventListener('click', function () { stopPlay(); setYear(d); });
+      el.appendChild(b);
+    });
+  }
+  function stepDecade(dir) {
+    var d = decadeOf(state.year), k = DECADES.indexOf(d);
+    if (dir < 0 && state.year !== d) { setYear(d); return; }
+    k = Math.max(0, Math.min(DECADES.length - 1, k + dir));
+    setYear(DECADES[k]);
+  }
+  $('prevBtn').addEventListener('click', function () { stopPlay(); stepDecade(-1); });
+  $('nextBtn').addEventListener('click', function () { stopPlay(); stepDecade(1); });
+  var playTimer = null;
+  function stopPlay() { if (playTimer) clearInterval(playTimer); playTimer = null; state.playing = false; $('playBtn').textContent = 'Play'; $('playBtn').setAttribute('aria-pressed', 'false'); }
+  $('playBtn').addEventListener('click', function () {
+    if (state.playing) { stopPlay(); return; }
+    state.playing = true; $('playBtn').textContent = 'Pause'; $('playBtn').setAttribute('aria-pressed', 'true');
+    if (state.year >= 2100) setYear(1970);
+    playTimer = setInterval(function () { if (state.year >= 2100) { stopPlay(); return; } stepDecade(1); }, 1600);
+  });
+  $('yearRange').addEventListener('input', function () { stopPlay(); setYear(+$('yearRange').value); });
+
+  /* ---------- Chips ---------- */
+  var LAYERS = [{ k: 'dots', t: 'Real-World Dots (1970 To 2026)' }, { k: 'base', t: 'BAU Baseline' }, { k: 'zones', t: 'Good/Bad Zones' }];
+  function renderChips() {
+    var el = $('chips'); el.innerHTML = '';
+    M.forEach(function (m) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn chip'; b.dataset.k = m.k;
+      b.style.setProperty('--series', pal()[m.k]);
+      b.setAttribute('aria-pressed', String(!!state.show[m.k]));
+      b.innerHTML = '<span class="dot" aria-hidden="true"></span>' + esc(m.label) + '<span class="tick" aria-hidden="true">✓</span>';
+      b.addEventListener('click', function () {
+        var on = !state.show[m.k];
+        var count = M.filter(function (q) { return state.show[q.k]; }).length;
+        if (!on && count <= 1) { say('Keep one curve on the chart.'); return; }
+        state.show[m.k] = on; b.setAttribute('aria-pressed', String(on)); renderChart(); renderLive();
+      });
+      el.appendChild(b);
+    });
+    LAYERS.forEach(function (L) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn chip';
+      b.setAttribute('aria-pressed', String(!!state[L.k]));
+      b.innerHTML = '<span class="dot" aria-hidden="true" style="--series:var(--pd-ink-muted)"></span>' + esc(L.t) + '<span class="tick" aria-hidden="true">✓</span>';
+      b.addEventListener('click', function () { state[L.k] = !state[L.k]; b.setAttribute('aria-pressed', String(state[L.k])); renderChart(); });
+      el.appendChild(b);
+    });
+  }
+  function say(t) { $('actionStatus').textContent = t; }
+
+  /* ---------- Live strip and verdict ---------- */
+  function renderLive() {
+    var i = ix(state.year), r = runs.cur, el = $('liveStrip'), html = '';
+    M.forEach(function (m) {
+      if (!state.show[m.k]) return;
+      var t = topStatus(m, i), d = trend(m, i);
+      html += '<div class="card" style="--series:' + pal()[m.k] + '"><div class="txt"><span class="lab">' + esc(m.label) + '</span>' +
+        '<span class="val">' + fmt(m.get(r, i), m.dec) + ' <span class="unit">' + esc(m.unit) + '</span></span>' +
+        (m.k === 'ai' ? '<span class="stat">Grid strain ' + fmt(r.strain[i], 0) + '%</span>' : '') +
+        '<span class="stat">' + esc(t.word) + '. ' + esc(d.word) + '.</span></div>' + chevSvg(t, d) + '</div>';
+    });
+    el.innerHTML = html;
+  }
+  function verdictFor(r, i, y) {
+    var z = zoneOf(r.score[i]);
+    var risks = M.map(function (m) {
+      var v = topVal(m, r, i), h = topHarm(m);
+      var sev = h ? (v - m.thr) / Math.abs(m.thr) : (m.thr - v) / Math.abs(m.thr);
+      return { m: m, sev: sev };
+    }).filter(function (x) { return x.sev > 0; }).sort(function (a, b) { return b.sev - a.sev; });
+    var p = risks.map(function (x) { return x.m.risk; });
+    var s;
+    if (z === 'good') s = p.length ? 'In ' + yr(y) + ', the world is in good times, but ' + p[0] + '.' : 'In ' + yr(y) + ', the world is in good times and all main signals are safe.';
+    else if (!p.length) s = 'In ' + yr(y) + ', the world is in ' + ZONE_WORD[z] + ', but no main signal is past its limit.';
+    else s = 'In ' + yr(y) + ', the world is in ' + ZONE_WORD[z] + ' because ' + p[0] + (p[1] ? ' and ' + p[1] : '') + '.';
+    return { z: z, text: s };
+  }
+  function renderVerdict() {
+    var i = ix(state.year), v = verdictFor(runs.cur, i, state.year), P = pal();
+    var col = v.z === 'good' ? P.zg : v.z === 'strain' ? P.zs : P.zh;
+    $('verdict').style.setProperty('--pd-zone-color', col);
+    $('verdictTag').textContent = ZONE_TAG[v.z];
+    $('verdictText').textContent = v.text;
+  }
+
+  /* ---------- Chart ---------- */
+  var chart = null;
+  function rangeLo() { return state.range === '1900' ? 1900 : 1970; }
+  function seriesVal(m, r, i) { var v = m.get(r, i); return state.scale === 'rel' ? 100 * v / PEAK[m.k] : v; }
+  function axisFor(m, maxVis) { return state.scale === 'rel' ? 'y' : (maxVis >= 60 ? 'y' : 'y2'); }
+
+  var decoPlugin = {
+    id: 'w3deco',
+    beforeDatasetsDraw: function (c) {
+      if (!state.zones) return;
+      var a = c.chartArea, x = c.scales.x, ctx = c.ctx, P = pal(), r = runs.cur, lo = rangeLo();
+      ctx.save();
+      var segs = [], cur = null;
+      for (var y = lo; y <= 2100; y++) {
+        var z = zoneOf(r.score[ix(y)]);
+        if (!cur || cur.z !== z) { cur = { z: z, a: y, b: y }; segs.push(cur); } else cur.b = y;
+      }
+      segs.forEach(function (s) {
+        var x0 = x.getPixelForValue(Math.max(lo, s.a - 0.5)), x1 = x.getPixelForValue(Math.min(2100, s.b + 0.5));
+        ctx.fillStyle = P.zfill[s.z]; ctx.fillRect(x0, a.top, x1 - x0, a.bottom - a.top);
+        var label = ZONE_TAG[s.z];
+        ctx.font = '700 11px ' + getComputedStyle(document.body).fontFamily;
+        var w = ctx.measureText(label).width;
+        if (x1 - x0 > w + 12) { ctx.fillStyle = P.zoneText; ctx.fillText(label, x0 + (x1 - x0 - w) / 2, a.top + 16); }
+      });
+      ctx.restore();
+    },
+    afterDatasetsDraw: function (c) {
+      var a = c.chartArea, x = c.scales.x, ctx = c.ctx, P = pal(), r = runs.cur, lo = rangeLo();
+      var font = getComputedStyle(document.body).fontFamily;
+      ctx.save();
+      /* Health ribbon, 8px, above the plot */
+      for (var y = lo; y <= 2100; y++) {
+        var z = zoneOf(r.score[ix(y)]);
+        var x0 = x.getPixelForValue(Math.max(lo, y - 0.5)), x1 = x.getPixelForValue(Math.min(2100, y + 0.5));
+        ctx.fillStyle = z === 'good' ? P.zg : z === 'strain' ? P.zs : P.zh;
+        ctx.fillRect(x0, a.top - 10, x1 - x0 + 0.6, 8);
+      }
+      /* Markers, staggered labels */
+      [{ y: 1972, t: '1972 Model Made', dy: 34 }, { y: 2026, t: '2026 Today', dy: 18 }].forEach(function (mk) {
+        if (mk.y < lo) return;
+        var px = x.getPixelForValue(mk.y);
+        ctx.strokeStyle = P.muted; ctx.lineWidth = 1.2; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(px, a.top - mk.dy + 4); ctx.lineTo(px, a.bottom); ctx.stroke(); ctx.setLineDash([]);
+        ctx.font = '700 11px ' + font; var w = ctx.measureText(mk.t).width;
+        var tx = Math.max(a.left, Math.min(a.right - w, px - w / 2));
+        ctx.fillStyle = P.ink; ctx.fillText(mk.t, tx, a.top - mk.dy);
+      });
+      /* Selected year */
+      var sx = x.getPixelForValue(state.year), tint = TINTS[state.tint];
+      ctx.strokeStyle = tint; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(sx, a.top); ctx.lineTo(sx, a.bottom); ctx.stroke();
+      var lab = 'Year ' + yr(state.year); ctx.font = '800 12px ' + font;
+      var lw = ctx.measureText(lab).width + 14, lx = Math.max(a.left, Math.min(a.right - lw, sx - lw / 2));
+      ctx.fillStyle = tint; roundRect(ctx, lx, a.bottom - 24, lw, 20, 10); ctx.fill();
+      ctx.fillStyle = (state.tint === 'pitaya' || state.tint === 'graphite') ? '#ffffff' : '#0b0e14';
+      ctx.fillText(lab, lx + 7, a.bottom - 9.5);
+      ctx.restore();
+    }
+  };
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+  }
+
+  function buildDatasets() {
+    var P = pal(), lo = rangeLo(), ds = [], maxVis = 0, r = runs.cur, b = runs.bau;
+    var axisInfo = { y: [], y2: [] };
+    M.forEach(function (m) {
+      if (!state.show[m.k]) return;
+      var pts = [], bpts = [], mv = 0;
+      for (var y = T0; y <= T1; y++) {
+        var i = ix(y), v = seriesVal(m, r, i), bv = seriesVal(m, b, i);
+        pts.push({ x: y, y: v }); bpts.push({ x: y, y: bv });
+        if (y >= lo) { mv = Math.max(mv, v); if (state.base) mv = Math.max(mv, bv); }
+      }
+      var obs = null;
+      if (state.dots && (m.k === 'pop' || m.k === 'temp')) {
+        obs = W3.OBS.years.map(function (yy, n) {
+          var ov = W3.OBS[m.k][n]; if (ov === null) return null;
+          if (state.scale === 'rel') ov = 100 * ov / PEAK[m.k];
+          mv = Math.max(mv, ov); return { x: yy, y: ov };
+        }).filter(Boolean);
+      }
+      var ax = axisFor(m, mv); axisInfo[ax].push(m);
+      maxVis = Math.max(maxVis, mv);
+      ds.push({ label: m.label, k: m.k, data: pts, yAxisID: ax, borderColor: P[m.k], backgroundColor: P[m.k], borderWidth: 2.6, borderDash: DASH[m.k], pointRadius: 0, pointHoverRadius: 3, tension: 0, order: 2 });
+      if (state.base && state.preset !== 'bau') ds.push({ label: m.label + ' (BAU)', k: m.k, base: true, data: bpts, yAxisID: ax, borderColor: P[m.k] + '88', borderWidth: 1.6, borderDash: [2, 4], pointRadius: 0, pointHoverRadius: 0, tension: 0, order: 3 });
+      if (obs) ds.push({ type: 'scatter', label: m.label + ' (real world)', k: m.k, obs: true, data: obs, yAxisID: ax, backgroundColor: P[m.k], borderColor: P.ink, borderWidth: 1.5, pointRadius: 5.5, pointHoverRadius: 7, pointStyle: 'rectRot', order: 1 });
+    });
+    return { ds: ds, maxVis: maxVis, axisInfo: axisInfo };
+  }
+
+  function renderChart() {
+    if (typeof Chart === 'undefined') { $('chartSummary').textContent = 'The chart library did not load. Check your internet connection and open the page again. The values, table and story still work.'; return; }
+    var P = pal(), lo = rangeLo(), built = buildDatasets();
+    var narrow = $('chartBox').clientWidth < 560, short = $('chartBox').clientHeight < 340;
+    hideTooltip();
+    var yMax;
+    if (state.scale === 'rel') yMax = Math.max(100, Math.ceil((built.maxVis * 1.15) / 20) * 20);
+    $('autoFit').hidden = !(state.scale === 'rel' && built.maxVis > 100.5);
+    var tickFont = { size: narrow ? 11 : 12 };
+    var scales = {
+      x: { type: 'linear', min: lo, max: 2100, ticks: { stepSize: lo === 1900 ? (narrow ? 50 : 25) : (narrow ? 20 : 10), color: P.muted, font: tickFont, callback: function (v) { return yr(v); } },
+        grid: { color: P.grid }, title: { display: !narrow && !short, text: 'Year', color: P.muted } },
+      y: { position: 'left', display: state.scale === 'rel' || built.axisInfo.y.length > 0, beginAtZero: true, grid: { color: P.grid }, ticks: { color: P.muted, font: tickFont, maxTicksLimit: 8,
+        callback: function (v) { return state.scale === 'rel' ? v + '%' : fmt(v, v < 10 && v % 1 ? 1 : 0); } },
+        title: { display: !narrow && !short, text: state.scale === 'rel' ? 'Percent of BAU peak' : 'Left scale (large values)', color: P.muted } },
+      y2: { position: 'right', display: state.scale === 'real' && built.axisInfo.y2.length > 0, beginAtZero: true, grid: { color: P.grid, drawOnChartArea: built.axisInfo.y.length === 0 },
+        ticks: { color: P.muted, font: tickFont, maxTicksLimit: 8, callback: function (v) { return fmt(v, v % 1 ? 1 : 0); } },
+        title: { display: !narrow && !short, text: 'Right scale (small values)', color: P.muted } }
+    };
+    if (state.scale === 'rel') { scales.y.max = yMax; scales.y.ticks.stepSize = yMax > 300 ? 50 : 20; }
+    if (!chart) {
+      chart = new Chart($('chart').getContext('2d'), {
+        type: 'line', data: { datasets: built.ds },
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: reduceMotion ? false : { duration: 250 },
+          parsing: true, normalized: true,
+          layout: { padding: { top: 46, right: 6, left: 2, bottom: 2 } },
+          interaction: { mode: 'index', axis: 'x', intersect: false },
+          scales: scales,
+          plugins: { legend: { display: false }, tooltip: { enabled: false, external: externalTooltip } },
+          onClick: function (e, els, c) { var v = c.scales.x.getValueForPixel(e.x); if (v >= lo - 1 && v <= 2101) { stopPlay(); setYear(v); } },
+          onHover: function (e, els, c) { c.canvas.style.cursor = 'pointer'; }
+        },
+        plugins: [decoPlugin]
+      });
+      $('chart').addEventListener('mouseleave', function () { $('tooltip').style.opacity = 0; });
+    } else {
+      chart.data.datasets = built.ds;
+      chart.options.scales = scales;
+      chart.options.onClick = function (e, els, c) { var v = c.scales.x.getValueForPixel(e.x); if (v >= rangeLo() - 1 && v <= 2101) { stopPlay(); setYear(v); } };
+      chart.update();
+    }
+    renderChartText(built);
+  }
+
+  var SHORT_UNIT = { pop: 'B', nr: '%', iopc: '$', ppolx: '×', fpc: 'kg', hwi: 'pts', hef: '%', temp: '°C', ai: 'TWh', water: '%' };
+  function hideTooltip() {
+    $('tooltip').style.opacity = 0;
+    if (chart && chart.tooltip && chart.tooltip.setActiveElements) { try { chart.tooltip.setActiveElements([], { x: 0, y: 0 }); } catch (e) { } }
+  }
+  function externalTooltip(ctx) {
+    var tt = ctx.tooltip, el = $('tooltip');
+    if (!tt || tt.opacity === 0 || !tt.dataPoints || !tt.dataPoints.length) { el.style.opacity = 0; return; }
+    var y = Math.round(tt.dataPoints[0].parsed.x), i = ix(y), r = runs.cur;
+    var html = '<div class="tt-year">Year ' + yr(y) + ' · ' + esc(ZONE_TAG[zoneOf(r.score[i])]) + '</div>';
+    var box = $('chartBox'), bw = box.clientWidth, compact = bw < 560;
+    M.forEach(function (m) {
+      if (!state.show[m.k]) return;
+      html += '<div class="tt-row"><span class="sw" style="background:' + pal()[m.k] + '"></span><span>' + esc(m.label) + '</span><strong>' +
+        fmt(m.get(r, i), m.dec) + ' ' + esc(compact ? SHORT_UNIT[m.k] : m.unit) + '</strong>' + chevFor(m, i).replace('class="chev ', 'class="chev tt ') + '</div>';
+      if (state.base && state.preset !== 'bau') html += '<div class="tt-row" style="opacity:.8"><span></span><span>BAU</span><span>' + fmt(m.get(runs.bau, i), m.dec) + '</span><span></span></div>';
+    });
+    el.innerHTML = html;
+    el.classList.toggle('compact', compact);
+    el.querySelectorAll('svg.chev').forEach(function (s) { s.style.width = compact ? '12px' : '15px'; s.style.height = compact ? '15px' : '19px'; });
+    var ew = el.offsetWidth, eh = el.offsetHeight, left, top;
+    if (compact) {
+      /* On a small screen, put the box in the top corner away from the finger, so the curves under it stay visible. */
+      left = tt.caretX > bw / 2 ? 2 : Math.max(0, bw - ew - 2);
+      top = 2;
+    } else {
+      left = tt.caretX + 14; if (left + ew > bw) left = tt.caretX - ew - 14; if (left < 0) left = Math.max(0, bw - ew);
+      top = Math.max(0, Math.min(box.clientHeight - eh, tt.caretY - eh / 2));
+    }
+    el.style.left = left + 'px'; el.style.top = top + 'px'; el.style.opacity = 1;
+  }
+
+  function renderChartText(built) {
+    var r = runs.cur, p = preset(), lo = rangeLo();
+    var bits = [];
+    M.forEach(function (m) {
+      if (!state.show[m.k]) return;
+      var best = lo, bv = -Infinity;
+      for (var y = lo; y <= 2100; y++) { var v = m.get(r, ix(y)); if (v > bv) { bv = v; best = y; } }
+      bits.push(m.label + ' is highest in ' + yr(best) + ' at ' + fmt(bv, m.dec) + ' ' + m.unit);
+    });
+    var s = 'The chart shows ' + p.name + ' from ' + yr(lo) + ' to 2100. ' + bits.join('. ') + '.';
+    $('chartSummary').textContent = s;
+    $('chart').setAttribute('aria-label', s);
+    if (state.scale === 'rel') $('axisNote').textContent = 'Each curve shows a percent of its highest BAU value. 100% is the BAU peak.';
+    else {
+      var L = built.axisInfo.y.map(function (m) { return m.label + ' (' + m.unit + ')'; }).join(', ');
+      var R = built.axisInfo.y2.map(function (m) { return m.label + ' (' + m.unit + ')'; }).join(', ');
+      $('axisNote').textContent = (L ? 'Left scale: ' + L + '. ' : '') + (R ? 'Right scale: ' + R + '.' : '');
+    }
+    $('chartTitle').textContent = p.short + ' World Curves (' + yr(lo) + ' To 2100)';
+  }
+
+  /* ---------- Expand chart ---------- */
+  var expBtn = $('expandBtn');
+  function setFull(on) {
+    $('chartPanel').classList.toggle('full', on); document.body.classList.toggle('has-full', on);
+    expBtn.textContent = on ? 'Close Full View' : 'Expand Chart'; expBtn.setAttribute('aria-pressed', String(on));
+    if (chart) chart.resize();
+  }
+  expBtn.addEventListener('click', function () { setFull(!$('chartPanel').classList.contains('full')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('chartPanel').classList.contains('full')) { setFull(false); expBtn.focus(); } });
+
+  /* ---------- Flowchart ---------- */
+  var NODES = {
+    in: [
+      { id: 'w0', t: 'Resource Limits', d: 'This weight sets how fast resource costs rise as the stock falls. A high weight makes industry slow down sooner.' },
+      { id: 'w1', t: 'Climate Sensitivity', d: 'This weight sets how strongly warming hurts crops, water, machines and health. A high weight also makes permafrost add more carbon above 1.8 °C.' },
+      { id: 'w2', t: 'AI Power & Carbon', d: 'This weight sets how much power AI data centres use after 2026. It also sets how much AI pollution goes into the stock.' },
+      { id: 'w3', t: 'Water Stress', d: 'This weight sets how much a water shortage cuts crop yields, health and welfare.' }
+    ],
+    sec: [
+      { id: 'pop', t: 'Population', m: 'pop', d: 'Four age groups. Births depend on income, health care and family size. Deaths depend on food, health care, pollution, heat and water.' },
+      { id: 'nr', t: 'Resources', m: 'nr', d: 'A non-renewable stock that industry uses. As it falls, more capital must go to get resources. Then less capital is left for growth.' },
+      { id: 'ind', t: 'Industry & Services', m: 'iopc', d: 'Industrial capital makes goods. Part of the output goes to farms, services, goods for people and new capital.' },
+      { id: 'food', t: 'Food & Land', m: 'fpc', d: 'Farm land and land fertility make food. Heat, pollution and a water shortage reduce crop yields.' },
+      { id: 'pol', t: 'Pollution', m: 'ppolx', d: 'Persistent pollution comes from industry, farms and AI. It arrives after a delay and breaks down slowly. It breaks down more slowly when there is more of it.' },
+      { id: 'clim', t: 'Climate', m: 'temp', d: 'Emissions raise CO2. CO2 traps heat in a two-box ocean model. Warming reduces crop yields, water, capital life and life expectancy.' },
+      { id: 'grid', t: 'AI Power Grid', m: 'ai', d: 'AI data centres use part of the world electricity. Clean power grows over time. Grid strain grows when demand is near capacity.' },
+      { id: 'wat', t: 'Fresh Water', m: 'water', d: 'Farms, industry, cities and AI cooling take water. Heat and pollution reduce the safe supply. A shortage cuts yields and health.' }
+    ],
+    del: [
+      { id: 'dBau', t: 'Compare With BAU', d: 'This step compares each signal with BAU in the same year. A signal that is better than BAU gets a blue top chevron.' },
+      { id: 'dRef', t: 'Compare With Then', d: 'This step compares each signal with 2026, or with 1972 when you select that in the World Story.' },
+      { id: 'dTr', t: 'Find The Trend', d: 'This step measures the change over the last 5 years. The bottom chevron shows the direction.' }
+    ],
+    story: [{ id: 'st', t: 'World Story', d: 'This step turns the numbers into a verdict for each year and four short chapters.' }]
+  };
+  var LINKS = { w0: ['nr', 'ind', 'food'], w1: ['clim', 'food', 'pop', 'wat'], w2: ['grid', 'pol', 'clim'], w3: ['wat', 'food', 'pop'] };
+  var NODE_BY_ID = {};
+  ['in', 'sec', 'del', 'story'].forEach(function (g) { NODES[g].forEach(function (n) { n.g = g; NODE_BY_ID[n.id] = n; }); });
+
+  function renderFlow() {
+    var svg = $('flowSvg'), wide = svg.parentNode.clientWidth >= 720, i = ix(state.year), sh = wShares();
+    var pos = {}, W, H, nw, nh = 46, stages;
+    if (wide) {
+      W = 1000; nw = 196; var colX = [10, 270, 560, 820];
+      var span = 8 * 58; H = 60 + span;
+      var place = function (list, cx, w) { var gap = span / list.length; list.forEach(function (n, k) { pos[n.id] = { x: cx, y: 50 + gap * k + (gap - nh) / 2, w: w }; }); };
+      place(NODES.in, colX[0], nw); place(NODES.sec, colX[1], 220); place(NODES.del, colX[2], 200); place(NODES.story, colX[3], 170);
+      stages = [['Weighted Inputs', colX[0]], ['Coupled Sectors', colX[1]], ['Delta Engine', colX[2]], ['World Story', colX[3]]].map(function (s) { return '<text class="stage" x="' + s[1] + '" y="26" font-size="15">' + s[0] + '</text>'; }).join('');
+    } else {
+      W = 360; nw = 168; nh = 46;
+      var y = 30, rows = function (list, cols) { var w = cols === 2 ? 170 : 340; list.forEach(function (n, k) { pos[n.id] = { x: 6 + (k % cols) * 178, y: y + Math.floor(k / cols) * 56, w: w }; }); y += Math.ceil(list.length / cols) * 56 + 54; };
+      var st = [];
+      st.push(['Weighted Inputs', y - 10]); rows(NODES.in, 2);
+      st.push(['Coupled Sectors', y - 10]); rows(NODES.sec, 2);
+      st.push(['Delta Engine', y - 10]); rows(NODES.del, 1);
+      st.push(['World Story', y - 10]); rows(NODES.story, 1);
+      H = y - 40;
+      stages = st.map(function (s) { return '<text class="stage" x="6" y="' + s[1] + '" font-size="14">' + s[0] + '</text>'; }).join('');
+    }
+    var link = function (a, b, w, op) {
+      var A = pos[a], B = pos[b], d;
+      if (wide) { var x1 = A.x + A.w, y1 = A.y + nh / 2, x2 = B.x, y2 = B.y + nh / 2, mx = (x1 + x2) / 2; d = 'M' + x1 + ',' + y1 + ' C' + mx + ',' + y1 + ' ' + mx + ',' + y2 + ' ' + x2 + ',' + y2; }
+      else { var X1 = A.x + A.w / 2, Y1 = A.y + nh, X2 = B.x + B.w / 2, Y2 = B.y, my = (Y1 + Y2) / 2; d = 'M' + X1 + ',' + Y1 + ' C' + X1 + ',' + my + ' ' + X2 + ',' + my + ' ' + X2 + ',' + Y2; }
+      return '<path class="link" d="' + d + '" stroke-width="' + w.toFixed(1) + '" style="opacity:' + op + '"/>';
+    };
+    var links = '';
+    NODES.in.forEach(function (n, j) { LINKS[n.id].forEach(function (s) { links += link(n.id, s, 1.5 + 16 * sh[j], 0.55); }); });
+    NODES.sec.forEach(function (s) { NODES.del.forEach(function (d) { links += link(s.id, d.id, 1.4, 0.22); }); });
+    NODES.del.forEach(function (d) { links += link(d.id, 'st', 3, 0.45); });
+    var nodes = '';
+    Object.keys(pos).forEach(function (id) {
+      var n = NODE_BY_ID[id], p = pos[id], extra = '', chev = '';
+      if (n.g === 'in') extra = Math.round(sh[+id.slice(1)] * 100) + '%';
+      if (n.g === 'sec') { var m = MK[n.m]; chev = chevFor(m, i); extra = fmt(m.get(runs.cur, i), m.dec) + ' ' + m.unit; }
+      if (n.g === 'del') { var c = deltaCount(n.id, i); extra = c.n + ' of 10 ' + c.w; }
+      if (n.g === 'story') extra = ZONE_TAG[zoneOf(runs.cur.score[i])];
+      var labelTxt = n.t + (extra ? ', ' + extra : '');
+      nodes += '<g class="node' + (state.node === id ? ' sel' : '') + '" tabindex="0" role="button" aria-label="' + esc(labelTxt) + '" data-id="' + id + '" transform="translate(' + p.x + ',' + p.y + ')">' +
+        '<rect width="' + p.w + '" height="' + nh + '" rx="10"/>' +
+        '<text x="10" y="19" font-size="13.5" font-weight="700">' + esc(n.t) + '</text>' +
+        '<text x="10" y="37" font-size="12" style="fill:var(--pd-ink-muted)">' + esc(extra) + '</text>' +
+        (chev ? '<g transform="translate(' + (p.w - 26) + ',8) scale(0.9)">' + chev.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') + '</g>' : '') +
+        '</g>';
+    });
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.innerHTML = stages + links + nodes;
+    svg.querySelectorAll('.node').forEach(function (g) {
+      var pick = function () { state.node = g.dataset.id; renderFlow(); renderInspector(); var ng = svg.querySelector('[data-id="' + state.node + '"]'); if (ng) ng.focus(); };
+      g.addEventListener('click', pick);
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    });
+  }
+  function deltaCount(id, i) {
+    var n = 0;
+    if (id === 'dBau') {
+      if (state.preset === 'bau') { M.forEach(function (m) { if (isSafe(m, runs.cur, i)) n++; }); return { n: n, w: 'safe' }; }
+      M.forEach(function (m) { var a = topVal(m, runs.cur, i), b = topVal(m, runs.bau, i); if (topHarm(m) ? a < b * 0.99 : a > b * 1.01) n++; });
+      return { n: n, w: 'better' };
+    }
+    if (id === 'dRef') {
+      var ri = ix(+state.compare);
+      M.forEach(function (m) { var d = dirBetween(m, runs.cur, ri, i); if (d.good) n++; });
+      return { n: n, w: 'better than ' + state.compare };
+    }
+    M.forEach(function (m) { if (trend(m, i).good) n++; });
+    return { n: n, w: 'good trends' };
+  }
+  function renderInspector() {
+    var n = NODE_BY_ID[state.node], i = ix(state.year);
+    if (!n) return;
+    var t = $('inspTitle');
+    t.innerHTML = esc(n.t) + (n.g === 'sec' ? chevFor(MK[n.m], i) : '');
+    $('inspText').textContent = n.d;
+    var v = '';
+    if (n.g === 'in') v = 'Weight now: ' + Math.round(wShares()[+n.id.slice(1)] * 100) + '% of the total.';
+    if (n.g === 'sec') { var m = MK[n.m], ts = topStatus(m, i), tr = trend(m, i); v = 'In ' + yr(state.year) + ', ' + m.label + ' is ' + fmt(m.get(runs.cur, i), m.dec) + ' ' + m.unit + '. Status: ' + ts.word + '. Trend: ' + tr.word + '.'; }
+    if (n.g === 'del') { var c = deltaCount(n.id, i); v = 'In ' + yr(state.year) + ', ' + c.n + ' of 10 signals are ' + c.w + '.'; }
+    if (n.g === 'story') v = verdictFor(runs.cur, i, state.year).text;
+    $('inspValue').textContent = v;
+  }
+
+  /* ---------- Decade table ---------- */
+  var TCOLS = ['pop', 'nr', 'iopc', 'ppolx', 'fpc', 'hwi', 'temp', 'ai', 'water'];
+  function renderTable() {
+    var r = runs.cur, p = preset();
+    $('tableTitle').textContent = 'Decade Table: ' + p.name;
+    $('tableNote').textContent = 'Each row shows the first year of a decade. The chevrons compare with ' + (state.preset === 'bau' ? 'safe limits' : 'BAU') + ' and show the 5-year trend. Select a year to move the whole page to that year.';
+    var h = '<caption class="sr-only">Decade values for ' + esc(p.name) + '</caption><thead><tr><th scope="col">Year</th><th scope="col">Zone</th>';
+    TCOLS.forEach(function (k) { h += '<th scope="col">' + esc(MK[k].label) + '<br><span style="font-weight:500">' + esc(MK[k].unit) + '</span></th>'; });
+    h += '</tr></thead><tbody>';
+    var P = pal();
+    DECADES.forEach(function (d) {
+      var i = ix(d), z = zoneOf(r.score[i]);
+      h += '<tr class="' + (decadeOf(state.year) === d ? 'sel' : '') + '"><td data-label="Year"><button type="button" class="yr-btn" data-y="' + d + '" aria-label="Select the year ' + yr(d) + '">' + yr(d) + '</button></td>' +
+        '<td data-label="Zone"><span class="zone-w" style="color:' + (z === 'good' ? 'var(--pd-ok)' : z === 'strain' ? 'var(--pd-warn)' : 'var(--pd-danger)') + '">' + ZONE_TAG[z] + '</span></td>';
+      TCOLS.forEach(function (k) {
+        var m = MK[k];
+        h += '<td data-label="' + esc(m.label + ' (' + m.unit + ')') + '"><span class="cell">' + fmt(m.get(r, i), m.dec) + chevFor(m, i) + '</span></td>';
+      });
+      h += '</tr>';
+    });
+    $('dtable').innerHTML = h + '</tbody>';
+  }
+  $('dtable').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.yr-btn');
+    if (b) {
+      stopPlay(); setYear(+b.dataset.y);
+      var nb = document.querySelector('#dtable .yr-btn[data-y="' + b.dataset.y + '"]');
+      if (nb) nb.focus();
+    }
+  });
+
+  /* ---------- World Story ---------- */
+  var STORY_KEYS = ['pop', 'iopc', 'fpc', 'ppolx', 'temp', 'water'];
+  function storyYear() { var ref = +state.compare; return state.year === ref ? 2100 : state.year; }
+  function renderStory() {
+    var r = runs.cur, p = preset(), ref = +state.compare, sy = storyYear(), i = ix(sy), ri = ix(ref);
+    var intro = 'This story shows ' + p.name + '. It compares ' + yr(sy) + ' with ' + yr(ref) + (ref === 2026 ? ' (today).' : ' (the year the model was made).');
+    if (state.year === ref) intro += ' The selected year is ' + yr(ref) + ', so the story uses 2100.';
+    $('storyIntro').textContent = intro;
+    $('thenNowTitle').textContent = 'Then And Now: ' + yr(ref) + ' And ' + yr(sy);
+    /* Attribution */
+    var sh = wShares();
+    var stress = [
+      Math.max(0, 1 - r.nr[i] / r.nr[0]),
+      Math.max(0, Math.min(1, r.temp[i] / 2.5)),
+      Math.max(0, Math.min(1, r.aiShare[i] / 8 + r.strain[i] / 200)),
+      Math.max(0, Math.min(1, 1.4 * (1 - r.water[i] / 100)))
+    ];
+    var raw = stress.map(function (s, j) { return s * sh[j]; }), tot = raw.reduce(function (a, b) { return a + b; }, 0) || 1;
+    var pct = raw.map(function (x) { return 100 * x / tot; });
+    $('attrBar').innerHTML = pct.map(function (v, j) { return '<div style="width:' + v.toFixed(2) + '%;background:' + WCOL[j] + '">' + (v >= 9 ? Math.round(v) + '%' : '') + '</div>'; }).join('');
+    $('attrBar').setAttribute('aria-label', 'In ' + yr(sy) + ': ' + WNAMES.map(function (n, j) { return n + ' ' + Math.round(pct[j]) + '%'; }).join(', ') + '.');
+    $('attrLegend').innerHTML = WNAMES.map(function (n, j) { return '<span><i style="background:' + WCOL[j] + '"></i>' + esc(n) + ': ' + Math.round(pct[j]) + '%</span>'; }).join('');
+    /* Delta cards */
+    var dg = '';
+    STORY_KEYS.forEach(function (k) {
+      var m = MK[k], a = m.get(r, ri), b = m.get(r, i), ch = b - a, pc = a ? 100 * ch / Math.abs(a) : 0;
+      var dir = dirBetween(m, r, ri, i), top = topStatus(m, i);
+      dg += '<div class="card delta" style="--series:' + pal()[k] + '"><h3>' + esc(m.label) + '</h3>' +
+        '<span class="big">' + fmt(b, m.dec) + ' <span class="unit">' + esc(m.unit) + '</span></span>' +
+        '<span class="nums">In ' + yr(ref) + ': ' + fmt(a, m.dec) + '. Change: ' + (ch >= 0 ? '+' : '') + fmt(ch, m.dec) + ' (' + (pc >= 0 ? '+' : '') + fmt(pc, 0) + '%). ' + esc(top.word) + '. ' + esc(dir.word) + '.</span>' +
+        chevSvg(top, dir) + '</div>';
+    });
+    $('deltaGrid').innerHTML = dg;
+    /* Chapters */
+    var ch = chapters();
+    $('chapters').innerHTML = ch.map(function (c) { return '<div><h3>' + esc(c.h) + '</h3><p>' + esc(c.p) + '</p></div>'; }).join('');
+  }
+  function peakOf(arr, a, b) { var best = a, bv = -Infinity; for (var y = a; y <= b; y++) { if (arr[ix(y)] > bv) { bv = arr[ix(y)]; best = y; } } return { y: best, v: bv }; }
+  function chapters() {
+    var r = runs.cur, b = runs.bau, g = function (k, y) { return MK[k].get(r, ix(y)); };
+    var c1 = 'From 1970 to 2000, population grows from ' + fmt(g('pop', 1970), 1) + ' to ' + fmt(g('pop', 2000), 1) + ' billion. ' +
+      'Industry output for each person grows from $' + fmt(g('iopc', 1970), 0) + ' to $' + fmt(g('iopc', 2000), 0) + '. ' +
+      'Pollution grows to ' + fmt(g('ppolx', 2000), 1) + ' times the 1970 level.';
+    var c2 = 'By 2026, resources fall to ' + fmt(100 * r.nr[ix(2026)] / r.nr[0], 0) + '% of the 1900 stock. ' +
+      'Warming reaches ' + fmt(r.temp[ix(2026)], 2) + ' °C. ' +
+      'AI data centres use ' + fmt(r.dc[ix(2026)], 0) + ' TWh, which is ' + fmt(r.aiShare[ix(2026)], 1) + '% of world electricity.';
+    var pp = peakOf(r.pop, 1900, 2100), ip = peakOf(r.iopc, 1900, 2100), z60 = zoneOf(r.score[ix(2060)]);
+    var c3 = (pp.y >= 2100 ? 'Population grows to the end of the run. ' :
+      pp.y < 2026 ? 'Population was highest in ' + yr(pp.y) + ' at ' + fmt(pp.v / 1e9, 2) + ' billion, and it falls in this period. ' :
+      pp.y > 2060 ? 'Population grows in this period. It is highest in ' + yr(pp.y) + ' at ' + fmt(pp.v / 1e9, 2) + ' billion. ' :
+      'Population is highest in ' + yr(pp.y) + ' at ' + fmt(pp.v / 1e9, 2) + ' billion. ') +
+      (ip.y >= 2100 ? 'Industry output for each person grows to the end of the run. ' : ip.y < 2026 ? 'Industry output for each person was highest in ' + yr(ip.y) + ', and it falls in this period. ' : 'Industry output for each person is highest in ' + yr(ip.y) + '. ') +
+      'In 2060, the world is in ' + ZONE_WORD[z60] + '.';
+    var better = 0;
+    STORY_KEYS.forEach(function (k) { var m = MK[k], a = topVal(m, r, 200), bb = topVal(m, b, 200); if (topHarm(m) ? a < bb * 0.99 : a > bb * 1.01) better++; });
+    var c4 = 'In 2100, population is ' + fmt(g('pop', 2100), 2) + ' billion and life expectancy is ' + fmt(r.le[200], 0) + ' years. ' +
+      'Warming is ' + fmt(r.temp[200], 2) + ' °C and safe fresh water is ' + fmt(r.water[200], 0) + '%. ' +
+      (state.preset === 'bau' ? 'This is the BAU base case for all other scenarios.' : 'Compared with BAU, ' + better + ' of 6 main signals are better in 2100.');
+    return [{ h: 'Chapter 1: The Growth Years (1970 To 2000)', p: c1 }, { h: 'Chapter 2: The Turn (2000 To 2026)', p: c2 },
+      { h: 'Chapter 3: The Test (2026 To 2060)', p: c3 }, { h: 'Chapter 4: The Long Result (2060 To 2100)', p: c4 }];
+  }
+  function storyText() {
+    var p = preset(), sy = storyYear(), i = ix(sy), ref = +state.compare;
+    var lines = ['World Story: ' + p.name, $('storyIntro').textContent, verdictFor(runs.cur, ix(state.year), state.year).text, ''];
+    lines.push('Then And Now (' + yr(ref) + ' and ' + yr(sy) + '):');
+    STORY_KEYS.forEach(function (k) { var m = MK[k]; lines.push('- ' + m.label + ': ' + fmt(m.get(runs.cur, ix(ref)), m.dec) + ' to ' + fmt(m.get(runs.cur, i), m.dec) + ' ' + m.unit + '. ' + topStatus(m, i).word + '.'); });
+    lines.push('');
+    chapters().forEach(function (c) { lines.push(c.h); lines.push(c.p); lines.push(''); });
+    lines.push('Made with the World3-03 Climate, AI Grid & Water Explorer. A model to learn from. It is not a forecast.');
+    return lines.join('\n');
+  }
+  function copyText(text, okMsg, fallbackEl) {
+    var done = function () { say(okMsg); };
+    var fail = function () {
+      if (fallbackEl) { fallbackEl.focus(); fallbackEl.select(); }
+      try { if (document.execCommand('copy')) { done(); return; } } catch (e) { }
+      say('The browser did not allow the copy. Select the text and copy it yourself.');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail); else fail();
+  }
+  $('copyStory').addEventListener('click', function () {
+    var t = storyText(), ta = $('csvText');
+    $('csvPanel').hidden = true;
+    copyText(t, 'The story is on your clipboard.', null);
+    if (!navigator.clipboard) { $('csvPanel').hidden = false; ta.value = t; copyText(t, 'The story is on your clipboard.', ta); }
+  });
+  function csv() {
+    var r = runs.cur, p = preset();
+    var head = ['year', 'scenario', 'population_billion', 'resources_pct_left', 'industry_usd_per_person', 'pollution_x1970', 'food_kg_per_person', 'welfare_points',
+      'footprint_pct_earth', 'temp_c', 'co2_ppm', 'electricity_twh', 'ai_datacentre_twh', 'ai_grid_share_pct', 'grid_strain_pct', 'clean_grid_pct',
+      'water_withdrawal_km3', 'water_safe_pct', 'life_expectancy_years', 'health_score', 'zone'];
+    var rows = [head.join(',')];
+    for (var y = T0; y <= T1; y++) {
+      var i = ix(y);
+      rows.push([yr(y), '"' + p.name + '"', (r.pop[i] / 1e9).toFixed(4), (100 * r.nr[i] / r.nr[0]).toFixed(2), r.iopc[i].toFixed(1), (r.ppolx[i] / P70).toFixed(3), r.fpc[i].toFixed(1),
+        (100 * r.hwi[i]).toFixed(1), (100 * r.hef[i]).toFixed(1), r.temp[i].toFixed(3), r.co2[i].toFixed(1), r.elec[i].toFixed(0), r.dc[i].toFixed(1), r.aiShare[i].toFixed(2),
+        r.strain[i].toFixed(1), r.clean[i].toFixed(1), r.wd[i].toFixed(0), r.water[i].toFixed(1), r.le[i].toFixed(1), r.score[i].toFixed(3), ZONE_TAG[zoneOf(r.score[i])]].join(','));
+    }
+    return rows.join('\n');
+  }
+  /* Inside the Claude artifact viewer, files go through the downloads capability. On GitHub Pages, a normal download link works. */
+  var dlNs = null;
+  try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then(function (ns) { dlNs = ns || null; }, function () { }); } catch (e) { }
+  $('exportCsv').addEventListener('click', function () {
+    var text = csv(), name = 'world3-' + state.preset + '.csv';
+    $('csvText').value = text; $('csvPanel').hidden = false;
+    if (dlNs) {
+      dlNs.save({ filename: name, data: text }).then(function () { say('The CSV file is saved (' + name + ').'); },
+        function () { say('The file was not saved. Copy the CSV text below.'); });
+      return;
+    }
+    try {
+      var blob = new Blob([text], { type: 'text/csv' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      say('The CSV file is ready (' + name + '). If no download starts, copy the text below.');
+    } catch (e) { say('Copy the CSV text below.'); }
+  });
+  $('copyCsv').addEventListener('click', function () { copyText($('csvText').value, 'The text is on your clipboard.', $('csvText')); });
+  $('closeCsv').addEventListener('click', function () { $('csvPanel').hidden = true; $('exportCsv').focus(); });
+  $('resetAll').addEventListener('click', function () {
+    stopPlay();
+    state.preset = 'bau'; state.weights = DEF_W.slice(); state.year = 2026; state.compare = '2026';
+    state.show = { pop: true, nr: true, iopc: true, ppolx: true, fpc: false, hwi: false, hef: false, temp: false, ai: false, water: false };
+    state.dots = false; state.base = false; state.zones = true;
+    syncSliders(); rerun(); renderChips(); renderCompare(); renderAll();
+    say('The app is back to BAU with equal weights.');
+  });
+  $('jumpStory').addEventListener('click', function () {
+    var h = $('storyTitle'); h.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); h.focus({ preventScroll: true });
+  });
+  function renderCompare() {
+    segButtons($('segCompare'), [{ v: '2026', t: 'Compare With 2026 Now' }, { v: '1972', t: 'Compare With 1972 Model Made' }], state.compare,
+      function (v) { state.compare = v; renderStory(); if ($('panel-flow').hidden === false) renderFlow(); });
+  }
+
+  /* ---------- Setup controls ---------- */
+  function renderSetup() {
+    segButtons($('segTheme'), [{ v: 'aqua', t: 'Aqua', sw: '#eef2f7' }, { v: 'launch', t: 'Launch', sw: '#0b0e14' }], state.theme, function (v) { state.theme = v; saveSetup(); applySetup(); renderChips(); renderAll(); });
+    segButtons($('segTint'), Object.keys(TINTS).map(function (k) { return { v: k, t: k.charAt(0).toUpperCase() + k.slice(1), sw: TINTS[k] }; }), state.tint, function (v) { state.tint = v; saveSetup(); applySetup(); if (chart) chart.update(); });
+    segButtons($('segFinish'), [{ v: 'gel', t: 'Gel' }, { v: 'metal', t: 'Metal' }, { v: 'flat', t: 'Flat' }], state.finish, function (v) { state.finish = v; saveSetup(); applySetup(); });
+    segButtons($('segScale'), [{ v: 'rel', t: 'Relative %' }, { v: 'real', t: 'Real Units' }], state.scale, function (v) { state.scale = v; saveSetup(); renderChart(); });
+    segButtons($('segRange'), [{ v: '1970', t: '1970 To 2100' }, { v: '1900', t: '1900 To 2100' }], state.range, function (v) {
+      state.range = v; saveSetup(); $('yearRange').min = v; if (state.year < +v) state.year = +v; renderChart(); renderYear();
+    });
+  }
+
+  /* ---------- Render ---------- */
+  function renderYear() {
+    $('yearOut').textContent = yr(state.year);
+    $('yearRange').value = state.year;
+    $('yearRange').setAttribute('aria-valuetext', 'Year ' + yr(state.year));
+    document.querySelectorAll('#decades .decade').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.d === decadeOf(state.year))); });
+    renderVerdict(); renderLive();
+    if (chart) chart.update('none');
+    if (!$('panel-flow').hidden) { renderFlow(); renderInspector(); }
+    if (!$('panel-table').hidden) renderTable();
+    renderStory();
+  }
+  function renderAll() {
+    scenSel.value = state.preset;
+    $('scenNote').textContent = preset().note;
+    renderPresets(); renderDecades(); renderChart(); renderYear();
+  }
+
+  /* ---------- Init ---------- */
+  applySetup();
+  ['chevKey1', 'chevKey2', 'chevKey3', 'chevKey4', 'chevKey5'].forEach(function (id) { $(id).innerHTML = keyHtml(); });
+  buildSliders($('sliders'), 'w'); buildSliders($('sliders2'), 'fw'); syncSliders();
+  $('yearRange').min = state.range === '1900' ? '1900' : '1970';
+  setupTabs(document.querySelector('.tabs'), function (id) {
+    if (id === 'tab-flow') { renderFlow(); renderInspector(); }
+    if (id === 'tab-table') renderTable();
+    if (id === 'tab-explorer' && chart) chart.resize();
+  });
+  setupTabs(document.querySelector('.dock-tabs'));
+  rerun(); renderChips(); renderSetup(); renderCompare(); renderAll();
+  var rt = null;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (!$('panel-flow').hidden) renderFlow(); if (chart) renderChart(); }, 150); });
+
+  /* Test hook for automatic checks */
+  window.__w3x = { state: state, runs: runs, chart: function () { return chart; }, setPreset: setPreset, setYear: setYear, csv: csv, storyText: storyText };
+})();
+
+</script>
+<script>/* Logo goes home: clicking the logo or app name returns to the home screen. */
+(()=>{const B=".titlebar .row1 .logo, .titlebar .row1 h1",H="#tab-explorer";
+const home=()=>{try{if(H==="reload"){location.href=location.href.split("#")[0];return}
+ if(H.startsWith("hash:")){const x=H.slice(5);if(location.hash!==x)location.hash=x;else dispatchEvent(new HashChangeEvent("hashchange"))}
+ else if(H!=="top"){const t=document.querySelector(H);if(t)t.click()}}catch(e){}
+ scrollTo({top:0,behavior:"smooth"});document.querySelectorAll("main,[role=main]").forEach(m=>{if(m.scrollTop)m.scrollTop=0})};
+const tag=()=>document.querySelectorAll(B).forEach(el=>{if(el.dataset.homeLink)return;el.dataset.homeLink="1";el.style.cursor="pointer";if(!el.title)el.title="Go to the home screen";
+ if(!el.matches("a[href],button")){el.setAttribute("role","link");el.tabIndex=0;el.setAttribute("aria-label",(el.getAttribute("aria-label")||el.textContent.replace(/\s+/g," ").trim())+". Go to the home screen")}});
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(B)){e.preventDefault();e.stopPropagation();home()}},true);
+document.addEventListener("keydown",e=>{const el=e.target.closest&&e.target.closest(B);if(el&&(e.key==="Enter"||(e.key===" "&&!el.matches("a[href]")))){e.preventDefault();e.stopPropagation();home()}},true);
+tag();new MutationObserver(tag).observe(document.documentElement,{childList:true,subtree:true})})();
+</script>
+</body>
+</html>

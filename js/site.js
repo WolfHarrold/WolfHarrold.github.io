@@ -1,0 +1,49 @@
+{
+  // Icons: white line art on a 48 x 48 grid. All are original drawings.
+  const ICONS = {
+    den: '<path d="M8 22 L24 9 L40 22 V40 H8 Z" fill="#fff" fill-opacity=".18"/><path d="M8 22 L24 9 L40 22 V40 H8 Z"/><path d="M17 26 l3 -6 l3 5 h2 l3 -5 l3 6 l-1 7 l-5 4 l-5 -4 Z" fill="#fff" stroke="none"/>',
+    moon: '<path d="M30 8 A16 16 0 1 0 40 30 A12 12 0 1 1 30 8 Z" fill="#fff" fill-opacity=".9" stroke="none"/><circle cx="16" cy="28" r="2" fill="none"/><circle cx="22" cy="36" r="1.5"/><path d="M6 42 H42"/>',
+    island: '<path d="M6 38 c6 -4 12 4 18 0 s12 4 18 0"/><path d="M12 34 Q24 26 36 34" fill="#fff" fill-opacity=".9" stroke="none"/><path d="M25 32 Q26 20 23 12"/><path d="M23 13 Q16 8 9 12 M23 13 Q30 7 37 11 M23 13 Q20 19 14 21"/><circle cx="17" cy="29" r="1.6" fill="#fff" stroke="none"/><circle cx="31" cy="29" r="1.6" fill="#fff" stroke="none"/>',
+    globe: '<circle cx="24" cy="24" r="16"/><path d="M8 24 H40 M24 8 c-7 8 -7 24 0 32 M24 8 c7 8 7 24 0 32 M11 15 H37 M11 33 H37"/>',
+    chest: '<path d="M8 22 H40 V40 H8 Z"/><path d="M8 22 Q8 10 24 10 Q40 10 40 22" fill="#fff" fill-opacity=".18"/><path d="M8 22 Q8 10 24 10 Q40 10 40 22"/><rect x="21" y="20" width="6" height="8" rx="1.5" fill="#fff" stroke="none"/>',
+    pin: '<path d="M24 42 C14 30 11 24 11 19 a13 13 0 0 1 26 0 c0 5 -3 11 -13 23 Z" fill="#fff" fill-opacity=".18"/><path d="M24 42 C14 30 11 24 11 19 a13 13 0 0 1 26 0 c0 5 -3 11 -13 23 Z"/><circle cx="24" cy="19" r="5" fill="#fff" stroke="none"/>',
+    spiral: '<rect x="7" y="11" width="34" height="26" rx="2"/><path d="M28 37 V11 M28 24 H41 M34 24 V37"/><path d="M28 24 a6 6 0 0 0 6 -6 a4 4 0 0 0 -4 -4"/>',
+    palette: '<path d="M24 7 C13 7 6 15 6 24 c0 9 7 17 16 17 c3 0 4 -2 4 -4 c0 -3 -3 -4 -1 -6 c2 -2 7 0 11 -2 c4 -2 6 -5 6 -9 C42 13 34 7 24 7 Z"/><circle cx="15" cy="20" r="2.6" fill="#fff" stroke="none"/><circle cx="23" cy="14" r="2.6" fill="#fff" stroke="none"/><circle cx="32" cy="17" r="2.6" fill="#fff" stroke="none"/><circle cx="15" cy="30" r="2.6" fill="#fff" stroke="none"/>',
+    texture: '<rect x="8" y="8" width="32" height="32" rx="3"/><path d="M8 18 H40 M8 29 H40 M18 8 V18 M30 8 V18 M13 18 V29 M24 18 V29 M35 18 V29 M18 29 V40 M30 29 V40"/>',
+    phone: '<rect x="14" y="5" width="20" height="38" rx="4"/><rect x="17" y="10" width="14" height="24" rx="1.5" fill="#fff" fill-opacity=".9" stroke="none"/><circle cx="24" cy="38.5" r="1.6" fill="#fff" stroke="none"/>',
+    book: '<path d="M8 11 Q16 8 24 12 Q32 8 40 11 V39 Q32 36 24 40 Q16 36 8 39 Z" fill="#fff" fill-opacity=".18"/><path d="M8 11 Q16 8 24 12 Q32 8 40 11 V39 Q32 36 24 40 Q16 36 8 39 Z M24 12 V40"/><path d="M13 20 l3 -2 l3 2 v4 l-3 2 l-3 -2 Z M29 20 l3 -2 l3 2 v4 l-3 2 l-3 -2 Z"/>',
+    map: '<path d="M6 12 L17 8 L31 12 L42 8 V36 L31 40 L17 36 L6 40 Z" fill="#fff" fill-opacity=".18"/><path d="M6 12 L17 8 L31 12 L42 8 V36 L31 40 L17 36 L6 40 Z M17 8 V36 M31 12 V40"/>',
+    barcode: '<path d="M9 10 V38 M13 10 V38 M18 10 V38 M21 10 V38 M26 10 V38 M31 10 V38 M34 10 V38 M39 10 V38" stroke-width="2.2"/><path d="M6 24 H42" stroke-opacity=".6"/>',
+    stamp: '<path d="M12 6 H29 L37 14 V42 H12 Z"/><path d="M29 6 V14 H37"/><circle cx="24" cy="28" r="7"/><path d="M20.5 28 l2.5 2.5 l4.5 -5"/>',
+    capsule: '<path d="M24 7 L35 31 H13 Z" fill="#fff" fill-opacity=".18"/><path d="M24 7 L35 31 H13 Z"/><path d="M11 31 H37 V35 H11 Z" fill="#fff" fill-opacity=".9" stroke="none"/><path d="M20 22 h8"/><circle cx="24" cy="16.5" r="2.4"/><path d="M17 39 l-2 4 M24 39 v5 M31 39 l2 4"/>',
+    sparkle: '<path d="M22 7 C23 17 27 21 37 22 C27 23 23 27 22 37 C21 27 17 23 7 22 C17 21 21 17 22 7 Z" fill="#fff" stroke="none"/><path d="M36 30 C36.5 34 38 35.5 42 36 C38 36.5 36.5 38 36 42 C35.5 38 34 36.5 30 36 C34 35.5 35.5 34 36 30 Z" fill="#fff" stroke="none"/><circle cx="38" cy="10" r="2" fill="#fff" stroke="none"/>',
+    eye: '<path d="M5 24 C11 13 37 13 43 24 C37 35 11 35 5 24 Z"/><circle cx="24" cy="24" r="8"/><path d="M16 24 h16 M24 16 c-4 5 -4 11 0 16 M24 16 c4 5 4 11 0 16"/>',
+    board: '<rect x="9" y="12" width="30" height="24" rx="3"/><rect x="18" y="19" width="12" height="10" rx="1.5" fill="#fff" fill-opacity=".9" stroke="none"/><path d="M14 8 v4 M20 8 v4 M26 8 v4 M32 8 v4 M14 36 v4 M20 36 v4 M26 36 v4 M32 36 v4"/>',
+    page: '<path d="M12 6 H29 L37 14 V42 H12 Z"/><path d="M29 6 V14 H37"/><circle cx="20" cy="18" r="3.5"/><path d="M17 27 H32 M17 32 H32 M17 37 H27"/>',
+    leaf: '<path d="M10 34 C10 19 22 9 38 9 C38 25 27 34 10 34 Z" fill="#fff" fill-opacity=".18"/><path d="M10 34 C10 19 22 9 38 9 C38 25 27 34 10 34 Z"/><path d="M10 34 L32 15"/><path d="M6 41 c4 -3 8 3 12 0 s8 3 12 0 s8 3 12 0"/>',
+    receipt: '<path d="M12 6 H36 V42 l-4 -3 l-4 3 l-4 -3 l-4 3 l-4 -3 l-4 3 Z"/><path d="M27 15 c-2 -2 -8 -2 -8 1.5 c0 4 8 2.5 8 6.5 c0 3.5 -6 3.5 -8 1.5 M23 12 v3 M23 26 v3"/><path d="M17 34 H31"/>',
+    calc: '<rect x="11" y="6" width="26" height="36" rx="3"/><rect x="15" y="10" width="18" height="8" rx="1.5" fill="#fff" fill-opacity=".9" stroke="none"/><path d="M17 25 h2 M23 25 h2 M29 25 h2 M17 31 h2 M23 31 h2 M29 31 h2 M17 37 h2 M23 37 h2 M29 37 h2"/>'
+  };
+
+  // Values from data files are text, so escape them before they go into HTML.
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const card = b => `
+    <li${b.wide ? ' class="wide"' : ''}>
+      <a class="card" href="${esc(b.url)}" style="--tone:${esc(b.tone)}">
+        <span class="stage" aria-hidden="true">
+          <span class="gloss"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[b.icon] || ''}</svg></span>
+        </span>
+        <span class="text">
+          <span class="tag">${esc(b.tag)}</span>
+          <span class="name">${esc(b.title)}</span>
+          <span class="line">${esc(b.line)}</span>
+        </span>
+      </a>
+    </li>`;
+
+  const live = (window.BUILDS || []).filter(b => b.live);
+  const grid = document.getElementById('grid');
+  grid.innerHTML = live.map(card).join('');
+  document.getElementById('count').textContent = live.length === 1 ? '1 build' : `${live.length} builds`;
+}

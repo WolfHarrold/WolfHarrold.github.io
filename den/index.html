@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wolf Harrold's Room</title>
+<meta name="description" content="Wolf Harrold's room. Blog, web tools, music, videos and projects. Look around and click anything to open it.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#160942">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235034E0'/%3E%3Cpath d='M14 22 L20 6 L28 18 L36 18 L44 6 L50 22 L52 38 L40 52 L32 58 L24 52 L12 38Z' fill='%23DCE3FF' stroke='%231A0F3D' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M22 30 L29 33 L24 35Z M42 30 L35 33 L40 35Z' fill='%23FFD23F'/%3E%3Cellipse cx='32' cy='44' rx='5' ry='4' fill='%231A0F3D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="assets/room.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<a class="skip-link" href="#menu-list">Skip to the menu</a>
+
+<header class="topbar">
+  <a class="brand" href="#room" aria-label="Wolf Harrold. Back to the room">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><g stroke="#1A0F3D" stroke-width="5" stroke-linejoin="round"><path d="M18 30 L26 4 L40 24Z M82 30 L74 4 L60 24Z" fill="#DCE3FF"/><path d="M14 32 L50 16 L86 32 L92 60 L68 84 L50 96 L32 84 L8 60Z" fill="#DCE3FF"/><path d="M36 66 L50 60 L64 66 L58 84 L50 90 L42 84Z" fill="#fff"/><path d="M26 44 L42 49 L30 54Z M74 44 L58 49 L70 54Z" fill="#FFD23F" stroke-width="3"/></g></svg></span>
+    <span class="brand-name">Wolf Harrold</span>
+  </a>
+  <nav class="menu" aria-label="Main">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-list"><span class="bars" aria-hidden="true"></span><span class="menu-toggle-text">Menu</span></button>
+    <ul class="menu-list" id="menu-list">
+      <li><a href="#room" data-route="room">Home</a></li>
+      <li><a href="/">All builds</a></li>
+      <li class="has-sub"><a href="#blog" data-route="blog">Blog</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-label="More in Blog"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        <ul class="sub">
+          <li><a href="#blog" data-route="blog">Posts</a></li>
+          <li><a href="#documents" data-route="documents">Documents</a></li>
+        </ul>
+      </li>
+      <li><a href="#announcements" data-route="announcements">News</a></li>
+      <li><a href="#tools" data-route="tools">Web tools</a></li>
+      <li class="has-sub"><a href="#projects" data-route="projects">Projects</a>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-label="More in Projects"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        <ul class="sub">
+          <li><a href="#projects" data-route="projects">On the bench</a></li>
+          <li><a href="#backburner" data-route="backburner">Back burner</a></li>
+        </ul>
+      </li>
+      <li><a href="#music" data-route="music">Music</a></li>
+      <li><a href="#videos" data-route="videos">Videos</a></li>
+      <li><a href="#links" data-route="links">Links</a></li>
+      <li><a href="#about" data-route="about">About</a></li>
+      <li><a href="#contact" data-route="contact">Contact</a></li>
+      <li class="menu-quality" role="group" aria-label="Picture quality"><span>Picture quality</span>
+        <button class="q-btn" type="button" data-q="high" aria-pressed="false">High</button>
+        <button class="q-btn" type="button" data-q="balanced" aria-pressed="false">Balanced</button>
+        <button class="q-btn" type="button" data-q="low" aria-pressed="false">Low</button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main class="stage" id="stage">
+  <div class="places" id="places-wrap">
+    <p class="places-note">This browser can't show the 3D room, so here is everything in it.</p>
+    <div id="places" style="display:contents"></div>
+  </div>
+</main>
+
+<div class="obj-label" aria-hidden="true"><small></small><b></b></div>
+<p class="hint glass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5A6.5 6.5 0 0 1 11.5 21h-.6a6 6 0 0 1-4.6-2.2L3.6 15.6a1.6 1.6 0 0 1 2.3-2.2L9 15.5"/></svg><span class="hint-text">Drag to look around. Click anything to open it.</span></p>
+<div class="quality glass" role="group" aria-label="Picture quality">
+  <span>Quality</span>
+  <button class="q-btn" type="button" data-q="high" aria-pressed="false">High</button>
+  <button class="q-btn" type="button" data-q="balanced" aria-pressed="false">Balanced</button>
+  <button class="q-btn" type="button" data-q="low" aria-pressed="false">Low</button>
+</div>
+<div class="lights" aria-hidden="true"><p><i></i>Switching the lights on…</p></div>
+
+<dialog class="panel" id="panel" aria-labelledby="panel-title">
+  <div class="panel-bar">
+    <div class="panel-badge" aria-hidden="true"></div>
+    <div class="panel-heading">
+      <h2 id="panel-title">Room</h2>
+      <p class="panel-object"></p>
+    </div>
+    <button class="panel-close" type="button" aria-label="Close and go back to the room">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"/></svg>
+    </button>
+  </div>
+  <div class="panel-body" id="panel-body"></div>
+</dialog>
+
+<noscript><p class="noscript glass">Turn on JavaScript to explore the room.</p></noscript>
+<script src="assets/ui.js" defer></script>
+<script type="module" src="assets/3d/main.js"></script>
+</body>
+</html>

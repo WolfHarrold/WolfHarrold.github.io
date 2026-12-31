@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phi Lens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm flight instrument for pictures; short flat labels, plain advice.
+   IDEA: a Phosphor 21 cockpit display where the artwork is the screen and each art law is a gauge.
+   PICTURE: the user's image, large, with phi grid, thirds, spiral and symmetry lines drawn over it.
+   COLOUR and TYPE: Phosphor 21 amber preset (dark glass / light frosted); Chakra Petch, IBM Plex Sans, IBM Plex Mono.
+   LAYOUT: tab row and image left, instrument panels right, vital readouts in a fixed footer zone. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6eee8,#0e0a07);--deep:light-dark(#f0e4db,#130d09);--panel:light-dark(#fef9f5,#1a120c);--panel-hi:light-dark(#f8eadf,#22160d);--fill:light-dark(#eddccf,#2a1a10);
+--border:light-dark(#cfb9a8,#4a2f1d);--line:light-dark(#c5ac98,#5a3a24);--tick:light-dark(#9d7f68,#7a5236);
+--t1:light-dark(#6a3f00,#ffb238);--t2:light-dark(#7f531c,#be852a);--body:light-dark(#291d0f,#f3ddb8);--text2:light-dark(#573c1c,#c9a77a);--dim:light-dark(#715435,#a9875f);--on-t1:light-dark(#ffffff,#0e0a07);
+--glass:light-dark(rgba(254,249,245,.78),rgba(26,18,12,.92));--tint:light-dark(rgba(255,255,255,.6),rgba(255,200,130,.07));
+--edge:light-dark(rgba(255,255,255,.95),rgba(255,214,160,.55));--dropc:light-dark(rgba(20,24,32,.12),rgba(0,0,0,.45));
+--glowc:light-dark(rgba(106,63,0,.18),rgba(255,178,56,.5));--scan:light-dark(rgba(0,0,0,.035),rgba(0,0,0,.32));
+--sky1:light-dark(rgba(255,255,255,.7),rgba(255,150,50,.13));--sky2:light-dark(rgba(106,63,0,.05),rgba(120,70,30,.18));
+--d:"Chakra Petch","Bahnschrift",sans-serif;--s:"IBM Plex Sans",system-ui,sans-serif;--m:"IBM Plex Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--body);font:14px/1.45 var(--s);overflow-x:clip;min-height:100vh;position:relative}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+background:radial-gradient(120% 60% at 50% -10%,var(--sky1),transparent 60%),radial-gradient(100% 50% at 50% 110%,var(--sky2),transparent 60%),repeating-linear-gradient(0deg,var(--scan) 0 1px,transparent 1px 3px)}
+.wrap{position:relative;z-index:1;max-width:1480px;margin:0 auto;padding:14px max(2vw,12px) 0;display:grid;gap:14px}
+.label{font:600 11px/1.3 var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--text2)}
+button,.btn{font:600 12px/1 var(--d);letter-spacing:.16em;text-transform:uppercase;color:var(--t1);background:var(--fill);border:1px solid var(--border);border-radius:2px;min-height:44px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover,.btn:hover{border-color:var(--t1)}
+button:focus-visible,.btn:focus-within,a:focus-visible,summary:focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--t1)}
+button[aria-pressed=true]{background:var(--t1);color:var(--on-t1);border-color:var(--t1)}
+kbd{font:500 10px/1 var(--m);opacity:.75;border:1px solid currentColor;padding:2px 4px;border-radius:2px}
+/* header */
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+.brand{position:relative;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.brand::before,.brand::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--t1);opacity:.85}
+.brand::before{left:0;top:0;border-right:0;border-bottom:0}.brand::after{right:0;bottom:0;border-left:0;border-top:0}
+.brand svg{width:34px;height:34px;flex:none}
+.brand h1{margin:0;font:700 26px/1 var(--d);letter-spacing:.12em;color:var(--t1);text-shadow:0 0 16px var(--glowc)}
+.brand p{margin:3px 0 0;font:500 11px/1.2 var(--m);letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn input{position:absolute;opacity:0;width:1px;height:1px}
+/* main grid */
+main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);gap:14px;align-items:start}
+.glass{background:linear-gradient(180deg,var(--tint),transparent 45%),var(--glass);border:1px solid var(--border);border-radius:2px;box-shadow:inset 0 1px 0 var(--edge),0 8px 24px var(--dropc);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.stage{padding:0;display:grid;grid-template-rows:auto 1fr auto;position:sticky;top:12px}
+nav.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--border);scrollbar-width:none}
+nav.tabs a{flex:none;font:600 12px/1 var(--d);letter-spacing:.16em;color:var(--dim);text-decoration:none;padding:16px 16px 14px;border-bottom:2px solid transparent;min-height:44px}
+nav.tabs a[aria-current=true]{color:var(--t1);border-bottom-color:var(--t1)}
+.screen{position:relative;background:var(--deep);display:grid;place-items:center;padding:14px;min-height:340px}
+.screen canvas{display:block;max-width:100%;max-height:68vh;width:auto;height:auto;box-shadow:0 0 0 1px var(--border)}
+.screen.drag{outline:2px dashed var(--t1);outline-offset:-10px}
+.busy{position:absolute;inset:auto 0 18px;text-align:center;font:600 12px var(--m);letter-spacing:.16em;color:var(--t1)}
+.srcname{position:absolute;left:18px;top:16px;font:500 11px var(--m);letter-spacing:.1em;color:var(--dim);background:var(--deep);padding:3px 6px}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--border);align-items:center}
+.toggles .label{margin-right:4px}
+.toggles button{min-height:40px;padding:0 10px;font-size:11px}
+.legend{font:500 11px/1.4 var(--m);color:var(--dim);padding:0 12px 10px;letter-spacing:.04em}
+/* panels */
+.panels{display:grid;gap:14px}
+.card{padding:12px 12px 10px}
+.card h2{margin:0;font:600 19px/1.15 var(--d);color:var(--body)}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.chip{font:600 11px/1 var(--m);letter-spacing:.16em;padding:6px 8px;border:1px solid var(--line);color:var(--t2);white-space:nowrap}
+.chip.watch{border-color:var(--t1);color:var(--t1)}
+.chip.fix{background:var(--t1);border-color:var(--t1);color:var(--on-t1)}
+.chip.info{color:var(--dim)}
+.rows{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.rows li{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:baseline}
+.rows li b{font:600 10.5px/1.6 var(--m);letter-spacing:.14em;color:var(--dim)}
+.rows li.watch b,.rows li.fix b{color:var(--t1)}
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.cell{background:var(--fill);padding:7px 8px}
+.cell span{display:block;font:500 10px/1.3 var(--m);letter-spacing:.12em;color:var(--dim)}
+.cell strong{font:700 19px/1.15 var(--d);color:var(--t1);white-space:nowrap}
+.cell small{font:500 10px var(--m);color:var(--text2);margin-left:2px}
+.meter{margin:0 0 10px;display:grid;gap:6px}
+.track{position:relative;height:22px;background:var(--deep);border:1px solid var(--border);display:grid;grid-template-columns:10fr 58fr 32fr}
+.track i{font:500 9px/20px var(--m);letter-spacing:.04em;overflow:hidden;color:var(--dim);text-align:center;font-style:normal;border-right:1px dashed var(--line)}
+.track i:nth-child(2){color:var(--t2)}.track i:nth-child(3){border:0}
+.needle{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--t1);box-shadow:0 0 10px var(--glowc);transform:translateX(-1px)}
+.bar{height:8px;background:var(--deep);border:1px solid var(--border);position:relative}.bar>div{height:100%;background:var(--t2)}
+.swatches{display:flex;height:34px;margin-bottom:6px;border:1px solid var(--border)}
+.swatches div{min-width:3px}
+.swlist{display:flex;flex-wrap:wrap;gap:4px 10px;margin-bottom:10px;font:500 11px var(--m);color:var(--text2)}
+.swlist span::before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;background:var(--c);vertical-align:-1px;box-shadow:0 0 0 1px var(--border)}
+.mix{position:relative;display:flex;height:20px;margin:4px 0 4px;border:1px solid var(--border);background:var(--deep)}
+.mix div{display:grid;place-items:center;font:600 10px var(--m);color:var(--on-t1);overflow:hidden;white-space:nowrap}
+.mix div:nth-child(1){background:var(--t1)}.mix div:nth-child(2){background:var(--t2)}.mix div:nth-child(3){background:var(--tick)}
+.mix .tgt{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px dotted var(--body)}
+.mixkey{font:500 10.5px var(--m);color:var(--dim);margin-bottom:10px}
+.itten{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.itten span{font:600 10px/1 var(--m);letter-spacing:.1em;text-transform:uppercase;padding:6px 7px;border:1px solid var(--line);color:var(--dim)}
+.itten span.on{border-color:var(--t1);color:var(--t1)}
+.itten span.look{border-style:dashed}
+details{margin-top:8px;border-top:1px solid var(--border);padding-top:6px}
+summary{cursor:pointer;font:600 11px/1 var(--m);letter-spacing:.16em;color:var(--t1);min-height:32px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";margin-right:8px}details[open] summary::before{content:"▾"}
+details p{margin:6px 0;color:var(--body);max-width:70ch}
+details a{color:var(--t1)}
+/* footer */
+footer{position:sticky;bottom:0;z-index:2;margin-top:4px;background:var(--bg);border-top:1px solid var(--border);padding:8px max(2vw,12px)}
+.vitals{max-width:1480px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1.6fr);gap:2px}
+.vitals .cell strong{font-size:16px}
+#msg{background:var(--fill);padding:7px 8px;font:500 11px/1.35 var(--m);color:var(--text2);letter-spacing:.04em}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0}.screen canvas{max-height:60vh}}
+@media(max-width:600px){footer{position:static}.brand h1{font-size:22px}.vitals{grid-template-columns:repeat(3,minmax(0,1fr))}#msg{grid-column:1/-1}.cells{grid-template-columns:repeat(2,minmax(0,1fr))}.actions button,.actions .btn{flex:1 1 auto;justify-content:center}.legend{display:none}}
+@media(prefers-reduced-motion:no-preference){.needle{transition:left .3s ease-out}}
+/* Ray-traced light (13 Dec 2026): one soft box at the top left, as in Phosphor DragonFruit.
+   The sky glow peaks at 34% of the top edge. Glass edges catch the light up and left; shadows fall down and right.
+   The picture on the screen is never lit or tinted. */
+:root{--rt-rim:light-dark(rgba(60,35,10,.10),rgba(0,0,0,.45))}
+body::before{background:radial-gradient(90% 60% at 34% -10%,var(--sky1),transparent 60%),radial-gradient(130% 100% at 34% 0,transparent 58%,light-dark(rgba(60,35,10,.06),rgba(0,0,0,.4))),radial-gradient(100% 50% at 50% 110%,var(--sky2),transparent 60%),repeating-linear-gradient(0deg,var(--scan) 0 1px,transparent 1px 3px)}
+.glass{background:linear-gradient(158deg,var(--tint),transparent 45%),linear-gradient(338deg,var(--rt-rim),transparent 40%),var(--glass);box-shadow:inset 1px 1px 0 var(--edge),inset -1px -1px 0 var(--rt-rim),2px 4px 8px -2px var(--dropc),8px 18px 36px -10px var(--dropc)}
+button,.btn{background:linear-gradient(180deg,light-dark(rgba(255,255,255,.5),rgba(255,214,160,.08)),transparent 45%),var(--fill);box-shadow:inset 1px 1px 0 light-dark(rgba(255,255,255,.8),rgba(255,214,160,.18)),inset -1px -1px 0 var(--rt-rim),1px 2px 3px var(--dropc)}
+button[aria-pressed=true]{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 32%,transparent 50%,rgba(0,0,0,.08)),var(--t1);box-shadow:inset 1px 1px 0 rgba(255,255,255,.45),inset -1px -2px 2px rgba(0,0,0,.2),2px 4px 12px -3px var(--glowc)}
+button:active,.btn:active{box-shadow:inset 1px 2px 4px var(--dropc)}
+button:focus-visible,.btn:focus-within{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--t1)}
+.screen{box-shadow:inset 2px 4px 12px var(--rt-rim),inset -1px -1px 0 light-dark(rgba(255,255,255,.6),rgba(255,214,160,.08))}
+.cell,#msg{background:linear-gradient(158deg,light-dark(rgba(255,255,255,.45),rgba(255,214,160,.05)),transparent 50%),var(--fill);box-shadow:inset 1px 1px 0 light-dark(rgba(255,255,255,.6),rgba(255,214,160,.08)),inset -1px -1px 0 var(--rt-rim)}
+.track,.bar,.mix{box-shadow:inset 1px 2px 4px var(--rt-rim)}
+.needle{box-shadow:0 0 10px var(--glowc),1px 2px 3px var(--rt-rim)}
+.chip.fix{box-shadow:inset 1px 1px 0 rgba(255,255,255,.35),1px 2px 4px var(--dropc)}
+.brand h1{text-shadow:0 0 16px var(--glowc),1px 2px 4px var(--rt-rim)}
+footer{box-shadow:0 -1px 0 light-dark(rgba(255,255,255,.7),rgba(255,214,160,.08)),3px -6px 18px -10px var(--dropc)}
+@media (forced-colors:active){.glass,button,.btn,.cell,#msg{background:Canvas;box-shadow:none}button[aria-pressed=true]{background:Highlight;color:HighlightText}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="var(--t1)" stroke-width="2"/><path d="M21 1v20h12M21 13h-8v8M13 13v8h8" fill="none" stroke="var(--t1)" stroke-width="1.4"/><path d="M33 21A20 20 0 0 1 13 1" fill="none" stroke="var(--t1)" stroke-width="1.4" opacity=".6"/></svg>
+    <div><h1>PHI LENS</h1><p>Art check · Phosphor 21</p></div>
+  </div>
+  <div class="actions">
+    <label class="btn" title="Open an image (O)">Open image <kbd>O</kbd><input type="file" id="file" accept="image/*"></label>
+    <button id="demo" type="button" title="Load the demo image">Demo</button>
+    <button id="save" type="button" title="Save the image with overlays as PNG (S)">Save PNG <kbd>S</kbd></button>
+  </div>
+</header>
+
+<main>
+  <section class="glass stage" aria-label="Image and overlays">
+    <nav class="tabs" aria-label="View">
+      <a href="#image" data-view="image">IMAGE</a>
+      <a href="#notan-2" data-view="notan2">NOTAN 2</a>
+      <a href="#notan-3" data-view="notan3">NOTAN 3</a>
+      <a href="#grey" data-view="grey">GREY</a>
+      <a href="#heat" data-view="heat">HEAT</a>
+    </nav>
+    <div class="screen" id="screen">
+      <canvas id="cv" role="img" aria-label="Your image"></canvas>
+      <div class="srcname" id="srcname">Demo image</div>
+      <div class="busy" id="busy" hidden>ANALYSING ▮</div>
+    </div>
+    <div>
+      <div class="toggles" role="group" aria-label="Overlays">
+        <span class="label">Overlays</span>
+        <button type="button" data-ov="phi" aria-pressed="true">Phi grid <kbd>1</kbd></button>
+        <button type="button" data-ov="thirds" aria-pressed="false">Thirds <kbd>2</kbd></button>
+        <button type="button" data-ov="spiral" aria-pressed="false">Spiral <kbd>3</kbd></button>
+        <button type="button" data-ov="sym" aria-pressed="false">Symmetry <kbd>4</kbd></button>
+        <button type="button" data-ov="weight" aria-pressed="true">Weight and focus <kbd>5</kbd></button>
+        <button type="button" id="turn" title="Turn the spiral (R)">Turn spiral <kbd>R</kbd></button>
+      </div>
+      <div class="legend">Solid line: phi grid · Dashed: thirds · Dotted: dynamic symmetry · ◎ focus · ✛ centre of weight · ← → change view</div>
+    </div>
+  </section>
+
+  <section class="panels" id="panels" aria-label="Checks" aria-live="polite"></section>
+</main>
+</div>
+
+<footer>
+  <div class="vitals" id="vitals"></div>
+</footer>
+
+<script>
+/* Phi Lens analysis engine. Pure functions on RGBA pixel data. */
+const PhiEngine = (() => {
+  'use strict';
+  const LIN = new Float32Array(256);
+  for (let i = 0; i < 256; i++) { const c = i / 255; LIN[i] = c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }
+  const fl = t => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const PHI = (1 + Math.sqrt(5)) / 2;
+
+  /* ---------- colour ---------- */
+  function lab(data, n) {
+    const L = new Float32Array(n), A = new Float32Array(n), B = new Float32Array(n);
+    for (let i = 0, j = 0; i < n; i++, j += 4) {
+      const r = LIN[data[j]], g = LIN[data[j + 1]], b = LIN[data[j + 2]];
+      const x = fl((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047);
+      const y = fl(0.2126 * r + 0.7152 * g + 0.0722 * b);
+      const z = fl((0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883);
+      L[i] = 116 * y - 16; A[i] = 500 * (x - y); B[i] = 200 * (y - z);
+    }
+    return { L, A, B };
+  }
+  function labToHex(L, a, b) {
+    const fy = (L + 16) / 116, fx = fy + a / 500, fz = fy - b / 200;
+    const inv = t => (t ** 3 > 0.008856 ? t ** 3 : (t - 16 / 116) / 7.787);
+    const X = inv(fx) * 0.95047, Y = inv(fy), Z = inv(fz) * 1.08883;
+    const lr = 3.2406 * X - 1.5372 * Y - 0.4986 * Z, lg = -0.9689 * X + 1.8758 * Y + 0.0415 * Z, lb = 0.0557 * X - 0.204 * Y + 1.057 * Z;
+    const g = v => { v = clamp(v, 0, 1); return Math.round(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)); };
+    return '#' + [g(lr), g(lg), g(lb)].map(v => v.toString(16).padStart(2, '0')).join('');
+  }
+  const hueOf = (a, b) => { const h = Math.atan2(b, a) * 180 / Math.PI; return h < 0 ? h + 360 : h; };
+  const hueDiff = (h1, h2) => { const d = Math.abs(h1 - h2) % 360; return d > 180 ? 360 - d : d; };
+
+  /* ---------- filters ---------- */
+  function boxBlur(src, w, h, r) {
+    r = Math.round(r);
+    if (r < 1) return Float32Array.from(src);
+    const tmp = new Float32Array(w * h), out = new Float32Array(w * h), d = 2 * r + 1;
+    for (let y = 0; y < h; y++) {
+      const row = y * w; let s = 0;
+      for (let k = -r; k <= r; k++) s += src[row + clamp(k, 0, w - 1)];
+      for (let x = 0; x < w; x++) {
+        tmp[row + x] = s / d;
+        s += src[row + Math.min(w - 1, x + r + 1)] - src[row + Math.max(0, x - r)];
+      }
+    }
+    for (let x = 0; x < w; x++) {
+      let s = 0;
+      for (let k = -r; k <= r; k++) s += tmp[clamp(k, 0, h - 1) * w + x];
+      for (let y = 0; y < h; y++) {
+        out[y * w + x] = s / d;
+        s += tmp[Math.min(h - 1, y + r + 1) * w + x] - tmp[Math.max(0, y - r) * w + x];
+      }
+    }
+    return out;
+  }
+  const blur = (src, w, h, r) => boxBlur(boxBlur(src, w, h, r), w, h, r);
+
+  function histogram(arr, bins) {
+    const hst = new Float64Array(bins);
+    for (let i = 0; i < arr.length; i++) hst[clamp(Math.round(arr[i] * (bins - 1) / 100), 0, bins - 1)]++;
+    return hst;
+  }
+  function percentile(hst, p) {
+    const total = hst.reduce((a, b) => a + b, 0); let acc = 0;
+    for (let i = 0; i < hst.length; i++) { acc += hst[i]; if (acc >= p * total) return i * 100 / (hst.length - 1); }
+    return 100;
+  }
+  /* Otsu with one or two thresholds. Returns thresholds in L* units and separability eta (0..1). */
+  function otsu(hst) {
+    const n = hst.length, P = new Float64Array(n + 1), S = new Float64Array(n + 1), Q = new Float64Array(n + 1);
+    for (let i = 0; i < n; i++) { P[i + 1] = P[i] + hst[i]; S[i + 1] = S[i] + i * hst[i]; Q[i + 1] = Q[i] + i * i * hst[i]; }
+    const N = P[n], mu = S[n] / N, varT = Q[n] / N - mu * mu || 1;
+    const cls = (a, b) => { const w = P[b] - P[a]; if (!w) return 0; const m = (S[b] - S[a]) / w; return w / N * (m - mu) ** 2; };
+    let best1 = -1, t1 = 0;
+    for (let t = 1; t < n; t++) { const v = cls(0, t) + cls(t, n); if (v > best1) { best1 = v; t1 = t; } }
+    let best2 = -1, a2 = 0, b2 = 0;
+    for (let a = 1; a < n - 1; a++) for (let b = a + 1; b < n; b++) {
+      const v = cls(0, a) + cls(a, b) + cls(b, n); if (v > best2) { best2 = v; a2 = a; b2 = b; }
+    }
+    const k = 100 / (n - 1);
+    return { t: t1 * k, eta: best1 / varT, lo: a2 * k, hi: b2 * k };
+  }
+
+  function sobel(L, w, h) {
+    const G = new Float32Array(w * h);
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+      const i = y * w + x;
+      const gx = L[i - w + 1] + 2 * L[i + 1] + L[i + w + 1] - L[i - w - 1] - 2 * L[i - 1] - L[i + w - 1];
+      const gy = L[i + w - 1] + 2 * L[i + w] + L[i + w + 1] - L[i - w - 1] - 2 * L[i - w] - L[i - w + 1];
+      G[i] = Math.hypot(gx, gy);
+    }
+    return G;
+  }
+  function fractalDim(E, w, h) {
+    const pts = [];
+    for (const s of [2, 4, 8, 16, 32, 64]) {
+      const gw = Math.ceil(w / s), gh = Math.ceil(h / s), m = new Uint8Array(gw * gh);
+      for (let y = 0; y < h; y++) { const row = y * w, gr = (y / s | 0) * gw; for (let x = 0; x < w; x++) if (E[row + x]) m[gr + (x / s | 0)] = 1; }
+      let N = 0; for (let i = 0; i < m.length; i++) N += m[i];
+      if (N > 0) pts.push([Math.log(1 / s), Math.log(N)]);
+    }
+    if (pts.length < 3) return null;
+    const n = pts.length, mx = pts.reduce((a, p) => a + p[0], 0) / n, my = pts.reduce((a, p) => a + p[1], 0) / n;
+    let num = 0, den = 0; for (const [x, y] of pts) { num += (x - mx) * (y - my); den += (x - mx) ** 2; }
+    return num / den;
+  }
+  function countShapes(M, w, h, minArea) {
+    const seen = new Uint8Array(w * h), stack = new Int32Array(w * h); let shapes = 0;
+    for (let s = 0; s < w * h; s++) {
+      if (seen[s]) continue;
+      const v = M[s]; let sp = 0, area = 0; stack[sp++] = s; seen[s] = 1;
+      while (sp) {
+        const i = stack[--sp]; area++;
+        const x = i % w;
+        if (x > 0 && !seen[i - 1] && M[i - 1] === v) { seen[i - 1] = 1; stack[sp++] = i - 1; }
+        if (x < w - 1 && !seen[i + 1] && M[i + 1] === v) { seen[i + 1] = 1; stack[sp++] = i + 1; }
+        if (i >= w && !seen[i - w] && M[i - w] === v) { seen[i - w] = 1; stack[sp++] = i - w; }
+        if (i < w * (h - 1) && !seen[i + w] && M[i + w] === v) { seen[i + w] = 1; stack[sp++] = i + w; }
+      }
+      if (area >= minArea) shapes++;
+    }
+    return shapes;
+  }
+
+  /* ---------- k-means palette ---------- */
+  function rand(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function palette(LAB, n, k) {
+    const step = Math.max(1, Math.floor(n / 8000)), P = [];
+    for (let i = 0; i < n; i += step) P.push([LAB.L[i], LAB.A[i], LAB.B[i]]);
+    const r = rand(7), d2 = (p, q) => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2;
+    const C = [P[Math.floor(r() * P.length)].slice()];
+    while (C.length < k) {
+      const D = P.map(p => Math.min(...C.map(c => d2(p, c)))), tot = D.reduce((a, b) => a + b, 0);
+      if (!tot) break;
+      let x = r() * tot, i = 0; while ((x -= D[i]) > 0 && i < P.length - 1) i++;
+      C.push(P[i].slice());
+    }
+    const asg = new Int32Array(P.length);
+    for (let it = 0; it < 14; it++) {
+      for (let i = 0; i < P.length; i++) { let b = 0, bd = Infinity; for (let c = 0; c < C.length; c++) { const v = d2(P[i], C[c]); if (v < bd) { bd = v; b = c; } } asg[i] = b; }
+      const sum = C.map(() => [0, 0, 0, 0]);
+      for (let i = 0; i < P.length; i++) { const s = sum[asg[i]]; s[0] += P[i][0]; s[1] += P[i][1]; s[2] += P[i][2]; s[3]++; }
+      sum.forEach((s, c) => { if (s[3]) C[c] = [s[0] / s[3], s[1] / s[3], s[2] / s[3]]; });
+    }
+    let cl = C.map((c, ci) => ({ lab: c, n: 0 }));
+    for (let i = 0; i < P.length; i++) cl[asg[i]].n++;
+    cl = cl.filter(c => c.n > 0);
+    // merge near-identical colours (delta E under 12)
+    let merged = true;
+    while (merged) {
+      merged = false;
+      outer: for (let i = 0; i < cl.length; i++) for (let j = i + 1; j < cl.length; j++) {
+        if (Math.sqrt(d2(cl[i].lab, cl[j].lab)) < 12) {
+          const a = cl[i], b = cl[j], t = a.n + b.n;
+          a.lab = a.lab.map((v, q) => (v * a.n + b.lab[q] * b.n) / t); a.n = t; cl.splice(j, 1); merged = true; break outer;
+        }
+      }
+    }
+    return cl.map(c => {
+      const [L, A, B] = c.lab, C2 = Math.hypot(A, B);
+      return { hex: labToHex(L, A, B), L, a: A, b: B, chroma: C2, hue: hueOf(A, B), share: c.n / P.length };
+    }).sort((x, y) => y.share - x.share);
+  }
+
+  /* ---------- frame geometry ---------- */
+  const RATIOS = [['1:1', 1], ['5:4', 1.25], ['4:3', 4 / 3], ['√2', Math.SQRT2], ['3:2', 1.5], ['16:10', 1.6], ['φ', PHI], ['√3', Math.sqrt(3)], ['16:9', 16 / 9], ['2:1', 2], ['√5', Math.sqrt(5)]];
+  const DYNAMIC = new Set(['1:1', '√2', '√3', 'φ', '2:1', '√5']);
+  function frameInfo(w, h) {
+    const r = Math.max(w, h) / Math.min(w, h);
+    let best = RATIOS[0];
+    for (const q of RATIOS) if (Math.abs(Math.log(r / q[1])) < Math.abs(Math.log(r / best[1]))) best = q;
+    const off = Math.abs(r / best[1] - 1);
+    return { ratio: r, name: best[0], exact: off < 0.015, dynamic: DYNAMIC.has(best[0]) && off < 0.015, portrait: h > w };
+  }
+  /* Golden spiral in a unit frame. Returns arcs (polyline points) and square divisions, before orientation. */
+  function goldenSpiral(steps = 9) {
+    let r = { x: 0, y: 0, w: PHI, h: 1 }; const pts = [], squares = [];
+    for (let i = 0; i < steps; i++) {
+      const dir = i % 4; let sq, cx, cy, a0;
+      if (dir === 0) { const s = r.h; sq = { x: r.x, y: r.y, s }; cx = r.x + s; cy = r.y + s; a0 = Math.PI; r = { x: r.x + s, y: r.y, w: r.w - s, h: r.h }; }
+      else if (dir === 1) { const s = r.w; sq = { x: r.x, y: r.y, s }; cx = r.x; cy = r.y + s; a0 = -Math.PI / 2; r = { x: r.x, y: r.y + s, w: r.w, h: r.h - s }; }
+      else if (dir === 2) { const s = r.h; sq = { x: r.x + r.w - s, y: r.y, s }; cx = r.x + r.w - s; cy = r.y; a0 = 0; r = { x: r.x, y: r.y, w: r.w - s, h: r.h }; }
+      else { const s = r.w; sq = { x: r.x, y: r.y + r.h - s, s }; cx = r.x + s; cy = r.y + r.h - s; a0 = Math.PI / 2; r = { x: r.x, y: r.y, w: r.w, h: r.h - s }; }
+      squares.push(sq);
+      for (let k = 0; k <= 24; k++) { const a = a0 + (Math.PI / 2) * (k / 24); pts.push([(cx + sq.s * Math.cos(a)) / PHI, cy + sq.s * Math.sin(a)]); }
+    }
+    return { pts, squares: squares.map(q => ({ x: q.x / PHI, y: q.y, w: q.s / PHI, h: q.s })) };
+  }
+  /* Dynamic symmetry lines (pixel space): two diagonals, four reciprocals, four eyes. */
+  function dynamicSymmetry(W, H) {
+    const corners = [[0, 0], [W, 0], [W, H], [0, H]];
+    const ray = (p, d) => {
+      let t = Infinity;
+      if (d[0] > 1e-9) t = Math.min(t, (W - p[0]) / d[0]); if (d[0] < -1e-9) t = Math.min(t, -p[0] / d[0]);
+      if (d[1] > 1e-9) t = Math.min(t, (H - p[1]) / d[1]); if (d[1] < -1e-9) t = Math.min(t, -p[1] / d[1]);
+      return [p[0] + d[0] * t, p[1] + d[1] * t];
+    };
+    const diags = [[corners[0], corners[2]], [corners[1], corners[3]]], lines = diags.map(d => d.slice()), eyes = [];
+    // diagonal 0 (TL-BR) gets reciprocals from TR and BL; diagonal 1 (TR-BL) from TL and BR
+    [[0, [1, 3]], [1, [0, 2]]].forEach(([di, cs]) => {
+      const [p, q] = diags[di], dx = q[0] - p[0], dy = q[1] - p[1], len2 = dx * dx + dy * dy;
+      cs.forEach(ci => {
+        const c = corners[ci], t = ((c[0] - p[0]) * dx + (c[1] - p[1]) * dy) / len2, foot = [p[0] + dx * t, p[1] + dy * t];
+        const dir = [foot[0] - c[0], foot[1] - c[1]];
+        lines.push([c, ray(c, dir)]); eyes.push(foot);
+      });
+    });
+    return { lines, eyes };
+  }
+  function guidePoints(W, H) {
+    const pts = [{ name: 'centre', x: 0.5, y: 0.5 }];
+    const side = (x, y) => (y < 0.5 ? 'top' : 'bottom') + '-' + (x < 0.5 ? 'left' : 'right');
+    for (const x of [1 / 3, 2 / 3]) for (const y of [1 / 3, 2 / 3]) pts.push({ name: side(x, y) + ' thirds point', x, y });
+    const g = 1 / PHI ** 2;
+    for (const x of [g, 1 - g]) for (const y of [g, 1 - g]) pts.push({ name: side(x, y) + ' phi point', x, y });
+    for (const e of dynamicSymmetry(W, H).eyes) pts.push({ name: side(e[0] / W, e[1] / H) + ' symmetry eye', x: e[0] / W, y: e[1] / H });
+    return pts;
+  }
+
+  /* ---------- main analysis ---------- */
+  function analyze(img) {
+    const { data, width: w, height: h } = img, n = w * h, S = Math.max(w, h);
+    const LAB = lab(data, n), { L, A, B } = LAB;
+    const C = new Float32Array(n); for (let i = 0; i < n; i++) C[i] = Math.hypot(A[i], B[i]);
+
+    /* value */
+    const hst = histogram(L, 101), p5 = percentile(hst, 0.02), p95 = percentile(hst, 0.98), p50 = percentile(hst, 0.5);
+    let meanL = 0; for (let i = 0; i < n; i++) meanL += L[i]; meanL /= n;
+    const Lsq = blur(L, w, h, S * 0.012);
+    const ot = otsu(histogram(Lsq, 101));
+    const M = new Uint8Array(n); let dark = 0; for (let i = 0; i < n; i++) { M[i] = Lsq[i] < ot.t ? 1 : 0; dark += M[i]; }
+    let bnd = 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (x < w - 1 && M[i] !== M[i + 1]) bnd++; if (y < h - 1 && M[i] !== M[i + w]) bnd++; }
+    const boundary = bnd / (w + h);
+    const shapes = countShapes(M, w, h, Math.max(4, n * 0.003));
+
+    /* focus (centre-surround colour contrast) */
+    const rs = Math.max(1, S * 0.004), rb = S * 0.07;
+    const Ls = blur(L, w, h, rs), As = blur(A, w, h, rs), Bs = blur(B, w, h, rs);
+    const Lb = blur(L, w, h, rb), Ab = blur(A, w, h, rb), Bb = blur(B, w, h, rb);
+    let sal = new Float32Array(n);
+    for (let i = 0; i < n; i++) sal[i] = Math.sqrt((Ls[i] - Lb[i]) ** 2 + (As[i] - Ab[i]) ** 2 + (Bs[i] - Bb[i]) ** 2);
+    sal = blur(sal, w, h, S * 0.03);
+    for (let i = 0; i < n; i++) {
+      const x = (i % w) / w, y = Math.floor(i / w) / h, e = Math.min(x, 1 - x, y, 1 - y);
+      sal[i] *= 0.55 + 0.45 * Math.min(1, e / 0.08);
+    }
+    let smax = 0, smean = 0, p1 = 0;
+    for (let i = 0; i < n; i++) { smean += sal[i]; if (sal[i] > smax) { smax = sal[i]; p1 = i; } }
+    smean /= n;
+    const f1 = { x: (p1 % w) / w, y: Math.floor(p1 / w) / h };
+    // salient blobs: areas above half way from mean to peak; rival = 2nd blob mass / main blob mass
+    const T = smean + 0.5 * (smax - smean), seen = new Uint8Array(n), stack = new Int32Array(n), blobs = [];
+    for (let s0 = 0; s0 < n; s0++) {
+      if (seen[s0] || sal[s0] <= T) continue;
+      let sp = 0, mass = 0, best = s0; stack[sp++] = s0; seen[s0] = 1;
+      while (sp) {
+        const i = stack[--sp], x = i % w; mass += sal[i] - T; if (sal[i] > sal[best]) best = i;
+        for (const j of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (j >= 0 && j < n && !seen[j] && sal[j] > T) { seen[j] = 1; stack[sp++] = j; }
+      }
+      blobs.push({ mass, best });
+    }
+    blobs.sort((a, b) => b.mass - a.mass);
+    const p2 = blobs[1] ? blobs[1].best : -1;
+    const strength = smean ? smax / smean : 0, compete = blobs.length > 1 ? blobs[1].mass / blobs[0].mass : 0;
+
+    /* balance (visual weight) */
+    let wsum = 0, wx = 0, wy = 0, wl = 0, wt = 0;
+    for (let i = 0; i < n; i++) {
+      const wt_ = 0.5 * Math.abs(Ls[i] - p50) / 50 + 0.3 * C[i] / 60 + 0.2 * (smax ? sal[i] / smax : 0);
+      const x = i % w, y = (i / w) | 0;
+      wsum += wt_; wx += wt_ * x; wy += wt_ * y; if (x < w / 2) wl += wt_; if (y < h / 2) wt += wt_;
+    }
+    const cx = wsum ? wx / wsum / w : 0.5, cy = wsum ? wy / wsum / h : 0.5;
+    const left = wsum ? wl / wsum : 0.5, top = wsum ? wt / wsum : 0.5;
+
+    /* complexity and order */
+    const G = sobel(L, w, h), E = new Uint8Array(n); let edges = 0;
+    for (let i = 0; i < n; i++) if (G[i] > 40) { E[i] = 1; edges++; }
+    const edgeDensity = edges / n, D = fractalDim(E, w, h);
+    const Lm = blur(L, w, h, S * 0.01); let mdLR = 0, mdTB = 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; mdLR += Math.abs(Lm[i] - Lm[y * w + (w - 1 - x)]); mdTB += Math.abs(Lm[i] - Lm[(h - 1 - y) * w + x]); }
+    const symLR = clamp(1 - mdLR / n / 20, 0, 1), symTB = clamp(1 - mdTB / n / 20, 0, 1);
+    let hx = 0, hy = 0, hw = 0, chroma = 0;
+    for (let i = 0; i < n; i++) if (C[i] > 12) { const a = Math.atan2(B[i], A[i]); hx += C[i] * Math.cos(a); hy += C[i] * Math.sin(a); hw += C[i]; chroma++; }
+    const chromaShare = chroma / n, coherence = hw ? Math.hypot(hx, hy) / hw : 1;
+    const order = (Math.max(symLR, symTB * 0.85) + clamp(ot.eta, 0, 1) + coherence) / 3;
+    const complexity = clamp(edgeDensity / 0.32, 0, 1);
+
+    /* colour */
+    const pal = palette(LAB, n, 7);
+    const grey = chromaShare < 0.05;
+    // colour families: same hue family (chromatic) or similar lightness (neutral)
+    const fam = pal.map((p, i) => i), find = i => (fam[i] === i ? i : (fam[i] = find(fam[i])));
+    for (let i = 0; i < pal.length; i++) for (let j = i + 1; j < pal.length; j++) {
+      const p = pal[i], q = pal[j], pc = p.chroma >= 12, qc = q.chroma >= 12;
+      if ((pc && qc && hueDiff(p.hue, q.hue) < 25) || (!pc && !qc && Math.abs(p.L - q.L) < 30)) fam[find(j)] = find(i);
+    }
+    const famShare = {}; pal.forEach((p, i) => { const r = find(i); famShare[r] = (famShare[r] || 0) + p.share; });
+    const fams = Object.values(famShare).sort((x, y) => y - x);
+    const main = fams[0] || 1, second = fams[1] || 0, rest = Math.max(0, 1 - main - second);
+    const strong = [];
+    pal.filter(p => p.chroma >= 35 && p.share >= 0.05).forEach(p => { if (!strong.some(q => hueDiff(q.hue, p.hue) < 30)) strong.push(p); });
+    let warm = 0, cool = 0;
+    for (let i = 0; i < n; i++) if (C[i] > 15) { const hh = hueOf(A[i], B[i]); if (hh >= 345 || hh < 105) warm++; else if (hh >= 140 && hh < 300) cool++; }
+    warm /= n; cool /= n;
+    const sig = pal.filter(p => p.share >= 0.03), chromSig = sig.filter(p => p.chroma >= 25);
+    let comp = false; for (let i = 0; i < chromSig.length; i++) for (let j = i + 1; j < chromSig.length; j++) if (hueDiff(chromSig[i].hue, chromSig[j].hue) >= 150) comp = true;
+    let hueSpread = 0; for (const p of chromSig) for (const q of chromSig) hueSpread = Math.max(hueSpread, hueDiff(p.hue, q.hue));
+    const cs = sig.filter(p => p.share >= 0.05).map(p => p.chroma);
+    const satSpread = cs.length > 1 ? Math.max(...cs) - Math.min(...cs) : 0;
+    const accent = pal.find(p => p.share <= 0.15 && p.share >= 0.01 && p.chroma >= 40 && p.chroma - (pal[0] ? pal[0].chroma : 0) >= 20);
+    const itten = [
+      { id: 'hue', name: 'Hue', on: chromSig.length >= 3 && hueSpread >= 90 },
+      { id: 'value', name: 'Light-dark', on: p95 - p5 >= 55 },
+      { id: 'temp', name: 'Warm-cool', on: warm >= 0.06 && cool >= 0.06 },
+      { id: 'comp', name: 'Complementary', on: comp },
+      { id: 'sim', name: 'Simultaneous', on: null },
+      { id: 'sat', name: 'Saturation', on: satSpread >= 35 },
+      { id: 'ext', name: 'Extension', on: !!accent }
+    ];
+
+    return {
+      w, h, frame: frameInfo(w, h),
+      value: { p5, p50, p95, range: p95 - p5, mean: meanL, t: ot.t, lo: ot.lo, hi: ot.hi, eta: ot.eta, darkShare: dark / n, boundary, shapes },
+      focus: { x: f1.x, y: f1.y, strength, compete, second: p2 >= 0 ? { x: (p2 % w) / w, y: Math.floor(p2 / w) / h } : null },
+      balance: { x: cx, y: cy, left, top, offset: Math.hypot(cx - 0.5, cy - 0.5) / Math.SQRT1_2 },
+      complexity: { edgeDensity, score: complexity, D, order, symLR, symTB, coherence },
+      colour: { palette: pal, grey, chromaShare, main, second, rest, strong: strong.length, warm, cool, itten, accent: accent ? accent.hex : null },
+      sal, salMax: smax
+    };
+  }
+
+  /* ---------- judgements (plain words) ---------- */
+  const pct = v => Math.round(v * 100);
+  function nearestGuide(r) {
+    const pts = guidePoints(r.w, r.h), diag = Math.hypot(r.w, r.h);
+    let best = null, bd = Infinity;
+    for (const p of pts) { const d = Math.hypot((p.x - r.focus.x) * r.w, (p.y - r.focus.y) * r.h) / diag; if (d < bd) { bd = d; best = p; } }
+    return { name: best.name, dist: bd, near: bd < 0.06 };
+  }
+  function judge(r) {
+    const out = [];
+    /* VALUE */
+    const v = r.value, vr = [];
+    const equi = v.range < 35 && r.colour.palette.some(p => p.chroma >= 40 && p.share >= 0.03);
+    if (equi) vr.push({ s: 'fix', t: 'The colours differ, but their values are almost the same. In grey the shapes disappear. Make the main shape lighter or darker.' });
+    else if (v.range < 35) vr.push({ s: 'fix', t: 'Make the darkest darks darker and the lightest lights lighter. The value range is narrow.' });
+    else if (v.range < 50) vr.push({ s: 'watch', t: 'The value range is a little narrow. Push one dark or one light area further.' });
+    if (v.boundary > 14 || v.shapes > 40) vr.push({ s: 'watch', t: 'The dark and light shapes are broken up. Group small darks and lights into fewer, bigger shapes.' });
+    else if (v.eta < 0.6 && v.range >= 35) vr.push({ s: 'watch', t: 'Darks and lights do not split into clear groups. Make the main shapes clearly dark or clearly light.' });
+    if (!vr.length) vr.push({ s: 'ok', t: 'The dark and light shapes read clearly in 2 tones.' });
+    out.push({ id: 'value', title: 'Value structure', rows: vr, readouts: [
+      ['RANGE', `${Math.round(v.p5)}–${Math.round(v.p95)}`, 'L*'], ['GROUPING', pct(v.eta), '/100'], ['SHAPES', v.shapes, ''], ['KEY', v.mean > 62 ? 'HIGH' : v.mean < 38 ? 'LOW' : 'MID', '']
+    ] });
+
+    /* BALANCE AND FOCUS */
+    const b = r.balance, f = r.focus, br = [], g = nearestGuide(r);
+    const lr = Math.max(b.left, 1 - b.left), side = b.left > 0.5 ? 'left' : 'right', other = b.left > 0.5 ? 'right' : 'left';
+    if (lr > 0.66) br.push({ s: 'fix', t: `The ${side} side carries ${pct(lr)}% of the weight. Add interest on the ${other}, or move the main mass in.` });
+    else if (lr > 0.58) br.push({ s: 'watch', t: `The ${side} side carries ${pct(lr)}% of the weight. Keep it if the tension is on purpose.` });
+    if (b.top > 0.6) br.push({ s: 'watch', t: `The top carries ${pct(b.top)}% of the weight. Move a dark or strong shape lower for a stable base.` });
+    if (f.strength < 1.6) br.push({ s: 'fix', t: 'No area stands out. Add contrast in value or colour at the main subject.' });
+    else if (f.strength < 2.2) br.push({ s: 'watch', t: 'The focal point is weak. Give the main subject more contrast than the rest.' });
+    else if (f.compete > 0.6) br.push({ s: 'watch', t: 'Two areas compete for the eye. Make one stronger, or soften the other.' });
+    else br.push({ s: 'ok', t: 'One area clearly pulls the eye. The HEAT view shows where.' });
+    if (!br.some(x => x.t.includes('weight'))) br.unshift({ s: 'ok', t: `The weight is in balance: ${pct(b.left)}% left, ${pct(1 - b.left)}% right.` });
+    out.push({ id: 'balance', title: 'Balance and focus', rows: br, readouts: [
+      ['LEFT/RIGHT', `${pct(b.left)}/${pct(1 - b.left)}`, ''], ['TOP/BOTTOM', `${pct(b.top)}/${pct(1 - b.top)}`, ''], ['FOCUS', f.strength.toFixed(1), '×'], ['RIVAL', pct(f.compete), '%']
+    ] });
+
+    /* COMPLEXITY */
+    const c = r.complexity, cx = pct(c.score), ord = pct(c.order), cr = [];
+    if (cx < 10) cr.push({ s: 'watch', t: 'The image is very plain. That suits minimal work. Add texture or detail if it feels empty.' });
+    else if (cx > 68 && ord < 62) cr.push({ s: 'fix', t: 'The image is busy and has little order. Simplify the background or group the details.' });
+    else if (cx > 68) cr.push({ s: 'watch', t: 'The image is busy, but it has strong order. Make sure the main subject still stands out.' });
+    else cr.push({ s: 'ok', t: 'Detail is in the medium band: enough to hold the eye, not so much that it tires.' });
+    if (c.D != null) cr.push({ s: 'info', t: c.D >= 1.3 && c.D <= 1.5 ? `Edge fractal dimension is ${c.D.toFixed(2)}, inside the 1.3–1.5 band people preferred in tests.` : `Edge fractal dimension is ${c.D.toFixed(2)}. Tests found most people preferred 1.3–1.5. Treat this as a rough guide.` });
+    out.push({ id: 'complexity', title: 'Complexity', meter: { complexity: cx, order: ord }, rows: cr, readouts: [
+      ['COMPLEXITY', cx, '/100'], ['ORDER', ord, '/100'], ['FRACTAL D', c.D != null ? c.D.toFixed(2) : '—', ''], ['SYMMETRY', pct(Math.max(c.symLR, c.symTB)), '/100']
+    ] });
+
+    /* COLOUR */
+    const k = r.colour, kr = [];
+    if (k.grey) kr.push({ s: 'info', t: 'The image is almost grey. The colour checks do not apply, so the value check matters most.' });
+    else {
+      if (k.main < 0.35) kr.push({ s: 'watch', t: 'No colour leads. Let one colour cover about 60% of the image.' });
+      if (k.strong >= 4) kr.push({ s: 'watch', t: `${k.strong} strong hues compete. Mute some of them, or keep one as the accent.` });
+      if (!kr.length) {
+        const dist = Math.abs(k.main - 0.6) + Math.abs(k.second - 0.3) + Math.abs(k.rest - 0.1);
+        kr.push({ s: 'ok', t: dist < 0.25 && k.rest >= 0.04 ? 'One colour leads, and the mix is close to 60-30-10.' : 'One colour leads. The mix is not 60-30-10, but no colours fight.' });
+      }
+    }
+    out.push({ id: 'colour', title: 'Colour', rows: kr, mix: [k.main, k.second, k.rest], readouts: [
+      ['MAIN', pct(k.main), '%'], ['SECOND', pct(k.second), '%'], ['REST', pct(k.rest), '%'], ['STRONG HUES', k.strong, '']
+    ] });
+
+    /* GRIDS (info only) */
+    const fr = r.frame;
+    out.push({ id: 'grids', title: 'Grids and frame', rows: [
+      { s: 'info', t: `The frame is ${fr.ratio.toFixed(2)} to 1${fr.exact ? ` (${fr.name})` : `, near ${fr.name}`}.${fr.dynamic ? ' That is a dynamic rectangle.' : ''}` },
+      { s: 'info', t: `The main focus is ${g.near ? 'near the ' + g.name : 'not near a grid point'}. Grids are guides only, so this has no score.` }
+    ], readouts: [['RATIO', fr.ratio.toFixed(2), ''], ['NEAREST', fr.name, ''], ['FOCUS X', pct(r.focus.x), '%'], ['FOCUS Y', pct(r.focus.y), '%']] });
+
+    const rank = { fix: 3, watch: 2, ok: 1, info: 0 };
+    out.forEach(o => { o.status = o.rows.reduce((a, x) => (rank[x.s] > rank[a] ? x.s : a), o.id === 'grids' ? 'info' : 'ok'); if (o.id === 'colour' && k.grey) o.status = 'info'; });
+    return out;
+  }
+
+  return { analyze, judge, lab, blur, goldenSpiral, dynamicSymmetry, guidePoints, frameInfo, PHI, labToHex };
+})();
+
+
+</script>
+<script>
+{
+const E = PhiEngine;
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cv = $('#cv'), ctx = cv.getContext('2d');
+const VIEWS = ['image', 'notan2', 'notan3', 'grey', 'heat'];
+const HASH = { image: 'image', notan2: 'notan-2', notan3: 'notan-3', grey: 'grey', heat: 'heat' };
+const state = { view: 'image', ov: { phi: true, thirds: false, spiral: false, sym: false, weight: true }, spiral: 0, disp: null, res: null, cards: null, cache: {}, name: 'Demo image' };
+let downloads = null;
+try { if (window.claude && typeof claude.use === 'function') claude.use('downloads').then(d => { downloads = d; }).catch(() => {}); } catch (e) {}
+
+const msg = t => { const m = $('#msg'); if (m) m.textContent = t; };
+
+/* ---------- Why? texts ---------- */
+const WHY = {
+  value: `<p>Notan is the pattern of dark and light shapes under the detail. Arthur Wesley Dow taught it in <i>Composition</i> (1899). Squint, or use the NOTAN 2 view. If you can still read the subject in 2 tones, the structure is strong.</p><p>Phi Lens blurs the image a little (like a squint), then splits it into dark and light. GROUPING shows how cleanly the values fall into 2 groups. This is a painters' rule of thumb, not a lab result.</p><p><a href="https://www.gutenberg.org/ebooks/45410" target="_blank" rel="noopener">Dow, Composition (Project Gutenberg)</a> · <a href="https://drawpaintacademy.com/notan/" target="_blank" rel="noopener">Notan guide</a></p>`,
+  balance: `<p>Rudolf Arnheim (<i>Art and Visual Perception</i>, 1954) said each shape has visual weight. Contrast, colour, size and position add weight. Phi Lens adds up the weight and shows its centre (✛).</p><p>The focus (◎) is the area that differs most from its surroundings. Phi Lens finds it with a simple contrast map, so it is an estimate, not an eye tracker. Tests on balance give mixed results, and some tension can be good. Use this as a guide.</p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3485801" target="_blank" rel="noopener">McManus 2011: Arnheim's theory of balance tested</a> · <a href="https://depts.washington.edu/fetzweb/assets/ramachandran-the-science-of-art.pdf" target="_blank" rel="noopener">Ramachandran and Hirstein 1999</a></p>`,
+  complexity: `<p>Daniel Berlyne (1971) said people like medium complexity best: too plain is dull, too busy is tiring. George Birkhoff (1933) wrote beauty as order ÷ complexity. Richard Taylor found that people preferred fractal patterns with a dimension of 1.3 to 1.5 about 80% of the time.</p><p>Phi Lens measures complexity from edges, and order from symmetry, value grouping and colour unity. Newer studies support the medium band, but results change with the person and the type of art. Treat the numbers as a rough guide.</p><p><a href="https://www.frontiersin.org/articles/10.3389/fnhum.2016.00536/full" target="_blank" rel="noopener">Berlyne revisited (2016)</a> · <a href="https://www.sciencenews.org/?p=26112" target="_blank" rel="noopener">Birkhoff's formula</a> · <a href="https://www.discovermagazine.com/the-sciences/pollocks-fractals" target="_blank" rel="noopener">Taylor: Pollock's fractals</a></p>`,
+  colour: `<p>The 60-30-10 rule comes from interior design: 60% main colour, 30% second colour, 10% accent. Phi Lens groups similar colours into families, then compares the mix to 60-30-10.</p><p>Johannes Itten taught 7 colour contrasts at the Bauhaus. Phi Lens marks the ones your image uses. It cannot measure simultaneous contrast, because that happens in the eye: grey next to a strong colour takes on the opposite tint. Look for it yourself. Both ideas are teaching tools, not proven laws.</p><p><a href="https://www.getty.edu/research/exhibitions_events/exhibitions/bauhaus/new_artist/form_color/color/" target="_blank" rel="noopener">Itten's colour contrasts (Getty)</a></p>`,
+  grids: `<p>Rule of thirds: named by John Thomas Smith in 1797. Golden ratio: 1.618, the phi grid sits at 38% and 62%. Dynamic symmetry: Jay Hambidge, 1920s, with diagonals and their right-angle "reciprocals".</p><p>A 2014 study of many good photos and paintings found that the rule of thirds plays a small part, if any, in why they look good. Tests on the golden ratio are mixed, and a 2015 study found no automatic preference for it. So Phi Lens shows grids as guides only. It does not score them.</p><p><a href="https://uniklinikum-jena.de/anatomie1_media/Inhalte/AmirshahiARTP2014-font-1.pdf" target="_blank" rel="noopener">Amirshahi et al. 2014</a> · <a href="https://kops.uni-konstanz.de/entities/publication/44ba63bd-4625-4145-aefe-0c46baa05ca3" target="_blank" rel="noopener">Stieger and Swami 2015</a> · <a href="https://en.wikipedia.org/wiki/Jay_Hambidge" target="_blank" rel="noopener">Jay Hambidge</a></p>`
+};
+
+/* ---------- demo image (drawn in code) ---------- */
+function drawDemo() {
+  const W = 1236, H = 764, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'); let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const sky = g.createLinearGradient(0, 0, 0, H * 0.72);
+  sky.addColorStop(0, '#16203d'); sky.addColorStop(0.42, '#4d4068'); sky.addColorStop(0.78, '#d9805a'); sky.addColorStop(1, '#f2c07a');
+  g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(255,240,220,${0.35 + rnd() * 0.6})`; const r = rnd() < 0.15 ? 2.4 : 1.4; g.fillRect(rnd() * W, rnd() * H * 0.3, r, r); }
+  const sx = W * 0.618, sy = H * 0.382;
+  const halo = g.createRadialGradient(sx, sy, 40, sx, sy, 190); halo.addColorStop(0, 'rgba(255,214,150,.5)'); halo.addColorStop(1, 'rgba(255,180,110,0)');
+  g.fillStyle = halo; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#fffaf0'; g.beginPath(); g.arc(sx, sy, 46, 0, Math.PI * 2); g.fill();
+  for (let i = 0; i < 9; i++) { const y = H * (0.22 + rnd() * 0.3), x = rnd() * W * 0.8, l = 120 + rnd() * 260; g.strokeStyle = `rgba(60,40,70,${0.25 + rnd() * 0.3})`; g.lineWidth = 3 + rnd() * 6; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + l * 0.3, y - 6, x + l * 0.7, y + 6, x + l, y); g.stroke(); }
+  const hill = (base, amp, f1, f2, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 6) g.lineTo(x, base - amp * Math.sin(x / f1) - amp * 0.5 * Math.sin(x / f2 + 1.3)); g.lineTo(W, H); g.fill(); };
+  hill(H * 0.6, 26, 160, 61, '#8a5e6e'); hill(H * 0.68, 34, 210, 83, '#41304a'); hill(H * 0.8, 22, 130, 47, '#231a28');
+  g.strokeStyle = 'rgba(30,22,36,.55)'; g.lineWidth = 2;
+  for (let i = 0; i < 70; i++) { const x = rnd() * W, y = H * (0.66 + rnd() * 0.12); g.beginPath(); g.moveTo(x, y); g.lineTo(x + 20 + rnd() * 40, y + (rnd() - 0.5) * 4); g.stroke(); }
+  g.strokeStyle = '#140e18';
+  for (let i = 0; i < 1600; i++) { const x = rnd() * W, y = H * 0.8 + rnd() * H * 0.2 + 12, l = 8 + rnd() * 22; g.lineWidth = 1 + rnd() * 1.4; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 2, y - l / 2, x + (rnd() - 0.5) * 10, y - l); g.stroke(); }
+  const tx = W / 3, cy = H / 3; g.fillStyle = '#120c15'; g.beginPath(); g.moveTo(tx - 9, H * 0.66); g.lineTo(tx - 4, cy + 30); g.lineTo(tx + 4, cy + 30); g.lineTo(tx + 9, H * 0.66); g.fill();
+  for (let i = 0; i < 34; i++) { g.beginPath(); g.arc(tx + (rnd() - 0.5) * 150, cy + (rnd() - 0.5) * 80, 16 + rnd() * 22, 0, Math.PI * 2); g.fill(); }
+  g.strokeStyle = '#120c15'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, H * 0.87); g.lineTo(W, H * 0.84); g.stroke();
+  for (let x = 30; x < W; x += 64) { g.lineWidth = 4; g.beginPath(); g.moveTo(x, H * 0.87 - x * 0.024 + 22); g.lineTo(x, H * 0.87 - x * 0.024 - 26); g.stroke(); }
+  return c;
+}
+
+/* ---------- load ---------- */
+function setSource(src, name) {
+  $('#busy').hidden = false;
+  setTimeout(() => {
+    try {
+      const sw = src.naturalWidth || src.width, sh = src.naturalHeight || src.height;
+      if (!sw || !sh) throw new Error('empty');
+      const k = Math.min(1, 1600 / Math.max(sw, sh)), d = document.createElement('canvas');
+      d.width = Math.max(1, Math.round(sw * k)); d.height = Math.max(1, Math.round(sh * k));
+      const dg = d.getContext('2d'); dg.fillStyle = '#fff'; dg.fillRect(0, 0, d.width, d.height); dg.drawImage(src, 0, 0, d.width, d.height);
+      const ka = Math.min(1, 512 / Math.max(d.width, d.height)), a = document.createElement('canvas');
+      a.width = Math.max(1, Math.round(d.width * ka)); a.height = Math.max(1, Math.round(d.height * ka));
+      const ag = a.getContext('2d'); ag.imageSmoothingQuality = 'high'; ag.drawImage(d, 0, 0, a.width, a.height);
+      const res = E.analyze(ag.getImageData(0, 0, a.width, a.height));
+      state.disp = d; state.res = res; state.cards = E.judge(res); state.cache = {}; state.name = name;
+      cv.width = d.width; cv.height = d.height;
+      $('#srcname').textContent = name;
+      renderPanels(); render();
+      msg(name === 'Demo image' ? 'Demo image loaded. Open your own image to check it.' : 'Checked. Your image stays on this device.');
+    } catch (e) { msg('This image could not be read. Try a JPEG or PNG. iPhone HEIC photos may need export as JPEG.'); }
+    $('#busy').hidden = true;
+  }, 30);
+}
+function openFile(file) {
+  if (!file || !/^image\//.test(file.type)) { msg('Choose an image file: JPEG, PNG or WebP.'); return; }
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => { setSource(img, file.name); URL.revokeObjectURL(url); };
+  img.onerror = () => { msg('This image could not be read. Try a JPEG or PNG. iPhone HEIC photos may need export as JPEG.'); URL.revokeObjectURL(url); };
+  img.src = url;
+}
+
+/* ---------- views ---------- */
+function dispL() {
+  if (state.cache.L) return state.cache.L;
+  const d = state.disp, id = d.getContext('2d').getImageData(0, 0, d.width, d.height);
+  return (state.cache.L = E.lab(id.data, d.width * d.height).L);
+}
+function viewCanvas(v) {
+  if (v === 'image') return state.disp;
+  if (state.cache[v]) return state.cache[v];
+  const d = state.disp, W = d.width, H = d.height, out = document.createElement('canvas'); out.width = W; out.height = H;
+  const og = out.getContext('2d'), img = og.createImageData(W, H), px = img.data, r = state.res.value;
+  let L = dispL();
+  if (v === 'notan2' || v === 'notan3') L = E.blur(L, W, H, Math.max(W, H) * 0.012);
+  for (let i = 0, j = 0; i < L.length; i++, j += 4) {
+    let g;
+    if (v === 'notan2') g = L[i] < r.t ? 22 : 238;
+    else if (v === 'notan3') g = L[i] < r.lo ? 22 : L[i] < r.hi ? 130 : 238;
+    else if (v === 'heat') g = Math.max(0, Math.min(255, L[i] * 2.55)) * 0.42;
+    else g = Math.max(0, Math.min(255, L[i] * 2.55));
+    px[j] = px[j + 1] = px[j + 2] = g; px[j + 3] = 255;
+  }
+  og.putImageData(img, 0, 0);
+  if (v === 'heat') {
+    const res = state.res, hc = document.createElement('canvas'); hc.width = res.w; hc.height = res.h;
+    const hg = hc.getContext('2d'), hi = hg.createImageData(res.w, res.h), hp = hi.data;
+    for (let i = 0, j = 0; i < res.sal.length; i++, j += 4) {
+      const t = Math.min(1, res.sal[i] / (res.salMax || 1));
+      const u = Math.max(0, (t - 0.3) / 0.7); hp[j] = 255; hp[j + 1] = 110 + 120 * u; hp[j + 2] = 30 + 90 * u * u; hp[j + 3] = Math.round(255 * Math.pow(u, 1.3) * 0.92);
+    }
+    hg.putImageData(hi, 0, 0); og.imageSmoothingQuality = 'high'; og.drawImage(hc, 0, 0, W, H);
+  }
+  return (state.cache[v] = out);
+}
+
+/* ---------- overlays ---------- */
+const AMBER = '#ffb238';
+function seg(pts, lw, dash) {
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  for (const pass of [0, 1]) {
+    ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+    ctx.setLineDash(dash ? dash.map(x => x * lw) : []);
+    ctx.strokeStyle = pass ? AMBER : 'rgba(14,10,7,.6)'; ctx.lineWidth = pass ? lw : lw * 2.8; ctx.stroke();
+  }
+  ctx.restore();
+}
+function tag(text, x, y, S) {
+  const fs = Math.max(11, S / 60); ctx.save(); ctx.font = `600 ${fs}px "IBM Plex Mono", monospace`;
+  const w = ctx.measureText(text).width + fs * 0.8, h = fs * 1.5;
+  x = Math.min(Math.max(x, 2), cv.width - w - 2); y = Math.min(Math.max(y, 2), cv.height - h - 2);
+  ctx.fillStyle = 'rgba(14,10,7,.82)'; ctx.fillRect(x, y, w, h); ctx.fillStyle = AMBER; ctx.textBaseline = 'middle'; ctx.fillText(text, x + fs * 0.4, y + h / 2); ctx.restore();
+}
+function drawOverlays() {
+  const W = cv.width, H = cv.height, S = Math.max(W, H), lw = Math.max(1.2, S / 650), o = state.ov, g = 1 / (E.PHI * E.PHI);
+  if (o.thirds) for (const t of [1 / 3, 2 / 3]) { seg([[W * t, 0], [W * t, H]], lw, [5, 4]); seg([[0, H * t], [W, H * t]], lw, [5, 4]); }
+  if (o.phi) for (const t of [g, 1 - g]) { seg([[W * t, 0], [W * t, H]], lw); seg([[0, H * t], [W, H * t]], lw); }
+  if (o.sym) {
+    const ds = E.dynamicSymmetry(W, H);
+    ds.lines.forEach(l => seg(l, lw * 0.9, [0.4, 3]));
+    ds.eyes.forEach(e => seg([[e[0] - lw * 4, e[1]], [e[0] + lw * 4, e[1]], [e[0], e[1]], [e[0], e[1] - lw * 4], [e[0], e[1] + lw * 4]], lw));
+  }
+  if (o.spiral) {
+    const sp = E.goldenSpiral(10), fx = state.spiral & 1, fy = state.spiral & 2, tr = H > W;
+    const map = q => { const p = tr ? [q[1], q[0]] : q; return [(fx ? 1 - p[0] : p[0]) * W, (fy ? 1 - p[1] : p[1]) * H]; };
+    sp.squares.forEach(q => { const pts = [[q.x, q.y], [q.x + q.w, q.y], [q.x + q.w, q.y + q.h], [q.x, q.y + q.h], [q.x, q.y]].map(map); seg(pts, lw * 0.6, [0.4, 3]); });
+    seg(sp.pts.map(map), lw * 1.3);
+  }
+  if (o.weight && state.res) {
+    const r = state.res, b = r.balance, f = r.focus, cx = b.x * W, cy = b.y * H, R = S * 0.045;
+    seg([[W / 2, H / 2], [cx, cy]], lw * 0.8, [1, 3]);
+    seg([[cx - R * 0.7, cy], [cx + R * 0.7, cy]], lw * 1.4); seg([[cx, cy - R * 0.7], [cx, cy + R * 0.7]], lw * 1.4);
+    tag('WEIGHT', cx + R * 0.5, cy + R * 0.4, S);
+    const ring = (x, y, rad, dash) => { const pts = []; for (let k = 0; k <= 48; k++) { const a = k / 48 * Math.PI * 2; pts.push([x + rad * Math.cos(a), y + rad * Math.sin(a)]); } seg(pts, lw * 1.5, dash); };
+    ring(f.x * W, f.y * H, R, null); ring(f.x * W, f.y * H, R * 0.25, null); tag('FOCUS', f.x * W + R * 0.8, f.y * H - R * 1.4, S);
+    if (f.second && f.compete > 0.6) { ring(f.second.x * W, f.second.y * H, R, [2, 2]); tag('RIVAL', f.second.x * W + R * 0.8, f.second.y * H - R * 1.4, S); }
+  }
+}
+function render() {
+  if (!state.disp) return;
+  ctx.drawImage(viewCanvas(state.view), 0, 0);
+  drawOverlays();
+  document.querySelectorAll('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.view === state.view));
+  document.querySelectorAll('[data-ov]').forEach(b => b.setAttribute('aria-pressed', !!state.ov[b.dataset.ov]));
+  const c = state.cards; if (c) cv.setAttribute('aria-label', `${state.name}, ${state.view} view. ` + c.map(x => `${x.title}: ${x.status}`).join('. '));
+}
+
+/* ---------- panels ---------- */
+const WORD = { ok: 'OK', watch: 'WATCH', fix: 'FIX', info: 'INFO' };
+function cells(rd) { return `<div class="cells">${rd.map(([k, v, u]) => `<div class="cell"><span>${esc(k)}</span><strong>${esc(v)}</strong>${u ? `<small>${esc(u)}</small>` : ''}</div>`).join('')}</div>`; }
+function extra(card) {
+  const r = state.res;
+  if (card.id === 'complexity') {
+    const m = card.meter;
+    return `<div class="meter"><div class="label">Complexity · dull to busy</div><div class="track" aria-hidden="true"><i>DULL</i><i>MEDIUM</i><i>BUSY</i><div class="needle" style="left:${m.complexity}%"></div></div>
+      <div class="label">Order</div><div class="bar" role="img" aria-label="Order ${m.order} of 100"><div style="width:${m.order}%"></div></div></div>`;
+  }
+  if (card.id === 'colour') {
+    const pal = r.colour.palette.filter(p => p.share >= 0.01), mx = card.mix.map(v => Math.round(v * 100));
+    return `<div class="swatches" role="img" aria-label="Palette">${pal.map(p => `<div style="flex:${p.share};background:${esc(p.hex)}"></div>`).join('')}</div>
+      <div class="swlist">${pal.map(p => `<span style="--c:${esc(p.hex)}">${esc(p.hex.toUpperCase())} ${Math.round(p.share * 100)}%</span>`).join('')}</div>
+      <div class="label">Mix against 60-30-10</div>
+      <div class="mix" role="img" aria-label="Main ${mx[0]}%, second ${mx[1]}%, rest ${mx[2]}%"><div style="width:${mx[0]}%">${mx[0] >= 12 ? mx[0] : ''}</div><div style="width:${mx[1]}%">${mx[1] >= 12 ? mx[1] : ''}</div><div style="width:${mx[2]}%">${mx[2] >= 12 ? mx[2] : ''}</div><span class="tgt" style="left:60%"></span><span class="tgt" style="left:90%"></span></div>
+      <div class="mixkey">Dotted lines: 60% and 90% targets</div>
+      <div class="label">Itten contrasts</div>
+      <div class="itten">${r.colour.itten.map(x => `<span class="${x.on === null ? 'look' : x.on ? 'on' : ''}">${esc(x.name)} · ${x.on === null ? 'LOOK' : x.on ? 'YES' : 'NO'}</span>`).join('')}</div>`;
+  }
+  return '';
+}
+function renderPanels() {
+  $('#panels').innerHTML = state.cards.map(c => `
+    <article class="glass card" id="card-${c.id}">
+      <div class="chead"><h2>${esc(c.title)}</h2><span class="chip ${c.status}">${WORD[c.status]}</span></div>
+      <ul class="rows">${c.rows.map(x => `<li class="${x.s}"><b>${WORD[x.s]}</b><span>${esc(x.t)}</span></li>`).join('')}</ul>
+      ${extra(c)}
+      ${cells(c.readouts)}
+      <details><summary>WHY?</summary>${WHY[c.id]}</details>
+    </article>`).join('');
+  const r = state.res;
+  $('#vitals').innerHTML = cells([
+    ['SIZE', `${state.disp.width}×${state.disp.height}`, 'PX'], ['FRAME', `${r.frame.ratio.toFixed(2)}`, r.frame.name],
+    ['RANGE', `${Math.round(r.value.p5)}–${Math.round(r.value.p95)}`, 'L*'], ['COMPLEX', Math.round(r.complexity.score * 100), '/100'],
+    ['ORDER', Math.round(r.complexity.order * 100), '/100'], ['FOCUS', `${Math.round(r.focus.x * 100)}/${Math.round(r.focus.y * 100)}`, '%']
+  ]).replace(/^<div class="cells">|<\/div>$/g, '') + `<div id="msg" role="status"></div>`;
+}
+
+/* ---------- save ---------- */
+async function save() {
+  if (!state.disp) return;
+  if (!downloads) { msg('Saving is not available in this view. Right-click the image and choose Save Image As.'); return; }
+  cv.toBlob(async blob => {
+    if (!blob) { msg('The PNG could not be made.'); return; }
+    const base = (state.name || 'image').replace(/\.[^.]+$/, '').replace(/[^\w-]+/g, '-').slice(0, 60) || 'image';
+    try { await downloads.save({ filename: `phi-lens-${base}-${state.view}.png`, data: blob }); msg('PNG saved.'); }
+    catch (e) { msg(e && e.code === 'declined' ? 'Save cancelled.' : e && e.code === 'rate_limited' ? 'A save is already open. Try again in a moment.' : 'Saving is not available here. Right-click the image and choose Save Image As.'); }
+  }, 'image/png');
+}
+
+/* ---------- events ---------- */
+function setView(v) { if (!VIEWS.includes(v)) v = 'image'; state.view = v; render(); }
+function fromHash() { const h = location.hash.slice(1); const v = Object.keys(HASH).find(k => HASH[k] === h); setView(v || 'image'); }
+window.addEventListener('hashchange', fromHash);
+document.querySelectorAll('[data-ov]').forEach(b => b.addEventListener('click', () => { state.ov[b.dataset.ov] = !state.ov[b.dataset.ov]; render(); }));
+$('#turn').addEventListener('click', () => { state.spiral = (state.spiral + 1) % 4; state.ov.spiral = true; render(); });
+$('#file').addEventListener('change', e => { openFile(e.target.files[0]); e.target.value = ''; });
+$('#demo').addEventListener('click', () => setSource(drawDemo(), 'Demo image'));
+$('#save').addEventListener('click', save);
+const scr = $('#screen');
+['dragenter', 'dragover'].forEach(t => scr.addEventListener(t, e => { e.preventDefault(); scr.classList.add('drag'); }));
+['dragleave', 'drop'].forEach(t => scr.addEventListener(t, e => { e.preventDefault(); scr.classList.remove('drag'); }));
+scr.addEventListener('drop', e => openFile(e.dataTransfer.files[0]));
+window.addEventListener('paste', e => { const f = [...(e.clipboardData ? e.clipboardData.files : [])][0]; if (f) openFile(f); });
+window.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase(), keys = { 1: 'phi', 2: 'thirds', 3: 'spiral', 4: 'sym', 5: 'weight' };
+  if (k === 'arrowright' || k === 'arrowleft') { const i = VIEWS.indexOf(state.view), n = Math.max(0, Math.min(VIEWS.length - 1, i + (k === 'arrowright' ? 1 : -1))); location.hash = HASH[VIEWS[n]]; e.preventDefault(); }
+  else if (keys[k]) { state.ov[keys[k]] = !state.ov[keys[k]]; render(); }
+  else if (k === 'r') $('#turn').click();
+  else if (k === 'o') $('#file').click();
+  else if (k === 's') save();
+});
+setSource(drawDemo(), 'Demo image');
+setTimeout(fromHash, 60);
+}
+</script>
+<script>/* Logo goes home: clicking the logo or app name returns to the home screen. */
+(()=>{const B="header .brand",H="hash:#image";
+const home=()=>{try{if(H==="reload"){location.href=location.href.split("#")[0];return}
+ if(H.startsWith("hash:")){const x=H.slice(5);if(location.hash!==x)location.hash=x;else dispatchEvent(new HashChangeEvent("hashchange"))}
+ else if(H!=="top"){const t=document.querySelector(H);if(t)t.click()}}catch(e){}
+ scrollTo({top:0,behavior:"smooth"});document.querySelectorAll("main,[role=main]").forEach(m=>{if(m.scrollTop)m.scrollTop=0})};
+const tag=()=>document.querySelectorAll(B).forEach(el=>{if(el.dataset.homeLink)return;el.dataset.homeLink="1";el.style.cursor="pointer";if(!el.title)el.title="Go to the home screen";
+ if(!el.matches("a[href],button")){el.setAttribute("role","link");el.tabIndex=0;el.setAttribute("aria-label",(el.getAttribute("aria-label")||el.textContent.replace(/\s+/g," ").trim())+". Go to the home screen")}});
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(B)){e.preventDefault();e.stopPropagation();home()}},true);
+document.addEventListener("keydown",e=>{const el=e.target.closest&&e.target.closest(B);if(el&&(e.key==="Enter"||(e.key===" "&&!el.matches("a[href]")))){e.preventDefault();e.stopPropagation();home()}},true);
+tag();new MutationObserver(tag).observe(document.documentElement,{childList:true,subtree:true})})();
+</script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Island Atlas Parts</title>
+<meta name="claude:search" content="A 3D parts viewer for Island Atlas, a 3D-printed book that stores the Catan base game and opens into a 9-page puzzle board. Step through the 12 printed parts in order, turn each one in 3D and read its size, colour and print notes. The last views show the built board and the closed book. Glossy 2000s Aqua style with gel buttons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500&family=Source+Sans+3:wght@300;400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--page:light-dark(#ffffff,#000000);--win:light-dark(#ececec,#141414);--ink:light-dark(#1a1a1a,#f5f5f5);--muted:light-dark(#5c5c5c,#a8a8a8);--blue:light-dark(#1478c7,#4aa3f0);--link:light-dark(#0e64ad,#6cb6ff);--line:light-dark(#c6c6c6,#333333);--border:light-dark(#7a7a7a,#8a8a8a);--focus:light-dark(#1e6fd9,#6cb6ff);--pink:light-dark(#a80d5a,#ff7db9);--clear-t:light-dark(#ffffff,#5a5a5a);--clear-b:light-dark(#dcdcdc,#2c2c2c);--stage-t:light-dark(#ffffff,#121212);--stage-b:light-dark(#dde5ec,#000000);--hum:"Source Sans 3","Segoe UI",system-ui,sans-serif;--ui:"Fira Sans","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.65 var(--hum);overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.1;margin:0}
+button{font:500 15px/20px var(--ui);color:var(--ink);min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--border);background:linear-gradient(var(--clear-t),var(--clear-b));cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.gel{color:#fff;border-color:#0d4a99;background:linear-gradient(#0d4a99 0,#9ccbf8 1px,#9ccbf8 6%,#3a83db 32%,#1f69c9 50%,#1f69c9 70%,#3f8fe6 96%,#9ccbf8 99%,#0d4a99 100%);box-shadow:0 2px 4px rgba(13,74,153,.35)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:22px 0 14px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+header h1{font-size:clamp(32px,5vw,45px)}
+header p{margin:0;color:var(--muted);font-size:17px}
+</style>
+<header><div class="wrap">
+  <h1>Island Atlas Parts</h1>
+  <p>12 printed parts, in order.</p>
+</div></header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;height:min(62vh,560px);min-height:320px;border-radius:13px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,var(--stage-t) 0,var(--stage-b) 100%);border:1px solid var(--line);box-shadow:0 1px 1px rgba(0,0,0,.08),0 10px 30px rgba(0,0,0,.12)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.stage .msg{position:absolute;inset:auto 0 14px;text-align:center;font:500 15px var(--ui);color:var(--muted);pointer-events:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.hint{margin:10px 0 0;color:var(--muted);font-size:15px}
+</style>
+<main class="wrap main" id="main">
+  <section aria-label="3D view">
+    <div class="stage" id="stage">
+      <canvas id="gl" role="img" aria-label="3D view of the part"></canvas>
+      <p class="msg" id="msg">Loading the 3D view</p>
+    </div>
+    <div class="tools">
+      <button id="turnL" type="button">Turn Left</button>
+      <button id="turnR" type="button">Turn Right</button>
+      <button id="zin" type="button">Zoom In</button>
+      <button id="zout" type="button">Zoom Out</button>
+      <button id="reset" type="button">Reset View</button>
+      <button id="spin" type="button" aria-pressed="true">Stop Turning</button>
+    </div>
+    <p class="hint">Drag the view to turn the part. Pinch or scroll to zoom. The buttons do the same.</p>
+  </section>
+
+<style>
+.info{padding:22px 24px;border-radius:13px;background:var(--win);border:1px solid var(--line)}
+.count{font:500 15px var(--ui);color:var(--muted);margin:0 0 4px}
+.info h2{font-size:35px;margin-bottom:10px}
+.does{color:var(--blue);font-size:20px;line-height:1.45;margin:0 0 16px}
+dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 14px;margin:0 0 20px}
+dt{font-weight:600}dd{margin:0}
+.nav{display:flex;flex-wrap:wrap;gap:10px}
+.nav button{flex:1 1 160px}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid var(--border);vertical-align:-2px;margin-inline-end:6px}
+.note{color:var(--muted);font-size:15px;margin:14px 0 0}
+</style>
+  <section class="info" aria-labelledby="pname">
+    <p class="count" id="count">Part 1 of 12</p>
+    <h2 id="pname">Case</h2>
+    <p class="does" id="pdoes"></p>
+    <dl>
+      <dt>Print size</dt><dd id="psize"></dd>
+      <dt>Colour</dt><dd id="pcol"></dd>
+      <dt>Print notes</dt><dd id="pprint"></dd>
+    </dl>
+    <div class="nav">
+      <button id="prev" type="button">Previous Part</button>
+      <button id="next" type="button" class="gel">Next Part</button>
+    </div>
+    <p class="note" id="pnote"></p>
+    <p class="sr" id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+  </section>
+</main>
+
+<style>
+.strip{margin:28px 0 40px}
+.strip h2{font-size:22px;font-weight:400;color:var(--blue);margin-bottom:10px}
+.row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.row button{flex:none;scroll-snap-align:start;border-radius:10px;min-width:118px;text-align:left;padding:8px 14px;display:grid;gap:2px}
+.row b{font:500 13px var(--ui);color:var(--muted)}
+.row span{font:500 15px var(--ui)}
+.row button[aria-current=true]{color:#fff;border-color:#0d4a99;background:#1f69c9}
+.row button[aria-current=true] b{color:#fff}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);font-size:15px}
+</style>
+<section class="wrap strip" aria-labelledby="alltitle">
+  <h2 id="alltitle">All Parts</h2>
+  <div class="row" id="row"></div>
+</section>
+<footer><div class="wrap">Island Atlas is an original design for the Bambu Lab A1 mini (180 mm bed). The tile colours in view 13 are examples only.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const PAGE = { col: 0x009ee3, colour: "Blue (the sea)", print: "Print it with the label down. Use no supports. The label and the family name are under the page." };
+const pg = (id, size, does) => ({ name: "Page " + id, files: ["page_" + id], size: size + " mm", does, ...PAGE });
+const PARTS = [
+  { name: "Case", files: ["case"], col: 0xeef3f6, colour: "White or ivory (the page edges)", size: "175.5 × 174.2 × 77.5 mm",
+    does: "The case holds the tiles, the player pieces, the tokens, the card tray and the 9 pages.",
+    print: "Print it upright, floor down. Use no supports. Glue 2 magnets into the holes on the top edge." },
+  { name: "Cover", files: ["cover"], col: 0x6c3fa3, colour: "A dark colour", size: "175.5 × 174.2 × 6.5 mm",
+    does: "The cover closes the book. It turns 180° on a 1.75 mm filament pin. 2 magnets hold it closed. The outer face shows the title and the family name.",
+    print: "Print it with the outer face down. Use no supports. Glue 2 magnets into the holes." },
+  { name: "Card Bank Tray", files: ["tray"], col: 0xf28a1e, colour: "Any colour", size: "164.6 × 169.6 × 9.7 mm",
+    does: "The tray holds the 5 resource decks and the development cards. Lift it out and use it as the bank. The family name is under the floor.",
+    print: "Print it floor down. Use no supports. The holes in the floor let you lift the tray." },
+  pg("A1", "129.3 × 144.8 × 3.6", "Corner page, top left. Its knobs lock into pages A2 and B1."),
+  pg("A2", "149.8 × 144.8 × 3.6", "Edge page, top. Its knobs lock into the centre page B2. Pages A1 and A3 lock into it."),
+  pg("A3", "129.3 × 144.8 × 3.6", "Corner page, top right. Its knobs lock into pages A2 and B3."),
+  pg("B1", "167.1 × 133.8 × 3.6", "Edge page, left. Its knobs lock into the centre page B2. Pages A1 and C1 lock into it."),
+  pg("B2", "149.8 × 133.8 × 2.0", "Centre page. It has no knobs. The 4 edge pages lock into it. Only tiles sit on it."),
+  pg("B3", "167.1 × 133.8 × 3.6", "Edge page, right. Its knobs lock into the centre page B2. Pages A3 and C3 lock into it."),
+  pg("C1", "129.3 × 144.8 × 3.6", "Corner page, bottom left. Its knobs lock into pages C2 and B1."),
+  pg("C2", "149.8 × 144.8 × 3.6", "Edge page, bottom. Its knobs lock into the centre page B2. Pages C1 and C3 lock into it."),
+  pg("C3", "129.3 × 144.8 × 3.6", "Corner page, bottom right. Its knobs lock into pages C2 and B3."),
+  { name: "Built Board", together: true, tiles: true, files: ["A1","A2","A3","B1","B2","B3","C1","C2","C3"].map(k => "page_" + k), col: 0x009ee3,
+    colour: "Blue pages, your own Catan tiles", size: "465 × 404 mm (built)",
+    does: "The 9 pages lock together into the sea frame. The 19 tiles sit in the island pocket.",
+    print: "Nothing to print. Push the knobs down into the holes from above.", note: "The tile colours in this view are examples only." },
+  { name: "Closed Book", together: true, files: ["case", "cover"], size: "176 × 174 × 78 mm (closed)",
+    colour: "White case, dark cover",
+    does: "The packed book with the cover closed. The 9 pages, the card tray and the game parts are inside.",
+    print: "Nothing to print. Pack the parts as the build guide shows." }
+];
+const COLS = { case: 0xeef3f6, cover: 0x6c3fa3, tray: 0xf28a1e };
+const RES = { forest: 0x356b33, pasture: 0x8cc65a, fields: 0xeac04a, hills: 0xbd5c38, mount: 0x8c8f99, desert: 0xe0cc94 };
+const ORDER = ["mount","pasture","forest","fields","hills","pasture","hills","fields","forest","desert","forest","mount","forest","mount","fields","pasture","hills","fields","pasture"];
+const PRINTED = 12, N = PARTS.length;
+const hexCol = c => "#" + c.toString(16).padStart(6, "0");
+
+// ---- strip of all parts ----
+$("#row").innerHTML = PARTS.map((p, i) =>
+  `<button type="button" data-i="${i}"><b>${i < PRINTED ? "Part " + (i + 1) : "View " + (i + 1)}</b><span>${p.name}</span></button>`).join("");
+$("#row").addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i); });
+
+// ---- 3D ----
+const stage = $("#stage"), msg = $("#msg");
+let renderer = null, scene, cam, ctl, key, ground, group = null, R = 200, tok = 0;
+const cache = {};
+try {
+  renderer = new THREE.WebGLRenderer({ canvas: $("#gl"), antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  scene = new THREE.Scene();
+  cam = new THREE.PerspectiveCamera(30, 1, 1, 20000);
+  ctl = new THREE.OrbitControls(cam, renderer.domElement);
+  ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.autoRotateSpeed = 1.0;
+  ctl.autoRotate = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  scene.add(new THREE.HemisphereLight(0xffffff, new THREE.Color(0xb8d8ec).convertSRGBToLinear(), 0.5));
+  key = new THREE.DirectionalLight(0xffffff, 1.05);
+  key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.5;
+  scene.add(key, key.target);
+  ground = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.22 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+} catch (err) {
+  renderer = null;
+  msg.textContent = "This browser cannot show 3D. The part facts are next to the view.";
+}
+
+const size = () => {
+  if (!renderer) return;
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+};
+let lastA = 0;
+const ro = new ResizeObserver(() => { size(); if (group && Math.abs(cam.aspect - lastA) > 0.15) home(); lastA = cam.aspect; }); ro.observe(stage);
+
+async function fetchBin(name, onBytes) {
+  if (cache[name]) return cache[name];
+  const r = await fetch("models/" + name + ".json");
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const rd = r.body.getReader(), parts = []; let n = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; onBytes(value.length); }
+  const buf = new Uint8Array(n); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+  const d = JSON.parse(new TextDecoder().decode(buf));
+  const bytes = b64 => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; };
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(bytes(d.pos)), 3));
+  g.setIndex(new THREE.BufferAttribute(new Uint32Array(bytes(d.idx)), 1));
+  g.computeVertexNormals();
+  return (cache[name] = g);
+}
+
+const mat = c => new THREE.MeshStandardMaterial({ color: new THREE.Color(c).convertSRGBToLinear(), roughness: 0.5, metalness: 0, flatShading: true });
+
+function tiles(gr) {
+  const pitch = 79.5, f2f = 79.22, r = f2f / Math.sqrt(3) - 0.2, h = 1.6;
+  let i = 0;
+  for (let q = -2; q <= 2; q++) for (let s = -2; s <= 2; s++) {
+    if (Math.abs(q + s) > 2) continue;
+    const g = new THREE.CylinderGeometry(r, r, h, 6); g.rotateX(Math.PI / 2);
+    const m = new THREE.Mesh(g, mat(RES[ORDER[i++]]));
+    m.position.set(pitch * (q + s / 2), 1.5 * (pitch / Math.sqrt(3)) * s, 2.0 + h / 2);
+    m.castShadow = m.receiveShadow = true; gr.add(m);
+  }
+}
+
+function fit() {
+  const b = new THREE.Box3().setFromObject(group), c = b.getCenter(new THREE.Vector3());
+  group.position.x -= c.x; group.position.z -= c.z; group.position.y -= b.min.y;
+  group.updateMatrixWorld(true);
+  const b2 = new THREE.Box3().setFromObject(group), s = b2.getBoundingSphere(new THREE.Sphere());
+  R = s.radius;
+  ground.scale.set(R * 10, R * 10, 1);
+  const sc = key.shadow.camera; sc.left = sc.bottom = -R * 1.5; sc.right = sc.top = R * 1.5; sc.near = R * 0.2; sc.far = R * 8; sc.updateProjectionMatrix();
+  home();
+}
+function home() {
+  const t = new THREE.Vector3(0, R * 0.18, 0), dir = new THREE.Vector3(-0.55, 0.78, 0.95).normalize();
+  const v = THREE.MathUtils.degToRad(cam.fov / 2), h = Math.atan(Math.tan(v) * cam.aspect);
+  const d = R / Math.sin(Math.min(v, h)) * 0.95;
+  ctl.target.copy(t); cam.position.copy(t).addScaledVector(dir, d);
+  ctl.minDistance = R * 0.6; ctl.maxDistance = R * 8; ctl.update();
+}
+
+let cur = 0;
+async function go(i) {
+  i = Math.max(0, Math.min(N - 1, i)); cur = i;
+  const p = PARTS[i];
+  $("#count").textContent = i < PRINTED ? `Part ${i + 1} of ${PRINTED}` : `View ${i + 1} of ${N}: parts together`;
+  $("#pname").textContent = p.name;
+  $("#pdoes").textContent = p.does;
+  $("#psize").textContent = p.size;
+  const sw = p.col != null && !p.together ? `<span class="swatch" style="background:${hexCol(p.col)}" aria-hidden="true"></span>` : "";
+  $("#pcol").innerHTML = sw; $("#pcol").append(p.colour);
+  $("#pprint").textContent = p.print;
+  $("#pnote").textContent = p.note || "";
+  $("#prev").disabled = i === 0; $("#next").disabled = i === N - 1;
+  $("#next").textContent = i >= PRINTED - 1 ? "Next View" : "Next Part";
+  for (const b of document.querySelectorAll("#row button")) b.setAttribute("aria-current", String(+b.dataset.i === i));
+  document.querySelector(`#row button[data-i="${i}"]`).scrollIntoView({ block: "nearest", inline: "nearest" });
+  $("#gl").setAttribute("aria-label", `3D view of ${p.name}. ${p.does}`);
+  $("#live").textContent = `${$("#count").textContent}. ${p.name}.`;
+  if (location.hash !== "#part-" + (i + 1)) history.replaceState(null, "", "#part-" + (i + 1));
+  if (!renderer) return;
+  const my = ++tok;
+  let got = 0;
+  msg.textContent = "Loading the 3D part";
+  try {
+    await Promise.all(p.files.map(f => fetchBin(f, n => { got += n; if (my === tok) msg.textContent = `Loading the 3D part: ${Math.round(got / 1024)} KB`; })));
+  } catch (err) { if (my === tok) msg.textContent = "The 3D part did not load. Reload the page to try again."; return; }
+  if (my !== tok) return;
+  if (group) scene.remove(group);
+  group = new THREE.Group(); group.rotation.x = -Math.PI / 2;
+  for (const f of p.files) {
+    const m = new THREE.Mesh(cache[f], mat(COLS[f] ?? p.col));
+    m.castShadow = m.receiveShadow = true; group.add(m);
+  }
+  if (p.tiles) tiles(group);
+  scene.add(group); group.updateMatrixWorld(true);
+  fit(); msg.textContent = "";
+}
+
+// light: one key light from the top left of the viewer; shadows fall down and to the right
+const off = new THREE.Vector3(-0.85, 1.25, 0.75).normalize();
+function frame() {
+  ctl.update();
+  key.target.position.copy(ctl.target);
+  key.position.copy(off).applyQuaternion(cam.quaternion).multiplyScalar(R * 3).add(ctl.target);
+  renderer.render(scene, cam);
+  requestAnimationFrame(frame);
+}
+
+// ---- controls ----
+const turn = deg => {
+  const v = cam.position.clone().sub(ctl.target).applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(deg));
+  cam.position.copy(ctl.target).add(v);
+};
+const zoom = k => {
+  const v = cam.position.clone().sub(ctl.target).multiplyScalar(k);
+  const d = Math.min(ctl.maxDistance, Math.max(ctl.minDistance, v.length()));
+  cam.position.copy(ctl.target).add(v.setLength(d));
+};
+const setSpin = on => {
+  if (!ctl) return;
+  ctl.autoRotate = on; $("#spin").setAttribute("aria-pressed", String(on));
+  $("#spin").textContent = on ? "Stop Turning" : "Start Turning";
+};
+$("#turnL").addEventListener("click", () => renderer && turn(-30));
+$("#turnR").addEventListener("click", () => renderer && turn(30));
+$("#zin").addEventListener("click", () => renderer && zoom(0.8));
+$("#zout").addEventListener("click", () => renderer && zoom(1.25));
+$("#reset").addEventListener("click", () => renderer && home());
+$("#spin").addEventListener("click", () => setSpin(!(ctl && ctl.autoRotate)));
+$("#prev").addEventListener("click", () => go(cur - 1));
+$("#next").addEventListener("click", () => go(cur + 1));
+document.addEventListener("keydown", e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === "ArrowRight") { go(cur + 1); e.preventDefault(); }
+  if (e.key === "ArrowLeft") { go(cur - 1); e.preventDefault(); }
+});
+const fromHash = () => { const m = /^#part-(\d+)$/.exec(location.hash); return m ? +m[1] - 1 : 0; };
+window.addEventListener("hashchange", () => go(fromHash()));
+if (renderer) { setSpin(ctl.autoRotate); size(); requestAnimationFrame(frame); }
+else for (const id of ["#turnL", "#turnR", "#zin", "#zout", "#reset", "#spin"]) $(id).disabled = true;
+go(fromHash());
+}
+</script>
+<script>/* Logo goes home: clicking the logo or app name returns to the home screen. */
+(()=>{const B="header h1",H="reload";
+const home=()=>{try{if(H==="reload"){location.href=location.href.split("#")[0];return}
+ if(H.startsWith("hash:")){const x=H.slice(5);if(location.hash!==x)location.hash=x;else dispatchEvent(new HashChangeEvent("hashchange"))}
+ else if(H!=="top"){const t=document.querySelector(H);if(t)t.click()}}catch(e){}
+ scrollTo({top:0,behavior:"smooth"});document.querySelectorAll("main,[role=main]").forEach(m=>{if(m.scrollTop)m.scrollTop=0})};
+const tag=()=>document.querySelectorAll(B).forEach(el=>{if(el.dataset.homeLink)return;el.dataset.homeLink="1";el.style.cursor="pointer";if(!el.title)el.title="Go to the home screen";
+ if(!el.matches("a[href],button")){el.setAttribute("role","link");el.tabIndex=0;el.setAttribute("aria-label",(el.getAttribute("aria-label")||el.textContent.replace(/\s+/g," ").trim())+". Go to the home screen")}});
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(B)){e.preventDefault();e.stopPropagation();home()}},true);
+document.addEventListener("keydown",e=>{const el=e.target.closest&&e.target.closest(B);if(el&&(e.key==="Enter"||(e.key===" "&&!el.matches("a[href]")))){e.preventDefault();e.stopPropagation();home()}},true);
+tag();new MutationObserver(tag).observe(document.documentElement,{childList:true,subtree:true})})();
+</script>
+</body>
+</html>

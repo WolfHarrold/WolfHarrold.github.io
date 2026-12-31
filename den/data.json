@@ -1,0 +1,125 @@
+{
+ "built": "2026-10-29T14:43:29.062275",
+ "profile": {
+  "name": "Wolf Harrold",
+  "role": "Maker, tinkerer and web-tool builder",
+  "bio": "I build things. Web tools, 3D prints, Arduino gadgets and, lately, music.\nThis room is where all of it lives. Have a look around.\n",
+  "makes": [
+   "Web tools",
+   "3D prints",
+   "Arduino builds",
+   "Music"
+  ],
+  "email": "",
+  "youtube": "",
+  "tiktok": "",
+  "github": "https://github.com/WolfHarrold"
+ },
+ "bio_html": "<p>I build things. Web tools, 3D prints, Arduino gadgets and, lately, music.\nThis room is where all of it lives. Have a look around.</p>",
+ "tools": [
+  {
+   "name": "All Builds",
+   "description": "Every tool and build, on one page.",
+   "url": "/",
+   "colour": "violet"
+  },
+  {
+   "name": "Finance and Taxation",
+   "description": "Tax, pay, super and family calculators with a Victorian focus.",
+   "url": "https://wolfharrold.github.io/Wolf-Harrold-s-GitHub-Tools-Finance-and-Taxation/",
+   "colour": "gold"
+  },
+  {
+   "name": "Basic Rate Calculator",
+   "description": "Work out a Centrelink basic rate of pay.",
+   "url": "https://wolfharrold.github.io/Centrelink-Basic-Rate-Calculator/",
+   "colour": "green"
+  },
+  {
+   "name": "ResumeX",
+   "description": "Build a clean, ready-to-send resume.",
+   "url": "https://wolfharrold.github.io/ResumeX/",
+   "colour": "violet"
+  },
+  {
+   "name": "Duinotech Project Bench",
+   "description": "Projects for the Arduino Uno starter kit.",
+   "url": "https://wolfharrold.github.io/Duinotech-Project-Bench/",
+   "colour": "mint"
+  },
+  {
+   "name": "Dod's Eye View",
+   "description": "A Phosphor design project.",
+   "url": "https://wolfharrold.github.io/Dod-s-Eye-View---Phosphor/",
+   "colour": "pink"
+  }
+ ],
+ "links": [
+  {
+   "title": "My GitHub",
+   "description": "All my code, tools and experiments.",
+   "url": "https://github.com/WolfHarrold",
+   "colour": "violet"
+  }
+ ],
+ "blog": [
+  {
+   "path": "_blog/2026-10-29-welcome-to-the-room.md",
+   "title": "Welcome to the room",
+   "date": "2026-10-29",
+   "summary": "Why my website is a room, and how to find your way around it.",
+   "html": "<p>This is my corner of the internet. Instead of a menu, you get a room.</p>\n<p>Everything I make has a place here:</p>\n<ul>\n<li><strong>Filing cabinet</strong> – blog posts like this one, plus documents.</li>\n<li><strong>Computer</strong> – the web tools and apps I've built.</li>\n<li><strong>Corkboard</strong> – news and announcements.</li>\n<li><strong>Stereo</strong> – the music I'm making.</li>\n<li><strong>Television</strong> – my YouTube and TikTok videos.</li>\n<li><strong>Workbench</strong> – what I'm building right now.</li>\n<li><strong>The robot</strong> – projects I started and haven't touched in a while. It's still switched on, waiting.</li>\n</ul>\n<p>If you get lost, use <strong>Room map</strong> at the top of the screen.</p>\n<p>Thanks for dropping in.</p>"
+  }
+ ],
+ "announcements": [
+  {
+   "path": "_announcements/2026-10-29-the-room-is-open.md",
+   "title": "The room is open",
+   "date": "2026-10-29",
+   "pinned": true,
+   "html": "<p>wolfharrold.com is live. Click anything in the room to see what's inside.</p>"
+  }
+ ],
+ "music": [],
+ "videos": [],
+ "projects": [
+  {
+   "path": "_projects/duinotech-project-bench.md",
+   "title": "Duinotech Project Bench",
+   "date": "2026-10-29",
+   "status": "active",
+   "started": "2026-09-15",
+   "updated": "2026-10-28",
+   "summary": "Working through my Arduino Uno starter kit, one build at a time.",
+   "link": "https://wolfharrold.github.io/Duinotech-Project-Bench/",
+   "repo": "https://github.com/WolfHarrold/Duinotech-Project-Bench",
+   "html": "<p>Each build gets a write-up, wiring notes and the code.</p>"
+  },
+  {
+   "path": "_projects/example-old-project.md",
+   "title": "Example back-burner project (delete me)",
+   "date": "2026-10-29",
+   "status": "paused",
+   "started": "2025-03-01",
+   "updated": "2025-06-01",
+   "summary": "This is an example. Any project that isn't finished and hasn't been updated for 12 months moves to the robot by itself.",
+   "link": null,
+   "repo": null,
+   "html": "<p>Delete this file when you add your own projects.</p>"
+  },
+  {
+   "path": "_projects/ps3-pi-media-station.md",
+   "title": "PS3 and Pi media station",
+   "date": "2026-10-29",
+   "status": "active",
+   "started": "2026-09-01",
+   "updated": "2026-10-28",
+   "summary": "A command centre built from e-waste. A PS3, old laptops, drives and TVs, with a Galaxy S10 as a wrist-mounted remote.",
+   "link": null,
+   "repo": null,
+   "html": "<p>Turning e-waste into a home media and control station, all in a custom enclosure.</p>"
+  }
+ ],
+ "documents": [],
+ "tracks": []
+}

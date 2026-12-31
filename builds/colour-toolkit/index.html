@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-theme="aqua">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour Toolkit | Phosphor DragonFruit</title>
+<meta name="claude:search" content="A personal colour toolkit in the Phosphor DragonFruit style: a glossy 2000s window with a source list, gel buttons and a light Aqua theme or a black Launch theme. Pick and convert colours between HEX, RGB, HSL and OKLCH, check text contrast against WCAG AA and AAA, make harmonies and tint and shade scales, preview colour blindness, and browse decade palettes and a colour archive. Build a working palette, check every pair, and copy it as CSS, JSON, Tailwind, SCSS or GIMP palette text.">
+<link rel="stylesheet" href="df/tokens.css">
+<link rel="stylesheet" href="df/bundle.css">
+<style>
+@font-face{font-family:"Source Sans 3";font-weight:300;font-display:swap;src:url(fonts/SourceSans3-300.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(fonts/SourceSans3-400.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url(fonts/SourceSans3-600.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:700;font-display:swap;src:url(fonts/SourceSans3-700.woff2) format("woff2")}
+@font-face{font-family:"Fira Sans";font-weight:400;font-display:swap;src:url(fonts/FiraSans-400.woff2) format("woff2")}
+@font-face{font-family:"Fira Sans";font-weight:500;font-display:swap;src:url(fonts/FiraSans-500.woff2) format("woff2")}
+:root{color-scheme:light;--zebra:#eef4fb;--desk:linear-gradient(180deg,#f7f9fb,#dfe5eb);--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+[data-theme="launch"]{color-scheme:dark;--zebra:#101823;--desk:radial-gradient(120% 70% at 50% 0,#1c1c1e,#000 70%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;min-height:100vh;background:var(--desk);background-attachment:fixed;color:var(--ink);font:400 17px/28px var(--font-humanist);overflow-x:clip}
+p{margin:0 0 10px}
+code,.mono{font-family:var(--mono);font-size:16px;overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:10px;top:-80px;z-index:60;background:var(--surface-page);color:var(--link-blue);padding:10px 16px;border-radius:var(--radius-sm);font:500 16px/24px var(--font-interface);box-shadow:var(--shadow-focus)}
+.skip:focus{top:10px}
+:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
+@media(forced-colors:active){:focus-visible{outline:3px solid Highlight}}
+/* Window */
+.app{max-width:1320px;margin:26px auto;overflow:clip}
+.df-titlebar .df-window-title{font-size:16px}
+.light{display:inline-block;width:var(--light-size);height:var(--light-size)}
+.tb{justify-content:space-between;padding:10px 16px;gap:16px}
+.logo{--df-logo:40px}
+.tb-cur{display:flex;align-items:center;gap:10px;font:400 16px/24px var(--font-interface)}
+.appbody{display:grid;grid-template-columns:var(--sidebar-width) minmax(0,1fr);flex:1 1 auto}
+.side{width:auto;border-right:1px solid var(--hairline)}
+.side-in{position:sticky;top:0;padding-bottom:10px}
+.df-source-row{font:400 16px/24px var(--font-interface)}
+.df-source-row:focus-visible{box-shadow:inset 0 0 0 3px var(--focus-ring)}
+.df-source-row:not(.is-on):hover{background:var(--zebra)}
+.df-source-icon svg{width:14px;height:14px;fill:#fff;stroke:#fff}
+.content{padding:16px 26px 42px}
+.subs{display:flex;justify-content:center;margin:0 0 10px;flex-wrap:wrap}
+.subs:empty{display:none}
+.df-seg-item{font:500 16px/20px var(--font-interface);min-height:44px}
+/* Top glow and vignette: the light of the soft box (top left) on the page, from tools/light/glow.py. Brightest at 34% across the top edge, darkest at the bottom right. */
+:root{--glow:radial-gradient(60% 42% at 34% 0,rgba(255,255,255,.9) 0,rgba(255,255,255,.68) 33%,rgba(255,255,255,.45) 53%,rgba(255,255,255,.22) 75%,rgba(255,255,255,0) 100%),radial-gradient(48% 34% at 34% 0,rgba(3,150,166,.28),rgba(3,150,166,0) 75%),radial-gradient(150% 110% at 34% 0,rgba(0,0,0,0) 45%,rgba(20,40,70,.24))}
+[data-theme="launch"]{--glow:radial-gradient(60% 42% at 34% 0,rgba(108,63,163,.6) 0,rgba(108,63,163,.45) 33%,rgba(108,63,163,.3) 53%,rgba(108,63,163,.15) 75%,rgba(108,63,163,0) 100%),radial-gradient(38% 28% at 34% 0,rgba(3,150,166,.22),rgba(3,150,166,0) 75%),radial-gradient(150% 110% at 34% 0,rgba(0,0,0,0) 45%,rgba(0,0,0,.55))}
+.content::before{content:"";position:absolute;left:0;right:0;top:0;height:min(680px,90vh);background:var(--glow);pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent)}
+.content>*{position:relative;z-index:1}
+/* Sheet top tint: the glow shows on the sheet too (darker blue keeps 5:1 on the tint) */
+.app .view{background:radial-gradient(120% 240px at 34% 0,rgba(3,150,166,.10),rgba(3,150,166,0) 75%) no-repeat,linear-gradient(180deg,#e6f2fb 0,#fff 300px) no-repeat,var(--surface-page);--manual-blue:#0f62a6}
+[data-theme="launch"] .view{background:radial-gradient(120% 260px at 34% 0,rgba(108,63,163,.38),rgba(108,63,163,0) 75%) no-repeat,linear-gradient(180deg,#1a1328 0,#000 320px) no-repeat,var(--surface-page);--manual-blue:#4aa3f0}
+/* Top dissolve: content softens as it scrolls under the top edge */
+.vig{position:fixed;left:0;right:0;top:0;height:64px;z-index:20;pointer-events:none;opacity:0;transition:opacity .5s ease;-webkit-backdrop-filter:blur(6px) saturate(1.3);backdrop-filter:blur(6px) saturate(1.3);background:linear-gradient(180deg,rgba(236,242,248,.92),rgba(236,242,248,0));-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent);mask-image:linear-gradient(180deg,#000 35%,transparent)}
+[data-theme="launch"] .vig{background:linear-gradient(180deg,rgba(10,8,16,.92),rgba(10,8,16,0))}
+.scrolled .vig{opacity:1}
+/* Soft slide into place (only when motion effects are on) */
+.motion .rv{opacity:0;transform:translate3d(0,56px,0) scale(.96);transition:opacity .9s cubic-bezier(.22,1,.36,1) var(--rd,0ms),transform 1.2s cubic-bezier(.22,1,.36,1) var(--rd,0ms)}
+.motion .rv.in{opacity:1;transform:none}
+@keyframes rv-in{from{opacity:0;transform:translate3d(0,64px,0) scale(.95)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){
+ .motion .rv,.motion .rv.in{opacity:1;transform:none;transition:none;animation:rv-in linear both;animation-timeline:view();animation-range:entry 0px entry 320px}
+}
+/* Sheets */
+.view{display:none;background:var(--surface-page);border:1px solid var(--hairline);border-radius:var(--radius-md);box-shadow:var(--shadow-contact);padding:26px}
+.view.on{display:block}
+.vh{border-bottom:2px solid var(--manual-blue);padding-bottom:10px;margin-bottom:26px}
+h1,h2,h3{margin:0}
+h2{font:600 35px/42px var(--font-humanist);color:var(--ink)}
+h3{font:400 22px/28px var(--font-humanist);color:var(--manual-blue);margin-bottom:10px}
+.lead{font:400 20px/30px var(--font-humanist);color:var(--manual-blue);max-width:var(--measure);margin:6px 0 0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+@media(min-width:900px){.grid2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.panel{background:var(--surface-page);border:1px solid var(--hairline);border-radius:var(--radius-md);padding:16px}
+label,.lab{display:block;font:600 17px/24px var(--font-humanist);margin-bottom:6px;color:var(--ink)}
+.hint{display:block;color:var(--ink-muted);font:400 16px/24px var(--font-humanist)}
+input[type=text],input[type=search]{font:400 16px/24px var(--font-interface);background:var(--surface-field);color:var(--ink);border:1px solid var(--control-border);border-radius:var(--radius-sm);padding:9px 12px;min-height:44px;width:100%;box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
+input[aria-invalid=true]{border-color:var(--signal-danger)}
+select{appearance:none;font:500 16px/24px var(--font-interface);color:var(--ink);border:1px solid var(--control-border);border-radius:var(--radius-pill);padding:9px 44px 9px 16px;min-height:44px;width:100%;cursor:pointer;
+ background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) calc(100% - 22px) 52%/6px 6px no-repeat,linear-gradient(135deg,var(--ink) 50%,transparent 50%) calc(100% - 16px) 52%/6px 6px no-repeat,linear-gradient(180deg,var(--clear-top) 0%,var(--clear-top) 45%,var(--clear-bottom) 55%,var(--clear-top) 100%);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+select option{background:var(--surface-field);color:var(--ink)}
+input[type=color]{width:56px;height:44px;border:1px solid var(--control-border);border-radius:var(--radius-sm);background:var(--surface-field);padding:4px;cursor:pointer;flex:none}
+.field{margin-bottom:16px}
+.row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.row>input[type=text]{flex:1 1 160px}
+.err{color:var(--signal-danger);font-weight:600;margin:6px 0 0}
+.err:empty{display:none}
+.btns{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center}
+.df-btn-gel{font:500 16px/20px var(--font-interface);white-space:nowrap}
+.df-btn.sm .df-btn-gel{min-width:0;padding:0 16px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:4px 10px;vertical-align:middle;font:400 16px/24px var(--font-interface)}
+thead th{font:500 16px/22px var(--font-interface);color:var(--ink-muted);border-bottom:1px solid var(--hairline);padding:8px 10px}
+tbody tr:nth-child(even)>*{background:var(--zebra)}
+tbody th{font-weight:500}
+.scroll{overflow-x:auto}
+.chip{display:inline-block;width:36px;height:28px;flex:none;border-radius:var(--radius-sm);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.gloss{position:relative;isolation:isolate}
+.gloss::before{content:"";position:absolute;left:5.2%;right:12.7%;top:2.3%;height:33.4%;border-radius:var(--radius-lg) var(--radius-lg) 0 calc(var(--radius-lg)*.75);background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.2));clip-path:polygon(0 0,100% 0,100% 14.1%,91.4% 16.9%,83.4% 23.9%,74.9% 47.9%,66.9% 70.4%,58.3% 95.8%,50.3% 98.6%,41.7% 94.4%,33.1% 90.1%,25.1% 85.9%,16.6% 83.1%,8.6% 81.7%);pointer-events:none;z-index:-1}
+/* Pick */
+.big{min-height:clamp(240px,44vh,500px);display:flex;flex-direction:column;justify-content:flex-end;padding:26px;border-radius:var(--radius-lg);box-shadow:var(--shadow-contact),inset 0 0 0 1px rgba(0,0,0,.18)}
+.big .nm{font:600 clamp(28px,4.5vw,45px)/1.1 var(--font-humanist)}
+.big .hx{font:500 20px/28px var(--mono)}
+.near{list-style:none;margin:0;padding:0}
+.nrow{display:flex;align-items:center;gap:16px;width:100%;min-height:44px;padding:4px 10px;border:0;border-radius:var(--radius-sm);background:none;color:var(--ink);font:400 16px/24px var(--font-interface);text-align:left;cursor:pointer}
+.near li:nth-child(even) .nrow{background:var(--zebra)}
+.nrow:hover{background:var(--selection-quiet)!important}
+.qk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.qk div{border:1px solid var(--hairline);border-radius:var(--radius-md);padding:10px 16px;font:400 16px/24px var(--font-interface)}
+.qk b{display:block;font:300 35px/42px var(--font-humanist)}
+/* Contrast */
+.prev{padding:clamp(20px,4vw,42px);border-radius:var(--radius-lg);min-height:260px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.prev .pl{font:600 35px/42px var(--font-humanist);margin-bottom:16px}
+.prev p{max-width:52ch;font-size:17px}
+.prev .ui{display:inline-flex;align-items:center;border:2px solid currentColor;border-radius:var(--radius-pill);padding:6px 16px;font:500 16px/24px var(--font-interface)}
+.ratio{font:300 56px/62px var(--font-humanist)}
+.res{list-style:none;margin:10px 0 0;padding:0}
+.res li{display:flex;justify-content:space-between;gap:16px;padding:8px 10px;font:400 16px/24px var(--font-interface)}
+.res li:nth-child(even){background:var(--zebra)}
+.ok{font-weight:500;color:var(--signal-ok)}
+.no{font-weight:500;color:var(--signal-danger)}
+.fixes{display:grid;gap:6px}
+.fixes .fx{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--hairline);border-radius:var(--radius-md);padding:4px 10px;font:400 16px/24px var(--font-interface)}
+.fixes .fx span{flex:1 1 140px}
+/* Swatches */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px}
+.tile{appearance:none;border:0;border-radius:var(--radius-lg);min-height:160px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;cursor:pointer;font:500 16px/24px var(--font-interface);box-shadow:var(--shadow-icon),inset 0 0 0 1px rgba(0,0,0,.18)}
+.tile small{font:400 16px/22px var(--mono);display:block}
+.scale{display:grid;gap:4px}
+.srow{display:grid;grid-template-columns:60px minmax(90px,1.2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:center;font:400 16px/24px var(--font-interface)}
+.srow .sw{height:44px;border:0;border-radius:var(--radius-md);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.srow.base .sw{box-shadow:0 0 0 3px var(--surface-page),0 0 0 5px var(--ink)}
+.srow .lab{font:500 16px/22px var(--font-interface);color:var(--ink-muted)}
+@media(max-width:640px){.srow{grid-template-columns:48px minmax(60px,1fr) auto}.srow .c3,.srow .c4{display:none}}
+.vrow{margin-bottom:16px}
+.vrow h3{font-size:19px;line-height:26px;margin-bottom:6px}
+.vstrip{display:flex;height:72px;border-radius:var(--radius-md);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.vstrip div{flex:1}
+/* Library */
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.set{background:var(--surface-page);border:1px solid var(--hairline);border-radius:var(--radius-md);padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.set h3{margin:0;font-size:20px;line-height:26px}
+.set .s2{color:var(--ink-muted);font:400 16px/22px var(--font-interface);margin:2px 0 0}
+.minis{display:flex;height:56px;border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-contact)}
+.minis button{flex:1;border:0;cursor:pointer;padding:0;min-width:0}
+.minis button:focus-visible{box-shadow:inset 0 0 0 3px var(--focus-ring),inset 0 0 0 5px #fff}
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.arch button{appearance:none;background:var(--surface-page);border:1px solid var(--hairline);border-radius:var(--radius-md);color:var(--ink);padding:0;text-align:left;cursor:pointer;font:400 16px/22px var(--font-interface);overflow:hidden}
+.arch .sw{display:block;height:64px}
+.arch span{display:block;padding:6px 10px}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+@media(max-width:640px){.filters{grid-template-columns:minmax(0,1fr)}}
+.grp{margin-bottom:16px;display:flex;justify-content:flex-start;flex-wrap:wrap}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.plist li{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;border:1px solid var(--hairline);border-radius:var(--radius-md);padding:4px 10px;font:400 16px/24px var(--font-interface)}
+.plist .chip{width:56px;height:36px}
+.plist .pn{flex:1 1 160px}
+.mx td,.mx th{text-align:center;padding:6px 8px;font:400 16px/22px var(--font-interface);border:1px solid var(--hairline);white-space:nowrap}
+.mx td b{display:block;font:600 17px/24px var(--font-humanist)}
+.mx .hdc{display:inline-block;width:28px;height:20px;vertical-align:middle;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+pre{background:var(--surface-panel);color:var(--ink);border:1px solid var(--hairline);border-radius:var(--radius-md);padding:16px;overflow-x:auto;margin:0;font:400 16px/24px var(--mono);max-height:60vh}
+.toast{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;background:var(--tint-ice);color:#1a1a1a;border-radius:var(--radius-md);padding:4px 16px;margin-top:16px;font:400 16px/24px var(--font-interface)}
+.toast:empty{display:none}
+.note{color:var(--ink-muted);font-size:16px;margin-top:16px}
+/* How To Use guide */
+.view>.panel+.panel{margin-top:20px}
+.panel>h3{margin:0 0 12px}
+.tools{list-style:none;margin:0;padding:0}
+.tools li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--hairline)}
+.tools li:first-child{border-top:0;padding-top:0}
+.tools .df-source-icon{width:32px;height:32px;border-radius:8px}
+.tools .df-source-icon svg{width:20px;height:20px}
+.tools h4{font:600 17px/26px var(--font-interface);margin:0;color:var(--ink)}
+.tools p{margin:2px 0 0;color:var(--ink);max-width:var(--measure)}
+.walk{display:block;width:100%;max-width:960px;aspect-ratio:16/9;border:1px solid var(--hairline);border-radius:var(--radius-md);background:#000;box-shadow:var(--shadow-contact)}
+.barlist{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:0}
+.barlist dt{font-weight:600;color:var(--ink)}
+.barlist dd{margin:0;color:var(--ink)}
+@media(max-width:640px){.tools li{grid-template-columns:auto minmax(0,1fr)}.tools li .df-btn{grid-column:2;justify-self:start}.barlist{grid-template-columns:minmax(0,1fr)}.barlist dd{margin-bottom:8px}}
+
+/* Status bar */
+.app>.ft{position:sticky;bottom:0;z-index:5;border-top:1px solid var(--hairline);border-bottom:0;background:linear-gradient(180deg,var(--surface-window),var(--clear-bottom));padding:2px 16px}
+.cells{display:flex;gap:4px 16px;flex-wrap:wrap;align-items:center;width:100%;font:400 16px/24px var(--font-interface)}
+.cell{display:flex;align-items:center;gap:10px}
+.cell.cur{margin-right:auto}
+.cell .chip{width:28px;height:20px}
+/* Small screens */
+@media(max-width:820px){
+ .app{margin:0;border-radius:0;border-left:0;border-right:0}
+ .appbody{grid-template-columns:minmax(0,1fr)}
+ .side{border-right:0;border-bottom:1px solid var(--hairline);padding:4px 0}
+ .side-in{position:static;padding:0}
+ .side .df-source-heading{display:none}
+ .side .df-source-items{display:flex;flex-wrap:wrap;justify-content:center;padding:4px 10px;gap:6px}
+ .app>.ft{position:static}
+ .side .df-source-row{width:auto;flex:none;border-radius:var(--radius-pill);padding:0 16px}
+ .content{padding:16px 10px 26px}
+ .view{padding:16px}
+ h2{font-size:28px;line-height:34px}
+ .lead{font-size:18px;line-height:28px}
+}
+@media(max-width:640px){
+ .grp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .grp .df-seg-item{width:100%;margin:0;border-radius:var(--radius-pill);justify-content:center;text-align:center}
+ .grp .df-seg-item:last-child:nth-child(odd){grid-column:1/-1}
+ .cells{justify-content:flex-start}
+ .cells .cell.cur{flex:1 1 100%;margin-right:0}
+}
+@media(max-width:520px){.tb .tb-cur{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.logo{--df-logo:34px}}
+@media(prefers-reduced-motion:reduce){:not(.rv){transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="vig" aria-hidden="true"></div>
+<div class="df-window df-window--aqua app">
+ <header class="df-titlebar">
+  <div class="df-lights" aria-hidden="true"><span class="df-light df-light--close"></span><span class="df-light df-light--min"></span><span class="df-light df-light--zoom"></span></div>
+  <h1 class="df-window-title">Colour Toolkit</h1>
+  <div class="df-lights-spacer" aria-hidden="true"></div>
+ </header>
+ <div class="df-toolbar tb">
+  <span class="df-logo logo" role="img" aria-label="Phosphor DragonFruit"><span class="df-logo-mark" aria-hidden="true"><span class="df-logo-block"></span><span class="df-logo-cursor"></span></span><span class="df-logo-words" aria-hidden="true"><span class="df-logo-word">PHOSPHOR</span><span class="df-logo-tag">DRAGONFRUIT</span></span></span>
+  <span class="tb-cur" id="tb-cur"></span>
+ </div>
+ <div class="appbody">
+  <nav class="df-source side" aria-label="Tools">
+   <div class="side-in">
+    <p class="df-source-heading" id="sl-h">Tools</p>
+    <div class="df-source-items" role="tablist" aria-labelledby="sl-h" aria-orientation="vertical" id="tabs"></div>
+   </div>
+  </nav>
+  <div class="df-window-body content">
+   <div class="df-seg subs" role="tablist" aria-label="Pages in this tool" id="subs"></div>
+   <main id="main" tabindex="-1">
+
+ <section class="view" id="v-guide" aria-labelledby="h-guide">
+  <div class="vh"><h2 id="h-guide">How To Use</h2><p class="lead">Use this toolkit to choose colours, check them and copy them into your projects. The tools are on the left. The colour that you work on is the current colour.</p></div>
+  <div class="panel"><h3>Watch The Walkthrough</h3><video class="walk" controls preload="metadata" poster="guide/walkthrough-poster.jpg" aria-describedby="walk-d"><source src="guide/walkthrough.mp4" type="video/mp4"><a href="guide/walkthrough.mp4">Download the walkthrough video</a></video><p class="note" id="walk-d">The video is 57 seconds long. It has calm music and no voice. It shows the same 8 steps as the list below.</p></div>
+  <div class="panel"><h3>Make A Palette</h3><div class="df-steps"><ol class="df-steps-list"><li class="df-step"><span class="df-step-num" aria-hidden="true">1.</span><span class="df-step-text">Select <b>Pick</b>. Type a colour code in the <b>Colour value</b> box, for example #6C3FA3.</span></li><li class="df-step"><span class="df-step-num" aria-hidden="true">2.</span><span class="df-step-text">Select <b>Add To Palette</b>. The colour goes into your working palette.</span></li><li class="df-step"><span class="df-step-num" aria-hidden="true">3.</span><span class="df-step-text">Select <b>Harmony</b>.</span></li><li class="df-step"><span class="df-step-num" aria-hidden="true">4.</span><span class="df-step-text">Select <b>Add All To Palette</b>. The page adds colours that go well with your colour.</span></li><li class="df-step"><span class="df-step-num" aria-hidden="true">5.</span><span class="df-step-text">Select <b>Library</b>.</span></li><li class="df-step"><span class="df-step-num" aria-hidden="true">6.</span><span class="df-step-text">Select <b>Palette</b> at the top of the page. The table shows which colour pairs are easy to read.</span></li><li class="df-step"><span class="df-step-num" aria-hidden="true">7.</span><span class="df-step-text">Select <b>Export</b>.</span></li><li class="df-step"><span class="df-step-num" aria-hidden="true">8.</span><span class="df-step-text">Select <b>Copy Code</b>. Then paste the code into your project.</span></li></ol></div></div>
+  <div class="panel"><h3>What Each Tool Does</h3><ul class="tools"><li><span class="df-source-icon" style="--df-tone:var(--pitaya)" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 2.5c3.3 4.3 5.2 7 5.2 9.6a5.2 5.2 0 0 1-10.4 0c0-2.6 1.9-5.3 5.2-9.6z" stroke="none"/></svg></span><div><h4>Pick</h4><p>Type or select one colour. The page shows its codes, the nearest archive colours and the contrast on white and black.</p></div><button class="df-btn sm" data-act="open" data-k="pick" aria-label="Open Pick"><span class="df-btn-gel">Open</span></button></li><li><span class="df-source-icon" style="--df-tone:var(--candy-graphite)" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5" fill="none" stroke-width="2"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" stroke="none"/></svg></span><div><h4>Contrast</h4><p>Set a text colour and a background colour. The page shows Pass or Fail for easy reading.</p></div><button class="df-btn sm" data-act="open" data-k="contrast" aria-label="Open Contrast"><span class="df-btn-gel">Open</span></button></li><li><span class="df-source-icon" style="--df-tone:var(--candy-grape)" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="5" r="2.8" stroke="none"/><circle cx="4.8" cy="14.2" r="2.8" stroke="none"/><circle cx="15.2" cy="14.2" r="2.8" stroke="none"/></svg></span><div><h4>Harmony</h4><p>Get colours that go well with the current colour. <b>Tints And Shades</b> gives lighter and darker versions of it.</p></div><button class="df-btn sm" data-act="open" data-k="harmony" aria-label="Open Harmony"><span class="df-btn-gel">Open</span></button></li><li><span class="df-source-icon" style="--df-tone:var(--candy-blueberry)" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M1.8 10S5 4.6 10 4.6 18.2 10 18.2 10 15 15.4 10 15.4 1.8 10 1.8 10z" fill="none" stroke-width="1.8"/><circle cx="10" cy="10" r="2.6" stroke="none"/></svg></span><div><h4>Vision</h4><p>See your working palette as people with colour blindness see it.</p></div><button class="df-btn sm" data-act="open" data-k="vision" aria-label="Open Vision"><span class="df-btn-gel">Open</span></button></li><li><span class="df-source-icon" style="--df-tone:var(--candy-bondi)" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="6" rx="1.5" stroke="none"/><rect x="11" y="3" width="6" height="6" rx="1.5" stroke="none"/><rect x="3" y="11" width="6" height="6" rx="1.5" stroke="none"/><rect x="11" y="11" width="6" height="6" rx="1.5" stroke="none"/></svg></span><div><h4>Library</h4><p>Browse your saved palettes and search the full archive. <b>Palette</b> holds up to 12 colours. <b>Export</b> gives the code.</p></div><button class="df-btn sm" data-act="open" data-k="library" aria-label="Open Library"><span class="df-btn-gel">Open</span></button></li></ul></div>
+  <div class="panel"><h3>The Bar At The Bottom</h3><dl class="barlist">
+   <dt>Current colour</dt><dd>The colour that you work on now. On most pages, select a colour square to make it the current colour.</dd>
+   <dt>Palette</dt><dd>Shows how many colours are in your working palette. Select it to open the palette.</dd>
+   <dt>Contrast</dt><dd>Shows the contrast of your text colour on your background colour. Select it to open the check.</dd>
+   <dt>Launch Theme</dt><dd>Changes the page to the dark theme.</dd>
+   <dt>Motion Effects</dt><dd>Turns the slide-in effect on or off.</dd>
+  </dl></div>
+  <p class="note">The page keeps your palette in this browser. A different browser or device does not show the same palette.</p>
+ </section>
+
+ <section class="view" id="v-pick" aria-labelledby="h-pick">
+  <div class="vh"><h2 id="h-pick">Pick And Convert</h2><p class="lead">Type or pick a colour. The page shows each format, the nearest archive colours and the contrast on white and black.</p></div>
+  <div class="grid2">
+   <div class="big gloss" id="pk-big"></div>
+   <div>
+    <div class="field">
+     <label for="pk-in">Colour value <span class="hint">Type HEX, RGB, HSL, OKLCH or a CSS colour name, for example #E0197D.</span></label>
+     <div class="row"><input type="text" id="pk-in" spellcheck="false" autocomplete="off"><input type="color" id="pk-col" aria-label="Pick on a colour wheel"></div>
+     <p class="err" id="pk-err" role="alert"></p>
+    </div>
+    <div class="scroll"><table><caption class="sr">Colour formats</caption><thead><tr><th scope="col">Format</th><th scope="col">Value</th><th scope="col"><span class="sr">Copy</span></th></tr></thead><tbody id="pk-fmt"></tbody></table></div>
+    <div class="qk" id="pk-qk"></div>
+    <div class="btns" style="margin-top:16px">
+     <button class="df-btn df-btn--default" data-act="add-cur"><span class="df-btn-gel">Add To Palette</span></button>
+     <button class="df-btn" data-act="to-contrast"><span class="df-btn-gel">Check As Text</span></button>
+     <button class="df-btn" data-act="go" data-v="harmony"><span class="df-btn-gel">Make Harmony</span></button>
+     <button class="df-btn" data-act="go" data-v="scale"><span class="df-btn-gel">Make Scale</span></button>
+    </div>
+   </div>
+  </div>
+  <div class="panel" style="margin-top:26px"><h3>Nearest Archive Colours</h3><ul class="near" id="pk-near"></ul></div>
+ </section>
+
+ <section class="view" id="v-contrast" aria-labelledby="h-contrast">
+  <div class="vh"><h2 id="h-contrast">Contrast Check</h2><p class="lead">Set a text colour and a background colour. The check uses the WCAG 2.1 contrast formula.</p></div>
+  <div class="grid2">
+   <div>
+    <div class="prev" id="ct-prev"><div class="pl">Large Text Sample</div><p>Normal text sample. This is 17 px body text on the background colour.</p><span class="ui">Button Border</span></div>
+    <div class="grid2" style="margin-top:16px;gap:16px">
+     <div class="field"><label for="ct-fg">Text colour</label><div class="row"><input type="text" id="ct-fg" spellcheck="false" autocomplete="off"><input type="color" id="ct-fgc" aria-label="Pick text colour"></div><p class="err" id="ct-fge" role="alert"></p></div>
+     <div class="field"><label for="ct-bg">Background colour</label><div class="row"><input type="text" id="ct-bg" spellcheck="false" autocomplete="off"><input type="color" id="ct-bgc" aria-label="Pick background colour"></div><p class="err" id="ct-bge" role="alert"></p></div>
+    </div>
+    <div class="btns"><button class="df-btn" data-act="swap"><span class="df-btn-gel">Swap Colours</span></button><button class="df-btn" data-act="ct-cur"><span class="df-btn-gel">Use Current As Text</span></button></div>
+   </div>
+   <div class="panel">
+    <div class="lab">Contrast ratio</div>
+    <div class="ratio" id="ct-ratio" aria-live="polite"></div>
+    <ul class="res" id="ct-res"></ul>
+    <h3 style="margin-top:26px">Text Colours That Pass</h3>
+    <p class="hint" style="margin-bottom:10px">These colours have the same hue, but they are lighter or darker. Select one to use it.</p>
+    <div class="fixes" id="ct-fix"></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="view" id="v-harmony" aria-labelledby="h-harmony">
+  <div class="vh"><h2 id="h-harmony">Harmonies</h2><p class="lead">These colour rules start from the current colour. The hue steps use OKLCH, so the lightness stays the same.</p></div>
+  <div class="row" style="margin-bottom:26px;align-items:flex-end">
+   <div style="flex:1 1 240px;max-width:420px"><label for="hm-type">Harmony type</label><select id="hm-type"></select></div>
+   <button class="df-btn df-btn--default" data-act="hm-add"><span class="df-btn-gel">Add All To Palette</span></button>
+  </div>
+  <div class="strip" id="hm-strip"></div>
+  <p class="note">Select a colour to make it the current colour.</p>
+ </section>
+
+ <section class="view" id="v-scale" aria-labelledby="h-scale">
+  <div class="vh"><h2 id="h-scale">Tints And Shades</h2><p class="lead">The page makes 11 steps from light to dark for the current colour. It shows the contrast of each step on white and black.</p></div>
+  <div class="btns" style="margin-bottom:16px"><button class="df-btn df-btn--default" data-act="sc-add"><span class="df-btn-gel">Add All To Palette</span></button><button class="df-btn" data-act="copy" data-src="sc-css"><span class="df-btn-gel">Copy As CSS</span></button></div>
+  <div class="scale" id="sc-list"></div>
+  <pre id="sc-css" class="sr"></pre>
+ </section>
+
+ <section class="view" id="v-vision" aria-labelledby="h-vision">
+  <div class="vh"><h2 id="h-vision">Colour Vision Preview</h2><p class="lead">This view shows your working palette as people with colour blindness see it. Each row shows a full loss of one cone type.</p></div>
+  <div id="vs-rows"></div>
+  <div class="panel"><h3>Pairs That Can Look The Same</h3><div id="vs-close"></div></div>
+ </section>
+
+ <section class="view" id="v-browse" aria-labelledby="h-browse">
+  <div class="vh"><h2 id="h-browse">Palette Library</h2><p class="lead">Browse your decade palettes, watch palette and Phosphor colours. You can also search the full archive.</p></div>
+  <div class="df-seg grp" role="group" aria-label="Library group" id="lb-grp"></div>
+  <div id="lb-body"><p>Wait for the library to load.</p></div>
+ </section>
+
+ <section class="view" id="v-palette" aria-labelledby="h-palette">
+  <div class="vh"><h2 id="h-palette">Working Palette</h2><p class="lead">Add a maximum of 12 colours. The page checks the contrast of each pair.</p></div>
+  <div class="btns" style="margin-bottom:10px"><button class="df-btn df-btn--default" data-act="add-cur"><span class="df-btn-gel">Add Current Colour</span></button><button class="df-btn" data-act="go" data-v="browse"><span class="df-btn-gel">Load From Library</span></button><button class="df-btn" data-act="clear"><span class="df-btn-gel">Clear Palette</span></button></div>
+  <ul class="plist" id="pl-list"></ul>
+  <div class="toast" id="pl-toast"></div>
+  <h3 style="margin-top:26px">Contrast Of Every Pair</h3>
+  <p class="hint" style="margin-bottom:10px">Rows are text colours. Columns are backgrounds. AA is 4.5:1 for normal text and 3:1 for large text.</p>
+  <div class="scroll" id="pl-mx"></div>
+ </section>
+
+ <section class="view" id="v-export" aria-labelledby="h-export">
+  <div class="vh"><h2 id="h-export">Export Palette</h2><p class="lead">Copy your working palette as code for your projects.</p></div>
+  <div class="filters">
+   <div><label for="ex-fmt">Format</label><select id="ex-fmt"></select></div>
+   <div><label for="ex-pre">Name prefix</label><input type="text" id="ex-pre" spellcheck="false" autocomplete="off"></div>
+  </div>
+  <div class="btns" style="margin-bottom:10px"><button class="df-btn df-btn--default" data-act="copy" data-src="ex-out"><span class="df-btn-gel">Copy Code</span></button></div>
+  <pre id="ex-out"></pre>
+ </section>
+
+   </main>
+  </div>
+ </div>
+ <footer class="df-toolbar ft"><div class="cells" id="cells"></div></footer>
+</div>
+<p class="sr" id="live" aria-live="polite"></p>
+<script>
+{
+/* ---------- Colour maths ---------- */
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lin=c=>(c/=255)<=.04045?c/12.92:((c+.055)/1.055)**2.4;
+const gam=c=>255*(c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055);
+const rgbOf=h=>{h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
+const hexOf=r=>'#'+r.map(v=>Math.round(cl(v,0,255)).toString(16).padStart(2,'0')).join('').toUpperCase();
+const lum=h=>{const[r,g,b]=rgbOf(h).map(lin);return .2126*r+.7152*g+.0722*b};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const r2=x=>(Math.floor(x*100)/100).toFixed(2);
+function labOfLin([r,g,b]){
+ const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+ return[.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]}
+const lab=h=>labOfLin(rgbOf(h).map(lin));
+function linOfLab([L,a,b]){
+ const l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3;
+ return[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s]}
+const lch=h=>{const[L,a,b]=lab(h);let H=Math.atan2(b,a)*180/Math.PI;if(H<0)H+=360;return[L,Math.hypot(a,b),H]};
+const inG=v=>v.every(x=>x>=-1e-4&&x<=1+1e-4);
+function fromLch(L,C,H){
+ L=cl(L);const t=H*Math.PI/180,mk=c=>linOfLab([L,c*Math.cos(t),c*Math.sin(t)]);
+ let v=mk(C);
+ if(!inG(v)){let lo=0,hi=C;for(let i=0;i<24;i++){const mid=(lo+hi)/2;inG(mk(mid))?lo=mid:hi=mid}v=mk(lo)}
+ return hexOf(v.map(x=>gam(cl(x))))}
+function hsl(h){
+ const[r,g,b]=rgbOf(h).map(v=>v/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;
+ let H=0,S=0;if(d){S=d/(1-Math.abs(2*l-1));H=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;H*=60;if(H<0)H+=360}
+ return[H,S*100,l*100]}
+function fromHsl(H,S,L){
+ S/=100;L/=100;const c=(1-Math.abs(2*L-1))*S,x=c*(1-Math.abs((H/60)%2-1)),m=L-c/2;
+ const[r,g,b]=H<60?[c,x,0]:H<120?[x,c,0]:H<180?[0,c,x]:H<240?[0,x,c]:H<300?[x,0,c]:[c,0,x];
+ return hexOf([r,g,b].map(v=>(v+m)*255))}
+const cv=document.createElement('canvas').getContext('2d');
+function parse(s){
+ s=String(s).trim().toLowerCase();if(!s)return null;let m;
+ if(m=s.match(/^#?([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/)){let h=m[1];if(h.length<5)h=[...h.slice(0,3)].map(c=>c+c).join('');return'#'+h.slice(0,6).toUpperCase()}
+ const nums=t=>t.split(/[\s,\/]+/).filter(Boolean);
+ const num=(v,pct)=>v.endsWith('%')?parseFloat(v)*pct/100:parseFloat(v);
+ if(m=s.match(/^rgba?\(([^)]*)\)$/)){const n=nums(m[1]);if(n.length<3)return null;const v=n.slice(0,3).map(x=>num(x,255));return v.some(isNaN)?null:hexOf(v)}
+ if(m=s.match(/^hsla?\(([^)]*)\)$/)){const n=nums(m[1]);if(n.length<3)return null;const v=[parseFloat(n[0]),parseFloat(n[1]),parseFloat(n[2])];return v.some(isNaN)?null:fromHsl(((v[0]%360)+360)%360,cl(v[1],0,100),cl(v[2],0,100))}
+ if(m=s.match(/^oklch\(([^)]*)\)$/)){const n=nums(m[1]);if(n.length<3)return null;const L=num(n[0],1),C=num(n[1],.4),H=parseFloat(n[2]);return[L,C,H].some(isNaN)?null:fromLch(L,C,H)}
+ if(/^[a-z]+$/.test(s)){cv.fillStyle='#010203';cv.fillStyle=s;const f=cv.fillStyle;if(f!=='#010203')return f.toUpperCase()}
+ return null}
+/* Colour vision, full loss, Machado et al. 2009 matrices in linear RGB */
+const VIS=[['Normal Vision',null],
+ ['Protanopia (No Red Cones)',[[.152286,1.052583,-.204868],[.114503,.786281,.099216],[-.003882,-.048116,1.051998]]],
+ ['Deuteranopia (No Green Cones)',[[.367322,.860646,-.227968],[.280085,.672501,.047413],[-.01182,.04294,.968881]]],
+ ['Tritanopia (No Blue Cones)',[[1.255528,-.076749,-.178779],[-.078411,.930809,.147602],[.004733,.691367,.3039]]],
+ ['Achromatopsia (No Colour)','grey']];
+function sim(h,M){
+ const v=rgbOf(h).map(lin);if(!M)return h;
+ if(M==='grey'){const y=.2126*v[0]+.7152*v[1]+.0722*v[2];return hexOf([y,y,y].map(gam))}
+ return hexOf(M.map(r=>gam(cl(r[0]*v[0]+r[1]*v[1]+r[2]*v[2]))))}
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+const ink=h=>ratio(h,'#000000')>=ratio(h,'#FFFFFF')?'#000000':'#FFFFFF';
+const grade=r=>r>=7?'AAA':r>=4.5?'AA':r>=3?'Large text only':'Fail';
+
+/* ---------- State ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='phosphor-colour-toolkit-v1';
+const B=(t,at,k='')=>`<button class="df-btn${k==='pri'?' df-btn--default':''}${k==='sm'?' sm':''}" ${at}><span class="df-btn-gel">${t}</span></button>`;
+const DEF={cur:'#E0197D',fg:'#1A1A1A',bg:'#E0197D',hm:'triadic',grp:'decades',q:'',fam:'',fmt:'css',pre:'palette',theme:'aqua',sub:{harmony:'harmony',library:'browse'},
+ pal:[{name:'Pop Pink',hex:'#E0197D'},{name:'Grape',hex:'#6C3FA3'},{name:'Lime',hex:'#6CBF3F'},{name:'Bondi',hex:'#0396A6'},{name:'Snow',hex:'#EEF3F6'},{name:'Ink',hex:'#1A1A1A'}]};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=Object.assign({},DEF)}
+S.sub=Object.assign({},DEF.sub,S.sub);if(!Array.isArray(S.pal))S.pal=DEF.pal.slice();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const say=t=>{const l=$('live');l.textContent='';setTimeout(()=>l.textContent=t,30)};
+let LIB=null,ARC=null,undo=null,arcN=96;
+
+/* ---------- Tabs ---------- */
+const ICO={guide:['var(--candy-tangerine)','<circle cx="10" cy="10" r="7.6" fill="none" stroke-width="1.8"/><path d="M7.6 7.9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.8-1.1 1.6v.4" fill="none" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.15" stroke="none"/>'],pick:['var(--pitaya)','<path d="M10 2.5c3.3 4.3 5.2 7 5.2 9.6a5.2 5.2 0 0 1-10.4 0c0-2.6 1.9-5.3 5.2-9.6z" stroke="none"/>'],contrast:['var(--candy-graphite)','<circle cx="10" cy="10" r="6.5" fill="none" stroke-width="2"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" stroke="none"/>'],harmony:['var(--candy-grape)','<circle cx="10" cy="5" r="2.8" stroke="none"/><circle cx="4.8" cy="14.2" r="2.8" stroke="none"/><circle cx="15.2" cy="14.2" r="2.8" stroke="none"/>'],vision:['var(--candy-blueberry)','<path d="M1.8 10S5 4.6 10 4.6 18.2 10 18.2 10 15 15.4 10 15.4 1.8 10 1.8 10z" fill="none" stroke-width="1.8"/><circle cx="10" cy="10" r="2.6" stroke="none"/>'],library:['var(--candy-bondi)','<rect x="3" y="3" width="6" height="6" rx="1.5" stroke="none"/><rect x="11" y="3" width="6" height="6" rx="1.5" stroke="none"/><rect x="3" y="11" width="6" height="6" rx="1.5" stroke="none"/><rect x="11" y="11" width="6" height="6" rx="1.5" stroke="none"/>']};
+const MAIN=[['guide','How To Use'],['pick','Pick'],['contrast','Contrast'],['harmony','Harmony'],['vision','Vision'],['library','Library']];
+const SUBS={harmony:[['harmony','Harmonies'],['scale','Tints And Shades']],library:[['browse','Browse'],['palette','Palette'],['export','Export']]};
+const VIEWS={guide:'guide',pick:'pick',contrast:'contrast',harmony:'harmony',scale:'harmony',vision:'vision',browse:'library',palette:'library',export:'library'};
+let view='pick';
+function drawTabs(){
+ const main=VIEWS[view];
+ $('tabs').innerHTML=MAIN.map(([k,t])=>`<button class="df-source-row${k===main?' is-on':''}" role="tab" id="t-${k}" aria-selected="${k===main}" tabindex="${k===main?0:-1}" data-act="tab" data-k="${k}"><span class="df-source-icon" style="--df-tone:${ICO[k][0]}" aria-hidden="true"><svg viewBox="0 0 20 20">${ICO[k][1]}</svg></span><span class="df-source-label">${t}</span></button>`).join('');
+ const sb=SUBS[main]||[];
+ $('subs').innerHTML=sb.map(([k,t])=>`<button class="df-seg-item${k===view?' is-on':''}" role="tab" aria-selected="${k===view}" tabindex="${k===view?0:-1}" data-act="sub" data-v="${k}">${t}</button>`).join('');
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
+ document.title=($('h-'+view).textContent)+' | Colour Toolkit | Phosphor DragonFruit'}
+function go(v,focus){
+ if(!VIEWS[v])v='pick';view=v;const m=VIEWS[v];if(SUBS[m])S.sub[m]=v;save();
+ if(location.hash.slice(1)!==v){try{history.replaceState(null,'','#'+v)}catch(e){location.hash=v}}
+ drawTabs();render();rvView(v);if(focus){const h=$('h-'+v);h.setAttribute('tabindex','-1');h.focus()}}
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+function tabKeys(e){
+ const list=e.target.closest('[role=tablist]');if(!list||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
+ const b=[...list.querySelectorAll('button')],i=b.indexOf(e.target);if(i<0)return;e.preventDefault();
+ const n=e.key==='Home'?0:e.key==='End'?b.length-1:(i+(e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1)+b.length)%b.length;
+ b[n].click();const nb=$(list.id).querySelectorAll('button')[n];if(nb)nb.focus()}
+document.addEventListener('keydown',tabKeys);
+
+/* ---------- Pick ---------- */
+function nearest(h,k){
+ if(!ARC)return[];const L=lab(h);return ARC.map(c=>[dist(L,c[2]),c]).sort((a,b)=>a[0]-b[0]).slice(0,k)}
+function nameOf(h){const n=nearest(h,1)[0];return n?(n[0]<.02?n[1][0]:'Near '+n[1][0]):'Custom Colour'}
+function drawPick(){
+ const h=S.cur,[r,g,b]=rgbOf(h),[H,Sa,L]=hsl(h),[l,c,hu]=lch(h),[La,a,bb]=lab(h);
+ const big=$('pk-big');big.style.background=h;big.style.color=ink(h);
+ big.innerHTML=`<div class="nm">${esc(nameOf(h))}</div><div class="hx">${h}</div>`;
+ if(document.activeElement!==$('pk-in'))$('pk-in').value=h;$('pk-col').value=h.toLowerCase();
+ const f=[['HEX',h],['RGB',`rgb(${r}, ${g}, ${b})`],['HSL',`hsl(${Math.round(H)}, ${Math.round(Sa)}%, ${Math.round(L)}%)`],
+  ['OKLCH',`oklch(${(l*100).toFixed(1)}% ${c.toFixed(3)} ${hu.toFixed(1)})`],['OKLab',`oklab(${(La*100).toFixed(1)}% ${a.toFixed(3)} ${bb.toFixed(3)})`],
+  ['CSS Variable',`--colour: ${h};`]];
+ $('pk-fmt').innerHTML=f.map(([k,v])=>`<tr><th scope="row">${k}</th><td><code>${esc(v)}</code></td><td>${B('Copy',`data-act="copy" data-txt="${esc(v)}" aria-label="Copy ${k}"`,'sm')}</td></tr>`).join('');
+ const w=ratio(h,'#FFFFFF'),k=ratio(h,'#000000');
+ $('pk-qk').innerHTML=`<div>On white<b>${r2(w)}:1</b>${grade(w)}</div><div>On black<b>${r2(k)}:1</b>${grade(k)}</div>`;
+ $('pk-near').innerHTML=ARC?nearest(h,5).map(([d,c])=>`<li><button class="nrow" data-act="cur" data-hex="${c[1]}"><span class="chip" style="background:${c[1]}"></span><span style="flex:1">${esc(c[0])}</span><code>${c[1]}</code><span class="sr">, difference ${(d*100).toFixed(1)}</span></button></li>`).join(''):'<li>Wait for the archive to load.</li>'}
+function setCur(h,msg){S.cur=h;save();render();if(msg)say(msg)}
+function bindIn(tid,cid,eid,set){
+ const t=$(tid),c=$(cid),e=$(eid);
+ t.addEventListener('change',()=>{const h=parse(t.value);if(h){e.textContent='';t.removeAttribute('aria-invalid');set(h)}else{t.setAttribute('aria-invalid','true');e.textContent='This is not a colour that the page can read. Type HEX, RGB, HSL or OKLCH, for example #E0197D.'}});
+ t.addEventListener('keydown',ev=>{if(ev.key==='Enter')t.dispatchEvent(new Event('change'))});
+ c.addEventListener('change',()=>{e.textContent='';set(c.value.toUpperCase())});
+ c.addEventListener('input',()=>{e.textContent='';set(c.value.toUpperCase())})}
+bindIn('pk-in','pk-col','pk-err',h=>setCur(h));
+
+/* ---------- Contrast ---------- */
+function fixes(fg,bg,t){
+ const[L,C,H]=lch(fg),out=[];
+ for(const dir of[-1,1]){for(let l=L;l>=0&&l<=1;l+=dir*.005){const h=fromLch(l,C,H);if(ratio(h,bg)>=t){out.push(h);break}}}
+ return out}
+function drawContrast(){
+ const{fg,bg}=S,r=ratio(fg,bg),p=$('ct-prev');p.style.background=bg;p.style.color=fg;
+ for(const[i,c,v]of[['ct-fg','ct-fgc',fg],['ct-bg','ct-bgc',bg]]){if(document.activeElement!==$(i))$(i).value=v;$(c).value=v.toLowerCase()}
+ $('ct-ratio').textContent=r2(r)+':1';
+ const T=[['Normal text, AA',4.5],['Normal text, AAA',7],['Large text, AA',3],['Large text, AAA',4.5],['Controls and graphics',3]];
+ $('ct-res').innerHTML=T.map(([n,t])=>`<li><span>${n} <span class="hint" style="display:inline">(${t}:1)</span></span>${r>=t?'<span class="ok">Pass</span>':'<span class="no">Fail</span>'}</li>`).join('');
+ const rows=[];for(const[n,t]of[['AA',4.5],['AAA',7]])if(r<t)for(const h of fixes(fg,bg,t))if(!rows.some(x=>x[1]===h))rows.push([n,h,ratio(h,bg)]);
+ $('ct-fix').innerHTML=r>=7?'<p>Your text colour already passes AAA. It is not necessary to change it.</p>':rows.length?rows.map(([n,h,q])=>`<div class="fx"><span class="chip" style="background:${h}"></span><span><code>${h}</code> ${r2(q)}:1 passes ${n}</span>${B('Use As Text',`data-act="fg" data-hex="${h}"`,'sm')}</div>`).join(''):'<p>No colour of this hue passes on this background. Try black or white text.</p>'}
+bindIn('ct-fg','ct-fgc','ct-fge',h=>{S.fg=h;save();render()});
+bindIn('ct-bg','ct-bgc','ct-bge',h=>{S.bg=h;save();render()});
+
+/* ---------- Harmony and scale ---------- */
+const HM={complementary:['Complementary',[0,180]],analogous:['Analogous',[-60,-30,0,30,60]],triadic:['Triadic',[0,120,240]],split:['Split Complementary',[0,150,210]],tetradic:['Tetradic (Rectangle)',[0,60,180,240]],square:['Square',[0,90,180,270]],mono:['Monochrome',null]};
+$('hm-type').innerHTML=Object.entries(HM).map(([k,[t]])=>`<option value="${k}">${t}</option>`).join('');
+$('hm-type').addEventListener('change',e=>{S.hm=e.target.value;save();render()});
+function harmony(){
+ const[L,C,H]=lch(S.cur),o=(HM[S.hm]||HM.triadic)[1];
+ if(!o)return[-.3,-.15,0,.12,.24].map(d=>d?fromLch(L+d,C,H):S.cur);
+ return o.map(d=>d?fromLch(L,C,(H+d+360)%360):S.cur)}
+function drawHarmony(){
+ $('hm-type').value=S.hm;
+ $('hm-strip').innerHTML=harmony().map((h,i)=>`<button class="tile gloss" style="background:${h};color:${ink(h)}" data-act="cur" data-hex="${h}"><span>${h===S.cur?'Base':'Colour '+(i+1)}</span><small>${h}</small><span class="sr">. Make current colour</span></button>`).join('')}
+const STEPS=[50,100,200,300,400,500,600,700,800,900,950],LS=[.97,.93,.87,.79,.7,.61,.52,.44,.36,.28,.21];
+function scale(){
+ const[L,C,H]=lch(S.cur);let bi=0;LS.forEach((l,i)=>{if(Math.abs(l-L)<Math.abs(LS[bi]-L))bi=i});
+ return LS.map((l,i)=>{if(i===bi)return S.cur;const sp=l>L?1-L:L,k=1-.75*((l-L)/(sp||1))**2;return fromLch(l,C*Math.max(k,.12),H)}).map((h,i)=>({h,step:STEPS[i],base:i===bi}))}
+function drawScale(){
+ const s=scale();
+ $('sc-list').innerHTML=`<div class="srow" aria-hidden="true"><span></span><span class="lab">Step</span><span class="lab c3">On white</span><span class="lab c4">On black</span><span></span></div>`+
+  s.map(({h,step,base})=>{const w=ratio(h,'#FFFFFF'),k=ratio(h,'#000000');return`<div class="srow${base?' base':''}"><button class="sw" style="background:${h}" data-act="cur" data-hex="${h}" aria-label="Make ${h} the current colour"></button><span><b>${step}</b> <code>${h}</code>${base?' Base':''}</span><span class="c3">${r2(w)}:1 ${grade(w)}</span><span class="c4">${r2(k)}:1 ${grade(k)}</span>${B('Add',`data-act="add" data-hex="${h}" data-name="Step ${step}" aria-label="Add step ${step} to the palette"`,'sm')}</div>`}).join('');
+ $('sc-css').textContent=':root {\n'+s.map(({h,step})=>`  --${slug(S.pre)}-${step}: ${h};`).join('\n')+'\n}'}
+
+/* ---------- Vision ---------- */
+function drawVision(){
+ const p=S.pal.length?S.pal:[{name:'Current',hex:S.cur}];
+ $('vs-rows').innerHTML=VIS.map(([n,M])=>`<div class="vrow"><h3>${n}</h3><div class="vstrip" role="img" aria-label="${esc(n)}: ${p.map(c=>esc(c.name)).join(', ')}">${p.map(c=>`<div style="background:${sim(c.hex,M)}"></div>`).join('')}</div></div>`).join('');
+ const out=[];
+ VIS.forEach(([n,M])=>{const L=p.map(c=>lab(sim(c.hex,M)));for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){const d=dist(L[i],L[j]);if(d<.06&&dist(lab(p[i].hex),lab(p[j].hex))>=.06)out.push(`<li><b>${esc(n.split(' (')[0])}:</b> ${esc(p[i].name)} and ${esc(p[j].name)} (difference ${(d*100).toFixed(1)})</li>`)}});
+ $('vs-close').innerHTML=out.length?`<p>These pairs look different in normal vision, but similar in one view. Do not use only colour to show the difference. Add a label, icon or pattern.</p><ul>${out.join('')}</ul>`:'<p>No pair looks similar in any view. Use labels as well as colour.</p>'}
+
+/* ---------- Library ---------- */
+const GRPS=[['decades','Decades'],['watch','Watch'],['phosphor','Phosphor'],['archive','Full Archive']];
+function drawBrowse(){
+ $('lb-grp').innerHTML=GRPS.map(([k,t])=>`<button class="df-seg-item${S.grp===k?' is-on':''}" aria-pressed="${S.grp===k}" data-act="grp" data-g="${k}">${t}</button>`).join('');
+ const b=$('lb-body');
+ if(S.grp==='archive'){
+  if(!ARC){b.innerHTML='<p>Wait for the archive to load.</p>';return}
+  if(!$('ar-q')){
+   const fams=[...new Set(ARC.map(c=>c[0].split(' ')[0]))].sort();
+   b.innerHTML=`<div class="filters"><div><label for="ar-q">Search the archive <span class="hint">Name or HEX, for example Saffron or #C5</span></label><input type="search" id="ar-q" autocomplete="off" spellcheck="false"></div><div><label for="ar-f">Hue family <span class="hint">${fams.length} families</span></label><select id="ar-f"><option value="">All Families</option>${fams.map(f=>`<option>${esc(f)}</option>`).join('')}</select></div></div><p id="ar-n" role="status"></p><div class="arch" id="ar-g"></div><div class="btns" style="margin-top:16px" id="ar-m"></div>`;
+   $('ar-q').value=S.q;$('ar-f').value=S.fam;
+   $('ar-q').addEventListener('input',e=>{S.q=e.target.value;arcN=96;save();drawArc()});
+   $('ar-f').addEventListener('change',e=>{S.fam=e.target.value;arcN=96;save();drawArc()})}
+  drawArc();return}
+ if(!LIB){b.innerHTML='<p>Wait for the library to load.</p>';return}
+ const g=LIB.groups.find(x=>x.id===S.grp)||LIB.groups[0];
+ b.innerHTML=`<div class="sets">${g.sets.map(s=>`<article class="set"><div><h3>${esc(s.name)}</h3><p class="s2">${esc(s.sub)}</p></div><div class="minis">${s.colours.map(c=>`<button style="background:${c.hex}" data-act="cur" data-hex="${c.hex}" aria-label="${esc(c.name)} ${c.hex}${c.role?', '+esc(c.role):''}. Make current colour" title="${esc(c.name)} ${c.hex}"></button>`).join('')}</div>${B('Use As Palette',`data-act="use-set" data-id="${esc(s.id)}" aria-label="Use ${esc(s.name)} as palette"`)}</article>`).join('')}</div>`}
+function drawArc(){
+ const q=S.q.trim().toLowerCase(),f=S.fam;
+ const m=ARC.filter(c=>(!f||c[0].startsWith(f+' '))&&(!q||c[0].toLowerCase().includes(q)||c[1].toLowerCase().includes(q.replace(/^#?/,'#'))));
+ $('ar-n').textContent=`${m.length.toLocaleString('en-AU')} colours match. The page shows ${Math.min(arcN,m.length)}.`;
+ $('ar-g').innerHTML=m.slice(0,arcN).map(c=>`<button data-act="cur" data-hex="${c[1]}"><span class="sw" style="background:${c[1]}"></span><span>${esc(c[0])}<br><code>${c[1]}</code></span></button>`).join('');
+ $('ar-m').innerHTML=m.length>arcN?B('Show 96 More','data-act="more"'):''}
+
+/* ---------- Palette ---------- */
+function drawPalette(){
+ const p=S.pal;
+ $('pl-list').innerHTML=p.length?p.map((c,i)=>`<li><span class="chip" style="background:${c.hex}"></span><span class="pn"><b>${esc(c.name)}</b> <code>${c.hex}</code></span><span class="btns">${B('Make Current',`data-act="pcur" data-i="${i}" aria-label="Make ${esc(c.name)} the current colour"`,'sm')}${B('Move Up',`data-act="up" data-i="${i}" aria-label="Move ${esc(c.name)} up"${i?'':' disabled'}`,'sm')}${B('Remove',`data-act="rm" data-i="${i}" aria-label="Remove ${esc(c.name)}"`,'sm')}</span></li>`).join(''):'<li>The palette is empty. Add the current colour or load a palette from the library.</li>';
+ $('pl-mx').innerHTML=p.length>1?`<table class="mx"><caption class="sr">Contrast ratio of each text colour on each background</caption><thead><tr><th scope="col"><span class="sr">Text colour</span></th>${p.map(c=>`<th scope="col"><span class="hdc" style="background:${c.hex}"></span><br>${esc(c.name)}</th>`).join('')}</tr></thead><tbody>${p.map(a=>`<tr><th scope="row"><span class="hdc" style="background:${a.hex}"></span> ${esc(a.name)}</th>${p.map(b=>{if(a===b)return'<td>-</td>';const r=ratio(a.hex,b.hex);return`<td><b>${r2(r)}</b>${grade(r)}</td>`}).join('')}</tr>`).join('')}</tbody></table>`:'<p>Add two or more colours to see the contrast of each pair.</p>'}
+function addCol(name,hex){
+ if(S.pal.some(c=>c.hex===hex)){say(hex+' is already in the palette.');return false}
+ if(S.pal.length>=12){say('The palette is full. Remove a colour first.');return false}
+ S.pal.push({name,hex});return true}
+
+/* ---------- Export ---------- */
+const slug=s=>String(s||'palette').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'palette';
+const FMT={css:'CSS Custom Properties',json:'JSON',tw:'Tailwind v4 Theme',scss:'SCSS Map',gpl:'GIMP Palette (.gpl)'};
+$('ex-fmt').innerHTML=Object.entries(FMT).map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
+$('ex-fmt').addEventListener('change',e=>{S.fmt=e.target.value;save();render()});
+$('ex-pre').addEventListener('input',e=>{S.pre=e.target.value;save();drawExport();drawScale()});
+function drawExport(){
+ const p=S.pal,pre=slug(S.pre),k=c=>slug(c.name);let o='';
+ $('ex-fmt').value=S.fmt;if(document.activeElement!==$('ex-pre'))$('ex-pre').value=S.pre;
+ if(S.fmt==='json')o=JSON.stringify({name:S.pre||'Palette',colours:p.map(c=>({name:c.name,hex:c.hex,rgb:'rgb('+rgbOf(c.hex).join(', ')+')'}))},null,2);
+ else if(S.fmt==='tw')o='@theme {\n'+p.map(c=>`  --color-${pre}-${k(c)}: ${c.hex};`).join('\n')+'\n}';
+ else if(S.fmt==='scss')o=`$${pre}: (\n`+p.map(c=>`  "${k(c)}": ${c.hex},`).join('\n')+'\n);';
+ else if(S.fmt==='gpl')o=`GIMP Palette\nName: ${S.pre||'Palette'}\nColumns: ${Math.min(p.length,8)}\n#\n`+p.map(c=>rgbOf(c.hex).map(v=>String(v).padStart(3)).join(' ')+'\t'+c.name).join('\n');
+ else o=':root {\n'+p.map(c=>`  --${pre}-${k(c)}: ${c.hex};`).join('\n')+'\n}';
+ $('ex-out').textContent=p.length?o:'The palette is empty.'}
+
+/* ---------- Motion ---------- */
+const RM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+const motionOn=()=>S.motion==null?!(RM&&RM.matches):!!S.motion;
+const RVSEL='.vh,.view>.panel,.grid2>*,.btns,.filters,.grp,.strip,.scale,.set,.srow,.vrow,.plist>li,.near>li,.arch>button,.fixes>*,.res,.scroll,pre:not(.sr),.note,h3';
+let rvIO=null,rvFresh=false,rvQueued=false;
+function setMotion(){document.documentElement.classList.toggle('motion',!!rvIO&&motionOn())}
+function rvScan(){rvQueued=false;if(!rvIO)return;const vh=innerHeight;
+ $('main').querySelectorAll(RVSEL).forEach(el=>{if(el.dataset.rv)return;el.dataset.rv='1';
+  if(el.parentElement&&el.parentElement.closest('.rv'))return;
+  el.classList.add('rv');const r=el.getBoundingClientRect();
+  if(!rvFresh&&el.offsetParent!==null&&r.top<vh&&r.bottom>0){el.classList.add('in');return}
+  rvIO.observe(el)});
+ rvFresh=false}
+function rvQueue(){if(!rvQueued){rvQueued=true;requestAnimationFrame(rvScan)}}
+function rvView(v){if(!rvIO)return;rvFresh=true;const sec=$('v-'+v);if(sec)sec.querySelectorAll('.rv').forEach(el=>{el.classList.remove('in');el.style.removeProperty('--rd');rvIO.observe(el)});rvQueue()}
+if('IntersectionObserver' in window){
+ rvIO=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top).forEach((e,i)=>{e.target.style.setProperty('--rd',Math.min(i,6)*70+'ms');e.target.classList.add('in');rvIO.unobserve(e.target)})},{rootMargin:'0px 0px -6% 0px'});
+ new MutationObserver(rvQueue).observe($('main'),{childList:true,subtree:true});
+ if(RM&&RM.addEventListener)RM.addEventListener('change',()=>{setMotion();drawCells()});
+}
+
+addEventListener('scroll',()=>document.documentElement.classList.toggle('scrolled',scrollY>48),{passive:true});
+
+/* ---------- Footer ---------- */
+function drawCells(){
+ const r=ratio(S.fg,S.bg);
+ const dark=S.theme==='launch';
+ $('cells').innerHTML=`<div class="cell cur"><span class="chip" style="background:${S.cur}"></span><span>Current colour <code>${S.cur}</code></span></div><div class="cell">${B('Palette '+S.pal.length+' of 12','data-act="go" data-v="palette"','sm')}</div><div class="cell">${B('Contrast '+r2(r)+':1 '+grade(r),'data-act="go" data-v="contrast"','sm')}</div><div class="cell">${B('Launch Theme '+(dark?'On':'Off'),`data-act="theme" aria-pressed="${dark}"`,'sm')}</div><div class="cell">${B('Motion Effects '+(motionOn()?'On':'Off'),`data-act="motion" aria-pressed="${motionOn()}"`,'sm')}</div>`;
+ $('tb-cur').innerHTML=`<span class="chip" style="background:${S.cur}"></span><span>${esc(nameOf(S.cur))}</span>`;
+ document.documentElement.dataset.theme=dark?'launch':'aqua';setMotion()}
+
+function render(){
+ drawCells();
+ ({guide:()=>{},pick:drawPick,contrast:drawContrast,harmony:drawHarmony,scale:drawScale,vision:drawVision,browse:drawBrowse,palette:drawPalette,export:drawExport})[view]()}
+
+/* ---------- Actions ---------- */
+async function copy(t,btn){
+ try{await navigator.clipboard.writeText(t);say('The text is on your clipboard.');const g=btn&&(btn.querySelector('.df-btn-gel')||btn);if(g){const o=g.textContent;g.textContent='Copied';setTimeout(()=>g.textContent=o,1200)}}
+ catch(e){say('The page cannot copy here. Select the text and copy it.')}}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,d=b.dataset;
+ if(a==='tab'){const m=d.k;go(SUBS[m]?S.sub[m]:m)}
+ else if(a==='go')go(d.v,true);
+ else if(a==='open'){const m=d.k;go(SUBS[m]?S.sub[m]:m,true)}
+ else if(a==='sub')go(d.v);
+ else if(a==='cur')setCur(d.hex,'Current colour is '+d.hex+'.');
+ else if(a==='fg'){S.fg=d.hex;save();render();say('Text colour is '+d.hex+'.')}
+ else if(a==='to-contrast'){S.fg=S.cur;save();go('contrast')}
+ else if(a==='ct-cur'){S.fg=S.cur;save();render()}
+ else if(a==='swap'){[S.fg,S.bg]=[S.bg,S.fg];save();render();say('The text and background colours changed places.')}
+ else if(a==='add-cur'){if(addCol(nameOf(S.cur).replace(/^Near /,''),S.cur)){save();render();say(S.cur+' is now in the palette.')}}
+ else if(a==='add'){if(addCol(d.name,d.hex)){save();render();say(d.hex+' is now in the palette.')}}
+ else if(a==='hm-add'){let n=0;harmony().forEach((h,i)=>{if(addCol(nameOf(h).replace(/^Near /,''),h))n++});save();render();say(n+' colours are now in the palette.')}
+ else if(a==='sc-add'){let n=0;scale().forEach(({h,step})=>{if(addCol(slug(S.pre)+' '+step,h))n++});save();render();say(n+' colours are now in the palette.')}
+ else if(a==='grp'){S.grp=d.g;save();render()}
+ else if(a==='more'){arcN+=96;drawArc()}
+ else if(a==='use-set'){const s=LIB.groups.flatMap(g=>g.sets).find(x=>x.id===d.id);if(s){undo=S.pal.slice();S.pal=s.colours.slice(0,12).map(c=>({name:c.name,hex:c.hex}));save();go('palette');$('pl-toast').innerHTML=`<span>The palette is now ${esc(s.name)}.</span>${B('Undo','data-act="undo"','sm')}`;say('The palette is now '+s.name+'.')}}
+ else if(a==='pcur')setCur(S.pal[+d.i].hex,'Current colour is '+S.pal[+d.i].hex+'.');
+ else if(a==='up'){const i=+d.i;if(i>0){[S.pal[i-1],S.pal[i]]=[S.pal[i],S.pal[i-1]];save();render()}}
+ else if(a==='rm'){undo=S.pal.slice();const c=S.pal.splice(+d.i,1)[0];save();render();$('pl-toast').innerHTML=`<span>The page removed ${esc(c.name)}.</span>${B('Undo','data-act="undo"','sm')}`;say('The page removed '+c.name+'.')}
+ else if(a==='clear'){if(!S.pal.length)return;undo=S.pal.slice();S.pal=[];save();render();$('pl-toast').innerHTML='<span>The palette is empty.</span>'+B('Undo','data-act="undo"','sm');say('The palette is empty.')}
+ else if(a==='undo'){if(undo){S.pal=undo;undo=null;save();render();$('pl-toast').innerHTML='';say('The palette is back to how it was.')}}
+ else if(a==='theme'){S.theme=S.theme==='launch'?'aqua':'launch';save();drawCells();say(S.theme==='launch'?'Launch theme is on.':'Aqua theme is on.');const t=document.querySelector('[data-act=theme]');if(t)t.focus()}
+ else if(a==='motion'){S.motion=!motionOn();save();drawCells();say(motionOn()?'Motion effects are on.':'Motion effects are off.');const t=document.querySelector('[data-act=motion]');if(t)t.focus()}
+ else if(a==='copy')copy(d.txt!=null?d.txt:$(d.src).textContent,b)});
+
+/* ---------- Data ---------- */
+go(location.hash.slice(1)||(S.seenGuide?'pick':'guide'));if(!S.seenGuide){S.seenGuide=true;save()}
+fetch('library.json').then(r=>r.json()).then(j=>{LIB=j;if(view==='browse')render()}).catch(()=>{$('lb-body').innerHTML='<p>The library did not load. Reload the page to try again.</p>'});
+fetch('archive.json').then(r=>r.json()).then(j=>{ARC=j.map(([n,h])=>[n,h,lab(h)]);render()}).catch(()=>{if(view==='browse')$('lb-body').innerHTML='<p>The archive did not load. Reload the page to try again.</p>'});
+}
+</script>
+<script>/* Logo goes home: clicking the logo or app name returns to the home screen. */
+(()=>{const B=".df-toolbar .df-logo",H="[role=tab][data-act=\"tab\"]";
+const home=()=>{try{if(H==="reload"){location.href=location.href.split("#")[0];return}
+ if(H.startsWith("hash:")){const x=H.slice(5);if(location.hash!==x)location.hash=x;else dispatchEvent(new HashChangeEvent("hashchange"))}
+ else if(H!=="top"){const t=document.querySelector(H);if(t)t.click()}}catch(e){}
+ scrollTo({top:0,behavior:"smooth"});document.querySelectorAll("main,[role=main]").forEach(m=>{if(m.scrollTop)m.scrollTop=0})};
+const tag=()=>document.querySelectorAll(B).forEach(el=>{if(el.dataset.homeLink)return;el.dataset.homeLink="1";el.style.cursor="pointer";if(!el.title)el.title="Go to the home screen";
+ if(!el.matches("a[href],button")){el.setAttribute("role","link");el.tabIndex=0;el.setAttribute("aria-label",(el.getAttribute("aria-label")||el.textContent.replace(/\s+/g," ").trim())+". Go to the home screen")}});
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(B)){e.preventDefault();e.stopPropagation();home()}},true);
+document.addEventListener("keydown",e=>{const el=e.target.closest&&e.target.closest(B);if(el&&(e.key==="Enter"||(e.key===" "&&!el.matches("a[href]")))){e.preventDefault();e.stopPropagation();home()}},true);
+tag();new MutationObserver(tag).observe(document.documentElement,{childList:true,subtree:true})})();
+</script>
+</body>
+</html>
