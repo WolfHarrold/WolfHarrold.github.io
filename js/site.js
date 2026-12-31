@@ -43,8 +43,74 @@
       </a>
     </li>`;
 
+  const $ = id => document.getElementById(id);
   const live = (window.BUILDS || []).filter(b => b.live);
-  const grid = document.getElementById('grid');
-  grid.innerHTML = live.map(card).join('');
-  document.getElementById('count').textContent = live.length === 1 ? '1 build' : `${live.length} builds`;
+  const subjects = (window.SUBJECTS || []).map(s => ({ ...s, n: live.filter(b => s.tags.includes(b.tag)).length })).filter(s => s.n);
+  const subjectOf = b => (subjects.find(s => s.tags.includes(b.tag)) || {}).id;
+  const total = live.length === 1 ? '1 build' : `${live.length} builds`;
+  $('count').textContent = total;
+
+  // Cards. Each card keeps its place in the list so the entrance can step through them.
+  const grid = $('grid');
+  grid.innerHTML = live.map((b, i) => card(b).replace('<li', `<li style="--i:${Math.min(i, 12)}" data-subject="${esc(subjectOf(b) || '')}" data-find="${esc((b.title + ' ' + b.line + ' ' + b.tag).toLowerCase())}"`)).join('');
+  const items = [...grid.children];
+
+  // Subject chips
+  let pick = 'all';
+  const chips = $('chips');
+  chips.innerHTML = [{ id: 'all', label: 'All', n: live.length }, ...subjects]
+    .map(s => `<button type="button" class="chip" data-subject="${esc(s.id)}" aria-pressed="${s.id === 'all'}">${esc(s.label)} <span>${s.n}</span></button>`).join('');
+
+  const q = $('q'), status = $('status'), empty = $('empty');
+  function apply() {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const li of items) {
+      const ok = (pick === 'all' || li.dataset.subject === pick) && words.every(w => li.dataset.find.includes(w));
+      li.hidden = !ok; if (ok) shown++;
+    }
+    for (const c of chips.children) c.setAttribute('aria-pressed', String(c.dataset.subject === pick));
+    const filtered = pick !== 'all' || words.length;
+    status.textContent = filtered ? `Showing ${shown} of ${total}` : '';
+    empty.hidden = shown > 0;
+  }
+  function setPick(id) { pick = id; apply(); }
+  chips.addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) setPick(c.dataset.subject); });
+  q.addEventListener('input', apply);
+  $('clear').addEventListener('click', () => { q.value = ''; setPick('all'); q.focus(); });
+  apply();
+
+  // Surprise Me: open a random build
+  $('surprise').addEventListener('click', () => { const b = live[Math.floor(Math.random() * live.length)]; if (b) location.href = b.url; });
+
+  // Terminal summary
+  const pad = (s, n) => s + ' '.repeat(Math.max(1, n - s.length));
+  const news = window.NEWS || [];
+  const term = $('term');
+  term.innerHTML = [
+    '<span class="p">$</span> ls builds/',
+    ...subjects.map(s => `  ${esc(pad(s.id + '/', 10))}<span class="n">${s.n}</span>`),
+    `<span class="p">$</span> cat news.txt`,
+    news[0] ? `  ${esc(news[0].text)}` : '',
+    '<span class="p">$</span> <span class="cur" aria-hidden="true"></span>'
+  ].filter(Boolean).join('\n');
+
+  // News list
+  const fmt = d => new Date(d + 'T00:00:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
+  $('newslist').innerHTML = news.map(n => `<li><time datetime="${esc(n.date)}">${esc(fmt(n.date))}</time><span>${n.url ? `<a href="${esc(n.url)}">${esc(n.text)}</a>` : esc(n.text)}</span></li>`).join('');
+
+  // Subjects in About: each one filters the grid
+  $('subjects').innerHTML = subjects.map(s => `<li><a href="#builds" data-subject="${esc(s.id)}">${esc(s.label)} <span>${s.n}</span></a></li>`).join('');
+  $('subjects').addEventListener('click', e => { const a = e.target.closest('a[data-subject]'); if (!a) return; q.value = ''; setPick(a.dataset.subject); });
+
+  // Ideas box: opens a new GitHub issue with the idea filled in
+  const form = $('ideaform'), it = $('idea-title'), ib = $('idea-body'), err = $('idea-err');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const title = it.value.trim();
+    if (!title) { err.textContent = 'Write your idea in a few words first.'; it.setAttribute('aria-invalid', 'true'); it.focus(); return; }
+    err.textContent = ''; it.removeAttribute('aria-invalid');
+    const body = (ib.value.trim() || 'No more details.') + '\n\n_Sent from the Ideas Box on wolfharrold.com_';
+    location.href = 'https://github.com/WolfHarrold/WolfHarrold.github.io/issues/new?title=' + encodeURIComponent('Idea: ' + title) + '&body=' + encodeURIComponent(body);
+  });
 }

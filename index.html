@@ -14,9 +14,23 @@
 <body>
 <a class="skip" href="#builds">Skip to the builds</a>
 
-<header class="wrap">
-  <div class="brand">
-    <svg class="mark" viewBox="0 0 210 196" aria-hidden="true" focusable="false">
+<nav class="topnav" aria-label="Site">
+  <div class="wrap topnav-in">
+    <a class="navbrand" href="#top">Wolf Harrold</a>
+    <ul>
+      <li><a href="#builds">Builds</a></li>
+      <li><a href="#news">New</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#help">Help Out</a></li>
+      <li><a href="#ideas">Ideas</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="wrap hero" id="top">
+  <div class="hero-text">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 210 196" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f1f6b"/><stop offset=".05" stop-color="#7f50bb"/><stop offset=".31" stop-color="#7f50bb"/><stop offset=".35" stop-color="#66399c"/><stop offset=".53" stop-color="#66399c"/><stop offset=".56" stop-color="#6e42a6"/><stop offset=".9" stop-color="#7448ad"/><stop offset=".99" stop-color="#a684d8"/><stop offset="1" stop-color="#3f1f6b"/></linearGradient>
         <radialGradient id="mr" cx=".6" cy="1.04" r=".7"><stop offset="0" stop-color="#d2b8f2" stop-opacity=".85"/><stop offset=".55" stop-color="#a684d8" stop-opacity=".25"/><stop offset="1" stop-color="#a684d8" stop-opacity="0"/></radialGradient>
@@ -35,24 +49,99 @@
         <rect x="107" y="105" width="43" height="16" rx="3" fill="url(#ml)"/>
       </g>
     </svg>
-    <h1>Wolf Harrold</h1>
+      <h1>Wolf Harrold</h1>
+    </div>
+    <div class="tagline">
+      <span class="pill">Tools And Builds</span>
+      <span class="count" id="count"></span>
+    </div>
+    <p class="intro">Things I made for fun and for real life. Pick a card to open it.</p>
+    <div class="actions">
+      <button class="gel" type="button" id="surprise">Surprise Me</button>
+      <a class="btn" href="#about">About This Site</a>
+    </div>
   </div>
-  <div class="tagline">
-    <span class="pill">Tools And Builds</span>
-    <span class="count" id="count" role="status"></span>
+  <div class="term" role="group" aria-label="Site summary">
+    <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>wolf@harrold: ~</span></div>
+    <pre class="term-body" id="term"></pre>
   </div>
-  <p class="intro" style="margin-top:16px">Things I made for fun and for real life. Pick a card to open it.</p>
 </header>
 
 <main id="builds" class="wrap" tabindex="-1">
-  <h2>All Builds</h2>
+  <section class="finder" aria-labelledby="find-h">
+    <h2 id="find-h">Find A Build</h2>
+    <div class="search">
+      <label for="q" class="sr-only">Search the builds</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
+      <input type="search" id="q" placeholder="Search, for example: map, 3D, money" autocomplete="off" enterkeyhint="search">
+    </div>
+    <div class="chips" role="group" aria-label="Pick a subject" id="chips"></div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
   <ul class="grid" id="grid"></ul>
+  <div class="empty" id="empty" hidden>
+    <p>No builds match your search.</p>
+    <button class="btn" type="button" id="clear">Show all builds</button>
+  </div>
   <noscript><p>Turn on JavaScript to see the builds.</p></noscript>
 </main>
 
+<section class="wrap band" id="news" aria-labelledby="news-h">
+  <h2 id="news-h">New On The Site</h2>
+  <ol class="news" id="newslist"></ol>
+</section>
+
+<section class="wrap band" id="about" aria-labelledby="about-h">
+  <h2 id="about-h">About This Site</h2>
+  <div class="panels">
+    <article class="panel">
+      <h3>What These Are</h3>
+      <p>Small web tools, games, guides and 3D builds. Each one runs in your browser. You do not need an account.</p>
+    </article>
+    <article class="panel">
+      <h3>Why I Build Them</h3>
+      <p>I build things to learn, to fix my own problems and for fun. When a build is useful, I put it here so you can use it too.</p>
+    </article>
+    <article class="panel">
+      <h3>What They Can Help With</h3>
+      <p>Get ready for tax time, check a design, find old maps, explore space and models of the future, or just play.</p>
+    </article>
+  </div>
+  <h3 class="sub-h">Subjects I Cover</h3>
+  <ul class="subjects" id="subjects"></ul>
+</section>
+
+<section class="wrap band" id="help" aria-labelledby="help-h">
+  <h2 id="help-h">Help Out</h2>
+  <ol class="steps">
+    <li><strong>Found a problem?</strong> Tell me on GitHub. <a href="https://github.com/WolfHarrold/WolfHarrold.github.io/issues">Report a problem</a>.</li>
+    <li><strong>Know a fix?</strong> Send a change as a pull request to <a href="https://github.com/WolfHarrold/WolfHarrold.github.io">the site's code</a>.</li>
+    <li><strong>Like a build?</strong> Share its link with a friend.</li>
+  </ol>
+  <p class="note">GitHub needs a free account. What you post there is public, so do not add private details.</p>
+</section>
+
+<section class="wrap band" id="ideas" aria-labelledby="ideas-h">
+  <h2 id="ideas-h">Ideas Box</h2>
+  <p class="lead">Got an idea for a new build, or a way to make one better? Write it here.</p>
+  <form class="ideas" id="ideaform" novalidate>
+    <div class="field">
+      <label for="idea-title">Your idea in a few words</label>
+      <input type="text" id="idea-title" maxlength="80" required aria-describedby="idea-err">
+    </div>
+    <div class="field">
+      <label for="idea-body">Tell me more <span class="opt">(optional)</span></label>
+      <textarea id="idea-body" rows="4" maxlength="2000"></textarea>
+    </div>
+    <p class="err" id="idea-err" role="alert"></p>
+    <button class="gel" type="submit">Send idea on GitHub</button>
+  </form>
+  <p class="note">This opens GitHub with your idea filled in. You need a free GitHub account to post it. Ideas are public, so do not add private details.</p>
+</section>
+
 <footer class="wrap">
   <p>Made by Wolf Harrold in the Phosphor DragonFruit style.</p>
-  <p>This site has no trackers and no cookies.</p>
+  <p>This site has no trackers, no cookies and no sign-up.</p>
 </footer>
 
 <script src="js/builds.js"></script>

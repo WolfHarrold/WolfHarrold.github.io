@@ -34,3 +34,21 @@ window.BUILDS = [
   { id: "basic-rate", title: "Basic Rate Calculator", line: "Work out the basic rate of pay from Centrelink income.", tag: "Money", url: "https://wolfharrold.github.io/Centrelink-Basic-Rate-Calculator/", tone: "#b8580f", icon: "calc", live: true },
 
 ];
+
+// Subjects: each card tag belongs to one subject. The chips and the terminal use these.
+window.SUBJECTS = [
+  { id: "3d", label: "3D", tags: ["3D room", "3D"] },
+  { id: "games", label: "Games And Fun", tags: ["Games", "Satire"] },
+  { id: "science", label: "Science", tags: ["Sim", "Model"] },
+  { id: "maps", label: "Maps", tags: ["Map", "Maps"] },
+  { id: "design", label: "Design And Art", tags: ["Design", "Art"] },
+  { id: "making", label: "Making", tags: ["Electronics", "3D print"] },
+  { id: "tools", label: "Tools", tags: ["Tool"] },
+  { id: "money", label: "Money", tags: ["Money"] }
+];
+
+// New on the site. Newest first. date is YYYY-MM-DD.
+window.NEWS = [
+  { date: "2027-01-01", text: "Knight Time Test Arena is here. A 3D knight with 313 moves.", url: "builds/knight-time/" },
+  { date: "2026-12-31", text: "The site goes live with 21 builds." }
+];
