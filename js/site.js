@@ -38,7 +38,9 @@
   // a full-width picture in the subject's bold colour, tag pills, then an action row.
   const POST = {
     open: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
-    share: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l6 6-6 6M20 11H10a6 6 0 0 0-6 6v2"/></svg>'
+    share: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l6 6-6 6M20 11H10a6 6 0 0 0-6 6v2"/></svg>',
+    heart: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>',
+    comment: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L5 20v-4H4z"/></svg>'
   };
   // Bold panel colour (c) and the ink that reads on it (g), one for each subject.
   const PANEL = {
@@ -66,8 +68,11 @@
           ${same ? '' : `<button type="button" class="tagp" data-find="${esc(b.tag)}">${esc(b.tag)}</button>`}
         </div>
         <div class="bar">
-          <a class="act" href="${esc(b.url)}" aria-label="Open ${esc(b.title)}">${POST.open}<span>Open</span></a>
+          <button type="button" class="act" data-talk="${esc(b.id)}" aria-label="Heart ${esc(b.title)}">${POST.heart}<span>Heart</span></button>
+          <button type="button" class="act" data-talk="${esc(b.id)}" aria-label="Comments on ${esc(b.title)}">${POST.comment}<span>Comments</span></button>
           <button type="button" class="act" data-share="${esc(b.url)}" data-title="${esc(b.title)}" aria-label="Share ${esc(b.title)}">${POST.share}<span>Share</span></button>
+          <span class="sp"></span>
+          <a class="act" href="${esc(b.url)}" aria-label="Open ${esc(b.title)}" title="Open">${POST.open}</a>
         </div>
       </article>
     </li>`;
@@ -185,4 +190,33 @@
   // Bell: what is new on the site since the last visit on this device
   Shell.bell({ button: $('bellBtn'), key: 'wh-news-seen', title: 'New On The Site', items: news, fmt });
   Shell.toTop();
+
+  // Hearts and comments: a sheet slides up with the build's GitHub discussion (giscus),
+  // the same way the Memes page works. One discussion for each build id.
+  const GISCUS = { repo: 'WolfHarrold/WolfHarrold.github.io', repoId: 'R_kgDOWou-rw', category: 'Announcements', categoryId: 'DIC_kwDOWou-r84DO64m' };
+  const sheet = $('talk'), sheetBody = $('talkBody');
+  const talk = Shell.drawer({ el: sheet, scrim: $('talkScrim'), behind: [$('page')], swipe: false });
+  function openTalk(id, from) {
+    const b = live.find(x => x.id === id); if (!b) return;
+    $('talkTitle').textContent = b.title;
+    $('talkOpen').href = b.url;
+    sheetBody.innerHTML = '<div class="giscus"></div>';
+    const t = document.documentElement.dataset.theme;
+    const s = document.createElement('script');
+    const a = {
+      src: 'https://giscus.app/client.js', 'data-repo': GISCUS.repo, 'data-repo-id': GISCUS.repoId,
+      'data-category': GISCUS.category, 'data-category-id': GISCUS.categoryId,
+      'data-mapping': 'specific', 'data-term': 'wolfharrold-build-' + b.id, 'data-strict': '1',
+      'data-reactions-enabled': '1', 'data-emit-metadata': '0', 'data-input-position': 'bottom',
+      'data-theme': t === 'light' ? 'light' : t === 'dark' ? 'catppuccin_mocha' : 'preferred_color_scheme',
+      'data-lang': 'en', 'data-loading': 'lazy', crossorigin: 'anonymous'
+    };
+    for (const k in a) s.setAttribute(k, a[k]);
+    s.async = true;
+    sheetBody.appendChild(s);
+    talk.open(from);
+  }
+  grid.addEventListener('click', e => { const t = e.target.closest('[data-talk]'); if (t) openTalk(t.dataset.talk, t); });
+  $('talkClose').addEventListener('click', () => talk.close('user'));
+  $('talkOpen').addEventListener('click', () => talk.close('nav'));
 }
