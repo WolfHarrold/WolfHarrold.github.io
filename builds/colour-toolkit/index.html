@@ -211,6 +211,19 @@ pre{background:var(--surface-panel);color:var(--ink);border:1px solid var(--hair
 }
 @media(max-width:520px){.tb .tb-cur{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.logo{--df-logo:34px}}
 @media(prefers-reduced-motion:reduce){:not(.rv){transition:none!important;animation:none!important}}
+/* Tidy-up (Jan 2027): buttons a little smaller. Size only; the look does not change. */
+.df-btn{min-height:38px}
+.df-btn-gel{min-height:38px;padding-top:0;padding-bottom:0;font-size:15px}
+.df-btn.sm .df-btn-gel{padding:0 13px}
+.df-seg-item{min-height:38px;font-size:15px}
+select{min-height:38px;padding:6px 36px 6px 13px}
+input[type=color]{height:38px}
+/* Closed help sections */
+.more{margin-top:16px;background:var(--surface-page);border:1px solid var(--hairline);border-radius:var(--radius-md);padding:0 16px;box-shadow:var(--shadow-contact)}
+.more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;list-style-position:inside}
+.more summary h3{display:inline;margin:0}
+.more[open] summary{border-bottom:1px solid var(--hairline);margin-bottom:10px}
+.more>:last-child{margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -238,18 +251,18 @@ pre{background:var(--surface-panel);color:var(--ink);border:1px solid var(--hair
    <main id="main" tabindex="-1">
 
  <section class="view" id="v-guide" aria-labelledby="h-guide">
-  <div class="vh"><h2 id="h-guide">How To Use</h2><p class="lead">Use this toolkit to choose colours, check them and copy them into your projects. The tools are on the left. The colour that you work on is the current colour.</p></div>
+  <div class="vh"><h2 id="h-guide">How To Use</h2><p class="lead">Choose, check and copy colours for your projects. The tools are on the left.</p></div>
   <div class="panel"><h3>Watch The Walkthrough</h3><video class="walk" controls preload="metadata" poster="guide/walkthrough-poster.jpg" aria-describedby="walk-d"><source src="guide/walkthrough.mp4" type="video/mp4"><a href="guide/walkthrough.mp4">Download the walkthrough video</a></video><p class="note" id="walk-d">The video is 57 seconds long. It has calm music and no voice. It shows the same 8 steps as the list below.</p></div>
   <div class="panel"><h3>Make A Palette</h3><div class="df-steps"><ol class="df-steps-list"><li class="df-step"><span class="df-step-num" aria-hidden="true">1.</span><span class="df-step-text">Select <b>Pick</b>. Type a colour code in the <b>Colour value</b> box, for example #6C3FA3.</span></li><li class="df-step"><span class="df-step-num" aria-hidden="true">2.</span><span class="df-step-text">Select <b>Add To Palette</b>. The colour goes into your working palette.</span></li><li class="df-step"><span class="df-step-num" aria-hidden="true">3.</span><span class="df-step-text">Select <b>Harmony</b>.</span></li><li class="df-step"><span class="df-step-num" aria-hidden="true">4.</span><span class="df-step-text">Select <b>Add All To Palette</b>. The page adds colours that go well with your colour.</span></li><li class="df-step"><span class="df-step-num" aria-hidden="true">5.</span><span class="df-step-text">Select <b>Library</b>.</span></li><li class="df-step"><span class="df-step-num" aria-hidden="true">6.</span><span class="df-step-text">Select <b>Palette</b> at the top of the page. The table shows which colour pairs are easy to read.</span></li><li class="df-step"><span class="df-step-num" aria-hidden="true">7.</span><span class="df-step-text">Select <b>Export</b>.</span></li><li class="df-step"><span class="df-step-num" aria-hidden="true">8.</span><span class="df-step-text">Select <b>Copy Code</b>. Then paste the code into your project.</span></li></ol></div></div>
   <div class="panel"><h3>What Each Tool Does</h3><ul class="tools"><li><span class="df-source-icon" style="--df-tone:var(--pitaya)" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 2.5c3.3 4.3 5.2 7 5.2 9.6a5.2 5.2 0 0 1-10.4 0c0-2.6 1.9-5.3 5.2-9.6z" stroke="none"/></svg></span><div><h4>Pick</h4><p>Type or select one colour. The page shows its codes, the nearest archive colours and the contrast on white and black.</p></div><button class="df-btn sm" data-act="open" data-k="pick" aria-label="Open Pick"><span class="df-btn-gel">Open</span></button></li><li><span class="df-source-icon" style="--df-tone:var(--candy-graphite)" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5" fill="none" stroke-width="2"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" stroke="none"/></svg></span><div><h4>Contrast</h4><p>Set a text colour and a background colour. The page shows Pass or Fail for easy reading.</p></div><button class="df-btn sm" data-act="open" data-k="contrast" aria-label="Open Contrast"><span class="df-btn-gel">Open</span></button></li><li><span class="df-source-icon" style="--df-tone:var(--candy-grape)" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="5" r="2.8" stroke="none"/><circle cx="4.8" cy="14.2" r="2.8" stroke="none"/><circle cx="15.2" cy="14.2" r="2.8" stroke="none"/></svg></span><div><h4>Harmony</h4><p>Get colours that go well with the current colour. <b>Tints And Shades</b> gives lighter and darker versions of it.</p></div><button class="df-btn sm" data-act="open" data-k="harmony" aria-label="Open Harmony"><span class="df-btn-gel">Open</span></button></li><li><span class="df-source-icon" style="--df-tone:var(--candy-blueberry)" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M1.8 10S5 4.6 10 4.6 18.2 10 18.2 10 15 15.4 10 15.4 1.8 10 1.8 10z" fill="none" stroke-width="1.8"/><circle cx="10" cy="10" r="2.6" stroke="none"/></svg></span><div><h4>Vision</h4><p>See your working palette as people with colour blindness see it.</p></div><button class="df-btn sm" data-act="open" data-k="vision" aria-label="Open Vision"><span class="df-btn-gel">Open</span></button></li><li><span class="df-source-icon" style="--df-tone:var(--candy-bondi)" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="6" rx="1.5" stroke="none"/><rect x="11" y="3" width="6" height="6" rx="1.5" stroke="none"/><rect x="3" y="11" width="6" height="6" rx="1.5" stroke="none"/><rect x="11" y="11" width="6" height="6" rx="1.5" stroke="none"/></svg></span><div><h4>Library</h4><p>Browse your saved palettes and search the full archive. <b>Palette</b> holds up to 12 colours. <b>Export</b> gives the code.</p></div><button class="df-btn sm" data-act="open" data-k="library" aria-label="Open Library"><span class="df-btn-gel">Open</span></button></li></ul></div>
-  <div class="panel"><h3>The Bar At The Bottom</h3><dl class="barlist">
+  <details class="more"><summary><h3>About The Bar At The Bottom</h3></summary><dl class="barlist">
    <dt>Current colour</dt><dd>The colour that you work on now. On most pages, select a colour square to make it the current colour.</dd>
    <dt>Palette</dt><dd>Shows how many colours are in your working palette. Select it to open the palette.</dd>
    <dt>Contrast</dt><dd>Shows the contrast of your text colour on your background colour. Select it to open the check.</dd>
    <dt>Launch Theme</dt><dd>Changes the page to the dark theme.</dd>
    <dt>Motion Effects</dt><dd>Turns the slide-in effect on or off.</dd>
-  </dl></div>
-  <p class="note">The page keeps your palette in this browser. A different browser or device does not show the same palette.</p>
+  </dl></details>
+  <details class="more"><summary><h3>About Your Saved Palette</h3></summary><p class="note">The page keeps your palette in this browser. A different browser or device does not show the same palette.</p></details>
  </section>
 
  <section class="view" id="v-pick" aria-labelledby="h-pick">

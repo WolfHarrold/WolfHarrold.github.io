@@ -15,10 +15,10 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 button{font:inherit;color:inherit;cursor:pointer}
 #top{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none;z-index:5}
 #top h1{font-size:19px;font-weight:600;margin:0 auto 0 4px;text-shadow:0 1px 8px rgba(0,0,0,.7);white-space:nowrap}
-.btn{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:15px;font-weight:500;white-space:nowrap}
+.btn{pointer-events:auto;min-height:38px;padding:0 13px;border-radius:22px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:15px;font-weight:500;white-space:nowrap}
 .btn:focus-visible,.pl:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .btn.on{background:var(--acc);color:#082622;border-color:var(--acc)}
-#places{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 54px);right:max(10px,env(safe-area-inset-right));width:min(280px,calc(100% - 20px));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px;display:none;z-index:6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#places{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 48px);right:max(10px,env(safe-area-inset-right));width:min(280px,calc(100% - 20px));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px;display:none;z-index:6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #places.show{display:block}
 .pl{display:block;width:100%;text-align:left;min-height:44px;padding:8px 12px;border:0;border-radius:9px;background:none}
 .pl:hover{background:rgba(255,255,255,.08)}
@@ -29,7 +29,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #help p{margin:4px 0;color:var(--dim)}
 #help b{color:var(--ink);font-weight:600}
 #help .x{float:right;min-height:32px;padding:0 12px;margin:-4px -6px 0 8px}
-#where{position:fixed;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 62px);transform:translateX(-50%);padding:6px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none;z-index:4;white-space:nowrap}
+#where{position:fixed;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 56px);transform:translateX(-50%);padding:6px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none;z-index:4;white-space:nowrap}
 #where.show{opacity:1}
 #load{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#18303a 0%,#07090a 70%);z-index:10;transition:opacity .8s}
 #load.done{opacity:0;pointer-events:none}
@@ -45,10 +45,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 #padL{left:max(24px,env(safe-area-inset-left))}
 #padR{right:max(24px,env(safe-area-inset-right))}
 .pad i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:rgba(238,241,240,.35)}
-.touch #help{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 112px)}
+.touch #help{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 106px)}
 #cross{position:fixed;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:rgba(255,255,255,.7);z-index:2;display:none}
 .locked #cross{display:block}
-@media(max-width:600px){#top h1{font-size:17px;width:100%;margin-bottom:2px}.btn{padding:0 13px;font-size:14px}}
+@media(max-width:600px){#top h1{font-size:17px;width:100%;margin-bottom:2px}.btn{padding:0 10px;font-size:14px}}
+.touch-only{display:none}.touch .touch-only{display:block}
+#help .more{margin-top:8px;border-top:1px solid var(--line)}
+#help .more summary{cursor:pointer;min-height:40px;display:flex;align-items:center;gap:8px;list-style:none;color:var(--acc)}
+#help .more summary::-webkit-details-marker{display:none}
+#help .more summary::before{content:"▸";transition:transform .15s}
+#help .more[open] summary::before{transform:rotate(90deg)}
+#help .more summary h2{display:inline;font-size:14.5px;margin:0}
 @media(prefers-reduced-motion:reduce){#load,#where{transition:none}}
 </style>
 </head>
@@ -57,8 +64,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="cross"></div>
 <div id="top">
   <h1>Harbourview Square</h1>
-  <button class="btn" id="bSky" title="Change the sky">Sky: midday</button>
-  <button class="btn" id="bQ" title="Picture quality">Quality: sharp</button>
+  <button class="btn" id="bSky" title="Change the sky">Sky: Midday</button>
+  <button class="btn" id="bQ" title="Picture quality">Quality: Sharp</button>
   <button class="btn" id="bFly" title="Fly (F)">Fly</button>
   <button class="btn" id="bPl" aria-expanded="false">Places</button>
   <button class="btn" id="bHelp" aria-label="Help">?</button>
@@ -67,18 +74,22 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="where"></div>
 <div id="help">
   <button class="btn x" id="hx">Close</button>
-  <h2>Walk around the town</h2>
-  <p><b>Click the view</b> to look with the mouse, <b>Esc</b> to let go.</p>
-  <p><b>W A S D</b> or arrows to walk, <b>Shift</b> to hurry, <b>F</b> to fly (<b>Space</b> up, <b>C</b> down).</p>
-  <p><b>Places</b> jumps to the square, houses, back yards, beach and pier. <b>1 to 9</b> do the same.</p>
-  <p class="touch-only">On a phone: left pad walks, right pad looks.</p>
-  <p style="color:var(--dim);font-size:.85em">Most models, materials and skies come from Poly Haven (free CC0 assets).</p>
-  <p id="lcheck" style="color:var(--dim);font-size:.85em"></p>
+  <h2>Walk Around The Town</h2>
+  <p><b>Click the view</b> to look with the mouse. Push <b>Esc</b> to stop.</p>
+  <p>Walk: <b>W A S D</b> or the arrow keys. Walk fast: <b>Shift</b>.</p>
+  <p>Fly: <b>F</b>. Go up: <b>Space</b>. Go down: <b>C</b>.</p>
+  <p><b>Places</b> (or keys <b>1 to 9</b>) move you to the square, houses, back yards, beach and pier.</p>
+  <p class="touch-only">On a phone: drag the left pad to walk. Drag the right pad to look.</p>
+  <details class="more"><summary><h2>About The Town</h2></summary>
+    <p>The town is built from real scanned materials and models.</p>
+    <p>Most models, materials and skies come from Poly Haven (free CC0 assets).</p>
+    <p id="lcheck" style="color:var(--dim);font-size:.85em"></p>
+  </details>
 </div>
 <div id="pads"><div class="pad" id="padL"><i></i></div><div class="pad" id="padR"><i></i></div></div>
 <div id="load"><div class="box">
   <h2>Harbourview Square</h2>
-  <p>A seaside town hall square, streets, yards and beach, built from real scanned materials and models.</p>
+  <p>A seaside town hall square, streets, yards and beach.</p>
   <div id="bar"><i></i></div>
   <div id="lt">Starting…</div>
 </div></div>
@@ -118,7 +129,7 @@ function size() {
 }
 let dynScale = 1;
 addEventListener('resize', size);
-canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); const l = document.getElementById('load'); l.classList.remove('done'); document.getElementById('lt').textContent = 'This device ran out of graphics memory. Reload the page and pick Quality: smooth.'; });
+canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); const l = document.getElementById('load'); l.classList.remove('done'); document.getElementById('lt').textContent = 'This device ran out of graphics memory. Reload the page and set Quality: Smooth.'; });
 
 // ---------- loading with real byte progress ----------
 let got = 0;
@@ -1082,8 +1093,8 @@ function flush() {
 
 // ---------- sky and sun ----------
 const SKIES = [
-  {name: 'midday', file: 'sky1.hdr', u: 0.5947, v: 0.2334, az: -0.38, exp: 0.72, sun: 3.2, col: 0xfff3e2, fog: 0xc6d4de},
-  {name: 'late afternoon', file: 'sky2.hdr', u: 0.6001, v: 0.2725, az: -0.95, exp: 0.68, sun: 3.4, col: 0xffe2bd, fog: 0xd2d4d0}
+  {name: 'Midday', file: 'sky1.hdr', u: 0.5947, v: 0.2334, az: -0.38, exp: 0.72, sun: 3.2, col: 0xfff3e2, fog: 0xc6d4de},
+  {name: 'Late Afternoon', file: 'sky2.hdr', u: 0.6001, v: 0.2725, az: -0.95, exp: 0.68, sun: 3.4, col: 0xffe2bd, fog: 0xd2d4d0}
 ];
 let skyI = 0; const skyTex = [];
 const pmrem = new THREE.PMREMGenerator(R);
@@ -1200,7 +1211,7 @@ bPl.onclick = () => { const s = plBox.classList.toggle('show'); bPl.setAttribute
 document.getElementById('bFly').onclick = toggleFly;
 document.getElementById('bHelp').onclick = () => document.getElementById('help').classList.toggle('hide');
 document.getElementById('hx').onclick = () => document.getElementById('help').classList.add('hide');
-document.getElementById('bQ').onclick = () => { sharp = !sharp; document.getElementById('bQ').textContent = 'Quality: ' + (sharp ? 'sharp' : 'smooth'); dynScale = 1; size(); shadowSetup(); };
+document.getElementById('bQ').onclick = () => { sharp = !sharp; document.getElementById('bQ').textContent = 'Quality: ' + (sharp ? 'Sharp' : 'Smooth'); dynScale = 1; size(); shadowSetup(); };
 document.getElementById('bSky').onclick = async () => { const n = (skyI + 1) % SKIES.length; const b = document.getElementById('bSky'); b.textContent = 'Loading sky…'; await loadSky(n); skyI = n; applySky(n); };
 
 // ---------- main loop ----------
@@ -1228,7 +1239,7 @@ function frame() {
 
 // ---------- start ----------
 async function start() {
-  document.getElementById('bQ').textContent = 'Quality: ' + (sharp ? 'sharp' : 'smooth');
+  document.getElementById('bQ').textContent = 'Quality: ' + (sharp ? 'Sharp' : 'Smooth');
   size(); shadowSetup();
   prog('Materials');
   const names = []; for (const s of SURF) names.push(s + '_c', s + '_n', s + '_orm'); names.push('waternormals');

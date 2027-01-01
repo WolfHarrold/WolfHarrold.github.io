@@ -80,9 +80,9 @@ button, select, input { font: inherit; color: inherit; }
 .chart-panel::before { bottom: auto; height: 140px; background: linear-gradient(160deg, var(--pd-hi), transparent 70%); }
 .chart-panel.full::before { display: none; }
 
-/* Buttons: pill controls, 44px targets */
+/* Buttons: pill controls, 38px targets */
 .btn {
-  min-height: 44px; min-width: 44px; padding: 8px 18px; border-radius: var(--pd-pill); cursor: pointer;
+  min-height: 38px; min-width: 38px; padding: 6px 14px; border-radius: var(--pd-pill); cursor: pointer;
   border: 1.5px solid var(--pd-line); background: var(--pd-panel-2); color: var(--pd-ink);
   font-weight: 600; font-size: 0.95rem; line-height: 1.2; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   position: relative; box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.12); text-align: center;
@@ -113,7 +113,7 @@ button, select, input { font: inherit; color: inherit; }
 .titlebar .sub { color: var(--pd-ink-muted); font-size: 0.95rem; margin: 0; flex: 1 1 100%; }
 .titlebar .row2 { display: grid; grid-template-columns: 1fr auto; gap: var(--pd-s3); margin-top: var(--pd-s3); align-items: center; }
 .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pd-s2); background: var(--pd-panel); padding: 5px; border-radius: var(--pd-pill); box-shadow: var(--pd-shadow-in); border: 1px solid var(--pd-line-soft); }
-.tabs .btn { box-shadow: none; padding: 8px 10px; border-color: transparent; background: transparent; }
+.tabs .btn { box-shadow: none; padding: 6px 8px; border-color: transparent; background: transparent; }
 .tabs .btn[aria-selected="true"] { background: var(--pd-tint); color: var(--pd-on-tint); }
 @media (max-width: 560px) {
   .titlebar .row2 { grid-template-columns: 1fr; }
@@ -134,8 +134,8 @@ main { max-width: 1480px; margin: 0 auto; padding: var(--pd-s4); }
 }
 .field-label { display: block; font-weight: 700; font-size: 0.95rem; margin-bottom: var(--pd-s2); }
 .select {
-  width: 100%; min-height: 48px; border-radius: 12px; border: 1.5px solid var(--pd-line); background: var(--pd-panel-2);
-  padding: 8px 12px; font-size: 1rem; box-shadow: var(--pd-shadow-in);
+  width: 100%; min-height: 38px; border-radius: 12px; border: 1.5px solid var(--pd-line); background: var(--pd-panel-2);
+  padding: 5px 10px; font-size: 0.95rem; box-shadow: var(--pd-shadow-in);
 }
 .scen-note { color: var(--pd-ink-muted); font-size: 0.92rem; line-height: 1.45; margin: var(--pd-s3) 0 0; }
 #storyIntro { margin-bottom: var(--pd-s4); }
@@ -176,7 +176,7 @@ main { max-width: 1480px; margin: 0 auto; padding: var(--pd-s4); }
   .chart-panel.full { padding: 4px 8px; overflow: hidden; }
   .chart-panel.full .chart-head { padding: 0; gap: 8px; }
   .chart-panel.full .chart-head h2 { font-size: 0.9rem; }
-  .chart-panel.full .chart-head .btn { min-height: 44px; padding: 4px 14px; }
+  .chart-panel.full .chart-head .btn { min-height: 38px; padding: 4px 11px; }
   .chart-panel.full .chart-box { min-height: 0; }
   .chart-panel.full .chart-foot { display: none; }
 }
@@ -196,7 +196,7 @@ body.has-full { overflow: hidden; }
 
 /* Chips */
 .chips { display: flex; flex-wrap: wrap; gap: var(--pd-s2); }
-.chip { min-height: 44px; padding: 6px 14px 6px 10px; font-size: 0.88rem; }
+.chip { min-height: 38px; padding: 5px 11px 5px 8px; font-size: 0.88rem; }
 .chip .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--series, var(--pd-steady)); border: 2px solid rgba(255,255,255,.7); flex: none; }
 .chip[aria-pressed="false"] .dot { opacity: 0.45; }
 .chip[aria-pressed="true"] .dot { border-color: var(--pd-on-tint); }
@@ -207,24 +207,24 @@ body.has-full { overflow: hidden; }
 
 /* Dock */
 .dock-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-bottom: var(--pd-s4); background: var(--pd-panel-2); border-radius: var(--pd-pill); padding: 4px; box-shadow: var(--pd-shadow-in); }
-.dock-tabs .btn { box-shadow: none; font-size: 0.82rem; padding: 6px 6px; border-color: transparent; background: transparent; line-height: 1.15; }
+.dock-tabs .btn { box-shadow: none; font-size: 0.82rem; padding: 5px 5px; border-color: transparent; background: transparent; line-height: 1.15; }
 .dock-tabs .btn[aria-selected="true"] { background: var(--pd-tint); color: var(--pd-on-tint); }
 .decades { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: var(--pd-s2); }
-.decade { font-size: 0.88rem; padding: 6px 8px; justify-content: flex-start; }
+.decade { font-size: 0.88rem; padding: 5px 6px; justify-content: flex-start; }
 .zdot { width: 12px; height: 12px; border-radius: 50%; flex: none; border: 2px solid var(--pd-panel); box-shadow: 0 0 0 1px var(--pd-line); }
 .zdot.good { background: var(--pd-ok); } .zdot.strain { background: #e0a800; } .zdot.hard { background: var(--pd-danger); }
 .zdot.good::after, .zdot.strain::after, .zdot.hard::after { content: none; }
 .playbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pd-s2); margin-top: var(--pd-s4); }
 .year-out { margin-top: var(--pd-s3); font-weight: 700; }
 .presets { display: grid; gap: var(--pd-s2); }
-.preset { justify-content: flex-start; text-align: left; border-radius: 14px; padding: 8px 14px; font-size: 0.92rem; }
+.preset { justify-content: flex-start; text-align: left; border-radius: 14px; padding: 6px 11px; font-size: 0.92rem; }
 .preset small { display: block; font-weight: 500; font-size: 0.8rem; opacity: 0.9; }
 .slider { margin-top: var(--pd-s4); }
 .slider label { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; font-size: 0.92rem; }
 .slider output { font-variant-numeric: tabular-nums; }
 input[type="range"] { width: 100%; height: 44px; accent-color: var(--pd-tint); background: transparent; }
 .seg { display: flex; flex-wrap: wrap; gap: var(--pd-s2); margin-bottom: var(--pd-s4); }
-.seg .btn { font-size: 0.86rem; padding: 6px 12px; }
+.seg .btn { font-size: 0.86rem; padding: 5px 10px; }
 .swatch { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,.8); box-shadow: 0 0 0 1px rgba(0,0,0,.35); flex: none; }
 fieldset { border: 0; padding: 0; margin: 0; }
 legend { font-weight: 700; font-size: 0.92rem; margin-bottom: var(--pd-s2); padding: 0; }
@@ -257,7 +257,7 @@ svg.chev { width: 24px; height: 30px; flex: none; display: block; }
 .dtable thead th { font-size: 0.8rem; color: var(--pd-ink-muted); position: sticky; top: 0; background: var(--pd-panel); }
 .dtable .cell { display: inline-flex; align-items: center; gap: 4px; justify-content: flex-end; }
 .dtable .cell svg.chev { width: 16px; height: 20px; }
-.dtable .yr-btn { min-width: 44px; min-height: 44px; padding: 0 6px; font: inherit; font-weight: 700; color: var(--pd-ink); background: none; border: 1px solid transparent; border-radius: 10px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
+.dtable .yr-btn { min-width: 38px; min-height: 38px; padding: 0 6px; font: inherit; font-weight: 700; color: var(--pd-ink); background: none; border: 1px solid transparent; border-radius: 10px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
 .dtable .yr-btn:hover { border-color: var(--pd-line-soft); }
 .dtable .yr-btn:focus-visible { outline: 3px solid var(--pd-focus, currentColor); outline-offset: 2px; }
 .dtable tr.sel td { background: color-mix(in srgb, var(--pd-tint) 12%, transparent); }
@@ -291,7 +291,8 @@ svg.chev { width: 24px; height: 30px; flex: none; display: block; }
 .csv-panel textarea { width: 100%; height: 180px; font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; background: var(--pd-panel-2); color: var(--pd-ink); border: 1px solid var(--pd-line); border-radius: 10px; padding: 8px; }
 .status { min-height: 28px; font-weight: 700; color: var(--pd-ok); }
 .notes { font-size: 0.92rem; line-height: 1.55; }
-.notes summary { cursor: pointer; font-weight: 800; font-family: var(--pd-font-head); font-size: 1.15rem; min-height: 44px; display: flex; align-items: center; }
+.notes summary { cursor: pointer; font-weight: 800; font-family: var(--pd-font-head); font-size: 1.15rem; min-height: 48px; display: flex; align-items: center; gap: 8px; }
+.notes summary h2 { display: inline; font-size: 1.15rem; margin: 0; }
 .notes ul { padding-left: 1.2em; }
 .notes li { margin-bottom: 6px; }
 footer { color: var(--pd-ink-muted); font-size: 0.85rem; text-align: center; padding: var(--pd-s5) var(--pd-s4); }
@@ -314,7 +315,7 @@ footer { color: var(--pd-ink-muted); font-size: 0.85rem; text-align: center; pad
   <div class="row1">
     <div class="logo" aria-hidden="true"></div>
     <h1>World3-03 Climate, AI Grid &amp; Water Explorer (1970 To 2100)</h1>
-    <p class="sub">Use the Limits to Growth model to see how people, resources, industry, pollution, climate, AI power and water change together.</p>
+    <p class="sub">See how population, resources, industry, pollution, climate, AI power and water change together. Based on the Limits to Growth model.</p>
   </div>
   <div class="row2">
     <div class="tabs" role="tablist" aria-label="Main views">
@@ -349,7 +350,7 @@ footer { color: var(--pd-ink-muted); font-size: 0.85rem; text-align: center; pad
               <button class="btn" type="button" id="playBtn" aria-pressed="false">Play</button>
               <button class="btn" type="button" id="nextBtn">Next</button>
             </div>
-            <div class="slider"><label for="yearRange"><span>Selected year</span><output id="yearOut" for="yearRange"></output></label>
+            <div class="slider"><label for="yearRange"><span>Selected Year</span><output id="yearOut" for="yearRange"></output></label>
               <input type="range" id="yearRange" min="1970" max="2100" step="1" value="2026"></div>
             <div class="chev-key" id="chevKey1"></div>
           </div>
@@ -398,7 +399,7 @@ footer { color: var(--pd-ink-muted); font-size: 0.85rem; text-align: center; pad
       </div>
 
       <div class="panel a-chips">
-        <p class="chips-label" id="chipsLabel">Curves and layers</p>
+        <p class="chips-label" id="chipsLabel">Curves And Layers</p>
         <div class="chips" id="chips" role="group" aria-labelledby="chipsLabel"></div>
       </div>
     </div>
@@ -409,7 +410,7 @@ footer { color: var(--pd-ink-muted); font-size: 0.85rem; text-align: center; pad
     <div class="flow-grid">
       <div class="panel flow-wrap">
         <h2>How The Model Works</h2>
-        <p class="scen-note">Weights go into the coupled sectors. The delta engine compares the result with BAU and with today. Select a node to read about it.</p>
+        <p class="scen-note">Select a node to read about it. The weights go into the linked sectors. Then the model compares each result with BAU and with today.</p>
         <svg id="flowSvg" role="group" aria-label="Model flowchart"></svg>
         <div class="chev-key" id="chevKey3"></div>
       </div>
@@ -456,7 +457,7 @@ footer { color: var(--pd-ink-muted); font-size: 0.85rem; text-align: center; pad
       </div>
       <p class="status" id="actionStatus" role="status" aria-live="polite"></p>
       <div class="csv-panel" id="csvPanel" hidden>
-        <label class="field-label" for="csvText">CSV data (select all and copy if the download does not start)</label>
+        <label class="field-label" for="csvText">CSV Data. If the download does not start, select all and copy.</label>
         <textarea id="csvText" readonly></textarea>
         <div class="actions">
           <button class="btn" type="button" id="copyCsv">Copy CSV</button>
@@ -467,7 +468,7 @@ footer { color: var(--pd-ink-muted); font-size: 0.85rem; text-align: center; pad
 
     <div class="panel" style="margin-top:16px">
       <details class="notes" id="notes">
-        <summary>Model Notes And Sources</summary>
+        <summary><h2>Model Notes And Sources</h2></summary>
         <h3>About This Model</h3>
 <ul>
   <li>This app uses the full World3-03 model from Limits to Growth: The 30-Year Update (2004). All its equations, constants and table functions are as published. The model has no extra tuning.</li>
@@ -1446,7 +1447,7 @@ if (typeof module !== 'undefined') module.exports = W3;
   }
 
   function renderChart() {
-    if (typeof Chart === 'undefined') { $('chartSummary').textContent = 'The chart library did not load. Check your internet connection and open the page again. The values, table and story still work.'; return; }
+    if (typeof Chart === 'undefined') { $('chartSummary').textContent = 'The chart did not load. Check your internet connection and open the page again. The values, table and story still work.'; return; }
     var P = pal(), lo = rangeLo(), built = buildDatasets();
     var narrow = $('chartBox').clientWidth < 560, short = $('chartBox').clientHeight < 340;
     hideTooltip();

@@ -46,7 +46,7 @@ p{margin:0 0 .7em}
 .steps{background:var(--shade);border-bottom:1px solid var(--line)}
 .steps ol{list-style:none;margin:0 auto;padding:0 max(4vw,16px);max-width:1240px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
 .steps li{flex:none}
-.steps button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;padding:12px 12px 10px;font-size:15px;color:var(--ink2);border-bottom:4px solid transparent;white-space:nowrap}
+.steps button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;padding:8px 10px 6px;font-size:15px;color:var(--ink2);border-bottom:4px solid transparent;white-space:nowrap}
 .steps button .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid currentColor;font-size:13px;font-weight:700}
 .steps button[aria-current=step]{color:var(--ink);border-bottom-color:var(--act);font-weight:700}
 .steps button.done .n{background:var(--act);border-color:var(--act);color:var(--act-ink)}
@@ -81,10 +81,10 @@ textarea:focus,input:focus,select:focus{outline:3px solid var(--focus);outline-o
 .ck small{display:block;color:var(--ink2);font-size:13px;line-height:1.3}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
-.btn{font:inherit;font-weight:700;font-size:17px;border-radius:var(--r);padding:11px 22px;min-height:48px;cursor:pointer;border:2px solid var(--act);background:var(--act);color:var(--act-ink)}
+.btn{font:inherit;font-weight:700;font-size:15px;border-radius:var(--r);padding:8px 18px;min-height:38px;cursor:pointer;border:2px solid var(--act);background:var(--act);color:var(--act-ink)}
 .btn:hover{filter:brightness(1.08)}
 .btn.sec{background:transparent;color:var(--act)}
-.btn.sm{font-size:15px;padding:7px 14px;min-height:40px}
+.btn.sm{font-size:14px;padding:6px 11px;min-height:36px}
 .search{position:relative}
 .sugg{list-style:none;margin:6px 0 0;padding:0;border:1px solid var(--line);border-radius:var(--r);max-height:280px;overflow:auto;background:var(--bg)}
 .sugg li button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;gap:10px;padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--line);font-size:16px}
@@ -155,7 +155,9 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .traps li{border:1px solid var(--line);border-radius:var(--r);padding:11px 14px;font-size:15.5px}
 .traps li b{display:block}
 details{border:1px solid var(--line);border-radius:var(--r);padding:0 14px;margin-bottom:8px}
-summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:48px}
+summary h2{display:inline;font-size:18px;margin:0}
+.foot details{background:var(--bg);margin:0 0 12px}
 details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 .foot{background:var(--shade);border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
 .foot .wrap{padding-block:22px}
@@ -170,8 +172,8 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <header class="top">
   <div class="wrap">
     <div>
-      <h1>Freedom of information request builder</h1>
-      <p>Say what you want in plain words. We check it against the federal FOI rules, flag what could stop it, help you word it so it gets processed, and write the request for you.</p>
+      <h1>Freedom Of Information Request Builder</h1>
+      <p>Say what you want in plain words. We check it against the federal FOI rules, show what can stop it and write the request for you.</p>
     </div>
     <div class="law"><b>Freedom of Information Act 1982 (Cth)</b>Rules from the OAIC FOI Guidelines, compiled July 2026</div>
   </div>
@@ -183,8 +185,8 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 
 <!-- STEP 1 -->
 <section data-step="0">
-  <h2>What information are you after?</h2>
-  <p class="lead">Write it the way you would explain it to a friend. Names of agencies, people, places, dates and the kind of paperwork all help. You can change anything later.</p>
+  <h2>What Information Do You Want?</h2>
+  <p class="lead">Write it as you would tell a friend. Agencies, people, places, dates and the type of paperwork all help. You can change it later.</p>
   <div class="mode" role="radiogroup" aria-label="What do you want to do">
     <label class="ck"><input type="radio" name="mode" value="access" checked> Get documents</label>
     <label class="ck"><input type="radio" name="mode" value="amend"> Fix wrong information about me</label>
@@ -199,8 +201,8 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 
 <!-- STEP 2 -->
 <section data-step="1" hidden>
-  <h2>Who has it?</h2>
-  <p class="lead">The federal FOI Act only reaches Australian Government agencies, federal ministers and some of their contractors. Getting this right first saves weeks.</p>
+  <h2>Who Has It?</h2>
+  <p class="lead">The federal FOI Act applies only to Australian Government agencies, federal ministers and some of their contractors. Get this right first to save weeks.</p>
   <fieldset>
     <legend>Who holds the documents?</legend>
     <div class="opts" id="holderOpts"></div>
@@ -214,7 +216,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
     </fieldset>
     <fieldset>
       <label class="lbl" for="prov">Was a contracted provider involved?</label>
-      <p class="hint">Optional. For example a job services provider (jobactive, Workforce Australia, Disability Employment Services), a detention operator, or an NDIS partner. Leave blank if you dealt with the agency directly.</p>
+      <p class="hint">Optional. For example, a job services provider (jobactive, Workforce Australia, Disability Employment Services), a detention operator or an NDIS partner. If you dealt with the agency directly, leave this blank.</p>
       <input type="text" id="prov" placeholder="For example: Max Employment">
     </fieldset>
   </div>
@@ -233,10 +235,10 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
   <div id="privBox" hidden>
     <fieldset>
       <legend>Does the company deliver a service to the public for a federal agency?</legend>
-      <p class="hint">For example a job services provider, an immigration detention operator, or a call centre run under a government contract.</p>
+      <p class="hint">For example, a job services provider, an immigration detention operator or a call centre under a government contract.</p>
       <div class="opts">
-        <label class="opt"><input type="radio" name="contr" value="yes"><div><b>Yes, under a government contract</b><span>You ask the agency, which must get the documents from its contractor (contracts from 1 November 2010).</span></div></label>
-        <label class="opt"><input type="radio" name="contr" value="grant"><div><b>It gets a government grant</b><span>Grants are usually not "Commonwealth contracts", so the company's own files are generally out of reach. The agency's own grant files are not.</span></div></label>
+        <label class="opt"><input type="radio" name="contr" value="yes"><div><b>Yes, under a government contract</b><span>Send your request to the agency. The agency must get the documents from its contractor (contracts from 1 November 2010).</span></div></label>
+        <label class="opt"><input type="radio" name="contr" value="grant"><div><b>It gets a government grant</b><span>A grant is usually not a 'Commonwealth contract'. Thus you usually cannot get the company's own files. You can ask for the agency's own grant files.</span></div></label>
         <label class="opt"><input type="radio" name="contr" value="no"><div><b>No, it is just a private business</b><span>FOI does not apply to private companies.</span></div></label>
       </div>
     </fieldset>
@@ -246,8 +248,8 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 
 <!-- STEP 3 -->
 <section data-step="2" hidden>
-  <h2>Whose information is in it?</h2>
-  <p class="lead">This changes the cost, what ID you need, and which rules apply. You never have to say why you want documents.</p>
+  <h2>Whose Information Is In It?</h2>
+  <p class="lead">This changes the cost, the ID that you need and the rules that apply. You never have to say why you want the documents.</p>
   <fieldset>
     <legend>Is the information about a particular person?</legend>
     <div class="opts" id="aboutOpts"></div>
@@ -261,14 +263,14 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
   <div id="empBox" hidden>
     <fieldset>
       <legend>Help them find your records</legend>
-      <p class="hint" id="idhint">Agencies look up personal records by reference number, not by keyword. Without these they may have to come back to you, which costs weeks.</p>
+      <p class="hint" id="idhint">Agencies find personal records by reference number, not by keyword. If these are missing, the agency can ask you for them. This can add weeks.</p>
       <div class="row">
         <div><label class="lbl" for="ids" style="font-weight:600;font-size:15px">Your reference numbers</label><input type="text" id="ids"></div>
         <div><label class="lbl" for="dob" style="font-weight:600;font-size:15px">Date of birth</label><input type="date" id="dob"></div>
       </div>
       <label class="lbl" for="then" style="font-weight:600;font-size:15px;margin-top:12px">Your name or address at the time, if different from now</label>
       <input type="text" id="then" placeholder="For example: lived at 12 Smith St, Anytown VIC">
-      <p class="hint" style="margin-top:8px">Don't put your Tax File Number in an email. Your name, date of birth and address are enough for the ATO.</p>
+      <p class="hint" style="margin-top:8px">Do not put your Tax File Number in an email. For the ATO, your name, date of birth and address are sufficient.</p>
     </fieldset>
     <fieldset>
       <label class="ck"><input type="checkbox" id="emp"> I work, or used to work, at this agency and want my own personnel or HR records</label>
@@ -279,16 +281,16 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 
 <!-- STEP 4 -->
 <section data-step="3" hidden>
-  <h2>Sharpen what you're asking for</h2>
-  <p class="lead">Most requests that fail are too broad or too vague. A tight request gets processed faster, costs less and is much harder to refuse. The workload check on the right updates as you go.</p>
+  <h2>Make Your Request Narrow</h2>
+  <p class="lead">Most requests fail because they are too broad or not clear. A narrow request is faster, costs less and is harder to refuse. The workload check updates as you answer.</p>
   <fieldset>
     <legend>What kind of documents?</legend>
-    <p class="hint">Pick the ones that would actually hold the answer. Fewer is better.</p>
+    <p class="hint">Select only the types that hold the answer. Fewer is better.</p>
     <div class="checks" id="types"></div>
   </fieldset>
   <fieldset>
     <legend>When were they created?</legend>
-    <p class="hint">FOI only covers documents that exist on the day you ask. A date range is the single best way to cut workload.</p>
+    <p class="hint">FOI covers only documents that exist on the day that you ask. A date range is the best way to reduce the workload.</p>
     <div class="row">
       <div><label class="lbl" for="dfrom" style="font-weight:600;font-size:15px">From</label><input type="date" id="dfrom"></div>
       <div><label class="lbl" for="dto" style="font-weight:600;font-size:15px">To</label><input type="date" id="dto"></div>
@@ -296,18 +298,18 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
   </fieldset>
   <fieldset>
     <label class="lbl" for="people">People, roles or teams involved</label>
-    <p class="hint">Optional. Just the names, for example: Emily Thomas (consultant), the Minister's chief of staff, the Katoomba service centre manager.</p>
+    <p class="hint">Optional. Names or roles only, for example: Emily Thomas (consultant), the Minister's chief of staff, the Katoomba service centre manager.</p>
     <input type="text" id="people">
     <div class="opts" id="pmodeOpts" style="margin-top:10px"></div>
   </fieldset>
   <fieldset>
     <label class="lbl" for="kw">Key words or names that would appear in them</label>
-    <p class="hint">Optional. Agencies search electronically; give them terms to search for. Separate with commas.</p>
+    <p class="hint">Optional. Agencies search by computer, so give them words to search for. Put a comma between the words.</p>
     <input type="text" id="kw" placeholder="For example: Katoomba, closure, service delivery review">
   </fieldset>
   <fieldset>
     <legend>What can be left out?</legend>
-    <p class="hint">Each one you tick removes work. Only tick what you're genuinely happy to lose.</p>
+    <p class="hint">Each tick removes work. Tick only the items that you do not need.</p>
     <div class="checks" id="excl"></div>
   </fieldset>
   <div id="s4msg" aria-live="polite"></div>
@@ -315,20 +317,20 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 
 <!-- STEP 5 -->
 <section data-step="4" hidden>
-  <h2>Sensitive areas we spotted</h2>
-  <p class="lead">These are the exemptions and special rules that could apply, based on what you wrote. Untick anything that doesn't fit and tick anything we missed. Each one says how to word around it.</p>
+  <h2>Sensitive Areas That We Found</h2>
+  <p class="lead">These exemptions and special rules can apply to what you wrote. Untick each one that does not fit. Tick each one that we missed. Each one tells you how to word around it.</p>
   <div id="topics"></div>
 </section>
 
 <!-- STEP 6 -->
 <section data-step="5" hidden>
-  <h2>Cost, format and contact</h2>
-  <p class="lead">Lodging is free. Agencies may charge for processing, but they don't have to, and you can ask them to reduce or waive it.</p>
+  <h2>Cost, Format And Contact</h2>
+  <p class="lead">It is free to send a request. Agencies can charge for processing, but they do not have to. You can ask them to reduce or waive a charge.</p>
   <fieldset>
     <legend>Would releasing this help the public?</legend>
-    <p class="hint">Optional, and you can't be refused for saying nothing. It only matters if they propose a charge, or to show "significant public interest" if they say the request is too big.</p>
+    <p class="hint">Optional. The agency cannot refuse you if you leave this blank. It matters only if the agency proposes a charge. It also helps to show 'significant public interest' if the agency says that the request is too big.</p>
     <div class="checks" id="roles"></div>
-    <label class="lbl" for="pi" style="margin-top:12px;font-weight:600;font-size:15px">Who benefits, and how? (one or two sentences)</label>
+    <label class="lbl" for="pi" style="margin-top:12px;font-weight:600;font-size:15px">Who benefits, and how? (1 or 2 sentences)</label>
     <textarea id="pi" style="min-height:90px" placeholder="For example: The closure affects about 4,000 residents in the Blue Mountains who use the office. Releasing the documents will show the community why the decision was made."></textarea>
   </fieldset>
   <fieldset>
@@ -340,7 +342,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
   </fieldset>
   <fieldset>
     <div class="row">
-      <div><label class="lbl" for="nm">Your name</label><p class="hint">A pseudonym is allowed unless the documents are about you.</p><input type="text" id="nm" autocomplete="name"></div>
+      <div><label class="lbl" for="nm">Your name</label><p class="hint">You can use a pseudonym, but not if the documents are about you.</p><input type="text" id="nm" autocomplete="name"></div>
       <div><label class="lbl" for="em">Email for notices</label><p class="hint">Required. All notices about your request go here.</p><input type="email" id="em" autocomplete="email"></div>
     </div>
   </fieldset>
@@ -352,7 +354,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 
 <!-- STEP 7 -->
 <section data-step="6" hidden>
-  <h2 id="resTitle">Your request</h2>
+  <h2 id="resTitle">Your Request</h2>
   <div id="result"></div>
 </section>
 
@@ -360,8 +362,8 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 </div>
 
 <aside class="slip" aria-label="Assessment" aria-live="polite">
-  <div class="slip-h"><b>Assessment</b><span id="slipstep">updates as you answer</span><button type="button" id="slipt" aria-expanded="false">Show the 6 checks</button></div>
-  <div class="verdict"><div class="v" id="vt">Tell us what you want</div><div class="vs" id="vs">We'll check coverage, exemptions, workload, cost and timing.</div></div>
+  <div class="slip-h"><b>Assessment</b><span id="slipstep">updates as you answer</span><button type="button" id="slipt" aria-expanded="false">Show The 6 Checks</button></div>
+  <div class="verdict"><div class="v" id="vt">Tell us what you want</div><div class="vs" id="vs">We check coverage, exemptions, workload, cost and time.</div></div>
   <div class="meter" aria-hidden="true"><i id="needle" style="left:50%"></i></div>
   <div class="meter-l" aria-hidden="true"><span>Not available</span><span>Hard</span><span>Possible</span><span>Likely</span></div>
   <ul class="dims" id="dims"></ul>
@@ -370,7 +372,9 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 </main>
 
 <footer class="foot"><div class="wrap">
-  <p>Built from the Office of the Australian Information Commissioner's FOI Guidelines (Parts 1 to 15, compilation dated July 2026) issued under s 93A of the FOI Act. Charges follow the Freedom of Information (Charges) Regulations 2019. Estimates are indicative only. For help, the OAIC runs a free enquiries line: <a href="https://www.oaic.gov.au/freedom-of-information">oaic.gov.au/freedom-of-information</a>.</p>
+  <details><summary><h2>Sources And Help</h2></summary>
+  <p>Built from the Office of the Australian Information Commissioner's FOI Guidelines (Parts 1 to 15, compilation dated July 2026) issued under s 93A of the FOI Act. Charges follow the Freedom of Information (Charges) Regulations 2019. Estimates are a guide only. For help, use the free OAIC enquiries line: <a href="https://www.oaic.gov.au/freedom-of-information">oaic.gov.au/freedom-of-information</a>.</p>
+  </details>
   <p style="margin:0">Your answers stay in this browser. Nothing is sent anywhere.</p>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
@@ -459,12 +463,12 @@ const agById=Object.fromEntries(AG.map(a=>[a.id,a]));
 const STATES=[
 ['nsw','New South Wales','Government Information (Public Access) Act 2009 (the GIPA Act)','Information and Privacy Commission NSW','https://www.ipc.nsw.gov.au','Lodge an "access application" with the agency (formal applications usually carry a $30 fee). Agencies decide in 20 working days. Review is internal, by the IPC, or at NCAT. NSW Police, councils, public hospitals, schools and Transport for NSW are all covered.'],
 ['vic','Victoria','Freedom of Information Act 1982 (Vic)','Office of the Victorian Information Commissioner','https://ovic.vic.gov.au','Requests go to the agency with an application fee (waivable for hardship). Review by OVIC, then VCAT.'],
-['qld','Queensland','Right to Information Act 2009 (Qld)','Office of the Information Commissioner Queensland','https://www.oic.qld.gov.au','Non-personal requests carry an application fee; your own personal information is free under the same Act.'],
-['wa','Western Australia','Freedom of Information Act 1992 (WA)','Office of the Information Commissioner WA','https://www.oic.wa.gov.au','Non-personal requests carry a small fee; personal information is free.'],
+['qld','Queensland','Right to Information Act 2009 (Qld)','Office of the Information Commissioner Queensland','https://www.oic.qld.gov.au','Non-personal requests carry an application fee. Your own personal information is free under the same Act.'],
+['wa','Western Australia','Freedom of Information Act 1992 (WA)','Office of the Information Commissioner WA','https://www.oic.wa.gov.au','Non-personal requests carry a small fee. Personal information is free.'],
 ['sa','South Australia','Freedom of Information Act 1991 (SA)','Ombudsman SA','https://www.ombudsman.sa.gov.au','Applications go to the agency with a fee (with concessions). External review by the Ombudsman.'],
 ['tas','Tasmania','Right to Information Act 2009 (Tas)','Ombudsman Tasmania','https://www.ombudsman.tas.gov.au','Assessed disclosure applications carry a fee, waivable in some cases.'],
 ['act','Australian Capital Territory','Freedom of Information Act 2016 (ACT)','ACT Ombudsman','https://www.ombudsman.act.gov.au','No application fee. The ACT Act has its own public interest test with listed factors.'],
-['nt','Northern Territory','Information Act 2002 (NT)','NT Information Commissioner','https://infocom.nt.gov.au','Covers access to government and personal information; fees apply to non-personal requests.']
+['nt','Northern Territory','Information Act 2002 (NT)','NT Information Commissioner','https://infocom.nt.gov.au','Covers access to government and personal information. Fees apply to non-personal requests.']
 ].map(s=>({id:s[0],n:s[1],law:s[2],reg:s[3],url:s[4],note:s[5]}));
 
 const TYPES=[
@@ -489,16 +493,16 @@ const ROLES=[['journo','Journalist or writer'],['research','Researcher or academ
 const TOPICS=[
 {id:'question',label:'Phrased as a question, not documents',kind:'proc',sev:2,re:/\b(how many|how much|why (did|was|were|is|are|has)|what (is|was|are|were) the|explain|tell me|find out|answer)\b|\?/i,
  why:'FOI gives you access to documents that already exist, not answers to questions. An agency does not have to create a new document to answer you, except to produce information from a database using software it already has (s 17).',
- fix:['Ask for "documents that show" or "documents that record" the thing you want to know.','For numbers, ask for "a document or data extract showing the number of X between dates Y and Z", which agencies can often produce from their systems.','If you just want an answer, ask the agency informally first; many will tell you without an FOI request.']},
+ fix:['Ask for "documents that show" or "documents that record" the thing you want to know.','For numbers, ask for "a document or data extract showing the number of X between dates Y and Z", which agencies can often produce from their systems.','If you just want an answer, ask the agency informally first. Many will tell you without an FOI request.']},
 {id:'future',label:'Asks for future or ongoing documents',kind:'proc',sev:2,re:/\b(ongoing|going forward|in future|future documents|as they are created|continue to|until (the )?decision)\b/i,
- why:'The right of access covers documents that exist when the agency receives your request. You can\'t ask for documents created later.',
+ why:'The right of access covers documents that exist when the agency receives your request. You cannot ask for documents created later.',
  fix:['Set the end of your date range to the day you send the request.','Send a fresh request later for anything newer.']},
 {id:'intel',label:'Intelligence or security agency material',kind:'out',sev:4,ncnd:1,re:/\b(asio|asis|asd|signals directorate|intelligence|spy|spies|spying|surveillance warrant|intercept|telecommunications interception|national intelligence)\b/i,s:'s 7(2A), s 33, s 25',
  why:'Documents that came from intelligence agencies are completely outside FOI, in whatever agency they sit. Related material is exempt under s 33 with no public interest test, and the agency can refuse to confirm or deny the documents even exist (s 25).',
  fix:['Ask for the agency\'s own policy or oversight documents instead (for example what IGIS or the agency published about its oversight).','Look at published annual reports, Senate Estimates answers and IGIS reports.','If it is about you, ask about a security assessment review at the Administrative Review Tribunal rather than FOI.']},
 {id:'natsec',label:'National security, defence or foreign relations',kind:'div2',sev:4,ncnd:1,consult:'foreign',re:/\b(national security|defen[cs]e capabilit|military operation|classified|secret|foreign government|diplomatic|cable|embassy cable|aukus|submarine|international relations|treaty negotiation)\b/i,s:'s 33',
  why:'Exempt if release could reasonably be expected to damage security, defence or international relations, or would reveal information given in confidence by a foreign government. There is no public interest balancing. If a foreign government must be consulted, the agency gets an extra 30 days (s 15(8)).',
- fix:['Aim at the domestic, administrative side: costs, contracts, timelines, decision dates, ministerial briefs on process.','Ask for documents with a date range well in the past; sensitivity fades with time.','Agree in advance to redaction of operational details so the rest can be released (s 22).']},
+ fix:['Aim at the domestic, administrative side: costs, contracts, timelines, decision dates, ministerial briefs on process.','Ask for documents with a date range well in the past. Sensitivity fades with time.','Agree in advance to redaction of operational details so the rest can be released (s 22).']},
 {id:'cabinet',label:'Cabinet documents',kind:'div2',sev:4,re:/\b(cabinet|erc|expenditure review|national security committee)\b/i,s:'s 34',
  why:'Cabinet submissions, Cabinet records, briefs prepared to brief a minister on a submission, and drafts of these are exempt with no public interest test. Anything revealing a Cabinet deliberation or decision is exempt unless the decision has been officially announced.',
  fix:['Ask for purely factual material (statistics, surveys, factual studies) in Cabinet documents, which is not exempt unless it reveals an unannounced deliberation (s 34(6)).','Attachments are not exempt just because they were attached to a Cabinet submission (s 34(4)). Ask for the underlying reports.','If the decision has been announced, ask for documents about implementing it.','"National Cabinet" is not a committee of Cabinet (Patrick v PM&C), so its papers are not covered by s 34.','Cabinet records become public under the Archives Act after 20 years.']},
@@ -507,13 +511,13 @@ const TOPICS=[
  fix:['Ask for the Commonwealth\'s own analysis and decisions rather than State submissions.','Point to public interest factors in your request: informing debate and oversight of spending.']},
 {id:'law',label:'Investigations, enforcement or informants',kind:'div2',sev:3,ncnd:1,re:/\b(investigation|investigate|prosecut|police|afp|charges laid|informant|whistleblow|tip-?off|enforcement|raid|warrant|compliance action|audit of me|fraud)\b/i,s:'s 37',
  why:'Exempt if release could prejudice an investigation or proceedings, reveal a confidential source, endanger someone\'s life or safety, or reveal lawful methods for preventing or investigating breaches where that would harm their effectiveness. No public interest test. Agencies can refuse to confirm or deny (s 25).',
- fix:['Ask after the investigation or case has finished; exemptions often stop applying once it is closed.','Ask for general procedures and the agency\'s own decision documents rather than evidence or sources.','If it is about your own matter, ask for your own personal information first; it is free and the strongest public interest factor favours you.']},
+ fix:['Ask after the investigation or case has finished. Exemptions often stop applying once it is closed.','Ask for general procedures and the agency\'s own decision documents rather than evidence or sources.','If it is about your own matter, ask for your own personal information first. It is free and the strongest public interest factor favours you.']},
 {id:'legal',label:'Legal advice',kind:'div2',sev:3,re:/\b(legal advice|solicitor|barrister|counsel|ags|australian government solicitor|legal opinion|lawyer|litigation)\b/i,s:'s 42',
  why:'Documents protected by legal professional privilege are exempt, with no public interest test. Privilege can be lost (waived) if the agency has publicly relied on or disclosed the advice.',
  fix:['Ask for the cost of legal advice and legal invoices, which usually are not privileged.','Ask for documents showing when advice was sought and the decision taken afterwards, rather than the advice itself.','If a minister or agency has quoted the advice publicly, say so: that can waive privilege.']},
 {id:'taxsec',label:'Someone else\'s tax affairs',kind:'div2',sev:4,re:/\b(tax (affairs|return|records|debt|audit)|taxpayer|tax file|abn holder|company'?s tax)\b/i,s:'s 38 + Taxation Administration Act s 355-25',
  why:'Taxation secrecy laws are a listed secrecy provision, so another person\'s or company\'s tax information is exempt outright. The same laws do not stop you getting your own tax information.',
- fix:['For your own tax records, log in to ATO online services through myGov first; it is instant.','For other taxpayers, ask for published taxation statistics, the corporate tax transparency report, or de-identified, aggregated data.']},
+ fix:['For your own tax records, log in to ATO online services through myGov first. It is instant.','For other taxpayers, ask for published taxation statistics, the corporate tax transparency report, or de-identified, aggregated data.']},
 {id:'secrecy',label:'Other secrecy laws',kind:'div2',sev:3,re:/\b(medicare (records|claims) of|child support|census|secrecy provision|austrac|health records of|centrelink records of)\b/i,s:'s 38',
  why:'Information covered by a secrecy provision listed in Schedule 3 of the FOI Act, or expressed to apply for s 38, is exempt. Many of these still let a person see information about themselves.',
  fix:['Ask for your own information, which most secrecy laws allow (s 38(2)).','Ask for policy, aggregate or de-identified documents instead of records about individuals.']},
@@ -522,16 +526,16 @@ const TOPICS=[
  fix:['Check AusTender first: contract values, suppliers and dates are already published.','Ask for the contract, the statement of work and deliverables, and accept redaction of unit rates if needed.','Lean on "effective oversight of public expenditure", which the Act lists as a factor favouring release (s 11B(3)(c)).','Lobbying contacts with ministers are often in diaries and meeting briefs, which are easier to get than commercial files.']},
 {id:'delib',label:'Advice, opinions and policy development',kind:'cond',sev:2,re:/\b(advice|brief|briefing|recommendation|options|deliberat|draft|policy development|consultation paper|decision to|why .* decided|minutes)\b/i,s:'s 47C',
  why:'Opinions, advice and recommendations prepared for government decision making are conditionally exempt, but only if release would be contrary to the public interest. Purely factual material, operational information and reports of scientific or technical experts are never deliberative matter. Embarrassment to the government and "it might be misunderstood" are factors that must be ignored (s 11B(4)).',
- fix:['Ask for the final decision record and the brief that went to the decision maker; once a decision is made, the case for withholding weakens.','Ask specifically for "purely factual material" and data relied on.','Expect some redaction; ask for an edited copy rather than refusal (s 22).']},
+ fix:['Ask for the final decision record and the brief that went to the decision maker. Once a decision is made, the case for withholding weakens.','Ask specifically for "purely factual material" and data relied on.','Expect some redaction. Ask for an edited copy rather than refusal (s 22).']},
 {id:'igb',label:'Incoming government briefs',kind:'cond',sev:4,re:/\b(incoming government brief|incoming minister(ial)? brief|red book|blue book|caretaker brief)\b/i,s:'s 47C',
  why:'Deliberative parts of incoming government briefs are usually found contrary to the public interest to release, and briefs prepared for the party that lost the election almost never are.',
  fix:['Ask for the factual sections only (budget figures, program lists, statistics).','Ask for the table of contents, which is often released.']},
 {id:'personnel',label:'Staff, recruitment, complaints about staff',kind:'cond',sev:3,re:/\b(staff|employee|recruitment|selection process|misconduct|code of conduct|performance|bullying|harassment|hr|human resources|disciplinary|complaint about)\b/i,s:'s 47E(c), s 47F',
  why:'Material that would substantially harm personnel management, and staff members\' personal information, is conditionally exempt. Unsubstantiated allegations of misconduct weigh against release. If you work there, your own personnel records go through the agency\'s HR process first (s 15A).',
- fix:['Ask for policies, statistics and outcomes rather than individual files.','Agree to remove names of junior staff and private individuals.','For your own records, use the agency\'s personnel records process; if they refuse or take more than 30 days, you can then use FOI.']},
+ fix:['Ask for policies, statistics and outcomes rather than individual files.','Agree to remove names of junior staff and private individuals.','For your own records, use the agency\'s personnel records process. If they refuse or take more than 30 days, you can then use FOI.']},
 {id:'privacy',label:'Other people\'s personal information',kind:'cond',sev:3,consult:'person',re:/\b(names? of|addresses|phone numbers|personal details|complainant|neighbour|individual|people who|person who|his |her |their (file|records))\b/i,s:'s 47F',
  why:'Personal information about other people is conditionally exempt if release would be unreasonable and contrary to the public interest. The agency may need to consult the people involved, which adds 30 days. Public servants\' names are not automatically exempt, but agencies increasingly redact them.',
- fix:['Tick "Personal details of private individuals other than me" in the exclusions step; it removes this risk and the consultation delay.','If you are the parent of a child, a close relative of someone who has died, or hold written authority, say so and attach proof.']},
+ fix:['Tick "Personal details of private individuals other than me" in the exclusions step. It removes this risk and the consultation delay.','If you are the parent of a child, a close relative of someone who has died, or hold written authority, say so and attach proof.']},
 {id:'testing',label:'Exams, audits, assessment methods',kind:'cond',sev:3,re:/\b(exam|test questions|marking|assessment criteria|scoring|audit methodology|risk (rules|model|profile)|compliance target|algorithm|selection criteria scoring)\b/i,s:'s 47E(a)(b)',
  why:'Conditionally exempt if release would prejudice the effectiveness of testing, examining or auditing methods, or the objectives of a test or audit.',
  fix:['Ask for the published or general rules and the governance documents for the algorithm or audit program.','Ask for results and outcomes after the audit or test round has finished.']},
@@ -558,7 +562,7 @@ const TOPICS=[
  fix:['Check if the committee or court has since published the material.']},
 {id:'minister',label:'Ministers and their offices',kind:'proc',sev:1,re:/\b(minister|ministerial|chief of staff|adviser|advisor|ministers? office|diary)\b/i,s:'s 4(1)',
  why:'You can get "official documents of a minister": documents held in their capacity as minister about the affairs of an agency. Party-political material and electorate business are not covered. Ministerial diaries are covered, minus party events. There is no internal review of a minister\'s decision: you go straight to the Information Commissioner.',
- fix:['Name the minister\'s office and the role (for example chief of staff) and give a tight date range.','Ask the department as well; briefs sent to a minister usually sit on the department\'s files too.']},
+ fix:['Name the minister\'s office and the role (for example chief of staff) and give a tight date range.','Ask the department as well. Briefs sent to a minister usually sit on the department\'s files too.']},
 {id:'messages',label:'Texts, chat apps and personal devices',kind:'proc',sev:1,re:/\b(text messages?|sms|whatsapp|signal|teams chat|messages|personal phone|private email)\b/i,s:'s 4(1)',
  why:'Messages on work phones, and on personal devices or apps used for work, can be "documents of an agency". Agencies are expected to search them, including disappearing messages that were kept.',
  fix:['Name the people and the apps, and say "including messages on personal devices used for official business".']},
@@ -570,7 +574,7 @@ const TOPICS=[
  fix:['Name the fields you want, the date range and any breakdown (for example by month and postcode).','Ask for it in its native format such as CSV (s 20).']},
 {id:'archive',label:'Old or historical records',kind:'proc',sev:2,re:/\b(19[0-9]{2}|200[0-5]|historical|archiv|decades ago)\b/i,
  why:'Records in the "open access period" under the Archives Act (generally older than 20 years) are not available under FOI unless they contain personal information. They are accessed through the National Archives instead (s 12(1)(a)).',
- fix:['Search RecordSearch at the National Archives and apply for access there; it is free.','For records with personal information, FOI still applies.']},
+ fix:['Search RecordSearch at the National Archives and apply for access there. It is free.','For records with personal information, FOI still applies.']},
 {id:'register',label:'Something already on a public register or for sale',kind:'out',sev:4,re:/\b(birth certificate|death certificate|marriage certificate|land title|title search|company extract|asic extract|abn lookup|published report|for sale)\b/i,s:'s 12(1)',
  why:'FOI does not apply to documents already open to the public on a register (even if there is a fee), on a land titles register, or available to buy.',
  fix:['Go to the register directly: Births, Deaths and Marriages in your state, NSW Land Registry Services, ASIC Connect, ABN Lookup.']},
@@ -684,7 +688,7 @@ function gaps(){
   if(S.about==='other'&&!S.rel)g.push(['Your connection to the person',2]);
   if(!S.from||!S.to)g.push(['A date range',3]);
   if(S.mode!=='amend'&&!S.types.length)g.push(['The kind of documents you want',3]);
-  if(self&&!S.nm.trim())g.push(['Your real name, as it appears on your ID (a pseudonym won\'t work for your own records)',5]);
+  if(self&&!S.nm.trim())g.push(['Your real name, as it appears on your ID (a pseudonym will not work for your own records)',5]);
   if(!S.em.trim())g.push(['An email address for notices',5]);
   return g;
 }
@@ -769,7 +773,7 @@ function assess(){
   let sc=92-pen[A.dims.id[0]]-pen[A.dims.wl[0]]-(maxSev>=4?40:maxSev===3?18:maxSev===2?6:0)-(A.dims.cov[0]==='warn'?6:A.dims.cov[0]==='risk'?25:0)-(cost[0]==='warn'?4:0);
   if(A.dims.cov[0]==='block')sc=6;
   A.score=Math.max(4,Math.min(96,sc));
-  if(!S.text.trim()){A.verdict='Tell us what you want';A.sub='We\'ll check coverage, exemptions, workload, cost and timing.';A.score=50}
+  if(!S.text.trim()){A.verdict='Tell us what you want';A.sub='We check coverage, exemptions, workload, cost and time.';A.score=50}
   else if(A.dims.cov[0]==='block'){A.verdict='Not through federal FOI';A.sub='But there is another way to ask. See the first step for where to go.'}
   else if(A.score>=72){A.verdict='Likely obtainable';A.sub=maxSev>=2?'Expect some parts blacked out, but most should be released.':'Nothing we can see should stop this.'}
   else if(A.score>=50){A.verdict='Possible, with work';A.sub='Tighten the scope and use the workarounds below to raise your odds.'}
@@ -778,7 +782,7 @@ function assess(){
 }
 
 /* ================= RENDER: STEPS ================= */
-const STEPN=['Describe','Who has it','Whose info','Scope','Sensitivities','Cost and contact','Your request'];
+const STEPN=['Describe','Who Has It','Whose Info','Scope','Sensitivities','Cost And Contact','Your Request'];
 function renderNav(){
   $('#stepnav').innerHTML=STEPN.map((n,i)=>`<li><button type="button" data-go="${i}" class="${i<S.max||i<S.step?'done':''}" ${i===S.step?'aria-current="step"':''} ${i>S.max?'disabled':''}><span class="n">${i<S.step?'✓':i+1}</span>${n}</button></li>`).join('');
 }
@@ -786,7 +790,7 @@ function show(i){
   S.step=i;S.max=Math.max(S.max,i);
   $$('section[data-step]').forEach(s=>s.hidden=+s.dataset.step!==i);
   $('#back').hidden=i===0;
-  $('#next').textContent=i===0?'Check it':i===5?'Build my request':i===6?'Start a new request':'Next';
+  $('#next').textContent=i===0?'Check It':i===5?'Build My Request':i===6?'Start A New Request':'Next';
   $('#next').classList.toggle('sec',i===6);
   renderNav();
   if(i===1)renderHolder();if(i===2)renderAbout();if(i===3)renderScope();if(i===4)renderTopics();if(i===5)renderCost();if(i===6)renderResult();
@@ -802,7 +806,7 @@ function renderHolder(){
     ['minister','A federal minister or their office','Including assistant ministers and their staff.'],
     ['state','A state or territory body or local council','State departments, state police, public hospitals, public schools, councils.'],
     ['private','A private company or charity','Including companies working under government contracts.'],
-    ['unsure','I\'m not sure','We\'ll help you work it out.']],S.holder);
+    ['unsure','I am not sure','We will help you work it out.']],S.holder);
   syncHolder();
 }
 function syncHolder(){
@@ -812,12 +816,12 @@ function syncHolder(){
   $$('input[name=contr]').forEach(r=>r.checked=r.value===S.contr);
   renderPicked();
   let m='';const d=S.det||{};
-  if(d.policeAmb&&S.holder!=='state')m+=`<div class="call warn"><h3>Which police?</h3><p>State and territory police (for example NSW Police) are covered by state law, not the federal Act. Only the Australian Federal Police is covered here.</p></div>`;
-  if(S.holder==='state'){const st=STATES.find(s=>s.id===S.st);m+=`<div class="call bad"><h3>Use the ${esc(st.law)}</h3><p>${esc(st.note)}</p><p>Regulator: <a href="${st.url}">${esc(st.reg)}</a>. You can still use the scoping advice in this tool, and we'll draft a request you can adapt.</p></div>`}
-  if(S.holder==='cth'&&(S.provider.trim()||S.provProg)){const pv=S.provProg;m+=`<div class="call ok"><h3>Contracted provider: ask the agency</h3><p>${esc(S.provider.trim()||'The provider')} delivered ${pv?esc(pv.prog):'services'} under a government contract. You send your request to the agency, not the provider. For contracts signed from 1 November 2010 the agency must be able to get the provider's documents (s 6C), and providers usually also record notes in the agency's own IT systems. Your letter will ask for both.</p>${pv&&pv.mog?`<p>${esc(pv.mog)}</p>`:''}<p>You can also ask the provider directly for your personal information under the Privacy Act (APP 12). It's free and often quicker, but FOI gives you stronger review rights.</p></div>`}
-  if(S.holder==='unsure')m+=`<div class="call"><h3>How to find the right agency</h3><ul><li>Think about which agency made the decision, ran the program or paid for it. Services: Services Australia (Centrelink, Medicare), visas: Home Affairs, tax: ATO.</li><li>Every agency must help you direct your request to the right place (s 15(4)), and can transfer it to another agency that holds the documents (s 16). Transfers don't restart the clock.</li><li>If several agencies are involved, the department that led the work or chaired the committee is usually the best start.</li><li>Check the <a href="https://www.directory.gov.au">Australian Government Organisations Register</a>.</li></ul></div>`;
-  if(S.holder==='minister')m+=`<div class="call"><h3>Asking a minister</h3><p>Covered: documents held as minister about government business. Not covered: party-political or electorate material. There is no internal review of a minister's decision, so a refusal goes straight to the Information Commissioner. Ministers can transfer your request to their department if it holds the documents.</p></div>`;
-  if(S.holder==='private'&&S.contr==='no')m+=`<div class="call bad"><h3>FOI doesn't reach private businesses</h3><p>But a government agency may hold documents about them: correspondence, contracts, grant files, regulatory reports. Choose the agency that deals with the company instead. For your own personal information held by a business, use the Privacy Act (Australian Privacy Principle 12) and ask the business directly.</p></div>`;
+  if(d.policeAmb&&S.holder!=='state')m+=`<div class="call warn"><h3>Which Police?</h3><p>State and territory police (for example NSW Police) are covered by state law, not the federal Act. Only the Australian Federal Police is covered here.</p></div>`;
+  if(S.holder==='state'){const st=STATES.find(s=>s.id===S.st);m+=`<div class="call bad"><h3>Use The ${esc(st.law)}</h3><p>${esc(st.note)}</p><p>Regulator: <a href="${st.url}">${esc(st.reg)}</a>. You can still use the scoping advice in this tool, and we will draft a request you can adapt.</p></div>`}
+  if(S.holder==='cth'&&(S.provider.trim()||S.provProg)){const pv=S.provProg;m+=`<div class="call ok"><h3>Contracted Provider: Ask The Agency</h3><p>${esc(S.provider.trim()||'The provider')} delivered ${pv?esc(pv.prog):'services'} under a government contract. You send your request to the agency, not the provider. For contracts signed from 1 November 2010 the agency must be able to get the provider's documents (s 6C), and providers usually also record notes in the agency's own IT systems. Your letter will ask for both.</p>${pv&&pv.mog?`<p>${esc(pv.mog)}</p>`:''}<p>You can also ask the provider directly for your personal information under the Privacy Act (APP 12). It is free and often quicker, but FOI gives you stronger review rights.</p></div>`}
+  if(S.holder==='unsure')m+=`<div class="call"><h3>How To Find The Right Agency</h3><ul><li>Think about which agency made the decision, ran the program or paid for it. Services: Services Australia (Centrelink, Medicare), visas: Home Affairs, tax: ATO.</li><li>Every agency must help you direct your request to the right place (s 15(4)), and can transfer it to another agency that holds the documents (s 16). Transfers do not restart the clock.</li><li>If several agencies are involved, the department that led the work or chaired the committee is usually the best start.</li><li>Check the <a href="https://www.directory.gov.au">Australian Government Organisations Register</a>.</li></ul></div>`;
+  if(S.holder==='minister')m+=`<div class="call"><h3>Requests To A Minister</h3><p>Covered: documents held as minister about government business. Not covered: party-political or electorate material. There is no internal review of a minister's decision, so a refusal goes straight to the Information Commissioner. Ministers can transfer your request to their department if it holds the documents.</p></div>`;
+  if(S.holder==='private'&&S.contr==='no')m+=`<div class="call bad"><h3>FOI Does Not Apply To Private Businesses</h3><p>But a government agency may hold documents about them: correspondence, contracts, grant files, regulatory reports. Choose the agency that deals with the company instead. For your own personal information held by a business, use the Privacy Act (Australian Privacy Principle 12) and ask the business directly.</p></div>`;
   $('#s2msg').innerHTML=m;
 }
 function agSearch(q){q=q.trim().toLowerCase();if(!q)return [];return AG.map(a=>{const s=(a.n.toLowerCase().includes(q)?3:0)+(a.k.split(' ').some(w=>w.startsWith(q))?2:0)+(a.k.includes(q)?1:0);return [a,s]}).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0])}
@@ -826,9 +830,9 @@ function renderPicked(){
   const a=agById[S.agency];
   if(!a){$('#agpicked').innerHTML=(S.det?.agencies?.length?`<p class="hint" style="margin-top:10px">Suggested from your description: ${S.det.agencies.slice(0,3).map(x=>`<button type="button" class="chip" data-ag="${x[0]}">${esc(agById[x[0]].n)}</button>`).join(' ')}</p>`:'');return}
   let note='';
-  if(a.t==='exempt')note=`<div class="call bad"><h3>${esc(a.n)} is excluded from the FOI Act</h3><p>It doesn't have to answer FOI requests at all (s 7 and Schedule 2). Documents that came from it are usually excluded in other agencies' hands too, and other agencies must transfer such requests (s 16(2)).</p><ul><li>Look for what it publishes: annual reports, audit reports (ANAO), oversight reports (IGIS), Senate Estimates answers.</li><li>Ask the agency it dealt with for that agency's own documents (for example the audited department's response to an audit).</li><li>Your local member or a Senator can ask questions in Parliament or Estimates.</li></ul></div>`;
-  else if(a.t==='court'||a.t==='gg')note=`<div class="call risk"><h3>Only administrative documents</h3><p>FOI applies to ${esc(a.n)} only for "matters of an administrative nature": office resources, finance, HR, IT, procurement. It doesn't cover documents about cases, judgments${a.t==='gg'?' or honours decisions':''}. For court files, ask the registry under the court's own rules. Tribunals like the ART are fully covered.</p></div>`;
-  else if(a.t==='natlaw')note=`<div class="call warn"><h3>AHPRA has its own scheme</h3><p>AHPRA runs FOI under the Health Practitioner Regulation National Law, which applies the federal Act's framework. Reviews go to the National Health Practitioner Ombudsman, not the OAIC. The request this tool drafts will still work; send it to AHPRA's FOI team.</p></div>`;
+  if(a.t==='exempt')note=`<div class="call bad"><h3>${esc(a.n)} Is Excluded From The FOI Act</h3><p>It does not have to answer FOI requests at all (s 7 and Schedule 2). Documents that came from it are usually excluded in other agencies' hands too, and other agencies must transfer such requests (s 16(2)).</p><ul><li>Look for what it publishes: annual reports, audit reports (ANAO), oversight reports (IGIS), Senate Estimates answers.</li><li>Ask the agency it dealt with for that agency's own documents (for example the audited department's response to an audit).</li><li>Your local member or a Senator can ask questions in Parliament or Estimates.</li></ul></div>`;
+  else if(a.t==='court'||a.t==='gg')note=`<div class="call risk"><h3>Only Administrative Documents</h3><p>FOI applies to ${esc(a.n)} only for "matters of an administrative nature": office resources, finance, HR, IT, procurement. It does not cover documents about cases, judgments${a.t==='gg'?' or honours decisions':''}. For court files, ask the registry under the court's own rules. Tribunals like the ART are fully covered.</p></div>`;
+  else if(a.t==='natlaw')note=`<div class="call warn"><h3>AHPRA Has Its Own Scheme</h3><p>AHPRA runs FOI under the Health Practitioner Regulation National Law, which applies the federal Act's framework. Reviews go to the National Health Practitioner Ombudsman, not the OAIC. The request this tool drafts will still work. Send it to AHPRA's FOI team.</p></div>`;
   else if(a.note)note=`<div class="call warn"><p>${esc(a.note)}</p></div>`;
   $('#agpicked').innerHTML=`<div class="picked"><div><b>${esc(a.n)}</b><br><span class="tag">${TL[a.t]}</span></div><button type="button" class="btn sec sm" id="agclear">Change</button></div>${note}`;
 }
@@ -839,8 +843,8 @@ function renderAbout(){
     ['other','Another person','Someone you know, someone who has died, your child, or a named individual.'],
     ['none','Nobody in particular','Policy, decisions, spending, contracts or how government works.']],S.about);
   $('#relOpts').innerHTML=radioCards('rel',[
-    ['parent','I\'m their parent or guardian','For a child, when release is in the child\'s best interests.'],
-    ['deceased','They have died and I\'m a close family member','Spouse or partner, adult child, parent, or someone in their household.'],
+    ['parent','I am their parent or guardian','For a child, when release is in the child\'s best interests.'],
+    ['deceased','They have died and I am a close family member','Spouse or partner, adult child, parent, or someone in their household.'],
     ['consent','I have their written permission','Attach their signed authority and proof of their identity.'],
     ['none','None of these','The documents are likely to be heavily redacted.']],S.rel);
   $('#emp').checked=S.emp;syncAbout();
@@ -849,14 +853,14 @@ function syncAbout(){
   $('#otherBox').hidden=S.about!=='other';$('#empBox').hidden=S.about!=='self';
   $('#ids').placeholder=ID_HINT[S.agency]||ID_HINT._;$('#ids').value=S.ids;$('#dob').value=S.dob;$('#then').value=S.then;
   let m='';
-  if(S.about==='self'){m+=`<div class="call ok"><h3>Good news about your own information</h3><ul><li><b>It's free.</b> No charge can be imposed for access to your own personal information (Charges Regulations reg 7).</li><li><b>Bring ID.</b> The agency should confirm who you are before releasing it. Offer to provide ID.</li><li><b>Try the quick way first.</b> Many agencies release your own records without FOI: myGov, ATO online, Centrelink "request your records", or a Privacy Act (APP 12) request. FOI is the fallback with full review rights.</li><li><b>Secrecy laws don't block you.</b> Tax, Medicare and similar secrecy laws generally let you see your own information.</li></ul></div>`;
-    if(S.emp)m+=`<div class="call warn"><h3>Use the HR process first</h3><p>If the agency has a procedure for staff to get their personnel records, you must use it first. You can use FOI if you're unhappy with the outcome, or you haven't heard back within 30 days (s 15A).</p></div>`;}
+  if(S.about==='self'){m+=`<div class="call ok"><h3>Good News About Your Own Information</h3><ul><li><b>It is free.</b> No charge can be imposed for access to your own personal information (Charges Regulations reg 7).</li><li><b>Bring ID.</b> The agency should confirm who you are before releasing it. Offer to provide ID.</li><li><b>Try the quick way first.</b> Many agencies release your own records without FOI: myGov, ATO online, Centrelink "request your records", or a Privacy Act (APP 12) request. FOI is the fallback with full review rights.</li><li><b>Secrecy laws do not block you.</b> Tax, Medicare and similar secrecy laws generally let you see your own information.</li></ul></div>`;
+    if(S.emp)m+=`<div class="call warn"><h3>Use The HR Process First</h3><p>If the agency has a procedure for staff to get their personnel records, you must use it first. You can use FOI if you are unhappy with the outcome, or you have not heard back within 30 days (s 15A).</p></div>`;}
   if(S.about==='other'){
-    if(S.rel==='parent')m+=`<div class="call"><p>A parent's access to their child's information is a factor favouring release when it's in the child's best interests. Attach proof that you are the parent or guardian.</p></div>`;
+    if(S.rel==='parent')m+=`<div class="call"><p>A parent's access to their child's information is a factor favouring release when it is in the child's best interests. Attach proof that you are the parent or guardian.</p></div>`;
     else if(S.rel==='deceased')m+=`<div class="call"><p>Access by a close family member is a factor favouring release. Agencies still weigh what the person would have wanted. Attach proof of your relationship and, if you have it, the death certificate or letters of administration.</p></div>`;
     else if(S.rel==='consent')m+=`<div class="call"><p>Include the person's signed authority naming you and the request, plus a copy of their ID. Then it is treated much like their own request and should be free.</p></div>`;
-    else if(S.rel==='none')m+=`<div class="call risk"><h3>Expect heavy redaction</h3><p>Another person's personal information is conditionally exempt if release would be unreasonable (s 47F). The agency will usually consult them first, adding 30 days, and they can object and seek review.</p></div>`;}
-  if(S.about==='none')m+=`<div class="call ok"><p>Requests about how government works are what FOI is built for. You don't need to give reasons, and the agency can't hold your reasons against you (s 11(2)). Released documents will usually be published on the agency's disclosure log within 10 working days.</p></div>`;
+    else if(S.rel==='none')m+=`<div class="call risk"><h3>Expect Heavy Redaction</h3><p>Another person's personal information is conditionally exempt if release would be unreasonable (s 47F). The agency will usually consult them first, adding 30 days, and they can object and seek review.</p></div>`;}
+  if(S.about==='none')m+=`<div class="call ok"><p>Requests about how government works are what FOI is built for. You do not need to give reasons, and the agency cannot hold your reasons against you (s 11(2)). Released documents will usually be published on the agency's disclosure log within 10 working days.</p></div>`;
   $('#s3msg').innerHTML=m;
 }
 
@@ -872,15 +876,15 @@ function syncScope(){
   const br=breadth();let m='';const ts=sydToday();
   if(S.to&&S.to>ts)m+=`<div class="call warn"><p>Your end date is in the future. FOI only covers documents that exist when the agency receives your request, so the end date will be treated as the day you send it.</p></div>`;
   if(S.from&&S.to&&S.from>S.to)m+=`<div class="call bad"><p>The start date is after the end date.</p></div>`;
-  if(br.b>=5)m+=`<div class="call risk"><h3>This could be refused as too big</h3><p>An agency can refuse a request if processing it would "substantially and unreasonably divert" its resources (s 24AA). It must first send you a notice and give you 14 days to narrow it. Fix it now instead:</p><ul>${br.why.map(w=>`<li>${esc(w[0].toUpperCase()+w.slice(1))}</li>`).join('')}</ul></div>`;
+  if(br.b>=5)m+=`<div class="call risk"><h3>The Agency Can Refuse This As Too Big</h3><p>An agency can refuse a request if processing it would "substantially and unreasonably divert" its resources (s 24AA). It must first send you a notice and give you 14 days to narrow it. Fix it now instead:</p><ul>${br.why.map(w=>`<li>${esc(w[0].toUpperCase()+w.slice(1))}</li>`).join('')}</ul></div>`;
   else if(br.b>=3)m+=`<div class="call warn"><p>Workload looks moderate. ${br.why.length?'To tighten it: '+esc(br.why.join('; '))+'.':''}</p></div>`;
   else if(S.text)m+=`<div class="call ok"><p>Well scoped. A focused request like this is hard to refuse on workload grounds.</p></div>`;
   const kq=kwQuality();
-  if(kq.weak.length)m+=`<div class="call warn"><h3>Some search terms are too common</h3><p>${kq.weak.map(w=>'"'+esc(w)+'"').join(', ')} would match almost everything the agency holds, so they don't narrow the search. We've left them out of your letter. Better terms are unique: a place, a project or program name, a reference number.</p></div>`;
+  if(kq.weak.length)m+=`<div class="call warn"><h3>Some Search Terms Are Too Common</h3><p>${kq.weak.map(w=>'"'+esc(w)+'"').join(', ')} would match almost everything the agency holds, so they do not narrow the search. We have left them out of your letter. Better terms are unique: a place, a project or program name, a reference number.</p></div>`;
   if(S.people.trim()&&S.pmode==='limit'&&S.about==='self')m+=`<div class="call warn"><p>Limiting your own file to one person's documents can leave out notes other staff entered. "Help the search" is usually safer for personal records.</p></div>`;
   if(S.people.trim()&&S.provider.trim())m+=`<div class="call"><p>Names of the provider's staff may be blacked out, because they are a contractor's employees. The notes themselves should still be released.</p></div>`;
   const age=recAge();
-  if(age>=7&&age<=25)m+=`<div class="call warn"><h3>Older records may have been destroyed</h3><p>Records from ${esc(S.from.slice(0,4))} are ${age} years old, which is near or past the retention period for many routine records. Send soon. Your letter will ask the agency to say when and under what records authority anything was destroyed, so a "not found" answer has to be explained.</p></div>`;
+  if(age>=7&&age<=25)m+=`<div class="call warn"><h3>Older Records Can Be Destroyed</h3><p>Records from ${esc(S.from.slice(0,4))} are ${age} years old, which is near or past the retention period for many routine records. Send soon. Your letter will ask the agency to say when and under what records authority anything was destroyed, so a "not found" answer has to be explained.</p></div>`;
   if(S.excl.includes('names'))m+=`<div class="call"><p>Agencies may only remove public servants' names as "irrelevant" if you clearly agree to it. Leaving them out speeds things up, but you lose who said what.</p></div>`;
   $('#s4msg').innerHTML=m;
 }
@@ -891,7 +895,7 @@ function renderTopics(){
   const kindL={div2:'Exemption, no public interest test',cond:'Conditional, public interest test applies',out:'Outside FOI',proc:'How FOI works'};
   const on=order.filter(t=>S.topicsOn[t.id]),off=order.filter(t=>!S.topicsOn[t.id]);
   const card=t=>`<div class="topic"><label><input type="checkbox" value="${t.id}" ${S.topicsOn[t.id]?'checked':''}><span><b>${esc(t.label)}</b><br><span class="tag">${kindL[t.kind]}</span> ${t.s?`<span class="tag">${esc(t.s)}</span>`:''}</span>${det.has(t.id)?'<span class="det">Spotted</span>':''}</label>${S.topicsOn[t.id]?`<div class="body"><p>${esc(t.why)}</p><b style="color:var(--ink)">How to word around it</b><ul>${t.fix.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:''}</div>`;
-  $('#topics').innerHTML=(on.length?on.map(card).join(''):`<div class="call ok"><p>We didn't spot any sensitive areas. Have a look through the list below in case something applies.</p></div>`)+`<details style="margin-top:16px"><summary>Other exemptions and rules (${off.length})</summary>${off.map(card).join('')}</details>`;
+  $('#topics').innerHTML=(on.length?on.map(card).join(''):`<div class="call ok"><p>We did not spot any sensitive areas. Have a look through the list below in case something applies.</p></div>`)+`<details style="margin-top:16px"><summary>Other Exemptions And Rules (${off.length})</summary>${off.map(card).join('')}</details>`;
 }
 
 function renderCost(){
@@ -960,78 +964,78 @@ function letter(A){
 function renderResult(){
   const A=assess();const ag=agById[S.agency];const self=S.about==='self';
   let h='';
-  $('#resTitle').textContent=S.mode==='amend'?'Your application to fix your records':A.dims.cov[0]==='block'?'Where to send this instead':'Your request is ready';
+  $('#resTitle').textContent=S.mode==='amend'?'Your Application To Fix Your Records':A.dims.cov[0]==='block'?'Where To Send This Instead':'Your Request Is Ready';
   // routes
   if(A.dims.cov[0]==='block'){
-    if(A.route==='state'){const st=STATES.find(s=>s.id===S.st);h+=`<div class="call bad"><h3>Send this under the ${esc(st.law)}</h3><p>${esc(st.note)}</p><p>Regulator and guidance: <a href="${st.url}">${esc(st.reg)}</a>. The draft below is adapted for a state application; check the agency's own form and fee before sending.</p></div>`}
-    else if(A.route==='exempt')h+=`<div class="call bad"><h3>${esc(ag.n)} can't be asked under FOI</h3><p>Go back to step 2 to choose an agency it dealt with, or use published reports, Senate Estimates and your local member.</p></div>`;
-    else if(A.route==='private')h+=`<div class="call bad"><h3>Ask a government agency instead</h3><p>Choose an agency that regulates, funds or contracts the company, and ask for its documents about them.</p></div>`;
+    if(A.route==='state'){const st=STATES.find(s=>s.id===S.st);h+=`<div class="call bad"><h3>Send This Under The ${esc(st.law)}</h3><p>${esc(st.note)}</p><p>Regulator and guidance: <a href="${st.url}">${esc(st.reg)}</a>. The draft below is adapted for a state application. Check the agency's own form and fee before sending.</p></div>`}
+    else if(A.route==='exempt')h+=`<div class="call bad"><h3>You Cannot Ask ${esc(ag.n)} Under FOI</h3><p>Go back to step 2 to choose an agency it dealt with, or use published reports, Senate Estimates and your local member.</p></div>`;
+    else if(A.route==='private')h+=`<div class="call bad"><h3>Ask A Government Agency Instead</h3><p>Choose an agency that regulates, funds or contracts the company, and ask for its documents about them.</p></div>`;
     else if(A.route&&A.route.startsWith('topic:')){const t=topicById[A.route.slice(6)];h+=`<div class="call bad"><h3>${esc(t.label)}</h3><p>${esc(t.why)}</p><ul>${t.fix.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><p>If only part of your request is affected, untick it in step 5 and send the rest.</p></div>`}
   }
-  if(S.amendHint&&S.mode==='access')h+=`<div class="call"><h3>Want to fix wrong information instead?</h3><p>It sounds like a record about you may be wrong. Once you have the record, you can apply to have it amended or annotated (s 48). Switch to "Fix wrong information about me" in step 1.</p></div>`;
+  if(S.amendHint&&S.mode==='access')h+=`<div class="call"><h3>Do You Want To Fix Wrong Information?</h3><p>It sounds like a record about you may be wrong. Once you have the record, you can apply to have it amended or annotated (s 48). Switch to "Fix wrong information about me" in step 1.</p></div>`;
   const G=gaps();
-  if(G.length)h+=`<div class="call warn"><h3>Fill ${G.length===1?'this gap':'these '+G.length+' gaps'} before you send</h3><p>Each one is something the agency would otherwise have to come back and ask you, and every round trip costs weeks.</p><ul>${G.map(x=>`<li>${esc(x[0])} <button type="button" class="chip" data-go="${x[1]}" style="padding:2px 10px;min-height:28px">Add it</button></li>`).join('')}</ul></div>`;
+  if(G.length)h+=`<div class="call warn"><h3>Fill ${G.length===1?'This Gap':'These '+G.length+' Gaps'} Before You Send</h3><p>Each one is something the agency would otherwise have to come back and ask you, and every round trip costs weeks.</p><ul>${G.map(x=>`<li>${esc(x[0])} <button type="button" class="chip" data-go="${x[1]}" style="padding:2px 10px;min-height:28px">Add It</button></li>`).join('')}</ul></div>`;
   const att=[];
   if(S.about==='self')att.push('A copy of your photo ID (driver licence or passport). Black out anything not needed, such as the licence number, if you like.');
   if(S.rel==='consent'&&S.about==='other')att.push('The person\'s signed authority naming you and this request, and a copy of their ID.');
   if(S.rel==='parent'&&S.about==='other')att.push('Proof you are the parent or guardian, such as a birth certificate or court order, and your ID.');
   if(S.rel==='deceased'&&S.about==='other')att.push('The death certificate, proof of your relationship, and letters of administration or probate if you have them.');
   if(S.hard)att.push('Evidence of hardship, such as a pension or concession card or a Centrelink income statement.');
-  if(att.length)h+=`<div class="res-h"><h3>Attach these</h3></div><ul class="traps">${att.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`;
+  if(att.length)h+=`<div class="res-h"><h3>Attach These</h3></div><ul class="traps">${att.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`;
   // before you send
-  h+=`<div class="res-h"><h3>Before you send</h3></div><ul class="traps">`;
-  h+=`<li><b>Check it isn't already public.</b> Search the agency's disclosure log and Information Publication Scheme pages, and ${S.types.includes('contracts')||topicById.commercial&&S.topicsOn.commercial?'AusTender for contract details, ':''}<a href="https://www.righttoknow.org.au">Right to Know</a> for similar past requests.</li>`;
-  if(self)h+=`<li><b>Try the quick channel too.</b> myGov, ATO online services, or a Privacy Act (APP 12) request${S.provider.trim()?' to '+esc(S.provider.trim())+' directly':''} may get your records faster. FOI keeps full review rights if they don't. You can do both.</li>`;
-  h+=`<li><b>Send it in writing to the agency's FOI email address</b> (usually on its "Freedom of information" page). Any written request works; an online form is optional. Keep a copy and note the date you sent it.</li>`;
+  h+=`<div class="res-h"><h3>Before You Send</h3></div><ul class="traps">`;
+  h+=`<li><b>Check it is not already public.</b> Search the agency's disclosure log and Information Publication Scheme pages, and ${S.types.includes('contracts')||topicById.commercial&&S.topicsOn.commercial?'AusTender for contract details, ':''}<a href="https://www.righttoknow.org.au">Right to Know</a> for similar past requests.</li>`;
+  if(self)h+=`<li><b>Try the quick channel too.</b> myGov, ATO online services, or a Privacy Act (APP 12) request${S.provider.trim()?' to '+esc(S.provider.trim())+' directly':''} may get your records faster. FOI keeps full review rights if they do not. You can do both.</li>`;
+  h+=`<li><b>Send it in writing to the agency's FOI email address</b> (usually on its "Freedom of information" page). Any written request works. An online form is optional. Keep a copy and note the date you sent it.</li>`;
   if(!self)h+=`<li><b>Want it public?</b> You can lodge through <a href="https://www.righttoknow.org.au">righttoknow.org.au</a>, which publishes all correspondence. Not for personal information.</li>`;
   h+=`</ul>`;
   // letter
   const L=letter(A);
-  h+=`<div class="res-h"><h3>${S.mode==='amend'?'Your application':'Your request'}</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" id="copy">Copy text</button><button type="button" class="btn sec sm" id="edit">Edit scope</button></div></div>`;
+  h+=`<div class="res-h"><h3>${S.mode==='amend'?'Your Application':'Your Request'}</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" id="copy">Copy Text</button><button type="button" class="btn sec sm" id="edit">Edit Scope</button></div></div>`;
   h+=`<pre class="letter" id="letter" tabindex="0">${esc(L)}</pre>`;
   if(S.mode==='amend'){h+=`<p class="hint" style="margin-top:10px">Fill in the bracketed parts. The agency must decide within 30 days. There is no charge.</p>`}
   if(/\[/.test(L))h+=`<p class="hint" style="margin-top:10px">Replace anything in square brackets before sending.</p>`;
   // costs
   if(S.mode!=='amend'&&S.holder!=='state'){
     const e=A.est;
-    h+=`<div class="res-h"><h3>What it might cost</h3></div>`;
+    h+=`<div class="res-h"><h3>What It Can Cost</h3></div>`;
     if(self)h+=`<div class="cost"><div class="big">$0</div><p style="margin:0">No charge can be imposed for access to your own personal information.</p></div>`;
     else{
-      h+=`<div class="cost"><div class="big">${e.cHi.c<25?'$0–$'+e.cHi.c:'$'+e.cLo.c.toLocaleString()+'–$'+e.cHi.c.toLocaleString()}</div><p style="margin:0">Indicative, for roughly ${e.lo}–${e.hi} documents. Agencies don't have to charge at all, and many don't for small requests.</p></div>`;
-      h+=`<div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Charge item</th><th>Rate</th><th>Notes</th></tr></thead><tbody>
-      <tr><td>Search and retrieval</td><td class="n">$15/hr</td><td>Only where the filing system says the document should be. Poor record keeping can't be charged to you.</td></tr>
+      h+=`<div class="cost"><div class="big">${e.cHi.c<25?'$0–$'+e.cHi.c:'$'+e.cLo.c.toLocaleString()+'–$'+e.cHi.c.toLocaleString()}</div><p style="margin:0">Indicative, for roughly ${e.lo}–${e.hi} documents. Agencies do not have to charge at all, and many do not for small requests.</p></div>`;
+      h+=`<details style="margin-top:14px"><summary>Charge Rates And Charge Notices</summary><div class="scroll"><table class="stack"><thead><tr><th>Charge item</th><th>Rate</th><th>Notes</th></tr></thead><tbody>
+      <tr><td>Search and retrieval</td><td class="n">$15/hr</td><td>Only where the filing system says the document should be. Poor record keeping cannot be charged to you.</td></tr>
       <tr><td>Decision making</td><td class="n">First 5 hrs free, then $20/hr</td><td>Examining, consulting, redacting, writing the decision.</td></tr>
       <tr><td>Producing data (s 17)</td><td class="n">Actual cost</td><td>Running reports from existing systems.</td></tr>
       <tr><td>Transcripts</td><td class="n">$4.40/page</td><td></td></tr>
       <tr><td>Photocopies</td><td class="n">10c/page</td><td>Electronic copies usually cost nothing.</td></tr>
       <tr><td>Supervised inspection</td><td class="n">$6.25 per ½ hr</td><td></td></tr>
       <tr><td>Deposit</td><td class="n">$20 or 25%</td><td>$20 for charges of $25–$100; 25% above $100.</td></tr></tbody></table></div>`;
-      h+=`<div class="call"><h3>If they send you a charge notice</h3><ul><li><b>Reply in writing within 30 days</b>, or your request is treated as withdrawn (s 29(2)).</li><li>You can agree, pay a deposit, or contest it: argue it's wrongly calculated, or ask for a reduction or waiver for financial hardship or public interest (s 29(4)–(5)). They then have 30 days to decide.</li><li>No charge is allowed if they miss the decision deadline, and any deposit must be refunded.</li><li>The clock stops while a charge is unpaid (s 31).</li><li>GST doesn't apply to FOI charges.</li></ul></div>`;
+      h+=`<div class="call"><h3>If They Send You A Charge Notice</h3><ul><li><b>Reply in writing within 30 days</b>, or your request is treated as withdrawn (s 29(2)).</li><li>You can agree, pay a deposit, or contest it: argue it is wrongly calculated, or ask for a reduction or waiver for financial hardship or public interest (s 29(4)–(5)). They then have 30 days to decide.</li><li>No charge is allowed if they miss the decision deadline, and any deposit must be refunded.</li><li>The clock stops while a charge is unpaid (s 31).</li><li>GST does not apply to FOI charges.</li></ul></div></details>`;
     }
   }
   // timeline
   const lodge=LD();
   const ack=rollBiz(addDays(lodge,14)),dec=rollBiz(addDays(lodge,A.days)),ir=rollBiz(addDays(lodge,A.days+30)),ic=rollBiz(addDays(lodge,A.days+60));
-  h+=`<div class="res-h"><h3>Timeline if you send it ${fmt(new Date(lodge+'T12:00'))}</h3></div><ol class="tl">
+  h+=`<div class="res-h"><h3>Timeline If You Send It ${fmt(new Date(lodge+'T12:00'))}</h3></div><ol class="tl">
   <li><time>${fmt(ack)}</time><span>Latest date the agency should acknowledge your request (14 days, s 15(5)(a)).</span></li>
   ${S.holder==='state'?`<li><time>About 20 working days</time><span>Usual state decision period (check the state law; NSW is 20 working days).</span></li>`:`
   <li><time>${fmt(dec)}</time><span>Decision due: 30 calendar days${A.consult.length?' plus 30 days for consulting '+[...new Set(A.consult)].map(c=>({business:'a business',person:'affected individuals',state:'a State',foreign:'a foreign government'})[c]).join(', '):''}. Extended if you agree to up to 30 more days (s 15AA), if the Information Commissioner grants more time for complex requests (s 15AB), during a scoping consultation, or while a charge is unpaid.</span></li>
-  <li class="alert"><time>Day after the deadline</time><span>If you've heard nothing, it's a "deemed refusal". You can go straight to the Information Commissioner, and the agency can no longer charge you.</span></li>
+  <li class="alert"><time>Day after the deadline</time><span>If you have heard nothing, it is a "deemed refusal". You can go straight to the Information Commissioner, and the agency can no longer charge you.</span></li>
   <li><time>${fmt(ir)}</time><span>Last day to ask for internal review, if you get a decision on the due date (30 days after the decision).</span></li>
   <li><time>${fmt(ic)}</time><span>Last day to apply for Information Commissioner review (60 days after the decision).</span></li>`}
-  </ol><p class="hint">Days are calendar days. A deadline falling on a weekend moves to Monday; public holidays also push it back.</p>`;
+  </ol><p class="hint">Days are calendar days. A deadline falling on a weekend moves to Monday. Public holidays also push it back.</p>`;
   // traps
   if(S.holder!=='state'){
-  if(S.mode!=='amend')h+=`<div class="res-h"><h3>Traps that sink requests</h3></div><ul class="traps">
-  <li><b>The 14-day scoping notice.</b> If they say your request is too big or unclear, they must name a contact officer and give you 14 days. Contact them and reply in writing (revise, withdraw, or say you won't revise). Silence means your request is treated as withdrawn (s 24AB).</li>
+  if(S.mode!=='amend')h+=`<details style="margin-top:26px"><summary>Traps That Stop Requests</summary><ul class="traps" style="margin-bottom:12px">
+  <li><b>The 14-day scoping notice.</b> If they say your request is too big or unclear, they must name a contact officer and give you 14 days. Contact them and reply in writing (revise, withdraw, or say you will not revise). Silence means your request is treated as withdrawn (s 24AB).</li>
   <li><b>The 30-day charge notice.</b> Respond in writing within 30 days, even if only to contest it.</li>
-  <li><b>Extension requests.</b> Only agree in writing to extra time you're happy with. The total by agreement is capped at 30 days.</li>
-  <li><b>Scope is locked.</b> You can't widen your request on review. Ask for everything you need now, or send a new request.</li>
+  <li><b>Extension requests.</b> Only agree in writing to extra time you are happy with. The total by agreement is capped at 30 days.</li>
+  <li><b>Scope is locked.</b> You cannot widen your request on review. Ask for everything you need now, or send a new request.</li>
   <li><b>"No documents found".</b> The agency must take all reasonable steps to search, including email, messaging apps and archives, and explain what it searched. If you know documents exist, say why on review.</li>
   ${A.ncnd?'<li><b>"Neither confirm nor deny".</b> For security and law enforcement topics, an agency can refuse to say whether documents exist (s 25). That is reviewable like a refusal.</li>':''}
-  <li><b>Disclosure log.</b> What you get is usually published within 10 working days for anyone to read, except personal and business information.</li></ul>`;
+  <li><b>Disclosure log.</b> What you get is usually published within 10 working days for anyone to read, except personal and business information.</li></ul></details>`;
   // review roadmap
-  h+=`<div class="res-h"><h3>If you don't get what you asked for</h3></div><div class="road">
+  h+=`<div class="res-h"><h3>If You Do Not Get What You Asked For</h3></div><div class="road">
   <div><b>1. Internal review</b>Ask the agency to look again, free, within 30 days. A new officer decides within 30 days.<small>${S.holder==='minister'?'Not available for ministers: skip to step 2.':'Not available if the agency head decided personally.'}</small></div>
   <div><b>2. Information Commissioner</b>Free review by the OAIC within 60 days of the decision, or of a deemed refusal. Internal review first is recommended but not required.<small>The agency must prove its decision was right (s 55D).</small></div>
   <div><b>3. Administrative Review Tribunal</b>Apply within 28 days of the Commissioner's decision.<small>Then the Federal Court on questions of law.</small></div>
@@ -1039,9 +1043,9 @@ function renderResult(){
   }
   // assessment detail
   const flags=activeTopics().filter(t=>t.kind!=='out');
-  if(flags.length&&S.mode!=='amend'){h+=`<div class="res-h"><h3>Why the assessment says what it says</h3></div>`;h+=flags.map(t=>`<details><summary>${esc(t.label)} ${t.s?`<span class="tag">${esc(t.s)}</span>`:''}</summary><p>${esc(t.why)}</p><ul>${t.fix.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></details>`).join('')}
-  h+=`<details><summary>What an agency must ignore when deciding</summary><ul><li>Your reasons for asking, or what it thinks they are (s 11(2)).</li><li>That release could embarrass the government or cause a loss of confidence in it.</li><li>That the document could be misinterpreted or cause confusion or unnecessary debate.</li><li>That the author is senior (s 11B(4)).</li><li>Whether you already have a copy, or that it's on a website (apart from public registers).</li></ul></details>`;
-  h+=`<details><summary>Your rights in one place</summary><ul><li>Anyone can ask, from anywhere, including companies and groups. No reason needed; a pseudonym is fine unless the documents are about you.</li><li>The agency must help you make a valid request (s 15(3)) and send it to the right place (s 15(4)).</li><li>Exempt parts should be removed so the rest can be released, where practicable (s 22), with reasons for each deletion.</li><li>Every refusal needs a written statement of reasons, including public interest factors weighed (s 26).</li><li>Conditionally exempt documents must be released unless release would, on balance, be contrary to the public interest. The test leans towards release.</li></ul></details>`;
+  if(flags.length&&S.mode!=='amend'){h+=`<div class="res-h"><h3>Why The Assessment Says This</h3></div>`;h+=flags.map(t=>`<details><summary>${esc(t.label)} ${t.s?`<span class="tag">${esc(t.s)}</span>`:''}</summary><p>${esc(t.why)}</p><ul>${t.fix.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></details>`).join('')}
+  h+=`<details><summary>What An Agency Must Ignore When It Decides</summary><ul><li>Your reasons for asking, or what it thinks they are (s 11(2)).</li><li>That release could embarrass the government or cause a loss of confidence in it.</li><li>That the document could be misinterpreted or cause confusion or unnecessary debate.</li><li>That the author is senior (s 11B(4)).</li><li>Whether you already have a copy, or that it is on a website (apart from public registers).</li></ul></details>`;
+  h+=`<details><summary>Your Rights In One Place</summary><ul><li>Anyone can ask, from anywhere, including companies and groups. No reason needed. A pseudonym is fine unless the documents are about you.</li><li>The agency must help you make a valid request (s 15(3)) and send it to the right place (s 15(4)).</li><li>Exempt parts should be removed so the rest can be released, where practicable (s 22), with reasons for each deletion.</li><li>Every refusal needs a written statement of reasons, including public interest factors weighed (s 26).</li><li>Conditionally exempt documents must be released unless release would, on balance, be contrary to the public interest. The test leans towards release.</li></ul></details>`;
   $('#result').innerHTML=h;
 }
 
@@ -1055,7 +1059,7 @@ function update(){
   $('#dims').innerHTML=rows.map(([k,n])=>{const d=A.dims[k];const lv=has?d[0]:'';return `<li class="${lv}"><span class="dot"></span><span><b>${n}</b><small>${has?esc(d[1]):'Waiting for your description'}</small></span><em>${has?LV[d[0]]:''}</em></li>`}).join('');
   $('#slipstep').textContent=has?'Step '+(S.step+1)+' of 7':'updates as you answer';
   const G=has?gaps():[];
-  $('#slipf').innerHTML=G.length&&S.step>=3?'<b>'+G.length+' thing'+(G.length>1?'s':'')+' still missing</b> before the request is complete. You\'ll see the list at the end.':has&&A.ncnd?'<b>Heads up:</b> on this topic an agency may refuse to confirm or deny that documents exist. This is guidance, not legal advice.':'This is guidance, not legal advice. The agency decides, and you can ask for a review.';
+  $('#slipf').innerHTML=G.length&&S.step>=3?'<b>'+G.length+' thing'+(G.length>1?'s':'')+' still missing</b> before the request is complete. You will see the list at the end.':has&&A.ncnd?'<b>Heads up:</b> on this topic an agency may refuse to confirm or deny that documents exist. This is guidance, not legal advice.':'This is guidance, not legal advice. The agency decides, and you can ask for a review.';
 }
 
 /* ================= STEP 1 MESSAGES ================= */
@@ -1070,7 +1074,7 @@ function step1Msg(){
   if(d.years.length)bits.push('dates <b>'+Math.min(...d.years)+(Math.max(...d.years)!==Math.min(...d.years)?'–'+Math.max(...d.years):'')+'</b>');
   if(d.topics.length)bits.push(d.topics.length+' thing'+(d.topics.length>1?'s':'')+' to check');
   if(bits.length)m+=`<div class="call"><p>We picked up: ${bits.join(', ')}. You can adjust each of these in the next steps.</p></div>`;
-  if(d.topics.includes('question'))m+=`<div class="call warn"><p><b>Tip:</b> FOI gives you documents, not answers. We'll reword this as "documents that show…" in your request.</p></div>`;
+  if(d.topics.includes('question'))m+=`<div class="call warn"><p><b>Tip:</b> FOI gives you documents, not answers. We will reword this as "documents that show…" in your request.</p></div>`;
   if(S.amendHint)m+=`<div class="call"><p>If a record about you is wrong, you can also ask to have it corrected. Choose "Fix wrong information about me" above.</p></div>`;
   $('#s1msg').innerHTML=m;
 }
@@ -1113,7 +1117,7 @@ $('#pane').addEventListener('click',e=>{
 $('#stepnav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)show(+b.dataset.go)});
 $('#back').addEventListener('click',()=>show(Math.max(0,S.step-1)));
 $('#next').addEventListener('click',()=>{
-  if(S.step===0){if(!S.text.trim()){$('#s1msg').innerHTML='<div class="call bad"><p>Describe what you\'re after first. A sentence is enough.</p></div>';$('#q').focus();return}applyDetect()}
+  if(S.step===0){if(!S.text.trim()){$('#s1msg').innerHTML='<div class="call bad"><p>Describe what you are after first. A sentence is enough.</p></div>';$('#q').focus();return}applyDetect()}
   if(S.step===5&&!S.em.trim()){if(!confirmEmail){confirmEmail=true;toast('Add an email for notices, or press again to leave it blank');$('#em').focus();return}}
   if(S.step===6){const keep={nm:S.nm,em:S.em};S=Object.assign(D0(),keep);$('#q').value='';$('#s1msg').innerHTML='';show(0);return}
   show(S.step+1);
@@ -1121,7 +1125,7 @@ $('#next').addEventListener('click',()=>{
 let confirmEmail=false;
 let tT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2600)}
 
-$('#slipt').addEventListener('click',()=>{const o=$('.slip').classList.toggle('open');$('#slipt').setAttribute('aria-expanded',o);$('#slipt').textContent=o?'Hide checks':'Show the 6 checks'});
+$('#slipt').addEventListener('click',()=>{const o=$('.slip').classList.toggle('open');$('#slipt').setAttribute('aria-expanded',o);$('#slipt').textContent=o?'Hide Checks':'Show The 6 Checks'});
 /* init */
 $('#q').value=S.text;
 $$('input[name=mode]').forEach(r=>r.checked=r.value===S.mode);

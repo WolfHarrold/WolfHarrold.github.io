@@ -131,6 +131,10 @@ button:focus-visible,.btn:focus-within{box-shadow:0 0 0 2px var(--bg),0 0 0 4px 
 .brand h1{text-shadow:0 0 16px var(--glowc),1px 2px 4px var(--rt-rim)}
 footer{box-shadow:0 -1px 0 light-dark(rgba(255,255,255,.7),rgba(255,214,160,.08)),3px -6px 18px -10px var(--dropc)}
 @media (forced-colors:active){.glass,button,.btn,.cell,#msg{background:Canvas;box-shadow:none}button[aria-pressed=true]{background:Highlight;color:HighlightText}}
+/* Tidy-up (Jan 2027): buttons a little smaller. Size only; the look does not change. */
+button,.btn{min-height:38px;padding:0 11px}
+.toggles button{min-height:36px;padding:0 8px}
+nav.tabs a{min-height:38px;padding:13px 13px 11px}
 </style>
 </head>
 <body>
@@ -141,7 +145,7 @@ footer{box-shadow:0 -1px 0 light-dark(rgba(255,255,255,.7),rgba(255,214,160,.08)
     <div><h1>PHI LENS</h1><p>Art check · Phosphor 21</p></div>
   </div>
   <div class="actions">
-    <label class="btn" title="Open an image (O)">Open image <kbd>O</kbd><input type="file" id="file" accept="image/*"></label>
+    <label class="btn" title="Open an image (O)">Open Image <kbd>O</kbd><input type="file" id="file" accept="image/*"></label>
     <button id="demo" type="button" title="Load the demo image">Demo</button>
     <button id="save" type="button" title="Save the image with overlays as PNG (S)">Save PNG <kbd>S</kbd></button>
   </div>
@@ -164,14 +168,14 @@ footer{box-shadow:0 -1px 0 light-dark(rgba(255,255,255,.7),rgba(255,214,160,.08)
     <div>
       <div class="toggles" role="group" aria-label="Overlays">
         <span class="label">Overlays</span>
-        <button type="button" data-ov="phi" aria-pressed="true">Phi grid <kbd>1</kbd></button>
+        <button type="button" data-ov="phi" aria-pressed="true">Phi Grid <kbd>1</kbd></button>
         <button type="button" data-ov="thirds" aria-pressed="false">Thirds <kbd>2</kbd></button>
         <button type="button" data-ov="spiral" aria-pressed="false">Spiral <kbd>3</kbd></button>
         <button type="button" data-ov="sym" aria-pressed="false">Symmetry <kbd>4</kbd></button>
-        <button type="button" data-ov="weight" aria-pressed="true">Weight and focus <kbd>5</kbd></button>
-        <button type="button" id="turn" title="Turn the spiral (R)">Turn spiral <kbd>R</kbd></button>
+        <button type="button" data-ov="weight" aria-pressed="true">Weight And Focus <kbd>5</kbd></button>
+        <button type="button" id="turn" title="Turn the spiral (R)">Turn Spiral <kbd>R</kbd></button>
       </div>
-      <div class="legend">Solid line: phi grid · Dashed: thirds · Dotted: dynamic symmetry · ◎ focus · ✛ centre of weight · ← → change view</div>
+      <div class="legend">Solid: phi grid · Dashed: thirds · Dotted: dynamic symmetry · ◎ focus · ✛ centre of weight · ← → change view</div>
     </div>
   </section>
 
@@ -536,7 +540,7 @@ const PhiEngine = (() => {
     if (v.boundary > 14 || v.shapes > 40) vr.push({ s: 'watch', t: 'The dark and light shapes are broken up. Group small darks and lights into fewer, bigger shapes.' });
     else if (v.eta < 0.6 && v.range >= 35) vr.push({ s: 'watch', t: 'Darks and lights do not split into clear groups. Make the main shapes clearly dark or clearly light.' });
     if (!vr.length) vr.push({ s: 'ok', t: 'The dark and light shapes read clearly in 2 tones.' });
-    out.push({ id: 'value', title: 'Value structure', rows: vr, readouts: [
+    out.push({ id: 'value', title: 'Value Structure', rows: vr, readouts: [
       ['RANGE', `${Math.round(v.p5)}–${Math.round(v.p95)}`, 'L*'], ['GROUPING', pct(v.eta), '/100'], ['SHAPES', v.shapes, ''], ['KEY', v.mean > 62 ? 'HIGH' : v.mean < 38 ? 'LOW' : 'MID', '']
     ] });
 
@@ -551,7 +555,7 @@ const PhiEngine = (() => {
     else if (f.compete > 0.6) br.push({ s: 'watch', t: 'Two areas compete for the eye. Make one stronger, or soften the other.' });
     else br.push({ s: 'ok', t: 'One area clearly pulls the eye. The HEAT view shows where.' });
     if (!br.some(x => x.t.includes('weight'))) br.unshift({ s: 'ok', t: `The weight is in balance: ${pct(b.left)}% left, ${pct(1 - b.left)}% right.` });
-    out.push({ id: 'balance', title: 'Balance and focus', rows: br, readouts: [
+    out.push({ id: 'balance', title: 'Balance And Focus', rows: br, readouts: [
       ['LEFT/RIGHT', `${pct(b.left)}/${pct(1 - b.left)}`, ''], ['TOP/BOTTOM', `${pct(b.top)}/${pct(1 - b.top)}`, ''], ['FOCUS', f.strength.toFixed(1), '×'], ['RIVAL', pct(f.compete), '%']
     ] });
 
@@ -583,7 +587,7 @@ const PhiEngine = (() => {
 
     /* GRIDS (info only) */
     const fr = r.frame;
-    out.push({ id: 'grids', title: 'Grids and frame', rows: [
+    out.push({ id: 'grids', title: 'Grids And Frame', rows: [
       { s: 'info', t: `The frame is ${fr.ratio.toFixed(2)} to 1${fr.exact ? ` (${fr.name})` : `, near ${fr.name}`}.${fr.dynamic ? ' That is a dynamic rectangle.' : ''}` },
       { s: 'info', t: `The main focus is ${g.near ? 'near the ' + g.name : 'not near a grid point'}. Grids are guides only, so this has no score.` }
     ], readouts: [['RATIO', fr.ratio.toFixed(2), ''], ['NEAREST', fr.name, ''], ['FOCUS X', pct(r.focus.x), '%'], ['FOCUS Y', pct(r.focus.y), '%']] });

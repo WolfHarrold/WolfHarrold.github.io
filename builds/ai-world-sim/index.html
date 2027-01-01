@@ -39,15 +39,15 @@ aside{display:flex;flex-direction:column;gap:16px}
 .panel p{margin:0 0 10px}
 .muted{color:var(--muted);font-size:15px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-button,.btn{font:500 15px/20px var(--ui);min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #8a8a8a;color:var(--ink);background:linear-gradient(#5a5a5a,#2c2c2c);cursor:pointer;position:relative;box-shadow:2px 3px 6px rgba(0,0,0,.55)}
+button,.btn{font:500 15px/20px var(--ui);min-height:38px;padding:0 16px;border-radius:999px;border:1px solid #8a8a8a;color:var(--ink);background:linear-gradient(#5a5a5a,#2c2c2c);cursor:pointer;position:relative;box-shadow:2px 3px 6px rgba(0,0,0,.55)}
 button:hover{filter:brightness(1.15)}
 button.gel{color:#fff;border-color:var(--gel-rim);background:linear-gradient(#174f9e 0,#2a6fcf 30%,#1f69c9 50%,#1f69c9 70%,#3f8fe6 92%,#8cc0f4 97%,#3f8fe6 100%)}
 button.gel::before{content:"";position:absolute;left:7%;right:14%;top:6%;height:26%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.78),rgba(255,255,255,.18));pointer-events:none}
 button.gel span{position:relative}
 button[aria-pressed=true]{color:#fff;border-color:var(--gel-rim);background:linear-gradient(#174f9e,#1f69c9 50%,#3f8fe6)}
-button.sq{padding:0;width:44px}
+button.sq{padding:0;width:38px}
 label{font:500 15px/20px var(--ui);display:block;margin:0 0 6px}
-input[type=text],input[type=url],select{width:100%;min-height:48px;font:16px var(--ui);color:var(--ink);background:#000;border:1px solid #8a8a8a;border-radius:8px;padding:0 12px}
+input[type=text],input[type=url],select{width:100%;min-height:38px;font:16px var(--ui);color:var(--ink);background:#000;border:1px solid #8a8a8a;border-radius:8px;padding:0 12px}
 .field{margin:0 0 12px}
 .people{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 @media(max-width:420px){.people{grid-template-columns:minmax(0,1fr)}}
@@ -74,8 +74,8 @@ ol.chatlog.nothink li.think{display:none}
 .godrow label{margin-bottom:4px}
 .gifts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .glabel{font:600 15px/20px var(--ui);min-width:4em}
-.gifts button{padding:0 14px}
-.check{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;cursor:pointer}
+.gifts button{padding:0 11px}
+.check{display:flex;align-items:center;gap:8px;min-height:38px;margin:0;cursor:pointer}
 .check input{width:22px;height:22px;accent-color:#1f69c9}
 ul.watch{list-style:none;margin:0;padding:0;font:400 15px/22px var(--ui)}
 ul.watch li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid #333}
@@ -97,19 +97,26 @@ details summary{cursor:pointer;font:600 18px/28px var(--hum);min-height:44px;dis
 .status{font:500 15px/20px var(--ui);margin-top:8px}
 footer{max-width:1400px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:15px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.help{max-width:1400px;margin:0 auto;padding:0 16px 30px}
+.help details{margin-top:16px;background:var(--panel);border:1px solid var(--rim);border-radius:13px;padding:0 16px;box-shadow:inset 1px 1px 0 rgba(255,255,255,.07),3px 5px 16px rgba(0,0,0,.6)}
+.help summary h2{display:inline;margin:0;font:600 20px/28px var(--hum)}
+.help summary{min-height:48px}
+.help details[open] summary{border-bottom:1px solid var(--rim);margin-bottom:10px}
+.help ul{padding-left:20px;margin:0 0 12px;max-width:72ch}
+.help li{margin:6px 0}
 </style>
 </head>
 <body>
 <a class="skip" href="#controls">Skip to the controls</a>
 <header>
   <h1>Wanna Play <b>God?</b></h1>
-  <p><strong id="scTitle">Two Halves Of One Island</strong>. Two people live on your island. Watch what they say and think. Talk to them, give them gifts and teach them.</p>
+  <p><strong id="scTitle">Two Halves Of One Island</strong>. Two people live on your island. Talk to them, give them gifts and teach them.</p>
 </header>
 <main>
   <section aria-label="The world">
     <div class="panel chatpanel" id="chatBox">
       <div class="row" style="justify-content:space-between"><h2 style="margin:0">Island Chat</h2>
-        <label class="check"><input type="checkbox" id="showThink" checked> Show thoughts</label></div>
+        <label class="check"><input type="checkbox" id="showThink" checked> Show Thoughts</label></div>
       <ol class="chatlog" id="chat" aria-label="What the people say and think, oldest first"></ol>
       <form id="godForm" class="godrow">
         <div class="to"><label for="godTo">To</label><select id="godTo"><option value="all">Everyone</option><option value="Ada">Ada</option><option value="Eli">Eli</option></select></div>
@@ -120,7 +127,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
         <button type="button" data-give="berries:3">Give 3 Berries</button><button type="button" data-give="water:1">Give Water Jug</button><button type="button" data-give="wood:5">Give 5 Wood</button><button type="button" data-give="seeds:3">Give 3 Seeds</button><button type="button" data-give="axe:1">Give Axe</button></div>
       <div class="gifts" role="group" aria-label="Teach a skill"><span class="glabel">Teach</span>
         <button type="button" data-teach="water">Show The Water</button><button type="button" data-teach="food">Show The Food</button><button type="button" data-teach="plant">Teach Planting</button><button type="button" data-teach="build">Teach Fast Building</button></div>
-      <p class="muted" style="margin:8px 0 0">You can also type a gift or a lesson, for example "I give Eli 2 berries" or "Let me show you how to plant". The people know 5 things: berries, water, wood, seeds and an axe. Each gift has a limit, so the game stays fair. Words like build, together, explore or pray tell them what to do for one day, if they trust you.</p>
+      <p class="muted" style="margin:8px 0 0">You can also type a gift or a lesson. See 'How To Talk To Them' below.</p>
       <p class="status" id="godStatus" role="status"></p>
     </div>
     <div class="stage" id="stage">
@@ -134,7 +141,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
         <button class="sq" id="camOut" aria-label="Zoom out" title="Zoom out">&#8722;</button>
       </div>
     </div>
-    <p class="muted">Drag the world to turn it. Use the wheel or pinch to zoom. The camera buttons do the same.</p>
+    <p class="muted">Drag to turn the world. Use the wheel or pinch to zoom.</p>
   </section>
 
   <aside id="controls">
@@ -201,7 +208,26 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
     </div>
   </aside>
 </main>
-<footer>Stage 2 build, 1 January 2027. Names, places and events are made up by the sim. Light: one key light at the top left; every shadow, gloss and water glint comes from it.</footer>
+<div class="help">
+  <details>
+    <summary><h2>How To Talk To Them</h2></summary>
+    <ul>
+      <li>Type a gift or a lesson, for example 'I give Eli 2 berries' or 'Let me show you how to plant'.</li>
+      <li>The people know 5 things: berries, water, wood, seeds and an axe.</li>
+      <li>Each gift has a limit. This keeps the game fair.</li>
+      <li>Words like build, together, explore or pray tell them what to do for one day. They obey only if they trust you.</li>
+      <li>The camera buttons turn and zoom the world, the same as drag, the wheel or pinch.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><h2>About This Page</h2></summary>
+    <ul>
+      <li>Stage 2 build, 1 January 2027.</li>
+      <li>The sim makes up all names, places and events.</li>
+      <li>Light: one key light at the top left. Every shadow, gloss and water glint comes from it.</li>
+    </ul>
+  </details>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script>

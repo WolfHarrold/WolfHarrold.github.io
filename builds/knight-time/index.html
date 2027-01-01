@@ -26,7 +26,7 @@ button,input,select{font:inherit;color:inherit}
 </style>
 </head>
 <body>
-<a class="skip" href="#moves-h">Skip to moves</a>
+<a class="skip" href="#moves-h">Skip To Moves</a>
 <style>
 .skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--red);color:#fff;padding:10px 14px;border-radius:6px}
 .skip:focus{left:8px}
@@ -35,11 +35,11 @@ button,input,select{font:inherit;color:inherit}
 .top h1{font-size:30px;letter-spacing:.01em;display:flex;align-items:baseline;gap:10px}
 .top h1 small{font:600 16px Saira,sans-serif;color:var(--mute)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{min-height:44px;padding:0 16px;background:#1d2024;border:0;cursor:pointer}
+.seg button{min-height:38px;padding:0 13px;background:#1d2024;border:0;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--red);color:#fff;font-weight:600}
 .top .grow{flex:1}
 .top label{display:flex;align-items:center;gap:8px;color:var(--mute)}
-select,input[type=search]{min-height:44px;background:#1d2024;border:1px solid #5b616b;border-radius:8px;padding:0 10px;font-size:16px}
+select,input[type=search]{min-height:38px;background:#1d2024;border:1px solid #5b616b;border-radius:8px;padding:0 8px;font-size:15px}
 .tabs{display:none}
 body.clean .deck{display:none!important}
 body.clean .tabs{visibility:hidden}
@@ -47,22 +47,22 @@ body.clean .tabs{visibility:hidden}
 <header class="top">
   <h1>Knight Time <small>Test Arena</small></h1>
   <div class="seg" role="group" aria-label="Camera mode">
-    <button id="m-orbit" aria-pressed="true">Orbit view</button>
-    <button id="m-drive" aria-pressed="false">Drive mode</button>
+    <button id="m-orbit" aria-pressed="true">Orbit View</button>
+    <button id="m-drive" aria-pressed="false">Drive Mode</button>
   </div>
   <span class="grow"></span>
   <div class="seg tabs" role="group" aria-label="Show panel">
     <button id="t-chars" aria-pressed="false">Characters</button>
     <button id="t-moves" aria-pressed="false">Moves</button>
   </div>
-  <button class="btn" id="clean" aria-pressed="false">Hide panels</button>
+  <button class="btn" id="clean" aria-pressed="false">Hide Panels</button>
   <label for="quality">Quality
     <select id="quality"><option value="high">High</option><option value="balanced" selected>Balanced</option><option value="low">Low</option></select>
   </label>
 </header>
 
 <style>
-.deck{position:fixed;z-index:4;top:76px;bottom:62px;width:300px;display:flex;flex-direction:column;gap:12px;padding:14px;background:var(--deck);border:1px solid var(--line);border-radius:12px;overflow:auto}
+.deck{position:fixed;z-index:4;top:70px;bottom:62px;width:300px;display:flex;flex-direction:column;gap:12px;padding:14px;background:var(--deck);border:1px solid var(--line);border-radius:12px;overflow:auto}
 .deck h2{font-size:24px}
 #chars{left:12px}
 .card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#1b1d21;display:grid;gap:8px}
@@ -71,10 +71,10 @@ body.clean .tabs{visibility:hidden}
 .card h3 span{font:400 14px Saira,sans-serif;color:var(--mute)}
 .card p{margin:0;color:var(--mute);font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.btn{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #5b616b;background:#23262b;cursor:pointer}
+.btn{min-height:38px;padding:0 11px;border-radius:8px;border:1px solid #5b616b;background:#23262b;cursor:pointer}
 .btn:hover{border-color:var(--steel)}
 .btn[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
-.chk{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.chk{display:flex;align-items:center;gap:10px;min-height:38px;cursor:pointer}
 .chk input{width:22px;height:22px;accent-color:var(--red)}
 fieldset{border:1px solid var(--line);border-radius:10px;margin:0;padding:6px 12px 8px}
 legend{color:var(--mute);padding:0 6px;font-size:14px}
@@ -88,7 +88,7 @@ legend{color:var(--mute);padding:0 6px;font-size:14px}
     <label class="chk"><input type="checkbox" id="o-board" checked> Show height board</label>
     <label class="chk"><input type="checkbox" id="o-keys" checked> Use keyboard shortcuts</label>
   </fieldset>
-  <button class="btn" id="reset">Reset positions</button>
+  <button class="btn" id="reset">Reset Positions</button>
 </aside>
 
 <style>
@@ -125,7 +125,7 @@ output{font-variant-numeric:tabular-nums;color:var(--gold);min-width:3.2em;text-
   <ul id="list"></ul>
   <div class="speed"><label for="spd">Speed</label><input type="range" id="spd" min="0" max="2" step="0.05" value="1"><output id="spd-o" for="spd">1.00×</output></div>
   <div class="row">
-    <button class="btn" id="pause" aria-pressed="false">Pause moves</button>
+    <button class="btn" id="pause" aria-pressed="false">Pause Moves</button>
     <label class="chk"><input type="checkbox" id="loop" checked> Loop</label>
   </div>
 </aside>
@@ -642,7 +642,7 @@ function playMove(n) {
   status(`Now playing: ${label(n)} on ${scope === 'all' ? 'all characters' : selected.name}`);
 }
 $('spd').addEventListener('input', () => { globalSpeed = +$('spd').value; $('spd-o').textContent = globalSpeed.toFixed(2) + '×'; });
-$('pause').addEventListener('click', () => { paused = !paused; $('pause').setAttribute('aria-pressed', paused); $('pause').textContent = paused ? 'Resume moves' : 'Pause moves'; status(paused ? 'Moves paused' : 'Moves running'); });
+$('pause').addEventListener('click', () => { paused = !paused; $('pause').setAttribute('aria-pressed', paused); $('pause').textContent = paused ? 'Resume Moves' : 'Pause Moves'; status(paused ? 'Moves paused' : 'Moves running'); });
 $('o-skel').addEventListener('change', () => chars.forEach(c => c.skel.visible = $('o-skel').checked && c.root.visible));
 $('o-board').addEventListener('change', () => board.visible = $('o-board').checked);
 $('reset').addEventListener('click', () => {
@@ -667,7 +667,7 @@ function frameDrive() {
   camera.position.set(p.x - back.x * h * 2.2, h * 1.15, p.z - back.z * h * 2.2 + 0.001);
   lastFollow.copy(p); controls.update();
 }
-$('clean').addEventListener('click', () => { const on = document.body.classList.toggle('clean'); $('clean').setAttribute('aria-pressed', on); $('clean').textContent = on ? 'Show panels' : 'Hide panels'; });
+$('clean').addEventListener('click', () => { const on = document.body.classList.toggle('clean'); $('clean').setAttribute('aria-pressed', on); $('clean').textContent = on ? 'Show Panels' : 'Hide Panels'; });
 $('m-orbit').addEventListener('click', () => setMode('orbit'));
 $('m-drive').addEventListener('click', () => setMode('drive'));
 for (const [btn, panel] of [['t-chars', 'chars'], ['t-moves', 'moves']]) $(btn).addEventListener('click', () => {

@@ -20,6 +20,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .gel{color:#fff;border-color:#0d4a99;background:linear-gradient(#0d4a99 0,#9ccbf8 1px,#9ccbf8 6%,#3a83db 32%,#1f69c9 50%,#1f69c9 70%,#3f8fe6 96%,#9ccbf8 99%,#0d4a99 100%);box-shadow:0 2px 4px rgba(13,74,153,.35)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Tidy-up (Jan 2027): buttons a little smaller. Size only; the look does not change. */
+button{min-height:38px;padding:0 14px}
 </style>
 </head>
 <body>
@@ -58,7 +60,7 @@ header p{margin:0;color:var(--muted);font-size:17px}
       <button id="reset" type="button">Reset View</button>
       <button id="spin" type="button" aria-pressed="true">Stop Turning</button>
     </div>
-    <p class="hint">Drag the view to turn the part. Pinch or scroll to zoom. The buttons do the same.</p>
+    <p class="hint">Drag the view to turn the part. Pinch or scroll to zoom.</p>
   </section>
 
 <style>
@@ -95,7 +97,7 @@ dt{font-weight:600}dd{margin:0}
 .strip{margin:28px 0 40px}
 .strip h2{font-size:22px;font-weight:400;color:var(--blue);margin-bottom:10px}
 .row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
-.row button{flex:none;scroll-snap-align:start;border-radius:10px;min-width:118px;text-align:left;padding:8px 14px;display:grid;gap:2px}
+.row button{flex:none;scroll-snap-align:start;border-radius:10px;min-width:118px;text-align:left;padding:8px 14px;display:grid;gap:2px;min-height:44px}
 .row b{font:500 13px var(--ui);color:var(--muted)}
 .row span{font:500 15px var(--ui)}
 .row button[aria-current=true]{color:#fff;border-color:#0d4a99;background:#1f69c9}

@@ -219,10 +219,10 @@ table.grid td.n,table.grid th.n{text-align:right;font-variant-numeric:tabular-nu
 </style>
 <section class="pane scan" id="scan" aria-labelledby="h-scan">
  <h2 class="big" id="h-scan">Scan A Barcode And Help Everyone</h2>
- <p class="lede">Scan any product. See what the open data knows about it. Then add what you see: the name, the size, the shop and the price. Every scan makes the data better for everyone.</p>
+ <p class="lede">Scan a product. See what the open data knows. Then add the name, size, shop and price.</p>
  <div class="scan-row">
-  <button class="btn go big" type="button" id="scan-btn"><span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3M8 8v8M11 8v8M13.5 8v8M16 8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Scan a barcode photo</span></button>
-  <p class="note">In the Claude app, this opens your photos. First take a photo of the barcode with your camera, then select it here. Hold the phone 10 to 15 cm from the barcode so the photo is sharp. In a phone browser such as Chrome, this button can open the camera.</p>
+  <button class="btn go big" type="button" id="scan-btn"><span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3M8 8v8M11 8v8M13.5 8v8M16 8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Scan A Barcode Photo</span></button>
+  <p class="note">Take a photo of the barcode first. Then select the photo here.</p>
   <input type="file" id="photo" accept="image/*" capture="environment" hidden>
  </div>
  <div class="or" aria-hidden="true">OR</div>
@@ -231,9 +231,9 @@ table.grid td.n,table.grid th.n{text-align:right;font-variant-numeric:tabular-nu
   <button class="btn clear" type="submit"><span>Check</span></button>
  </form>
  <div class="examples"><p>Examples:</p>
-  <button class="btn clear" type="button" data-ex="au"><span>Australian item</span></button>
-  <button class="btn clear" type="button" data-ex="store"><span>In-store code</span></button>
-  <button class="btn clear" type="button" data-ex="typo"><span>Wrong check digit</span></button>
+  <button class="btn clear" type="button" data-ex="au"><span>Australian Item</span></button>
+  <button class="btn clear" type="button" data-ex="store"><span>In-Store Code</span></button>
+  <button class="btn clear" type="button" data-ex="typo"><span>Wrong Check Digit</span></button>
  </div>
  <div class="result" id="result" role="status" aria-live="polite"></div>
  <form class="add" id="f-add" hidden novalidate aria-labelledby="add-h">
@@ -250,7 +250,7 @@ table.grid td.n,table.grid th.n{text-align:right;font-variant-numeric:tabular-nu
    <div class="field price"><label for="a-price">Price you saw (optional)</label><input id="a-price" inputmode="decimal" autocomplete="off" maxlength="9"><span class="err" id="e-price" hidden></span></div>
   </div>
   <p class="note">Your scan is shared with everyone who can open this page. Do not add personal details.</p>
-  <button class="btn pink" type="submit" id="save-btn"><span>Save my scan</span></button>
+  <button class="btn pink" type="submit" id="save-btn"><span>Save My Scan</span></button>
   <p class="note" id="add-msg" role="status" aria-live="polite"></p>
  </form>
 </section>
@@ -358,7 +358,14 @@ table.grid td.n,table.grid th.n{text-align:right;font-variant-numeric:tabular-nu
  <h2 id="h-chk">Barcode Checks</h2>
  <div class="ex" id="x-chk"></div>
  <div class="cc" id="c-checks"></div>
- <h3>How The Score Works</h3>
+</section>
+
+<section class="pane" id="growth" aria-labelledby="h-gr">
+ <h2 id="h-gr">Items Added Each Year</h2>
+ <div class="ex" id="x-gr"></div>
+ <div class="cc" id="c-growth"></div>
+</section>
+<details class="about"><summary><h2>About The Score</h2></summary>
  <ul class="why">
   <li>Each barcode starts at 40 points.</li>
   <li>Correct check digit: plus 15. Wrong check digit: the score goes down to 20 before the other checks.</li>
@@ -369,13 +376,12 @@ table.grid td.n,table.grid th.n{text-align:right;font-variant-numeric:tabular-nu
   <li>Each person who confirms the item on this page: plus 10 (20 at most). A person who says that the record is wrong: minus 25.</li>
   <li>Labels: <span class="chip c-Confirmed">Confirmed</span> 80 to 100, <span class="chip c-Likely">Likely</span> 60 to 79, <span class="chip c-Check">Check</span> 40 to 59, <span class="chip c-Doubtful">Doubtful</span> 0 to 39.</li>
  </ul>
-</section>
-
-<section class="pane" id="growth" aria-labelledby="h-gr">
- <h2 id="h-gr">Items Added Each Year</h2>
- <div class="ex" id="x-gr"></div>
- <div class="cc" id="c-growth"></div>
-</section>
+</details>
+<details class="about"><summary><h2>About Scanning</h2></summary>
+ <p>In the Claude app, the scan button opens your photos. First take a photo of the barcode with your camera. Then select the photo.</p>
+ <p>Hold the phone 10 to 15 cm from the barcode, so that the photo is sharp.</p>
+ <p>In a phone browser (for example, Chrome), the scan button can open the camera.</p>
+</details>
 </main>
  </div>
 </div>
@@ -398,6 +404,19 @@ table.grid td.n,table.grid th.n{text-align:right;font-variant-numeric:tabular-nu
 .foot{max-width:1240px;margin:26px auto 0;font:400 15px/1.6 var(--ui);color:var(--muted)}
 .foot p{margin:0 0 6px;max-width:90ch}
 .scene.zoomed .foot{max-width:none}
+/* Tidy-up (Jan 2027): buttons a little smaller. Size only; the look does not change. */
+.btn{min-height:38px;padding:1px 2px}
+.btn span{padding:0 21px}
+.btn.clear span{padding:0 13px}
+.btn.big span{--h:42px;min-height:42px;padding:0 27px;font-size:15px}
+/* Closed notes at the bottom */
+.about{margin-top:16px;background:linear-gradient(180deg,var(--ctop),var(--panel) 40px);border:1px solid var(--hair);border-radius:13px;padding:0 26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 2px rgba(0,0,0,.12),2px 6px 16px rgba(0,0,0,.08);font:400 15px/1.5 var(--ui);color:var(--ink)}
+.about>summary{min-height:48px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style-position:inside;color:var(--ink)}
+.about>summary h2{display:inline;margin:0;font:400 22px/28px var(--hum);color:var(--blue)}
+.about[open]>summary{border-bottom:1px solid var(--hair);margin-bottom:10px}
+.about>p,.about>ul{margin:0 0 10px;max-width:90ch}
+.about>:last-child{margin-bottom:16px}
+@media(max-width:600px){.about{padding:0 16px}}
 </style>
 <section class="away" id="away" hidden aria-labelledby="away-h">
  <h2 id="away-h"></h2>
@@ -409,9 +428,12 @@ table.grid td.n,table.grid th.n{text-align:right;font-variant-numeric:tabular-nu
 </nav>
 <p class="sr" id="w-status" role="status" aria-live="polite"></p>
 <footer class="foot">
+<details class="about"><summary><h2>About The Data</h2></summary>
  <p id="foot-src"></p>
- <p>The data loads again each week. The database keeps only the records that change, so it builds its own history. Barcode reading uses ZXing (Apache License 2.0).</p>
+ <p>The data loads again each week. The database keeps only the records that change, so it builds its own history.</p>
+ <p>Barcode reading uses ZXing (Apache License 2.0).</p>
  <p>Look: Phosphor DragonFruit, Aqua and Launch themes. Light: one key light from the top left, from the DragonFruit traced light rules.</p>
+</details>
 </footer>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="gel-defs"></defs></svg>
@@ -543,7 +565,7 @@ chart('c-auoff', AO.slice(0, 8), { label: 'office', head: 'Office', series: [{ k
 
 /* ---------- Brands and categories ---------- */
 explain('x-brand', `The brands with the most items. Many of the top brands belong to supermarket chains, for example ${listText(D.by_brand.slice(1, 4).map(b => b.brand))}.`,
-  "A shop's own brand is sold only in that shop. The app can not compare its price with other shops. It can only track the price over time.");
+  "A shop's own brand is sold only in that shop. The app cannot compare its price with other shops. It can only track the price over time.");
 chart('c-brand', D.by_brand.slice(0, 15), { label: 'brand', head: 'Brand', series: [{ key: 'items', name: 'Items', cls: 'blue' }], summary: `Column chart of the top brands. ${D.by_brand[0].brand} leads.` });
 const CAT = D.by_category.slice(0, 15), catSrc = [...new Set(CAT.map(c => c.source))];
 explain('x-cat', `The main category of each item. ${listText(CAT.slice(0, 3).map(c => c.category.toLowerCase()))} lead.`,
@@ -560,7 +582,7 @@ $('t-same').innerHTML = '<thead><tr><th>Brand</th><th>Item</th><th>Size</th><th 
 const FIELDS = [['with_name', 'Name'], ['with_brand', 'Brand'], ['with_size', 'Size'], ['with_category', 'Category'], ['with_photo', 'Photo']];
 const QROWS = FIELDS.map(([k, l]) => Object.fromEntries([['detail', l], ...SRCS.map(x => [x, pct(S[x][k], S[x].items)])]));
 explain('x-comp', 'The share of records that have each detail.' + (food ? ` Only ${pct(food.with_size, food.items)}% of food records give a size.` : ''),
-  'Without a size, the app can not compare a 200 g pack with a 400 g pack. This is why the scan form asks for the size.');
+  'Without a size, the app cannot compare a 200 g pack with a 400 g pack. This is why the scan form asks for the size.');
 chart('c-comp', QROWS, { label: 'detail', head: 'Detail', unit: '%', max: 100, series: SRCS.map(x => ({ key: x, name: x, cls: SCLS[x] })), legend: SRCS.map(x => `${sw(SCLS[x])}${x}</span>`).join(''), summary: 'Grouped column chart of how complete records are, for each database.' });
 
 /* ---------- Checks ---------- */
@@ -790,7 +812,7 @@ $('f-add').addEventListener('submit', async e => {
   let bad = false;
   if (!name && (!rec || agree === false)) { $('e-name').textContent = 'Type the item name. It is on the front of the pack.'; $('e-name').hidden = false; $('a-name').setAttribute('aria-invalid', 'true'); bad = true; } else { $('e-name').hidden = true; $('a-name').removeAttribute('aria-invalid'); }
   if (price !== null && !(price > 0 && price < 100000)) { $('e-price').textContent = 'Type the price as a number, for example 4.50.'; $('e-price').hidden = false; $('a-price').setAttribute('aria-invalid', 'true'); bad = true; } else { $('e-price').hidden = true; $('a-price').removeAttribute('aria-invalid'); }
-  if (bad) { $('add-msg').textContent = 'Fix the field that is marked, then select Save my scan.'; (document.querySelector('#f-add [aria-invalid=true]') || $('a-name')).focus(); return; }
+  if (bad) { $('add-msg').textContent = 'Fix the field that is marked. Then select Save My Scan.'; (document.querySelector('#f-add [aria-invalid=true]') || $('a-name')).focus(); return; }
   const doc = { code: num.code, key: num.key, name: name || null, brand: brand || null, size: size || null, store: store || null, price: price === null ? null : Math.round(price * 100) / 100, agree, at: new Date().toISOString(), by: UID };
   const btn = $('save-btn'); btn.disabled = true; $('add-msg').textContent = 'Saving your scan…';
   try {
@@ -800,7 +822,7 @@ $('f-add').addEventListener('submit', async e => {
     const code = err && err.code;
     if (code === 'invalid_argument') { canWrite = false; $('f-add').hidden = true; res.insertAdjacentHTML('beforeend', '<p class="locked" id="locked">Saving scans on this page is for helpers that the owner invites. You can still add or fix the item on Open Food Facts.</p>'); }
     else if (code === 'quota_exceeded') $('add-msg').textContent = 'The shared list is full, so the scan was not saved. Tell the page owner.';
-    else $('add-msg').textContent = 'The scan was not saved. Check the connection, then select Save my scan again.';
+    else $('add-msg').textContent = 'The scan was not saved. Check the connection. Then select Save My Scan again.';
   } finally { btn.disabled = false; }
 });
 
