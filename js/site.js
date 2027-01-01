@@ -3,6 +3,7 @@
   const ICONS = {
     den: '<path d="M8 22 L24 9 L40 22 V40 H8 Z" fill="#fff" fill-opacity=".18"/><path d="M8 22 L24 9 L40 22 V40 H8 Z"/><path d="M17 26 l3 -6 l3 5 h2 l3 -5 l3 6 l-1 7 l-5 4 l-5 -4 Z" fill="#fff" stroke="none"/>',
     sword: '<path d="M24 6 V30"/><path d="M20.5 6 L24 2 L27.5 6 V30 H20.5 Z" fill="#fff" fill-opacity=".22"/><path d="M14 30 H34"/><path d="M24 30 V40"/><circle cx="24" cy="43" r="2.5" fill="#fff" stroke="none"/>',
+    laugh: '<circle cx="24" cy="24" r="17" fill="#fff" fill-opacity=".18"/><circle cx="24" cy="24" r="17"/><path d="M16 21 q2 -3 4 0 M28 21 q2 -3 4 0"/><path d="M15 27 H33 Q31 36 24 36 Q17 36 15 27 Z" fill="#fff" stroke="none"/>',
     moon: '<path d="M30 8 A16 16 0 1 0 40 30 A12 12 0 1 1 30 8 Z" fill="#fff" fill-opacity=".9" stroke="none"/><circle cx="16" cy="28" r="2" fill="none"/><circle cx="22" cy="36" r="1.5"/><path d="M6 42 H42"/>',
     island: '<path d="M6 38 c6 -4 12 4 18 0 s12 4 18 0"/><path d="M12 34 Q24 26 36 34" fill="#fff" fill-opacity=".9" stroke="none"/><path d="M25 32 Q26 20 23 12"/><path d="M23 13 Q16 8 9 12 M23 13 Q30 7 37 11 M23 13 Q20 19 14 21"/><circle cx="17" cy="29" r="1.6" fill="#fff" stroke="none"/><circle cx="31" cy="29" r="1.6" fill="#fff" stroke="none"/>',
     globe: '<circle cx="24" cy="24" r="16"/><path d="M8 24 H40 M24 8 c-7 8 -7 24 0 32 M24 8 c7 8 7 24 0 32 M11 15 H37 M11 33 H37"/>',
@@ -83,17 +84,13 @@
   // Surprise Me: open a random build
   $('surprise').addEventListener('click', () => { const b = live[Math.floor(Math.random() * live.length)]; if (b) location.href = b.url; });
 
-  // Terminal summary
-  const pad = (s, n) => s + ' '.repeat(Math.max(1, n - s.length));
+  // At A Glance
   const news = window.NEWS || [];
-  const term = $('term');
-  term.innerHTML = [
-    '<span class="p">$</span> ls builds/',
-    ...subjects.map(s => `  ${esc(pad(s.id + '/', 10))}<span class="n">${s.n}</span>`),
-    `<span class="p">$</span> cat news.txt`,
-    news[0] ? `  ${esc(news[0].text)}` : '',
-    '<span class="p">$</span> <span class="cur" aria-hidden="true"></span>'
-  ].filter(Boolean).join('\n');
+  $('stat-builds').textContent = live.length;
+  $('stat-subjects').textContent = subjects.length;
+  const latest = news[0];
+  if (latest) { const a = $('stat-latest'); a.textContent = latest.title || latest.text; if (latest.url) a.href = latest.url; }
+  else $('stat-latest').parentElement.hidden = true;
 
   // News list
   const fmt = d => new Date(d + 'T00:00:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
