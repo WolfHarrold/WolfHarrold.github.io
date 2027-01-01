@@ -8,55 +8,53 @@
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Memes made by Wolf Harrold.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../css/site.css?v=7">
+<link rel="stylesheet" href="memes.css?v=1">
 </head>
 <body>
-<a class="skip" href="#memes">Skip to the memes</a>
+<a class="skip" href="#feed-list">Skip to the memes</a>
+<div class="app">
 
-<nav class="topnav" aria-label="Site">
-  <div class="wrap topnav-in">
-    <a class="navbrand" href="../">Wolf Harrold</a>
-    <ul>
-      <li><a href="../#builds">Builds</a></li>
-      <li><a href="../#news">New</a></li>
-      <li><a href="../#about">About</a></li>
-      <li><a href="../#ideas">Ideas</a></li>
-      <li><a href="./" aria-current="page">Memes</a></li>
-    </ul>
+<section class="view" id="vFeed">
+  <div class="head">
+    <div class="top" id="topbar">
+      <button class="ib" id="menuBtn" aria-label="Open Menu"></button>
+      <a class="brand" href="#feed"><span class="mark" aria-hidden="true"></span>Wolf's Memes</a>
+      <span class="sp"></span>
+      <button class="ib" id="searchBtn" aria-label="Search"></button>
+      <a class="ib" href="#profile" aria-label="Open Profile"><span class="ava">WH</span></a>
+    </div>
+    <form class="search" id="searchbar" hidden>
+      <label class="sr" for="q">Search memes</label>
+      <input id="q" type="search" placeholder="Search memes and tags" autocomplete="off">
+      <button class="ib" type="button" id="searchClose" aria-label="Close Search"></button>
+    </form>
+    <nav class="tabs scroll" role="tablist" aria-label="Feeds" id="tabs"></nav>
   </div>
-</nav>
+  <div class="chips scroll" id="chips" aria-label="Tags"></div>
+  <div id="filterbar"></div>
+  <main id="feed-list" tabindex="-1"><h1 class="sr">Wolf's Memes</h1><div id="feed"></div></main>
+  <footer class="foot">
+    <p>Built in the Phosphor DragonFruit style. Hearts and comments use GitHub: sign in with GitHub to join in.</p>
+    <p>This page has no trackers and no ads. <a href="../">Back to all builds</a></p>
+  </footer>
+</section>
 
-<header class="wrap" style="padding-top:30px;padding-bottom:10px">
-  <h1>Wolf's Memes</h1>
-  <p class="intro">Memes I made. New ones go up as I make them.</p>
-</header>
+<section class="view" id="vPost" hidden></section>
+<section class="view" id="vProfile" hidden></section>
+</div>
 
-<main id="memes" class="wrap" tabindex="-1" style="padding-top:16px">
-  <h2 class="sr-only">All Memes</h2>
-  <ul class="memes" id="memelist"></ul>
-  <div class="empty" id="noneyet" hidden>
-    <p>No memes yet. Check back soon.</p>
-    <a class="btn" href="../">Back to the builds</a>
-  </div>
-</main>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true"></aside>
 
-<footer class="wrap">
-  <p><a class="back" href="../">Back to all builds</a></p>
-  <p>Made by Wolf Harrold. This site has no trackers, no cookies and no sign-up.</p>
-</footer>
+<dialog id="postMenu"><div class="menu">
+  <button id="pmCopy">Copy Link</button>
+  <button id="pmHide">Hide Post</button>
+  <button id="pmCancel">Cancel</button>
+</div></dialog>
 
-<script src="memes.js?v=1"></script>
-<script>
-{
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const memes = window.MEMES || [];
-  document.getElementById('memelist').innerHTML = memes.map(m => `
-    <li><figure class="meme">
-      <a href="${esc(m.file)}"><img src="${esc(m.file)}" alt="${esc(m.alt || '')}" loading="lazy"></a>
-      ${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ''}
-    </figure></li>`).join('');
-  document.getElementById('noneyet').hidden = memes.length > 0;
-}
-</script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="memes.js?v=2"></script>
+<script src="app.js?v=1"></script>
 </body>
 </html>
