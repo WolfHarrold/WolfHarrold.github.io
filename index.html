@@ -9,13 +9,17 @@
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Tools and builds made by Wolf Harrold.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=9">
+<link rel="stylesheet" href="css/site.css?v=10">
+<link rel="stylesheet" href="css/shell.css?v=1">
+<script src="js/shell.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#builds">Skip to the builds</a>
+<div class="page" id="page">
 
 <nav class="topnav" aria-label="Site">
   <div class="wrap topnav-in">
+    <button class="navbtn" type="button" id="menuBtn" aria-label="Open Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <a class="navbrand" href="#top">Wolf Harrold</a>
     <ul>
       <li><a href="#builds">Builds</a></li>
@@ -25,6 +29,7 @@
       <li><a href="#ideas">Ideas</a></li>
       <li><a href="memes/">Memes</a></li>
     </ul>
+    <button class="navbtn" type="button" id="bellBtn" aria-label="New On The Site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/></svg></button>
   </div>
 </nav>
 
@@ -149,7 +154,10 @@
   <p>This site has no trackers, no cookies and no sign-up.</p>
 </footer>
 
+</div>
+<div class="hscrim" id="scrim"></div>
+<aside class="hdrawer" id="drawer" aria-label="Menu"></aside>
 <script src="js/builds.js?v=7"></script>
-<script src="js/site.js?v=8"></script>
+<script src="js/site.js?v=9"></script>
 </body>
 </html>

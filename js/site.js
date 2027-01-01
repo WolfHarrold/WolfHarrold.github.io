@@ -153,4 +153,36 @@
     const body = (ib.value.trim() || 'No more details.') + '\n\n_Sent from the Ideas Box on wolfharrold.com_';
     location.href = 'https://github.com/WolfHarrold/WolfHarrold.github.io/issues/new?title=' + encodeURIComponent('Idea: ' + title) + '&body=' + encodeURIComponent(body);
   });
+
+  // Side menu from the top left. It scrolls on its own while the page behind stays still.
+  // Back, Escape, a tap outside or a swipe to the left closes it.
+  const drawerEl = $('drawer');
+  const navIcon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const LINKS = [
+    ['#builds', 'Builds', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],
+    ['#news', 'New', 'M12 3l2.5 5.3 5.8.7-4.3 4 1.1 5.8L12 16l-5.1 2.8 1.1-5.8-4.3-4 5.8-.7z'],
+    ['#about', 'About', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5h.01'],
+    ['#help', 'Help Out', 'M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z'],
+    ['#ideas', 'Ideas', 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z'],
+    ['memes/', "Wolf's Memes", 'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4']
+  ];
+  function renderDrawer() {
+    drawerEl.innerHTML = `<div class="hd-top"><b>Wolf Harrold</b><button class="navbtn" type="button" data-close aria-label="Close Menu">${navIcon('M6 6l12 12M18 6L6 18')}</button></div>
+      <nav aria-label="Pages">${LINKS.map(([h, t, d]) => `<a class="hd-row" href="${h}" data-nav>${navIcon(d)}<span>${esc(t)}</span></a>`).join('')}</nav>
+      <div class="hd-sep"></div><div class="hd-h">Subjects</div>
+      ${[{ id: 'all', label: 'All Builds', n: live.length }, ...subjects].map(s => `<button class="hd-row" type="button" data-go="${esc(s.id)}" aria-pressed="${pick === s.id}"><span class="hd-n">${s.n}</span><span>${esc(s.label)}</span></button>`).join('')}
+      <div class="hd-sep"></div><div class="hd-h">Theme</div>${Shell.themeRow()}`;
+  }
+  const menu = Shell.drawer({ el: drawerEl, scrim: $('scrim'), behind: [$('page')], render: renderDrawer });
+  $('menuBtn').addEventListener('click', e => menu.open(e.currentTarget));
+  drawerEl.addEventListener('click', e => {
+    if (e.target.closest('[data-close]')) { menu.close('user'); return; }
+    if (e.target.closest('[data-nav]')) { menu.close('nav'); return; }
+    const go = e.target.closest('[data-go]');
+    if (go) { menu.close('nav'); q.value = ''; setPick(go.dataset.go); $('builds').scrollIntoView({ block: 'start' }); }
+  });
+
+  // Bell: what is new on the site since the last visit on this device
+  Shell.bell({ button: $('bellBtn'), key: 'wh-news-seen', title: 'New On The Site', items: news, fmt });
+  Shell.toTop();
 }

@@ -6,15 +6,16 @@
 //    alt: what the picture shows, for people who cannot see it.
 //    section: one of the sections in app.js (3D Printing, Coding, Dogs, Weather, Gaming, Home Lab, Wholesome, Random).
 //    date: the day it goes up, as YYYY-MM-DD.
+//    top: true puts it in the Top tab (your best picks). Leave it out for the rest.
 window.MEMES = [
   { id: "layer-shift", file: "img/layer-shift.svg", title: "Nine Hours In And Then This", section: "3D Printing",
-    tags: ["3d printing", "layer shift", "pain"], date: "2027-01-02",
+    tags: ["3d printing", "layer shift", "pain"], date: "2027-01-02", top: true,
     alt: "A 3D printer with a print that shifts half way up. Text: Nine Hours In. Layer Shift." },
   { id: "nobody-touch-it", file: "img/nobody-touch-it.svg", title: "Do Not Touch The Code", section: "Coding",
     tags: ["coding", "bugs", "friday"], date: "2027-01-02",
     alt: "A laptop screen that says 0 errors, 0 idea why. Text: It Works. Nobody Touch It." },
   { id: "walk-time", file: "img/walk-time.svg", title: "Every Single Time", section: "Dogs",
-    tags: ["dogs", "walkies", "wholesome"], date: "2027-01-02",
+    tags: ["dogs", "walkies", "wholesome"], date: "2027-01-02", top: true,
     alt: "A dog stares with wide eyes at a set of keys. Text: I Pick Up The Keys. The Dog: Walk Time." },
   { id: "four-seasons", file: "img/four-seasons.svg", title: "Local Forecast: Yes", section: "Weather",
     tags: ["weather", "aussie life", "gippsland"], date: "2027-01-02",
