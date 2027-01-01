@@ -15,6 +15,8 @@ const P = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>
 const p = d => `<path d="${d}"/>`;
 const ic = {
   menu: P(p('M4 7h16M4 12h16M4 17h16')),
+  bell: P(p('M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0')),
+  up: P(p('M12 19V6M6 11l6-6 6 6')),
   search: P('<circle cx="11" cy="11" r="6"/>' + p('M16 16l4 4')),
   heart: P(p('M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z')),
   comment: P(p('M4 5h16v11H9.5L5 20v-4H4z')),
@@ -51,7 +53,7 @@ let S = { saved: {}, pins: [], rec: [], hidden: [] };
 try { Object.assign(S, JSON.parse(localStorage.getItem('wolfmemes1') || '{}')); } catch (e) {}
 const keep = () => { try { localStorage.setItem('wolfmemes1', JSON.stringify(S)); } catch (e) {} };
 const F = { tab: 'home', tag: null, sec: null, q: '' };
-const TABS = [['home', 'Home'], ['fresh', 'Fresh'], ['saved', 'Saved']];
+const TABS = [['home', 'Home'], ['top', 'Top'], ['fresh', 'Fresh'], ['saved', 'Saved']];
 
 function age(d) {
   const t = new Date(d + 'T00:00:00'), now = new Date();
@@ -80,6 +82,7 @@ const card = x => `<article class="post">${head(x)}
 function list() {
   let l = posts.filter(x => !S.hidden.includes(x.id));
   if (F.tab === 'saved') l = l.filter(x => S.saved[x.id]);
+  if (F.tab === 'top') l = l.filter(x => x.top);
   if (F.tag) l = l.filter(x => x.tags.includes(F.tag));
   if (F.sec) l = l.filter(x => x.section === F.sec);
   if (F.q) { const q = F.q.toLowerCase(); l = l.filter(x => (x.title + ' ' + x.section + ' ' + x.tags.join(' ')).toLowerCase().includes(q)); }
@@ -95,7 +98,7 @@ function renderFeed() {
   $('filterbar').innerHTML = f ? `<div class="filter">${F.sec ? tile(F.sec) : ic.tag}<span>${esc(f)}</span><span class="sp"></span><button class="ib" data-clear aria-label="Clear Filter">${ic.close}</button></div>` : '';
   const l = list();
   $('feed').innerHTML = l.length ? l.map(card).join('')
-    : `<div class="empty">${!posts.length ? 'No memes yet. Check back soon.' : F.tab === 'saved' ? 'No saved memes yet. Tap the bookmark on a meme to save it.' : 'No memes match.'}</div>`;
+    : `<div class="empty">${!posts.length ? 'No memes yet. Check back soon.' : F.tab === 'saved' ? 'No saved memes yet. Tap the bookmark on a meme to save it.' : F.tab === 'top' ? 'No top picks yet.' : 'No memes match.'}</div>`;
 }
 function renderPost(id) {
   const x = posts.find(y => y.id === id);
@@ -134,6 +137,7 @@ function renderDrawer() {
   const used = SECS.filter(s => posts.some(x => x.section === s.n));
   $('drawer').innerHTML = `<div class="dr" style="margin-top:10px"><a href="#feed" data-home><span class="tg">${ic.home}</span><b style="font-weight:600">Home</b></a></div>
   <div class="dr"><a href="../"><span class="tg">${ic.grid}</span><span>All Builds</span></a></div>
+  <div class="dr"><a href="#profile" data-nav><span class="tg">${ic.save}</span><span>Profile And Saved</span></a></div>
   <div class="dsep"></div>
   <div class="dh"><span>Recents</span>${S.rec.length ? '<button class="edit" data-recclear>Clear</button>' : ''}</div>
   ${S.rec.length ? S.rec.map(t => `<div class="dr"><button class="go" data-tag="${esc(t)}"><span class="tg">${ic.tag}</span><span>${esc(t)}</span></button></div>`).join('') : '<div class="dr" style="color:var(--muted)">Tags you open show here.</div>'}
@@ -141,11 +145,15 @@ function renderDrawer() {
   <div class="dh"><span>Following</span></div>
   ${S.pins.length ? SECS.filter(s => S.pins.includes(s.n)).map(row).join('') : '<div class="dr" style="color:var(--muted)">Pin a section to follow it.</div>'}
   <div class="dsep"></div>
-  <div class="dh"><span>Sections</span></div>${used.map(row).join('')}`;
+  <div class="dh"><span>Sections</span></div>${used.map(row).join('')}
+  <div class="dsep"></div>
+  <div class="dh"><span>Theme</span></div>${Shell.themeRow()}`;
 }
 
 const drawer = $('drawer'), scrim = $('scrim');
-function openDrawer(o) { renderDrawer(); drawer.classList.toggle('open', o); scrim.classList.toggle('open', o); drawer.toggleAttribute('inert', !o); drawer.setAttribute('aria-hidden', !o); if (o) drawer.querySelector('a,button')?.focus(); }
+// The side menu scrolls on its own while the page behind stays still. Back, Escape, a tap outside or a swipe to the left closes it.
+const menu = Shell.drawer({ el: drawer, scrim, behind: [document.querySelector('.app')], render: renderDrawer });
+function openDrawer(o) { if (o) menu.open($('menuBtn')); else menu.close('nav'); }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h === 'comments') return;
@@ -178,11 +186,19 @@ document.addEventListener('click', e => {
   if (el = g('data-ptab')) { ptab = el.dataset.ptab; renderProfile(); return; }
   if (el = g('data-pin')) { const n = el.dataset.pin; S.pins = S.pins.includes(n) ? S.pins.filter(x => x !== n) : [...S.pins, n]; keep(); renderDrawer(); drawer.querySelector(`[data-pin="${CSS.escape(n)}"]`)?.focus(); return; }
   if (el = g('data-recclear')) { S.rec = []; keep(); renderDrawer(); return; }
+  if (el = g('data-nav')) { openDrawer(false); return; }
   if (el = g('data-home')) { F.tag = F.sec = null; F.tab = 'home'; openDrawer(false); if (!location.hash || location.hash === '#feed') { e.preventDefault(); renderFeed(); } return; }
 });
 $('menuBtn').innerHTML = ic.menu; $('searchBtn').innerHTML = ic.search; $('searchClose').innerHTML = ic.close;
-$('menuBtn').onclick = () => openDrawer(true); scrim.onclick = () => openDrawer(false);
-addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) openDrawer(false); });
+$('menuBtn').onclick = () => openDrawer(true);
+$('bellBtn').innerHTML = ic.bell;
+Shell.bell({ button: $('bellBtn'), key: 'wolfmemes-seen', title: 'New Memes', items: posts.map(x => ({ date: x.date, text: x.title, url: '#post-' + x.id })), fmt: d => age(d) });
+Shell.toTop();
+// The top bar slides away when you scroll down and comes back when you scroll up.
+{ let last = scrollY, ticking = false; const hd = document.querySelector('#vFeed .head');
+  addEventListener('scroll', () => { if (ticking || drawer.classList.contains('open')) return; ticking = true;
+    requestAnimationFrame(() => { const y = scrollY; if (y > last + 6 && y > 160) hd.classList.add('hide'); else if (y < last - 6 || y < 160) hd.classList.remove('hide'); last = y; ticking = false; }); }, { passive: true });
+  hd.addEventListener('focusin', () => hd.classList.remove('hide')); }
 $('searchBtn').onclick = () => { $('topbar').hidden = true; $('searchbar').hidden = false; $('q').focus(); };
 $('searchClose').onclick = () => { $('topbar').hidden = false; $('searchbar').hidden = true; $('q').value = ''; F.q = ''; renderFeed(); };
 $('q').oninput = e => { F.q = e.target.value.trim(); renderFeed(); };
@@ -190,7 +206,6 @@ $('searchbar').onsubmit = e => e.preventDefault();
 $('pmCopy').onclick = () => { $('postMenu').close(); copy(menuFor); };
 $('pmHide').onclick = () => { S.hidden.push(menuFor); keep(); $('postMenu').close(); if (location.hash.startsWith('#post-')) location.hash = '#feed'; else renderFeed(); toast('Hidden on this device'); };
 $('pmCancel').onclick = () => $('postMenu').close();
-drawer.toggleAttribute('inert', true);
 addEventListener('hashchange', route);
 route();
 }

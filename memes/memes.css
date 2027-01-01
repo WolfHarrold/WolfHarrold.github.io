@@ -31,7 +31,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
 
 /* Top bar 56, tabs 44 */
-.head{position:sticky;top:0;z-index:5;background:var(--bar);border-bottom:1px solid var(--line)}
+.head{position:sticky;top:0;z-index:5;background:var(--bar);border-bottom:1px solid var(--line);transition:transform .2s ease-out}
+.head.hide{transform:translateY(-100%)}
 .top{height:56px;display:flex;align-items:center;gap:4px;padding:0 8px}
 .ib{width:38px;height:38px;display:grid;place-items:center;border-radius:19px;color:var(--ink)}
 .ib:active{background:var(--bg)}
@@ -126,7 +127,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 /* Side menu */
 .scrim{position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s}
 .scrim.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;z-index:9;top:0;bottom:0;left:0;width:min(78vw,300px);background:var(--bar);overflow-y:auto;transform:translateX(-102%);transition:transform .22s ease-out;box-shadow:4px 0 18px rgba(0,0,0,.4);padding-bottom:24px}
+.drawer{position:fixed;z-index:9;top:0;bottom:0;left:0;width:min(78vw,300px);background:var(--bar);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;transform:translateX(-102%);transition:transform .22s ease-out;box-shadow:4px 0 18px rgba(0,0,0,.4);padding-bottom:24px}
 .drawer.open{transform:none}
 .dh{display:flex;align-items:center;justify-content:space-between;padding:16px 10px 6px 16px;color:var(--muted);font:500 13px/1 var(--ui)}
 .dh .edit{font-size:14px;height:32px}
