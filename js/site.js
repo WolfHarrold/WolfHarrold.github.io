@@ -27,6 +27,7 @@
     wrist: '<path d="M6 30 Q24 38 42 30 V38 Q24 46 6 38 Z" fill="#fff" fill-opacity=".18"/><path d="M6 30 Q24 38 42 30 V38 Q24 46 6 38 Z"/><rect x="14" y="10" width="20" height="18" rx="2"/><rect x="17" y="13" width="14" height="10" rx="1" fill="#fff" fill-opacity=".9" stroke="none"/><path d="M14 28 L12 33 M34 28 L36 33"/>',
     camera: '<path d="M8 8 V40 M8 8 H22"/><path d="M8 24 H18"/><rect x="18" y="16" width="22" height="16" rx="4" fill="#fff" fill-opacity=".18"/><rect x="18" y="16" width="22" height="16" rx="4"/><circle cx="29" cy="24" r="4.5" fill="#fff" fill-opacity=".9" stroke="none"/>',
     harbour: '<path d="M6 38 c6 -4 12 4 18 0 s12 4 18 0"/><path d="M10 31 H38 L34 36 H14 Z" fill="#fff" fill-opacity=".9" stroke="none"/><path d="M24 31 V8"/><path d="M24 10 L36 27 H24 Z" fill="#fff" fill-opacity=".18"/><path d="M24 10 L36 27 H24 Z"/><path d="M22 14 L13 27 H22"/>',
+    chart: '<path d="M8 8 V40 H40"/><path d="M12 34 L20 26 L27 30 L38 14" stroke-width="3"/><path d="M12 36 L20 33 L27 35 L38 32" stroke-opacity=".6"/><circle cx="38" cy="14" r="2.6" fill="#fff" stroke="none"/>',
     calc: '<rect x="11" y="6" width="26" height="36" rx="3"/><rect x="15" y="10" width="18" height="8" rx="1.5" fill="#fff" fill-opacity=".9" stroke="none"/><path d="M17 25 h2 M23 25 h2 M29 25 h2 M17 31 h2 M23 31 h2 M29 31 h2 M17 37 h2 M23 37 h2 M29 37 h2"/>'
   };
 

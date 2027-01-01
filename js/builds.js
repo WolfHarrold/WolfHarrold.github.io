@@ -36,6 +36,7 @@ window.BUILDS = [
   { id: "foi-builder", title: "FOI Request Builder", line: "Write a federal Freedom Of Information request in plain words.", tag: "Tool", url: "builds/foi-builder/", tone: "#1f6fc5", icon: "stamp", live: true },
   { id: "finance-tools", title: "Finance And Tax Tools", line: "Tools that help you get ready for tax time in Victoria.", tag: "Money", url: "https://wolfharrold.github.io/Wolf-Harrold-s-GitHub-Tools-Finance-and-Taxation/", tone: "#457a28", icon: "receipt", live: true },
   { id: "basic-rate", title: "Basic Rate Calculator", line: "Work out the basic rate of pay from Centrelink income.", tag: "Money", url: "https://wolfharrold.github.io/Centrelink-Basic-Rate-Calculator/", tone: "#b8580f", icon: "calc", live: true },
+  { id: "gold-usd", title: "Gold And The US Dollar", line: "Gold and the US dollar on one chart, 1800 to 2026. Zoom in on any year.", tag: "Money", url: "builds/gold-usd/", tone: "#7a4100", icon: "chart", live: true },
 
 ];
 
@@ -53,6 +54,7 @@ window.SUBJECTS = [
 
 // New on the site. Newest first. date is YYYY-MM-DD.
 window.NEWS = [
+  { date: "2027-01-01", title: "Gold And The US Dollar", text: "New chart: gold and the US dollar side by side, from 1800 to 2026.", url: "builds/gold-usd/" },
   { date: "2027-01-01", title: "Three New Builds", text: "Three new builds: Harbourview Square, a 3D seaside town, plus the Fold-Out Wrist Computer and the Blink Corner Mounts.", url: "builds/harbourview-square/" },
   { date: "2027-01-01", title: "Wanna Play God?", text: "Wanna Play God? is the new name of the island sim. Now you can talk to the people, give them things and teach them skills.", url: "builds/ai-world-sim/" },
   { date: "2027-01-01", title: "Wolf's Memes", text: "Wolf's Memes has its own page now.", url: "memes/" },

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold And The US Dollar</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef3f6,#000);--win:light-dark(#ececec,#141414);--panel:light-dark(#fff,#0d0d0d);
+--ink:light-dark(#1a1a1a,#f5f5f5);--muted:light-dark(#4b4b55,#b4b4b4);--line:light-dark(#c6c6c6,#333);
+--border:light-dark(#6b6b75,#8a8a8a);--grid:light-dark(#e3e6ea,#222);
+--gel-top:#3a83db;--gel-body:#1f69c9;--gel-rim:#0d4a99;
+--focus:light-dark(#1a1a1a,#6cb6ff);
+--gold:light-dark(#9a5400,#f5b94a);--pp:light-dark(#1f6fc5,#6cb6ff);--dx:light-dark(#027884,#4fd1c5);--real:light-dark(#6c3fa3,#c39bff);
+--band1:light-dark(rgba(242,138,30,.10),rgba(245,185,74,.10));--band2:light-dark(rgba(3,150,166,.09),rgba(79,209,197,.09));
+--shadow:light-dark(rgba(0,0,0,.22),rgba(0,0,0,.75));
+--hum:"Source Sans 3","Segoe UI",system-ui,sans-serif;--ui:"Fira Sans","Lucida Grande",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--hum);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 0% 0%,light-dark(rgba(255,255,255,.9),rgba(255,255,255,.06)),transparent 60%);z-index:-1}
+a{color:light-dark(#0e64ad,#6cb6ff)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding:24px 14px 40px}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:0 0 8px;font-weight:700}
+h2{font-size:20px;line-height:1.25;margin:0}
+.lede{font-size:18px;margin:0 0 18px;color:var(--muted)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.fig{background:var(--panel);border-radius:13px;padding:10px 14px;box-shadow:3px 5px 12px var(--shadow),inset 1px 1px 0 light-dark(#fff,#2a2a2a);border:1px solid var(--line)}
+.fig b{display:block;font:600 26px/1.15 var(--hum)}
+.fig span{display:block;font:14px/1.35 var(--ui);color:var(--muted)}
+.fig i{font-style:normal;display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.win{background:var(--win);border-radius:13px;box-shadow:6px 12px 30px var(--shadow),2px 3px 6px var(--shadow),0 0 0 1px light-dark(rgba(0,0,0,.2),rgba(255,255,255,.14));overflow:hidden}
+.bar{height:28px;display:flex;align-items:center;gap:7px;padding:0 10px;background:linear-gradient(160deg,light-dark(#fafafa,#3a3a3a) 0%,light-dark(#d6d6d6,#1c1c1c) 100%);border-bottom:1px solid var(--line);font:500 13px var(--ui)}
+.bar .l{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85) 0 18%,transparent 45%),var(--c);box-shadow:1px 1px 2px rgba(0,0,0,.35)}
+.bar .t{flex:1;text-align:center;margin-right:50px}
+.tools{display:grid;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.lbl{font:500 13px var(--ui);color:var(--muted);width:46px}
+.seg{display:inline-flex;flex-wrap:wrap}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+button,.seg label{font:500 14px var(--ui);min-height:38px;min-width:38px;padding:0 11px;border:1px solid var(--border);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+background:radial-gradient(90% 70% at 25% 15%,light-dark(#fff,#5a5a5a) 0,transparent 60%),linear-gradient(light-dark(#fdfdfd,#3c3c3c),light-dark(#dcdcdc,#222));box-shadow:1px 2px 3px var(--shadow)}
+button{border-radius:999px}
+.seg label{border-radius:0;margin-left:-1px}
+.seg label:first-of-type{border-radius:999px 0 0 999px;margin-left:0}.seg label:last-of-type{border-radius:0 999px 999px 0}
+button:active{transform:translate(1px,1px);box-shadow:0 0 1px var(--shadow)}
+.seg input:checked+label{color:#fff;border-color:var(--gel-rim);
+background:radial-gradient(80% 60% at 28% 18%,rgba(255,255,255,.7) 0,rgba(156,203,248,.3) 35%,transparent 62%),linear-gradient(var(--gel-top),var(--gel-body) 60%,#1a5cb3);box-shadow:1px 2px 3px rgba(0,0,0,.35),inset -1px -2px 4px rgba(13,74,153,.5)}
+.seg input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px;position:relative;z-index:1}
+.base{display:inline-flex;gap:6px;align-items:center}
+.base label{font:500 13px var(--ui);color:var(--muted)}
+.base input{font:16px var(--ui);width:78px;height:38px;border-radius:8px;border:1px solid var(--border);background:var(--panel);color:var(--ink);padding:0 8px}
+.keys{display:flex;flex-wrap:wrap;gap:6px}
+.key{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:500 14px var(--ui);cursor:pointer}
+.key input{width:18px;height:18px;margin:0;accent-color:var(--gel-body)}
+.key svg{width:24px;height:8px}
+.chart{padding:8px 12px 12px}
+.read{font:14px/1.35 var(--ui);min-height:64px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px;padding:2px 2px 8px;color:var(--muted);align-content:start}
+.read .d{grid-column:1/-1;color:var(--ink);font-weight:600}
+.read .s b{color:var(--ink);font-weight:600}
+.read .s i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+canvas{display:block;width:100%;touch-action:none;border-radius:8px}
+#cv{height:420px;background:radial-gradient(140% 100% at 0% 0%,light-dark(#fff,#151515),light-dark(#f6f8fa,#060606));box-shadow:inset 1px 1px 0 light-dark(#fff,#262626),inset -1px -1px 3px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.6));border:1px solid var(--line);cursor:grab}
+#cv.drag{cursor:grabbing}
+#nav{height:56px;margin-top:8px;background:light-dark(#f4f4f4,#0b0b0b);border:1px solid var(--line);cursor:pointer}
+.note{font:13px/1.45 var(--ui);color:var(--muted);margin:8px 2px 0}
+.note b{color:var(--ink);font-weight:500}
+details{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:0 16px;box-shadow:3px 5px 12px var(--shadow)}
+summary h2{display:inline}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;list-style-position:inside}
+summary::-webkit-details-marker{margin-right:8px}
+details[open] summary{border-bottom:1px solid var(--line)}
+details ul{padding-left:20px;margin:12px 0;max-width:72ch}
+details li{margin:6px 0;font-size:16px}
+small{color:var(--muted);font:13px var(--ui)}
+.sr{position:absolute;left:-9999px}
+@media(max-width:760px){.figs{grid-template-columns:minmax(0,1fr);gap:8px}.fig{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.fig b{font-size:22px}#cv{height:360px}.bar .t{margin-right:0}.lbl{width:auto}.read{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Since 1971, Gold Went Up 89 Times. US Prices Went Up 8 Times.</h1>
+<p class="lede">Gold and the US dollar on one chart, 1800 to 2026.</p>
+
+<div class="figs">
+<div class="fig"><span><i style="color:var(--gold)"></i>Gold, 1833 to now</span><b>$19 → $3,821</b></div>
+<div class="fig"><span><i style="color:var(--pp);border-top-style:dashed"></i>$1 from 1833 buys now</span><b>3 cents</b></div>
+<div class="fig"><span><i style="color:var(--dx);border-top-style:dotted"></i>Dollar index now (1973 = 100)</span><b>106</b></div>
+</div>
+
+<div class="win">
+<div class="bar" aria-hidden="true"><span class="l" style="--c:#ee5a52"></span><span class="l" style="--c:#f5b93a"></span><span class="l" style="--c:#5ac43f"></span><span class="t">Gold And The US Dollar</span></div>
+<div class="tools">
+<div class="row"><span class="lbl" id="rl">Range</span>
+<div class="seg" role="radiogroup" aria-labelledby="rl">
+<input type="radio" name="rg" id="rg-all" value="all" checked><label for="rg-all">All</label>
+<input type="radio" name="rg" id="rg-100" value="100"><label for="rg-100">100Y</label>
+<input type="radio" name="rg" id="rg-20" value="20"><label for="rg-20">20Y</label>
+<input type="radio" name="rg" id="rg-5" value="5"><label for="rg-5">5Y</label>
+<input type="radio" name="rg" id="rg-1" value="1"><label for="rg-1">1Y</label>
+<input type="radio" name="rg" id="rg-q" value="0.25"><label for="rg-q">3M</label></div>
+<button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button>
+</div>
+<div class="row"><span class="lbl" id="scl">Scale</span>
+<div class="seg" role="radiogroup" aria-labelledby="scl">
+<input type="radio" name="sc" id="sc-log" value="log" checked><label for="sc-log">Log</label>
+<input type="radio" name="sc" id="sc-lin" value="lin"><label for="sc-lin">Linear</label></div>
+<div class="base"><label for="base">Base year</label><input id="base" type="number" inputmode="numeric" min="1800" max="2026" value="1971"></div>
+</div>
+<div class="keys" id="keys" role="group" aria-label="Lines to show"></div>
+</div>
+<div class="chart">
+<div class="read" id="read" aria-hidden="true"></div>
+<canvas id="cv" tabindex="0" role="img" aria-label="Chart of gold and the US dollar, indexed"></canvas>
+<canvas id="nav" tabindex="0" role="slider" aria-label="Date range. Use the arrow keys to move it." aria-valuetext=""></canvas>
+<p class="note">Pinch or scroll to zoom. Drag the chart to move. Drag the ends of the bar to change the range.</p>
+<p class="note" id="detail"></p>
+<p class="sr" id="live" aria-live="polite"></p>
+</div>
+</div>
+
+<details>
+<summary><h2>About The Lines</h2></summary>
+<ul>
+<li><b>Gold:</b> the price of one ounce in US dollars.</li>
+<li><b>Dollar buying power:</b> what one dollar buys, from US prices (CPI).</li>
+<li><b>Dollar index:</b> the dollar against 6 other currencies (DXY weights).</li>
+<li><b>Gold after inflation:</b> gold in today's dollars.</li>
+<li><b>Shaded areas:</b> the law set the gold price. It was $20.67 from 1834 to 1933 and $35 from 1934 to 1971.</li>
+</ul>
+</details>
+
+<details>
+<summary><h2>About The Data</h2></summary>
+<ul>
+<li>US prices before 1913 are yearly estimates. Use them for the long trend only.</li>
+<li>Gold is yearly to 1959 and monthly from 1960. Daily gold data was not available.</li>
+<li>The dollar index is monthly to 1998 and daily from 1999. I calculated it from Federal Reserve rates. It is not the official ICE data.</li>
+<li>Sources: gold from Timothy Green and the <a href="https://www.worldbank.org/en/research/commodity-markets">World Bank</a>. US prices from the <a href="https://www.bls.gov/cpi/">Bureau of Labor Statistics</a> and the <a href="https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1800-">Minneapolis Fed</a>. Exchange rates from the <a href="https://www.federalreserve.gov/releases/h10/">Federal Reserve</a>. All through <a href="https://github.com/datasets">datasets on GitHub</a> and <a href="https://github.com/ropensci/historydata">ropensci/historydata</a>.</li>
+</ul>
+<p><small>Updated 1 January 2027.</small></p>
+</details>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const DAY=86400000, YR=365.2425;
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const css=n=>{probe.style.color='var('+n+')';return getComputedStyle(probe).color};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const dOf=t=>new Date(t*DAY);
+const tOf=(y,m=0,d=1)=>Date.UTC(y,m,d)/DAY;
+const FREQ={a:'yearly',m:'monthly',d:'daily'};
+
+const SER=[
+ {id:'gold',name:'Gold',short:'Gold',c:'--gold',dash:[],w:2.6,on:true,unit:v=>'$'+v.toLocaleString('en-AU',{maximumFractionDigits:0})+'/oz'},
+ {id:'pp',name:'Dollar buying power',short:'Buying power',c:'--pp',dash:[8,5],w:2.4,on:true,unit:v=>'CPI '+v.toFixed(1)},
+ {id:'dx',name:'Dollar index',short:'Dollar index',c:'--dx',dash:[2,4],w:2.6,on:true,unit:v=>v.toFixed(1)},
+ {id:'real',name:'Gold after inflation',short:'Gold, real',c:'--real',dash:[10,4,2,4],w:2.2,on:false,unit:v=>'$'+Math.round(v).toLocaleString('en-AU')+' in 2026 $'}
+];
+let D=null, view=[tOf(1795),tOf(2028)], full=[tOf(1795),tOf(2028)], log=true, baseY=1971, hov=null;
+
+const st=window.claude?.hot;
+function snap(){return{view,log,baseY,on:SER.map(s=>s.on)}}
+function restore(d){if(!d)return;if(d.view)view=d.view;if('log'in d)log=d.log;if(d.baseY)baseY=d.baseY;if(d.on)d.on.forEach((v,i)=>SER[i].on=v)}
+st?.snapshot?.(snap);
+
+function interp(s,t){const T=s.t;if(t<=T[0])return s.v[0];if(t>=T[T.length-1])return s.v[s.v.length-1];let lo=0,hi=T.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(T[m]<=t)lo=m;else hi=m}const f=(t-T[lo])/(T[hi]-T[lo]);return s.v[lo]+(s.v[hi]-s.v[lo])*f}
+function lb(T,t){let lo=0,hi=T.length;while(lo<hi){const m=(lo+hi)>>1;if(T[m]<t)lo=m+1;else hi=m}return lo}
+
+function prep(raw){
+ const g=raw.gold_usd_oz,c=raw.us_cpi,x=raw.usd_index_dxy_formula;
+ const cEnd=c.v[c.v.length-1];
+ const S={gold:{t:g.t,v:g.v,f:g.f},pp:{t:c.t,v:c.v,f:c.f,inv:true},dx:{t:x.t,v:x.v,f:x.f}};
+ const rt=[],rv=[],rf=[];const c0=c.t[0];
+ g.t.forEach((t,i)=>{if(t>=c0){rt.push(t);rv.push(g.v[i]*cEnd/interp(c,t));rf.push(g.f[i])}});
+ S.real={t:rt,v:rv,f:rf.join('')};
+ SER.forEach(s=>s.d=S[s.id]);
+}
+function baseVal(s){
+ const d=s.d,a=tOf(baseY),b=tOf(baseY+1);
+ if(b<=d.t[0]||a>d.t[d.t.length-1]) return {v:d.v[0],t:d.t[0],moved:true};
+ const i=lb(d.t,a),j=lb(d.t,b);let sum=0,n=0;for(let k=i;k<j;k++){sum+=d.v[k];n++}
+ return {v:n?sum/n:interp(d,tOf(baseY,6,1)),t:a,moved:false};
+}
+function idx(s,v,B){return s.d.inv? B.v/v*100 : v/B.v*100}
+
+const cv=$('cv'),nv=$('nav'),ctx=cv.getContext('2d'),nx=nv.getContext('2d');
+let W=0,H=0,NW=0,NH=0,dpr=1;
+const PAD={l:62,r:16,t:26,b:30};
+function size(){dpr=window.devicePixelRatio||1;for(const [c,k] of [[cv,ctx],[nv,nx]]){const r=c.getBoundingClientRect();c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);k.setTransform(dpr,0,0,dpr,0,0)}W=cv.clientWidth;H=cv.clientHeight;NW=nv.clientWidth;NH=nv.clientHeight}
+
+function clampView(){let [a,b]=view;let sp=b-a;const min=10,max=full[1]-full[0];sp=Math.max(min,Math.min(max,sp));if(a<full[0]){a=full[0]}if(a+sp>full[1]){a=full[1]-sp}view=[a,a+sp]}
+const X=t=>PAD.l+(t-view[0])/(view[1]-view[0])*(W-PAD.l-PAD.r);
+const Tx=x=>view[0]+(x-PAD.l)/(W-PAD.l-PAD.r)*(view[1]-view[0]);
+let yr=[1,2];
+const Yf=v=>{const a=log?Math.log(yr[0]):yr[0],b=log?Math.log(yr[1]):yr[1],q=log?Math.log(v):v;return PAD.t+(1-(q-a)/(b-a))*(H-PAD.t-PAD.b)};
+
+function timeTicks(a,b,px){
+ const span=b-a,want=Math.max(2,px/110);
+ const steps=[[1,'d'],[2,'d'],[7,'d'],[14,'d'],[1,'m'],[2,'m'],[3,'m'],[6,'m'],[1,'y'],[2,'y'],[5,'y'],[10,'y'],[20,'y'],[25,'y'],[50,'y'],[100,'y']];
+ const len=([n,u])=>u=='d'?n:u=='m'?n*30.44:n*YR;
+ let s=steps.find(st=>span/len(st)<=want)||steps[steps.length-1];
+ const out=[];const d0=dOf(a);
+ if(s[1]=='y'){let y=Math.ceil(d0.getUTCFullYear()/s[0])*s[0];for(;tOf(y)<=b;y+=s[0])if(tOf(y)>=a)out.push([tOf(y),String(y)])}
+ else if(s[1]=='m'){let y=d0.getUTCFullYear(),m=d0.getUTCMonth();m=Math.ceil(m/s[0])*s[0];for(;;m+=s[0]){const t=tOf(y+Math.floor(m/12),m%12);if(t>b)break;if(t>=a){const dd=dOf(t);out.push([t,dd.getUTCMonth()==0?String(dd.getUTCFullYear()):MON[dd.getUTCMonth()]+(s[0]>=3||out.length==0?' '+dd.getUTCFullYear():'')])}}}
+ else{let t=Math.ceil(a);for(;t<=b;t++){const dd=dOf(t);if(s[0]==1||(s[0]==7?dd.getUTCDay()==1:(dd.getUTCDate()-1)%s[0]==0&&dd.getUTCDate()<29))out.push([t,dd.getUTCDate()+' '+MON[dd.getUTCMonth()]+(dd.getUTCDate()<=s[0]||out.length==0?' '+dd.getUTCFullYear():'')])}}
+ return out;
+}
+function valTicks(a,b){
+ const out=[];
+ if(log){const la=Math.log10(a),lbv=Math.log10(b),dec=lbv-la;const mult=dec>4?[1]:dec>1.6?[1,2,5]:[1,1.5,2,3,5,7];
+  for(let e=Math.floor(la);e<=Math.ceil(lbv);e++)for(const m of mult){const v=m*10**e;if(v>=a&&v<=b)out.push(v)}
+  if(out.length<3){return linTicks(a,b)}return out}
+ return linTicks(a,b);
+}
+function linTicks(a,b){const sp=b-a,raw=sp/5,p=10**Math.floor(Math.log10(raw)),n=raw/p,st=(n<1.5?1:n<3?2:n<7?5:10)*p,out=[];for(let v=Math.ceil(a/st)*st;v<=b;v+=st)out.push(+v.toPrecision(12));return out}
+const fmtV2=v=>v>=100?Math.round(v).toLocaleString('en-AU'):v.toFixed(1);
+const fmtV=v=>v>=1000?Math.round(v).toLocaleString('en-AU'):v>=10?v.toFixed(0):v>=1?v.toFixed(1):v.toPrecision(2);
+
+function visible(s,a,b){const T=s.d.t;let i=Math.max(0,lb(T,a)-1),j=Math.min(T.length,lb(T,b)+1);return [i,j]}
+
+function draw(){
+ if(!D)return;clampView();
+ ctx.clearRect(0,0,W,H);
+ const a=view[0],b=view[1];
+ const shown=SER.filter(s=>s.on);
+ // bases
+ shown.forEach(s=>s.B=baseVal(s));
+ // y range
+ let lo=Infinity,hi=-Infinity;
+ shown.forEach(s=>{const [i,j]=visible(s,a,b);for(let k=i;k<j;k++){const t=s.d.t[k];if(t<a&&k<j-1&&s.d.t[k+1]<a)continue;const v=idx(s,s.d.v[k],s.B);if(v<lo)lo=v;if(v>hi)hi=v}});
+ if(!isFinite(lo)){lo=50;hi=200}
+ if(log){const pad=Math.max(.04,(Math.log(hi)-Math.log(lo))*.06);lo=Math.exp(Math.log(lo)-pad);hi=Math.exp(Math.log(hi)+pad)}else{const pad=Math.max((hi-lo)*.06,hi*.01);lo=Math.max(0,lo-pad);hi=hi+pad}
+ yr=[lo,hi];
+ const ink=css('--ink'),muted=css('--muted'),grid=css('--grid');
+ // era bands
+ const bands=[[tOf(1834),tOf(1933,11,31),'--band1','$20.67 gold standard'],[tOf(1934),tOf(1971,7,15),'--band2','$35 fixed price']];
+ ctx.font='500 12px "Fira Sans",system-ui';
+ bands.forEach(([s0,s1,c,l])=>{const x0=Math.max(PAD.l,X(s0)),x1=Math.min(W-PAD.r,X(s1));if(x1<=x0)return;ctx.fillStyle=css(c);ctx.fillRect(x0,PAD.t,x1-x0,H-PAD.t-PAD.b);if(x1-x0>ctx.measureText(l).width+12){ctx.fillStyle=muted;ctx.fillText(l,x0+6,PAD.t+14)}});
+ // 1971 marker
+ const x71=X(tOf(1971,7,15));if(x71>PAD.l&&x71<W-PAD.r){ctx.strokeStyle=muted;ctx.setLineDash([3,3]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x71,PAD.t);ctx.lineTo(x71,H-PAD.b);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=muted;const l='15 Aug 1971: dollar leaves gold';const tw=ctx.measureText(l).width;ctx.fillText(l,x71+tw+10<W-PAD.r?x71+5:x71-tw-5,H-PAD.b-8)}
+ // grid + y labels
+ ctx.strokeStyle=grid;ctx.lineWidth=1;ctx.fillStyle=muted;ctx.font='12px "Fira Sans",system-ui';ctx.textAlign='right';
+ valTicks(lo,hi).forEach(v=>{const y=Yf(v);ctx.beginPath();ctx.moveTo(PAD.l,y);ctx.lineTo(W-PAD.r,y);ctx.stroke();ctx.fillText(fmtV(v),PAD.l-8,y+4)});
+ ctx.textAlign='center';
+ timeTicks(a,b,W-PAD.l-PAD.r).forEach(([t,l])=>{const x=X(t);ctx.strokeStyle=grid;ctx.beginPath();ctx.moveTo(x,PAD.t);ctx.lineTo(x,H-PAD.b);ctx.stroke();ctx.fillStyle=muted;ctx.fillText(l,x,H-PAD.b+18)});
+ ctx.textAlign='left';
+ // base marker
+ ctx.fillStyle=muted;ctx.fillText('Index, '+baseY+' = 100'+(log?' (log scale)':''),PAD.l+4,PAD.t-9);
+ // lines
+ ctx.save();ctx.beginPath();ctx.rect(PAD.l,PAD.t-2,W-PAD.l-PAD.r,H-PAD.t-PAD.b+4);ctx.clip();
+ const freqs={};
+ shown.forEach(s=>{
+  const [i,j]=visible(s,a,b);const T=s.d.t,V=s.d.v;const f=new Set();
+  ctx.strokeStyle=css(s.c);ctx.lineWidth=s.w;ctx.setLineDash(s.dash);ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+  const n=j-i,pw=W-PAD.l-PAD.r;
+  if(n>pw*1.5){let cx=-1,mn=0,mx=0,first=true;
+   for(let k=i;k<j;k++){const x=Math.round(X(T[k])),y=Yf(idx(s,V[k],s.B));if(T[k]>=a&&T[k]<=b)f.add(s.d.f[k]);
+    if(x!==cx){if(cx>=0){if(first){ctx.moveTo(cx,mn);first=false}else ctx.lineTo(cx,mn);ctx.lineTo(cx,mx)}cx=x;mn=mx=y}else{if(y<mn)mn=y;if(y>mx)mx=y}}
+   if(cx>=0){first?ctx.moveTo(cx,mn):ctx.lineTo(cx,mn);ctx.lineTo(cx,mx)}
+  }else{for(let k=i;k<j;k++){const x=X(T[k]),y=Yf(idx(s,V[k],s.B));if(T[k]>=a&&T[k]<=b)f.add(s.d.f[k]);k==i?ctx.moveTo(x,y):ctx.lineTo(x,y)}
+   if(n<200){ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=css(s.c);for(let k=i;k<j;k++){ctx.beginPath();ctx.arc(X(T[k]),Yf(idx(s,V[k],s.B)),n<60?3:1.8,0,7);ctx.fill()}ctx.beginPath()}}
+  ctx.stroke();ctx.setLineDash([]);
+  freqs[s.name]=[...f].map(x=>FREQ[x]);
+ });
+ // hover
+ if(hov!=null&&hov>=a&&hov<=b){const x=X(hov);ctx.strokeStyle=ink;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,PAD.t);ctx.lineTo(x,H-PAD.b);ctx.stroke();
+  shown.forEach(s=>{const T=s.d.t;if(hov<T[0]||hov>T[T.length-1])return;const v=near(s,hov);ctx.fillStyle=css(s.c);ctx.beginPath();ctx.arc(X(v.t),Yf(idx(s,v.v,s.B)),5,0,7);ctx.fill();ctx.strokeStyle=css('--panel');ctx.lineWidth=2;ctx.stroke()})}
+ ctx.restore();
+ ctx.strokeStyle=css('--border');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(PAD.l,PAD.t);ctx.lineTo(PAD.l,H-PAD.b);ctx.lineTo(W-PAD.r,H-PAD.b);ctx.stroke();
+ // detail line
+ $('detail').innerHTML='Data in view: '+Object.entries(freqs).filter(([,v])=>v.length).map(([k,v])=>'<b>'+k+'</b> '+v.join(' and ')).join(', ');
+ const moved=shown.filter(s=>s.B.moved);
+ if(moved.length)$('detail').innerHTML+='<br>'+moved.map(s=>s.name+' starts in '+dOf(s.B.t).getUTCFullYear()+'. It is 100 in that year.').join(' ');
+ cv.setAttribute('aria-label','Chart of '+shown.map(s=>s.name).join(', ')+' from '+fmtD(a,'y')+' to '+fmtD(b,'y')+', indexed to '+baseY+' = 100.');
+ readout();drawNav();
+}
+function near(s,t){const T=s.d.t;let i=lb(T,t);if(i>=T.length)i=T.length-1;if(i>0&&t-T[i-1]<T[i]-t)i--;return {t:T[i],v:s.d.v[i],f:s.d.f[i]}}
+function fmtD(t,f){const d=dOf(t);if(f=='a'||f=='y')return String(d.getUTCFullYear());if(f=='m')return MONL[d.getUTCMonth()]+' '+d.getUTCFullYear();return d.getUTCDate()+' '+MONL[d.getUTCMonth()]+' '+d.getUTCFullYear()}
+function readout(){
+ const r=$('read');
+ if(hov==null){r.innerHTML='<span class="d">Touch the chart to see the values.</span>';return}
+ const parts=['<span class="d">'+fmtD(hov,'d')+'</span>'];
+ SER.filter(s=>s.on).forEach(s=>{const T=s.d.t;if(hov<T[0]-400||hov>T[T.length-1]+400)return;const v=near(s,hov);parts.push('<span class="s"><i style="background:'+css(s.c)+'"></i><b>'+s.name+'</b> '+fmtV2(idx(s,v.v,s.B))+' · '+s.unit(v.v)+'</span>')});
+ r.innerHTML=parts.join('');
+}
+// navigator
+let navY=null;
+function drawNav(){
+ nx.clearRect(0,0,NW,NH);
+ const fx=t=>(t-full[0])/(full[1]-full[0])*NW;
+ if(!navY){navY={};SER.slice(0,3).forEach(s=>{const B=baseVal({d:s.d});let lo=Infinity,hi=-Infinity;s.d.v.forEach(v=>{const q=Math.log(idx(s,v,B));if(q<lo)lo=q;if(q>hi)hi=q});navY[s.id]=[lo,hi,B]})}
+ SER.slice(0,3).forEach(s=>{const [lo,hi,B]=navY[s.id];nx.strokeStyle=css(s.c);nx.lineWidth=1.2;nx.globalAlpha=.8;nx.beginPath();const T=s.d.t,V=s.d.v;const step=Math.max(1,Math.floor(T.length/NW/2));for(let k=0;k<T.length;k+=step){const x=fx(T[k]),y=6+(1-(Math.log(idx(s,V[k],B))-lo)/(hi-lo))*(NH-12);k==0?nx.moveTo(x,y):nx.lineTo(x,y)}nx.stroke();nx.globalAlpha=1});
+ const x0=fx(view[0]),x1=Math.max(fx(view[1]),x0+6);
+ nx.fillStyle=css('--shadow');nx.globalAlpha=.35;nx.fillRect(0,0,x0,NH);nx.fillRect(x1,0,NW-x1,NH);nx.globalAlpha=1;
+ const g=nx.createLinearGradient(x0,0,x1,NH);g.addColorStop(0,'rgba(156,203,248,.45)');g.addColorStop(1,'rgba(31,105,201,.18)');nx.fillStyle=g;nx.fillRect(x0,0,x1-x0,NH);
+ nx.strokeStyle='#1f69c9';nx.lineWidth=2;nx.strokeRect(x0+1,1,x1-x0-2,NH-2);
+ nx.fillStyle='#1f69c9';[x0,x1].forEach(x=>{nx.fillRect(x-4,NH/2-14,8,28)});
+ nv.setAttribute('aria-valuetext',fmtD(view[0],'m')+' to '+fmtD(view[1],'m'));
+}
+// interaction
+function zoomAt(t,f){const a=t-(t-view[0])*f,b=t+(view[1]-t)*f;view=[a,b];clampView();schedule()}
+let raf=0;function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw();st?.snapshot?.(snap)})}
+let liveT=0,keep=false;function freeRange(){document.querySelectorAll('[name=rg]').forEach(r=>r.checked=false)}
+function announce(free=true){if(free)freeRange();clearTimeout(liveT);liveT=setTimeout(()=>{$('live').textContent='Showing '+fmtD(view[0],'m')+' to '+fmtD(view[1],'m')},400)}
+cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();const t=Tx(e.clientX-r.left);const dy=e.deltaMode==1?e.deltaY*30:e.deltaY;zoomAt(t,Math.exp(dy*.0018));announce()},{passive:false});
+const ptr=new Map();let pan=null,pinch=null,lastTap=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,e.clientX);
+ if(ptr.size==1){pan={x:e.clientX,v:[...view],moved:false};cv.classList.add('drag')}
+ else if(ptr.size==2){const xs=[...ptr.values()];const r=cv.getBoundingClientRect();pinch={d:Math.abs(xs[0]-xs[1])||1,t:Tx((xs[0]+xs[1])/2-r.left),v:[...view]};pan=null}});
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();
+ if(ptr.has(e.pointerId))ptr.set(e.pointerId,e.clientX);
+ if(pinch&&ptr.size==2){const xs=[...ptr.values()];const d=Math.abs(xs[0]-xs[1])||1;const f=pinch.d/d;const t=pinch.t;view=[t-(t-pinch.v[0])*f,t+(pinch.v[1]-t)*f];clampView();schedule();return}
+ if(pan){const dx=e.clientX-pan.x;if(Math.abs(dx)>3)pan.moved=true;const dt=dx/(W-PAD.l-PAD.r)*(pan.v[1]-pan.v[0]);view=[pan.v[0]-dt,pan.v[1]-dt];clampView()}
+ hov=Tx(e.clientX-r.left);schedule()});
+const up=e=>{ptr.delete(e.pointerId);cv.classList.remove('drag');
+ if(pan&&!pan.moved&&e.type=='pointerup'){const now=Date.now();if(now-lastTap<320){const r=cv.getBoundingClientRect();zoomAt(Tx(e.clientX-r.left),.5)}lastTap=now}
+ if(ptr.size<2)pinch=null;if(ptr.size==0){if(pan&&pan.moved)announce();pan=null}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse'){hov=null;schedule()}});
+cv.addEventListener('keydown',e=>{const sp=view[1]-view[0];const k=e.key;let h=true;
+ if(k=='ArrowLeft'){view=[view[0]-sp*.1,view[1]-sp*.1]}else if(k=='ArrowRight'){view=[view[0]+sp*.1,view[1]+sp*.1]}
+ else if(k=='+'||k=='='||k=='ArrowUp')zoomAt((view[0]+view[1])/2,.7);else if(k=='-'||k=='_'||k=='ArrowDown')zoomAt((view[0]+view[1])/2,1/.7);
+ else if(k=='Home'){view=[...full]}else h=false;
+ if(h){e.preventDefault();hov=(view[0]+view[1])/2;clampView();schedule();announce()}});
+cv.addEventListener('focus',()=>{if(hov==null){hov=(view[0]+view[1])/2;schedule()}});
+// navigator drag
+let nd=null;
+nv.addEventListener('pointerdown',e=>{nv.setPointerCapture(e.pointerId);const r=nv.getBoundingClientRect();const x=e.clientX-r.left;const fx=t=>(t-full[0])/(full[1]-full[0])*NW;const x0=fx(view[0]),x1=fx(view[1]);const tp=x/NW*(full[1]-full[0])+full[0];
+ if(Math.abs(x-x0)<14)nd={m:'l'};else if(Math.abs(x-x1)<14)nd={m:'r'};else if(x>x0&&x<x1)nd={m:'move',x,v:[...view]};else{const sp=view[1]-view[0];view=[tp-sp/2,tp+sp/2];clampView();nd={m:'move',x,v:[...view]};schedule()}});
+nv.addEventListener('pointermove',e=>{if(!nd)return;const r=nv.getBoundingClientRect();const x=Math.max(0,Math.min(NW,e.clientX-r.left));const tp=x/NW*(full[1]-full[0])+full[0];
+ if(nd.m=='l')view=[Math.min(tp,view[1]-10),view[1]];else if(nd.m=='r')view=[view[0],Math.max(tp,view[0]+10)];else{const dt=(x-nd.x)/NW*(full[1]-full[0]);view=[nd.v[0]+dt,nd.v[1]+dt]}clampView();schedule()});
+const nup=()=>{if(nd)announce();nd=null};nv.addEventListener('pointerup',nup);nv.addEventListener('pointercancel',nup);
+nv.addEventListener('keydown',e=>{const sp=view[1]-view[0];let h=true;if(e.key=='ArrowLeft')view=[view[0]-sp*.2,view[1]-sp*.2];else if(e.key=='ArrowRight')view=[view[0]+sp*.2,view[1]+sp*.2];else h=false;if(h){e.preventDefault();clampView();schedule();announce()}});
+// controls
+document.querySelectorAll('[name=rg]').forEach(b=>b.addEventListener('change',()=>{const s=b.value;if(s=='all')view=[...full];else{const sp=+s*YR;const end=D.end+5;view=[end-sp,end]}clampView();schedule();announce(false)}));
+$('zin').addEventListener('click',()=>{zoomAt((view[0]+view[1])/2,.5);announce()});
+$('zout').addEventListener('click',()=>{zoomAt((view[0]+view[1])/2,2);announce()});
+document.querySelectorAll('[name=sc]').forEach(r=>r.addEventListener('change',()=>{log=$('sc-log').checked;schedule()}));
+$('base').addEventListener('change',()=>{const v=Math.round(+$('base').value);if(v>=1800&&v<=2026){baseY=v;schedule()}else $('base').value=baseY});
+function keys(){
+ $('keys').innerHTML=SER.map((s,i)=>'<label class="key"><input type="checkbox" id="k-'+s.id+'" '+(s.on?'checked':'')+'><svg viewBox="0 0 34 10" aria-hidden="true"><line x1="2" y1="5" x2="32" y2="5" stroke="'+css(s.c)+'" stroke-width="3" stroke-linecap="round" stroke-dasharray="'+(s.dash.join(' ')||'none')+'"/></svg>'+s.name+'</label>').join('');
+ SER.forEach(s=>$('k-'+s.id).addEventListener('change',e=>{s.on=e.target.checked;schedule()}));
+}
+new ResizeObserver(()=>{size();draw()}).observe(cv);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{keys();draw()});
+new MutationObserver(()=>{keys();draw()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+function start(d){
+ restore(d);
+ $('base').value=baseY;$('sc-log').checked=log;$('sc-lin').checked=!log;
+ $('read').textContent='Loading the data…';
+ fetch('data.json').then(r=>r.json()).then(raw=>{prep(raw);D={end:Math.max(...SER.map(s=>s.d.t[s.d.t.length-1]))};keys();size();draw()}).catch(()=>{$('read').textContent='The data did not load. Reload the page to try again.'});
+}
+st?.ready?st.ready(start):start(st?.data??{});
+}
+</script>
+</body>
+</html>
