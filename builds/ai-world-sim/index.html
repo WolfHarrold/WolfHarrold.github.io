@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI World Sim: Two People, One Island</title>
-<meta name="claude:search" content="A 3D god-view life simulation of two people on a small island. You watch them find water and food, gather wood, build a hut, talk and share what they know, and you can speak to them as a voice from the sky. Each person has needs, a memory stream, reflections and plans, like a tiny Generative Agents or AI Town. Dark launch-page look with glossy gel controls.">
+<title>Wanna Play God?</title>
+<meta name="claude:search" content="Wanna Play God? A 3D god-view life simulation game of two people on a small island, with a showcase scenario where one knows the food and one knows the water. You watch them find water and food, gather wood, build a hut, talk and share what they know, and you play God: talk to each person or both, give them berries, water, wood, seeds or an axe, and teach them skills, while a live chat shows what they say and think. Each person has needs, a memory stream, reflections and plans, like a tiny Generative Agents or AI Town. Dark launch-page look with glossy gel controls.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Source+Sans+3:wght@300;400;600;700&display=swap">
 <style>
@@ -23,7 +23,7 @@ header h1 b{font-weight:600;color:var(--pitaya-l)}
 header p{margin:0;color:var(--muted);font-size:17px}
 main{display:grid;grid-template-columns:minmax(0,61.8fr) minmax(0,38.2fr);gap:16px;padding:0 16px 26px;max-width:1400px;margin:0 auto}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
-.stage{position:relative;border-radius:13px;overflow:hidden;background:radial-gradient(120% 90% at 28% 18%,#14161c 0,#050506 55%,#000 100%);box-shadow:inset 1px 1px 0 rgba(255,255,255,.09),3px 6px 26px rgba(0,0,0,.8);border:1px solid var(--rim);min-height:420px;height:min(72vh,720px)}
+.stage{position:relative;border-radius:13px;overflow:hidden;background:radial-gradient(120% 90% at 28% 18%,#14161c 0,#050506 55%,#000 100%);box-shadow:inset 1px 1px 0 rgba(255,255,255,.09),3px 6px 26px rgba(0,0,0,.8);border:1px solid var(--rim);min-height:380px;height:min(62vh,640px)}
 @media(max-width:900px){.stage{height:58vh;min-height:340px}}
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 .hud{position:absolute;left:12px;top:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
@@ -60,6 +60,29 @@ input[type=text],input[type=url],select{width:100%;min-height:48px;font:16px var
 .bar i.hot{background:linear-gradient(#ffb4c2,#e0197d)}
 .thought{margin:8px 0 0;font:400 15px/22px var(--hum);color:var(--ink);background:var(--win);border-radius:8px;padding:8px 10px;border:1px solid var(--rim)}
 .doing{font:500 14px/18px var(--ui);color:var(--muted);margin:2px 0 0}
+ol.chatlog{list-style:none;margin:10px 0 12px;padding:10px 12px;height:220px;overflow:auto;background:#000;border:1px solid var(--rim);border-radius:10px;font:400 15px/22px var(--ui)}
+@media(max-width:900px){ol.chatlog{height:180px}}
+ol.chatlog li{padding:3px 0}
+ol.chatlog time{color:var(--muted);font-size:13px;margin-right:6px;font-variant-numeric:tabular-nums}
+ol.chatlog li.think{color:var(--muted)}
+ol.chatlog li.think .tx{font-style:normal}
+ol.chatlog li.god{color:var(--pitaya-l)}
+ol.chatlog li.world{color:#a8d840}
+ol.chatlog.nothink li.think{display:none}
+.godrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:end}
+@media(max-width:560px){.godrow{grid-template-columns:minmax(0,1fr)}}
+.godrow label{margin-bottom:4px}
+.gifts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.glabel{font:600 15px/20px var(--ui);min-width:4em}
+.gifts button{padding:0 14px}
+.check{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:#1f69c9}
+ul.watch{list-style:none;margin:0;padding:0;font:400 15px/22px var(--ui)}
+ul.watch li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid #333}
+ul.watch li:first-child{border-top:0}
+ul.watch .m{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #8a8a8a;display:grid;place-items:center;font-weight:600}
+ul.watch li.done .m{background:linear-gradient(#a8d840,#6cbf3f);border-color:#457a28;color:#1a1a1a}
+ul.watch time{color:var(--muted)}
 ol.log{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto;font:400 15px/22px var(--ui)}
 ol.log li{padding:6px 0;border-top:1px solid #333}
 ol.log li:first-child{border-top:0}
@@ -79,11 +102,27 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
 <body>
 <a class="skip" href="#controls">Skip to the controls</a>
 <header>
-  <h1>AI World Sim: <b>Two People, One Island</b></h1>
-  <p>Watch two people live, learn and plan. Speak to them as the voice from the sky.</p>
+  <h1>Wanna Play <b>God?</b></h1>
+  <p><strong id="scTitle">Two Halves Of One Island</strong>. Two people live on your island. Watch what they say and think. Talk to them, give them gifts and teach them.</p>
 </header>
 <main>
   <section aria-label="The world">
+    <div class="panel chatpanel" id="chatBox">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Island Chat</h2>
+        <label class="check"><input type="checkbox" id="showThink" checked> Show thoughts</label></div>
+      <ol class="chatlog" id="chat" aria-label="What the people say and think, oldest first"></ol>
+      <form id="godForm" class="godrow">
+        <div class="to"><label for="godTo">To</label><select id="godTo"><option value="all">Everyone</option><option value="Ada">Ada</option><option value="Eli">Eli</option></select></div>
+        <div class="say"><label for="godText">Your words as God</label><input type="text" id="godText" maxlength="200" placeholder="I made you. Build a home together." autocomplete="off"></div>
+        <button class="gel" type="submit"><span>Send Words</span></button>
+      </form>
+      <div class="gifts" role="group" aria-label="Give a gift"><span class="glabel">Give</span>
+        <button type="button" data-give="berries:3">Give 3 Berries</button><button type="button" data-give="water:1">Give Water Jug</button><button type="button" data-give="wood:5">Give 5 Wood</button><button type="button" data-give="seeds:3">Give 3 Seeds</button><button type="button" data-give="axe:1">Give Axe</button></div>
+      <div class="gifts" role="group" aria-label="Teach a skill"><span class="glabel">Teach</span>
+        <button type="button" data-teach="water">Show The Water</button><button type="button" data-teach="food">Show The Food</button><button type="button" data-teach="plant">Teach Planting</button><button type="button" data-teach="build">Teach Fast Building</button></div>
+      <p class="muted" style="margin:8px 0 0">You can also type a gift or a lesson, for example "I give Eli 2 berries" or "Let me show you how to plant". The people know 5 things: berries, water, wood, seeds and an axe. Each gift has a limit, so the game stays fair. Words like build, together, explore or pray tell them what to do for one day, if they trust you.</p>
+      <p class="status" id="godStatus" role="status"></p>
+    </div>
     <div class="stage" id="stage">
       <canvas id="world" role="img" aria-label="3D view of the island and the two people. The People panel gives the same facts as text."></canvas>
       <div class="hud" aria-hidden="true"><span class="chip" id="clock">Day 1, 06:00</span><span class="chip" id="mindChip">Built-in minds</span></div>
@@ -110,6 +149,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
       <div class="field" style="margin-top:14px">
         <label for="scenario">Scenario</label>
         <select id="scenario">
+          <option value="showcase">Two Halves Of One Island (showcase)</option>
           <option value="normal">Two People, One Island</option>
           <option value="lean">Lean Year (little food)</option>
           <option value="plenty">Plenty (lots of food)</option>
@@ -118,13 +158,10 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
       <div class="row"><button id="reset">Make New World</button><span class="muted" id="seedText"></span></div>
     </div>
 
-    <div class="panel">
-      <h2>Speak As God</h2>
-      <p class="muted">Both people hear your words. Words like build, food, together, explore or pray change what they do for one day.</p>
-      <form id="godForm" class="row">
-        <div style="flex:1 1 200px"><label for="godText" class="sr">Your words</label><input type="text" id="godText" maxlength="160" placeholder="I made you. Build a home together."></div>
-        <button class="gel" type="submit"><span>Send Words</span></button>
-      </form>
+    <div class="panel" id="watchBox">
+      <h2>What To Watch</h2>
+      <p class="muted" id="watchIntro">Ada knows where the food is. Eli knows where the water is. Neither can live well alone. A storm comes on day 3. Can you help them, or will you let them find their own way?</p>
+      <ul class="watch" id="watch"></ul>
     </div>
 
     <div class="panel">
@@ -146,7 +183,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
     <div class="panel">
       <details id="mindBox">
         <summary>Minds: Built-In Or Local AI</summary>
-        <p>The built-in minds use simple rules and need no AI. This page on claude.ai cannot reach your Mac, so the local AI works only when you run this page on the Mac itself.</p>
+        <p>The built-in minds use simple rules and need no AI. This page on the web cannot reach your computer, so the local AI works only when you run this page on your own computer.</p>
         <ol class="muted" style="padding-left:20px;margin:0 0 12px">
           <li>Install Ollama from ollama.com.</li>
           <li>In Terminal, type <code>ollama pull qwen3:8b</code> (5.2 GB).</li>
@@ -164,17 +201,17 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
     </div>
   </aside>
 </main>
-<footer>Stage 1 build, 30 December 2026. Names, places and events are made up by the sim. Light: one key light at the top left; every shadow, gloss and water glint comes from it.</footer>
+<footer>Stage 2 build, 1 January 2027. Names, places and events are made up by the sim. Light: one key light at the top left; every shadow, gloss and water glint comes from it.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script>
 {
 /* ===== SIM CORE (no 3D code here) ===== */
 const N = 26, DAY = 144; // 1 tick = 10 minutes
-const GOALS = ['drink','eat','sleep','explore','gather','build','talk','pray','rest'];
+const GOALS = ['drink','eat','sleep','explore','gather','build','talk','pray','plant','rest'];
 function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296;};}
 const key=(x,z)=>x+','+z;
-const PRESETS={normal:{bushes:9,regrow:0.03},lean:{bushes:3,regrow:0.005},plenty:{bushes:16,regrow:0.06}};
+const PRESETS={showcase:{bushes:10,regrow:0.025,show:true},normal:{bushes:9,regrow:0.03},lean:{bushes:3,regrow:0.005},plenty:{bushes:16,regrow:0.06}};
 
 function makeWorld(seed,preset){
   const r=rng(seed), P=PRESETS[preset]||PRESETS.normal;
@@ -190,9 +227,10 @@ function makeWorld(seed,preset){
   const used=new Set();const take=f=>{for(let i=0;i<200;i++){const t=pick();const k=key(...t);if(!used.has(k)&&(!f||f(t))){used.add(k);return t;}}return pick();};
   let peak=tiles[0];for(const t of tiles)if(h[t[0]][t[1]]>h[peak[0]][peak[1]])peak=t;used.add(key(...peak));
   const spring=take(t=>h[t[0]][t[1]]<.45&&Math.hypot(t[0]-peak[0],t[1]-peak[1])>4);
-  const bushes=[];for(let i=0;i<P.bushes;i++){const t=take();bushes.push({x:t[0],z:t[1],fruit:2+Math.floor(r()*2)});}
+  const far=t=>Math.hypot(t[0]-spring[0],t[1]-spring[1])>N*.42;
+  const bushes=[];for(let i=0;i<P.bushes;i++){const t=take(P.show&&i<8?far:null);bushes.push({x:t[0],z:t[1],fruit:2+Math.floor(r()*2)});}
   const trees=[];for(let i=0;i<14;i++){const t=take();trees.push({x:t[0],z:t[1]});}
-  return {seed,preset,regrow:P.regrow,h,land,tiles,peak:{x:peak[0],z:peak[1]},spring:{x:spring[0],z:spring[1]},bushes,trees,huts:[],r};
+  return {seed,preset,show:!!P.show,regrow:P.regrow,h,land,tiles,peak:{x:peak[0],z:peak[1]},spring:{x:spring[0],z:spring[1]},bushes,trees,huts:[],r};
 }
 
 function dirName(w,x,z){const dx=x-N/2,dz=z-N/2;if(Math.hypot(dx,dz)<3)return'the middle of the island';
@@ -203,26 +241,37 @@ function makePerson(w,name,color,trait,spot){
   return {name,color,trait,x:spot[0],z:spot[1],path:[],goal:'rest',target:null,busy:0,
     hunger:.2,thirst:.25,energy:.9,social:.3,health:1,alive:true,sleeping:false,wood:0,
     known:{bushes:new Set(),trees:new Set(),spring:false,peak:false},seenGod:0,
-    memories:[],sinceReflect:0,thought:'I wake up. I do not know this place.',say:'',sayUntil:0,waiting:false,directive:null};
+    memories:[],sinceReflect:0,thought:'I wake up. I do not know this place.',say:'',sayUntil:0,waiting:false,directive:null,
+    food:0,water:0,seeds:0,axe:false,canPlant:false,hutCost:6,trust:.3,lastThinks:{}};
 }
 
 function makeSim(seed,preset){
   const w=makeWorld(seed,preset);
   const s=w.tiles.filter(t=>Math.hypot(t[0]-N/2,t[1]-N/2)<5);
-  const a=s[Math.floor(w.r()*s.length)]||w.tiles[0];let b=s[Math.floor(w.r()*s.length)]||w.tiles[1];
-  const sim={w,tick:36,people:[],log:[],stats:{meals:0,drinks:0,talks:0,shared:0,huts:0,godWords:0,reflections:0},mind:'script',ai:{endpoint:'',model:''},onLog:null};
+  let a=s[Math.floor(w.r()*s.length)]||w.tiles[0];let b=s[Math.floor(w.r()*s.length)]||w.tiles[1];
+  const sim={w,tick:36,people:[],log:[],stats:{meals:0,drinks:0,talks:0,shared:0,huts:0,godWords:0,reflections:0,gifts:0,planted:0},mind:'script',ai:{endpoint:'',model:''},onLog:null,marks:{},chat:[],chatSeq:0};
+  if(w.show){const sp=w.spring,d=t=>Math.hypot(t[0]-sp.x,t[1]-sp.z);
+    b=w.tiles.filter(t=>d(t)>=2&&d(t)<=3)[0]||b;let fa=w.tiles[0];for(const t of w.tiles)if(d(t)>d(fa))fa=t;
+    const near=w.tiles.filter(t=>Math.hypot(t[0]-fa[0],t[1]-fa[1])<=2&&w.bushes.every(x=>x.x!==t[0]||x.z!==t[1]));a=near[0]||fa;}
   sim.people.push(makePerson(w,'Ada','#0396a6','curious',a),makePerson(w,'Eli','#e0336a','careful',b));
+  if(w.show){const [A,E]=sim.people;for(const x of w.bushes)if(Math.hypot(x.x-A.x,x.z-A.z)<=8)A.known.bushes.add(key(x.x,x.z));
+    E.known.spring=true;A.memories.push({t:0,text:'I know where berries grow, but I have no water.',imp:6,kind:'see'});E.memories.push({t:0,text:'I live by a spring, but I see no food here.',imp:6,kind:'see'});
+    A.thought='I know where the berries are. But where is the water?';E.thought='I have water. But I am so hungry.';A.thirst=.35;E.hunger=.4;}
   for(const p of sim.people)see(sim,p);
-  logE(sim,'Two people wake up on an island.','');
+  logE(sim,w.show?'Two strangers wake up at opposite ends of the island. Ada knows the food. Eli knows the water.':'Two people wake up on an island.','');
+  for(const p of sim.people){p.lastThinks[p.thought]=sim.tick;chat(sim,p.name,'think',p.thought);}
   return sim;
 }
 
 function time(sim){const t=sim.tick%DAY;const m=t*10;return{day:Math.floor(sim.tick/DAY)+1,hh:Math.floor(m/60),mm:m%60,night:m<6*60||m>=20*60};}
 function stamp(sim){const t=time(sim);return'Day '+t.day+', '+String(t.hh).padStart(2,'0')+':'+String(t.mm).padStart(2,'0');}
-function logE(sim,text,cls){sim.log.unshift({t:stamp(sim),text,cls});if(sim.log.length>120)sim.log.pop();sim.onLog&&sim.onLog(text,cls);}
+function logE(sim,text,cls){sim.log.unshift({t:stamp(sim),text,cls});if(sim.log.length>120)sim.log.pop();if(cls!=='ref')chat(sim,'World','world',text);sim.onLog&&sim.onLog(text,cls);}
+function chat(sim,who,kind,text,to){sim.chat.push({id:++sim.chatSeq,t:stamp(sim),who,kind,text,to:to||''});if(sim.chat.length>300)sim.chat.shift();}
+function think(sim,p,text){if(!text)return;p.thought=text;const last=p.lastThinks[text];if(last==null||sim.tick-last>=72){p.lastThinks[text]=sim.tick;chat(sim,p.name,'think',text);}}
+function mark(sim,id){if(!sim.marks[id]){sim.marks[id]=stamp(sim);}}
 function remember(sim,p,text,imp,kind){p.memories.push({t:sim.tick,text,imp,kind:kind||'see'});if(p.memories.length>60)p.memories.shift();p.sinceReflect+=imp;
   if(p.sinceReflect>=30)reflect(sim,p);}
-function sayIt(sim,p,text){p.say=text;p.sayUntil=sim.tick+6;}
+function sayIt(sim,p,text){if(!text)return;p.say=text;p.sayUntil=sim.tick+6;chat(sim,p.name,'say',text);}
 
 function see(sim,p){const w=sim.w,R=4;
   for(const b of w.bushes){const k=key(b.x,b.z);if(!p.known.bushes.has(k)&&Math.hypot(b.x-p.x,b.z-p.z)<=R){p.known.bushes.add(k);remember(sim,p,'I found a berry bush on '+dirName(w,b.x,b.z)+'.',4);}}
@@ -232,13 +281,15 @@ function see(sim,p){const w=sim.w,R=4;
 }
 
 function reflect(sim,p){p.sinceReflect=0;const m=p.memories;const c=k=>m.filter(x=>x.text.includes(k)).length;let t;
-  if(m.some(x=>x.kind==='god')&&p.seenGod<2){p.seenGod++;t=p.trait==='curious'?'A voice speaks from the sky. I think it watches us, and I want to know what it wants.':'A voice speaks from the sky. I do not trust it yet. I will watch and wait.';}
+  if(p.trust>.6&&p.seenGod<3&&m.some(x=>x.text.includes('gave me'))){p.seenGod=3;t='The voice gives us things when we need them. I think it cares for us.';}
+  else if(p.trust<.15&&p.heardGod>1&&p.seenGod<3){p.seenGod=3;t='The voice talks, but it does not help. I will trust myself.';}
+  else if(m.some(x=>x.kind==='god')&&p.seenGod<2){p.seenGod++;t=p.trait==='curious'?'A voice speaks from the sky. I think it watches us, and I want to know what it wants.':'A voice speaks from the sky. I do not trust it yet. I will watch and wait.';}
   else if(c('was empty')>=2)t='Food runs out. I must find more bushes, or keep some berries.';
   else if(c('told me')+c('I told')>=2){const o=other(sim,p);t=o.name+' and I share what we know. We do better together.';}
   else if(!p.known.spring)t='I have not found water. Water must come first.';
-  else if(sim.w.huts.length)t='We have a hut now. This island can be a home.';
+  else if(sim.w.huts.length&&m.some(x=>x.text.includes('hut')))t='We have a hut now. This island can be a home.';
   else t='This island is small. I know '+(p.known.bushes.size+p.known.trees.size+(p.known.spring?1:0))+' places now. We need a shelter.';
-  remember(sim,p,t,0,'reflect');p.thought=t;sim.stats.reflections++;logE(sim,p.name+' thinks: '+t,'ref');}
+  remember(sim,p,t,0,'reflect');think(sim,p,t);sim.stats.reflections++;mark(sim,'reflect');logE(sim,p.name+' thinks: '+t,'ref');}
 
 function other(sim,p){return sim.people.find(q=>q!==p);}
 
@@ -258,24 +309,33 @@ function exploreTarget(sim,p){const w=sim.w;let best=null,bs=-1;for(let i=0;i<30
 function hutSpot(sim){const w=sim.w;const s=w.spring;let best=null,bd=1e9;for(const t of w.tiles){const d=Math.hypot(t[0]-s.x-1.5,t[1]-s.z-1.5);
   if(d<bd&&!(t[0]===s.x&&t[1]===s.z)&&!w.huts.some(h=>h.x===t[0]&&h.z===t[1])&&!w.trees.some(r=>r.x===t[0]&&r.z===t[1])&&!w.bushes.some(r=>r.x===t[0]&&r.z===t[1])){bd=d;best=t;}}return{x:best[0],z:best[1]};}
 
+function plantSpot(sim,p){const w=sim.w;const busy=(x,z)=>w.bushes.some(b=>b.x===x&&b.z===z)||w.trees.some(b=>b.x===x&&b.z===z)||w.huts.some(b=>b.x===x&&b.z===z)||(w.spring.x===x&&w.spring.z===z)||(w.peak.x===x&&w.peak.z===z);
+  const c=w.huts.find(h=>Math.hypot(h.x-p.x,h.z-p.z)<10)||(p.known.spring?w.spring:{x:p.x,z:p.z});let best=null,bd=1e9;for(const t of w.tiles){if(busy(t[0],t[1]))continue;const d=Math.hypot(t[0]-c.x,t[1]-c.z)+Math.hypot(t[0]-p.x,t[1]-p.z)*.3;if(d>1.2&&d<bd){bd=d;best=t;}}return best?{x:best[0],z:best[1]}:{x:p.x,z:p.z};}
 /* The built-in mind: picks a goal from needs, memory and any god words. */
 function scriptDecide(sim,p){const t=time(sim),o=other(sim,p),d=p.directive&&p.directive.until>sim.tick?p.directive.goal:null;
   if(p.energy<.22||(t.night&&p.energy<.75))return{goal:'sleep',thought:t.night?'It is dark. I will sleep.':'I am too tired. I must rest.'};
+  if(p.thirst>.55&&p.water>0)return{goal:'drink',thought:'I am thirsty. I drink from the jug the voice gave me.'};
+  if(p.hunger>.5&&p.food>0)return{goal:'eat',thought:'I am hungry. I eat the berries the voice gave me.'};
   if(p.thirst>.55)return p.known.spring?{goal:'drink',thought:'I am thirsty. I go to the spring.'}:{goal:'explore',thought:'I am thirsty and I do not know where water is. I must look.'};
   if(p.hunger>.5)return knownBushes(sim,p).length?{goal:'eat',thought:'I am hungry. I go to the berry bush I know.'}:{goal:'explore',thought:'I am hungry. I must find food.'};
   if(d==='pray'&&p.known.peak)return{goal:'pray',thought:'The voice may live near the white stone. I will go there.'};
   if(d==='talk'||(o.alive&&p.social>.6&&Math.hypot(o.x-p.x,o.z-p.z)<10))return{goal:'talk',thought:'I want to see '+o.name+'.'};
   if(d==='eat'&&knownBushes(sim,p).length&&p.hunger>.2)return{goal:'eat',thought:'The voice told us to eat. I will.'};
+  if(p.seeds>0&&p.canPlant&&p.hunger<.5&&p.thirst<.5)return{goal:'plant',thought:'I will plant a seed, so food grows near us.'};
+  if(p.seeds>0&&!p.canPlant&&!p.askedSeeds){p.askedSeeds=true;sayIt(sim,p,'Small hard things. What are they for?');}
   const huts=sim.w.huts.length;
-  if((d==='build'&&huts<3||huts<1)&&p.known.spring){if(p.wood>=6||(p.wood>0&&o.alive&&p.wood+o.wood>=6&&Math.hypot(o.x-p.x,o.z-p.z)<6))return{goal:'build',thought:'We have wood. I will build near the water.'};
+  if((d==='build'&&huts<3||huts<1)&&p.known.spring){if(p.wood>=p.hutCost||(p.wood>0&&o.alive&&p.wood+o.wood>=p.hutCost&&Math.hypot(o.x-p.x,o.z-p.z)<6))return{goal:'build',thought:'We have wood. I will build near the water.'};
     if(knownTrees(sim,p).length)return{goal:'gather',thought:'I need wood for a shelter.'};}
   if(d==='explore'||p.known.bushes.size<3||w_r(sim)<.35)return{goal:'explore',thought:p.trait==='curious'?'I want to see what is over there.':'I will look around, but not too far.'};
   return{goal:'rest',thought:'I am fine for now. I will sit and watch the sea.'};}
 const w_r=sim=>sim.w.r();
 
 function setGoal(sim,p,dec){const w=sim.w;let tgt=null;const g=GOALS.includes(dec.goal)?dec.goal:'rest';
-  if(g==='drink'&&p.known.spring)tgt=w.spring;
+  if(g==='drink'&&p.water>0)tgt={x:p.x,z:p.z};
+  else if(g==='drink'&&p.known.spring)tgt=w.spring;
+  else if(g==='eat'&&p.food>0)tgt={x:p.x,z:p.z};
   else if(g==='eat')tgt=nearest(p,knownBushes(sim,p));
+  else if(g==='plant'&&p.seeds>0&&p.canPlant)tgt=plantSpot(sim,p);
   else if(g==='gather')tgt=nearest(p,knownTrees(sim,p));
   else if(g==='build')tgt=hutSpot(sim);
   else if(g==='talk'){const o=other(sim,p);tgt=o.alive?{x:o.x,z:o.z}:null;}
@@ -284,24 +344,26 @@ function setGoal(sim,p,dec){const w=sim.w;let tgt=null;const g=GOALS.includes(de
   else if(g==='explore')tgt=exploreTarget(sim,p);
   if(!tgt&&g!=='rest'){return setGoal(sim,p,{goal:'explore',thought:dec.thought});}
   p.goal=g;p.target=tgt;p.path=tgt?(bfs(w,p.x,p.z,tgt.x,tgt.z)||[]):[];
-  if(g==='drink'||g==='eat'||g==='gather'||g==='pray'){ if(p.path.length)p.path.pop(); } // stand next to it
-  if(dec.thought&&dec.thought!==p.thought){p.thought=dec.thought;}
+  if((g==='drink'||g==='eat')&&tgt.x===p.x&&tgt.z===p.z){}else if(g==='drink'||g==='eat'||g==='gather'||g==='pray'){ if(p.path.length)p.path.pop(); } // stand next to it
+  if(dec.thought)think(sim,p,dec.thought);
   if(dec.say)sayIt(sim,p,dec.say);
   p.busy=g==='rest'?6:0;p.pendingArrive=!p.path.length&&g!=='rest'&&g!=='explore'&&!!tgt;}
 
 function arrive(sim,p){const w=sim.w,o=other(sim,p);
   if(p.target&&p.goal!=='talk'&&Math.hypot(p.target.x-p.x,p.target.z-p.z)>1.6){remember(sim,p,'I could not get there.',2);p.busy=2;return;}
   switch(p.goal){
-  case'drink':p.thirst=0;sim.stats.drinks++;remember(sim,p,'I drank at the spring.',1);p.busy=2;break;
-  case'eat':{const b=nearest(p,knownBushes(sim,p));if(b&&Math.hypot(b.x-p.x,b.z-p.z)<1.6&&b.fruit>0){b.fruit--;p.hunger=Math.max(0,p.hunger-.55);sim.stats.meals++;remember(sim,p,'I ate berries.',1);if(b.fruit===0)remember(sim,p,'The bush was empty after I ate.',4);}
+  case'drink':{const atSpring=Math.hypot(w.spring.x-p.x,w.spring.z-p.z)<1.6;if(!atSpring&&p.water>0){p.water--;remember(sim,p,'I drank from the jug.',2);if(w.r()<.5)sayIt(sim,p,'Good water. Thank you, sky.');}else{remember(sim,p,'I drank at the spring.',1);if(w.r()<.15)sayIt(sim,p,'Cold and clean.');}p.thirst=0;sim.stats.drinks++;p.busy=2;break;}
+  case'eat':{if(p.food>0&&p.target&&p.target.x===p.x&&p.target.z===p.z){p.food--;p.hunger=Math.max(0,p.hunger-.55);sim.stats.meals++;remember(sim,p,'I ate berries from my pack.',2);if(w.r()<.4)sayIt(sim,p,'Sweet berries from the sky.');p.busy=2;break;}
+    const b=nearest(p,knownBushes(sim,p));if(b&&Math.hypot(b.x-p.x,b.z-p.z)<1.6&&b.fruit>0){b.fruit--;p.hunger=Math.max(0,p.hunger-.55);sim.stats.meals++;remember(sim,p,'I ate berries.',1);if(b.fruit===0)remember(sim,p,'The bush was empty after I ate.',4);}
     else remember(sim,p,'The bush was empty when I came.',5);p.busy=2;break;}
-  case'gather':p.wood++;p.busy=3;if(p.wood===1)remember(sim,p,'I broke off wood from a tree.',2);break;
-  case'build':{const need=6;let have=p.wood;let fromO=0;if(have<need&&Math.hypot(o.x-p.x,o.z-p.z)<3){fromO=Math.min(o.wood,need-have);}
-    if(have+fromO>=need){p.wood=have-(need-fromO);o.wood-=fromO;w.huts.push({x:p.x,z:p.z,built:sim.tick});sim.stats.huts++;remember(sim,p,'I built a hut near the water.',8);remember(sim,o,p.name+' built a hut near the water.',6);
+  case'gather':p.wood+=p.axe?2:1;p.busy=3;if(p.wood===1)remember(sim,p,'I broke off wood from a tree.',2);break;
+  case'build':{const need=p.hutCost;let have=p.wood;let fromO=0;if(have<need&&Math.hypot(o.x-p.x,o.z-p.z)<3){fromO=Math.min(o.wood,need-have);}
+    if(have+fromO>=need){p.wood=have-(need-fromO);o.wood-=fromO;w.huts.push({x:p.x,z:p.z,built:sim.tick});sim.stats.huts++;mark(sim,'hut');remember(sim,p,'I built a hut near the water.',8);remember(sim,o,p.name+' built a hut near the water.',6);
       logE(sim,p.name+(fromO?' and '+o.name:'')+' built a hut.','');sayIt(sim,p,'A home!');}else{remember(sim,p,'I do not have enough wood yet.',3);}
     p.busy=4;break;}
   case'talk':if(o.alive&&Math.hypot(o.x-p.x,o.z-p.z)<2.2)talk(sim,p,o);break;
   case'pray':remember(sim,p,'I stood by the white stone and spoke to the sky.',6);sayIt(sim,p,p.trait==='curious'?'Are you there?':'If you watch us, help us.');logE(sim,p.name+' speaks to the sky at the white stone.','');p.busy=4;if(p.directive&&p.directive.goal==='pray')p.directive=null;break;
+  case'plant':if(p.seeds>0&&p.canPlant){p.seeds--;w.bushes.push({x:p.x,z:p.z,fruit:0,planted:sim.tick});p.known.bushes.add(key(p.x,p.z));sim.stats.planted++;mark(sim,'plant');remember(sim,p,'I planted a seed. A bush will grow here.',7);logE(sim,p.name+' planted a seed.','');sayIt(sim,p,'Grow, little seed.');}p.busy=3;break;
   case'sleep':p.sleeping=true;break;
   case'explore':remember(sim,p,'I walked to '+dirName(w,p.x,p.z)+'.',1);break;}
 }
@@ -314,24 +376,63 @@ function talk(sim,a,b){const w=sim.w;let shared=[];
     if(x.known.peak&&!y.known.peak){y.known.peak=true;shared.push(['stone',x,y]);}}
   const lines=[['Hello. You are here too.','Yes. Let us stay close.'],['Where did you go?','I walked far. I saw things.'],['Are you hungry?','A little. I know a bush.'],['Did you hear the voice?','I did. What does it want?']];
   const godHeard=a.memories.some(m=>m.kind==='god');const L=godHeard&&w.r()<.5?lines[3]:lines[Math.floor(w.r()*3)];
-  sayIt(sim,a,L[0]);sayIt(sim,b,L[1]);a.social=0;b.social=0;sim.stats.talks++;
+  sayIt(sim,a,L[0]);sayIt(sim,b,L[1]);a.social=0;b.social=0;sim.stats.talks++;mark(sim,'meet');
   const told={};for(const [what,x,y] of shared){told[x.name+what]=[what,x,y];}
   for(const k in told){const [what,x,y]=told[k];const thing=what==='bush'?'where berries grow':what==='spring'?'where the water is':'about the white stone';
-    remember(sim,y,x.name+' told me '+thing+'.',what==='spring'?7:4);remember(sim,x,'I told '+y.name+' '+thing+'.',2);sim.stats.shared++;}
+    remember(sim,y,x.name+' told me '+thing+'.',what==='spring'?7:4);remember(sim,x,'I told '+y.name+' '+thing+'.',2);sim.stats.shared++;mark(sim,'share');
+    sayIt(sim,x,what==='spring'?'The water is on '+dirName(w,w.spring.x,w.spring.z)+'. Come, I will show you.':what==='bush'?'I know where berries grow. Follow me.':'There is a tall white stone on the hill.');
+    sayIt(sim,y,what==='spring'?'Water! Thank you.':what==='bush'?'Food! I was so hungry.':'I will go and see it.');}
   logE(sim,a.name+' and '+b.name+' talked'+(Object.keys(told).length?' and shared what they know.':'.'),'');
   remember(sim,a,'I talked with '+b.name+'.',3);remember(sim,b,'I talked with '+a.name+'.',3);a.busy=3;b.busy=3;b.path=[];b.goal='rest';b.target=null;b.pendingArrive=false;}
 
 const GODMAP=[[/build|home|house|shelter|hut/i,'build'],[/eat|food|berr/i,'eat'],[/together|friend|help|love|each other/i,'talk'],[/pray|worship|stone|kneel|thank/i,'pray'],[/explore|find|look|search|\bgo\b/i,'explore']];
-function godSpeak(sim,text){text=String(text).slice(0,160);sim.stats.godWords++;logE(sim,'The voice says: "'+text+'"','god');
-  let goal=null;for(const [re,g] of GODMAP)if(re.test(text)){goal=g;break;}
-  for(const p of sim.people){if(!p.alive)continue;remember(sim,p,'A voice from the sky said: "'+text+'"',10,'god');
-    p.thought=p.trait==='curious'?'A voice! It came from everywhere. I want to answer it.':'A voice, and no one there. I am afraid. I will be careful.';
-    sayIt(sim,p,p.trait==='curious'?'Who are you?':'Eli... did you hear that?'.replace('Eli',other(sim,p).name));
-    if(goal)p.directive={goal,until:sim.tick+DAY};p.sleeping=false;p.path=[];p.busy=2;p.waiting=false;}
-  return goal;}
+/* ===== PLAYING GOD: words, gifts and lessons ===== */
+const ITEMS={berries:{label:'berries',one:'berry',max:5,cap:10,field:'food'},water:{label:'jugs of water',one:'jug of water',max:2,cap:3,field:'water'},wood:{label:'pieces of wood',one:'piece of wood',max:5,cap:12,field:'wood'},seeds:{label:'seeds',one:'seed',max:3,cap:6,field:'seeds'},axe:{label:'axes',one:'axe',max:1,cap:1,field:'axe'}};
+const ITEM_RE=[[/berr(y|ies)|food|fruit/i,'berries'],[/water|jug|drink/i,'water'],[/wood|logs?|sticks?|timber/i,'wood'],[/seeds?/i,'seeds'],[/\baxes?\b|hatchet/i,'axe']];
+const NUMW={a:1,an:1,one:1,two:2,three:3,four:4,five:5,some:3,few:3};
+const GIVE_RE=/\b(give|giving|gift|gifts|here is|here are|here's|take|for you|i bring|i send|have some|have this)\b/i;
+const TEACH_RE=/\b(teach|show|learn|how to|how do|listen|the way to|let me tell)\b/i;
+const TEACH_MAP=[[/plant|seed|grow|farm/i,'plant'],[/build|hut|house|shelter|faster/i,'build'],[/water|spring|drink/i,'water'],[/food|berr|bush|eat/i,'food']];
+function parseGifts(text){if(!GIVE_RE.test(text))return null;const out={};
+  for(const part of text.split(/,|\band\b/i)){for(const [re,k] of ITEM_RE){const m=part.match(new RegExp('\\b(\\d+|a|an|one|two|three|four|five|some|few)?\\s*(?:[a-z]+\\s){0,2}('+re.source+')','i'));
+    if(m){const n=m[1]?(+m[1]||NUMW[m[1].toLowerCase()]||1):(k==='axe'||k==='water'?1:3);out[k]=(out[k]||0)+n;break;}}}
+  return out;}
+function parseTeach(text){if(!TEACH_RE.test(text))return[];const out=[];for(const [re,k] of TEACH_MAP)if(re.test(text))out.push(k);return out;}
+function giveItems(sim,p,gifts){const got=[],full=[];
+  for(const k in gifts){const it=ITEMS[k];let n=Math.min(gifts[k],it.max);const have=k==='axe'?(p.axe?1:0):p[it.field];n=Math.min(n,it.cap-have);
+    if(n<=0){full.push(it.label);continue;}if(k==='axe')p.axe=true;else p[it.field]+=n;got.push(n===1?'1 '+it.one:n+' '+it.label);}
+  return{got,full};}
+function teachOne(sim,p,what){const w=sim.w;
+  if(what==='water'){const had=p.known.spring;p.known.spring=true;remember(sim,p,'The voice showed me where the water is: on '+dirName(w,w.spring.x,w.spring.z)+'.',9);return had?'I know the spring already.':'Now I know where the water is!';}
+  if(what==='food'){let n=0;for(const b of w.bushes){const k=key(b.x,b.z);if(!p.known.bushes.has(k)){p.known.bushes.add(k);n++;}}remember(sim,p,'The voice showed me '+n+' berry bushes.',9);return n?'I see it now. Food in '+n+' more places!':'I know all the bushes already.';}
+  if(what==='plant'){const had=p.canPlant;p.canPlant=true;mark(sim,'teach');remember(sim,p,'The voice taught me to plant seeds. A seed in the ground becomes a berry bush.',9);return had?'Yes, I know how to plant.':'Put a seed in the ground, and a bush grows. I understand!';}
+  if(what==='build'){const had=p.hutCost<=4;p.hutCost=4;remember(sim,p,'The voice taught me to build a hut with only 4 wood.',8);return had?'I know this way already.':'Bend the wood, tie it tight. Now I need less wood!';}
+  return'';}
+function godAct(sim,text,to,opts){text=String(text||'').slice(0,200);opts=opts||{};
+  if(to==='all'){const named=sim.people.filter(p=>new RegExp('\\b'+p.name+'\\b','i').test(text));if(named.length===1)to=named[0].name;}const targets=sim.people.filter(p=>p.alive&&(to==='all'||p.name===to));if(!targets.length)return'Nobody can hear you.';
+  sim.stats.godWords++;mark(sim,'god');chat(sim,'God','god',text,to==='all'?'everyone':to);
+  const gifts=opts.gifts||parseGifts(text),lessons=opts.teach||parseTeach(text);let goal=null;if(!opts.gifts&&!opts.teach)for(const [re,g] of GODMAP)if(re.test(text)){goal=g;break;}
+  const res=[];
+  for(const p of targets){remember(sim,p,'A voice from the sky said to '+(to==='all'?'us':'me')+': "'+text+'"',10,'god');p.trust=Math.min(1,p.trust+.03);p.sleeping=false;p.waiting=false;p.heardGod=(p.heardGod||0)+1;
+    let line='';
+    if(gifts&&Object.keys(gifts).length){const r=giveItems(sim,p,gifts);if(r.got.length){mark(sim,'gift');sim.stats.gifts++;p.trust=Math.min(1,p.trust+.12);remember(sim,p,'The voice gave me '+r.got.join(' and ')+'.',9);
+        line=p.trust>.5?'Thank you! '+r.got.join(' and ')+'!':'Things from the sky... '+r.got.join(' and ')+'. Is this a trick?';res.push(p.name+' got '+r.got.join(' and '));}
+      else line=r.full.length?'I can not carry more '+r.full.join(' or ')+'.':'';}
+    else if(gifts){line='My hands are empty. What did you give me?';res.push(p.name+' did not get it. You can give berries, water, wood, seeds or an axe');remember(sim,p,'The voice said it gave me something, but I see nothing.',5);}
+    for(const l of lessons){const s=teachOne(sim,p,l);if(s){line=s;p.trust=Math.min(1,p.trust+.08);res.push(p.name+' learned '+l);}}
+    if(lessons.length&&lessons.some(l=>l!=='plant'))mark(sim,'teach');
+    if(goal){if(p.trust>=.25||p.trait==='curious'){p.directive={goal,until:sim.tick+DAY};res.push(p.name+' will try to '+DO_WORD[goal]);if(!line)line=p.trait==='curious'?'Yes. I will '+DO_WORD[goal]+'.':'If you say so. I will '+DO_WORD[goal]+'.';}
+      else{line='I will not obey a voice I can not see.';res.push(p.name+' does not trust you yet');}}
+    if(!line)line=p.heardGod===1?(p.trait==='curious'?'Who are you?':other(sim,p).name+'... did you hear that?'):['I hear you.','Are you the sky?','Why do you talk to us?','Speak more. I am listening.'][Math.floor(sim.w.r()*4)];
+    if(p.heardGod===1)think(sim,p,p.trait==='curious'?'A voice! It came from everywhere. I want to answer it.':'A voice, and no one there. I am afraid. I will be careful.');
+    sayIt(sim,p,line);p.path=[];p.busy=2;p.pendingArrive=false;}
+  return res.join('. ')||'They heard you.';}
+const DO_WORD={build:'build a home',eat:'eat',talk:'stay together',pray:'go to the white stone',explore:'explore'};
+function godSpeak(sim,text){return godAct(sim,text,'all');}
+
 
 function stepPerson(sim,p,decide){if(!p.alive)return;const t=time(sim);
-  p.hunger=Math.min(1,p.hunger+.0042);p.thirst=Math.min(1,p.thirst+.0062);p.social=Math.min(1,p.social+.0035);
+  p.trust=Math.max(0,p.trust-.0004);p.hunger=Math.min(1,p.hunger+.0042);p.thirst=Math.min(1,p.thirst+.0062);p.social=Math.min(1,p.social+.0035);
   if(p.sleeping){p.energy=Math.min(1,p.energy+.014);if(p.energy>=.98&&!t.night||p.thirst>.85||p.hunger>.85){p.sleeping=false;remember(sim,p,'I woke up.',1);}}
   else p.energy=Math.max(0,p.energy-.0032);
   if(p.hunger>=1||p.thirst>=1){p.health-=.01;if(p.health<=.5&&!p.weakLogged){p.weakLogged=true;logE(sim,p.name+' is weak.','');}}
@@ -346,22 +447,28 @@ function stepPerson(sim,p,decide){if(!p.alive)return;const t=time(sim);
   decide(p);}
 
 function step(sim,decide){sim.tick++;const w=sim.w;
+  if(w.show&&sim.tick===2*DAY+36){let n=0;w.bushes.forEach((b,i)=>{if(i%2===0){b.fruit=0;n++;}});mark(sim,'storm');
+    logE(sim,'A storm strips the berries from '+n+' bushes.','god');for(const p of sim.people)if(p.alive){remember(sim,p,'A storm came in the night. Many berries are gone.',8);p.trust=Math.max(0,p.trust-.1);think(sim,p,p.heardGod?'Why did the voice send a storm? We must share what is left.':'The storm took the berries. We must share what is left.');sayIt(sim,p,'The berries! The storm took them.');}}
+  if(w.show&&sim.tick===4*DAY&&sim.marks.storm&&sim.people.every(p=>p.alive)){mark(sim,'survive');logE(sim,'Both people lived through the storm.','');}
   for(const b of w.bushes)if(b.fruit<3&&w.r()<w.regrow*.1)b.fruit++;
   for(const p of sim.people)stepPerson(sim,p,decide);}
 
 /* ===== LOCAL AI MIND (Ollama), used only when chosen ===== */
 const SYS='You are the mind of one person in a tiny island life simulation. Reply with JSON only: {"goal": one of '+JSON.stringify(GOALS)+', "thought": one short sentence in plain English, first person, "say": a few words or empty}. Choose a goal that fits your needs, memories and what you know. You cannot go to a place you do not know.';
 function aiPrompt(sim,p){const o=other(sim,p),t=time(sim);const mem=p.memories.slice().sort((a,b)=>b.t-a.t).slice(0,12).sort((a,b)=>b.imp-a.imp).slice(0,8).map(m=>'- '+m.text).join('\n');
-  return 'You are '+p.name+', a '+p.trait+' person. Time: '+stamp(sim)+(t.night?' (night)':' (day)')+'.\nNeeds from 0 (fine) to 1 (urgent): hunger '+p.hunger.toFixed(2)+', thirst '+p.thirst.toFixed(2)+', tiredness '+(1-p.energy).toFixed(2)+', loneliness '+p.social.toFixed(2)+'.\nYou carry '+p.wood+' wood. Huts built: '+sim.w.huts.length+' (6 wood makes one).\nYou know: '+(p.known.spring?'the spring':'no water yet')+', '+knownBushes(sim,p).length+' bushes with berries, '+p.known.trees.size+' trees'+(p.known.peak?', the white stone':'')+'.\n'+o.name+' is '+(o.alive?Math.round(Math.hypot(o.x-p.x,o.z-p.z))+' steps away.':'dead.')+'\nYour strongest recent memories:\n'+mem+'\nWhat do you do next?';}
+  return 'You are '+p.name+', a '+p.trait+' person. Time: '+stamp(sim)+(t.night?' (night)':' (day)')+'.\nNeeds from 0 (fine) to 1 (urgent): hunger '+p.hunger.toFixed(2)+', thirst '+p.thirst.toFixed(2)+', tiredness '+(1-p.energy).toFixed(2)+', loneliness '+p.social.toFixed(2)+'.\nYour pack: '+pack(p)+'. Huts built: '+sim.w.huts.length+' ('+p.hutCost+' wood makes one).'+(p.seeds&&!p.canPlant?' You have seeds but do not know what they are for.':'')+'\nYour trust in the voice from the sky: '+p.trust.toFixed(2)+'.\nYou know: '+(p.known.spring?'the spring':'no water yet')+', '+knownBushes(sim,p).length+' bushes with berries, '+p.known.trees.size+' trees'+(p.known.peak?', the white stone':'')+'.\n'+o.name+' is '+(o.alive?Math.round(Math.hypot(o.x-p.x,o.z-p.z))+' steps away.':'dead.')+'\nYour strongest recent memories:\n'+mem+'\nWhat do you do next?';}
+async function ollamaJSON(sim,sys,user){const url=sim.ai.endpoint.replace(/\/$/,'')+'/api/chat';const body={model:sim.ai.model,stream:false,format:'json',think:false,options:{temperature:.8},messages:[{role:'system',content:sys},{role:'user',content:user}]};
+  if(sim.noThink)delete body.think;let r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(r.status===400&&!sim.noThink){sim.noThink=true;delete body.think;r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});}
+  if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();return JSON.parse(j.message.content);}
+function aiFail(sim,e){sim.aiFails=(sim.aiFails||0)+1;if(sim.aiFails===1||sim.aiFails%20===0)logE(sim,'The local AI did not answer ('+String(e.message||e).slice(0,60)+'). The built-in mind took over.','');}
 async function aiDecide(sim,p){p.waiting=true;
-  try{const url=sim.ai.endpoint.replace(/\/$/,'')+'/api/chat';const body={model:sim.ai.model,stream:false,format:'json',think:false,options:{temperature:.8},messages:[{role:'system',content:SYS},{role:'user',content:aiPrompt(sim,p)}]};
-    let r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    if(r.status===400&&!sim.noThink){sim.noThink=true;}
-    if(sim.noThink&&!r.ok){delete body.think;r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});}
-    if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();const d=JSON.parse(j.message.content);
-    if(!GOALS.includes(d.goal))throw new Error('bad goal');p.waiting=false;
-    setGoal(sim,p,{goal:d.goal,thought:String(d.thought||'').slice(0,160),say:String(d.say||'').slice(0,60)});}
-  catch(e){p.waiting=false;sim.aiFails=(sim.aiFails||0)+1;if(sim.aiFails===1||sim.aiFails%20===0)logE(sim,'The local AI did not answer ('+String(e.message||e).slice(0,60)+'). The built-in mind took over for this step.','');setGoal(sim,p,scriptDecide(sim,p));}}
+  try{const d=await ollamaJSON(sim,SYS,aiPrompt(sim,p));if(!GOALS.includes(d.goal))throw new Error('bad goal');p.waiting=false;
+    setGoal(sim,p,{goal:d.goal,thought:String(d.thought||'').slice(0,160),say:String(d.say||'').slice(0,80)});}
+  catch(e){p.waiting=false;aiFail(sim,e);setGoal(sim,p,scriptDecide(sim,p));}}
+const SYS_GOD='You are one person in a tiny island life simulation. A voice from the sky (the player, who plays God) just spoke to you. Reply with JSON only: {"say": what you say back out loud, one or two short sentences, "thought": what you think privately, one short sentence}. Stay in character. Plain English.';
+async function aiReplyGod(sim,p,text){try{const d=await ollamaJSON(sim,SYS_GOD,aiPrompt(sim,p).replace('What do you do next?','Your trust in the voice: '+p.trust.toFixed(2)+' (0 none, 1 full).\nThe voice just said: "'+text+'"\nHow do you answer?'));
+  if(d.say)sayIt(sim,p,String(d.say).slice(0,160));if(d.thought)think(sim,p,String(d.thought).slice(0,160));renderPanels();}catch(e){aiFail(sim,e);}}
 
 /* ===== 3D VIEW AND UI ===== */
 const $=id=>document.getElementById(id);
@@ -370,7 +477,7 @@ let sim,running=false,speed=1,acc=0,last=performance.now();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const stage=$('stage'),canvas=$('world');
 const T=window.THREE;
-let renderer,scene,camera,keyLight,hemi,ground,personMeshes=[],bushMeshes=[],hutGroup,cam={yaw:-.75,pitch:.95,dist:34};
+let bushMat,renderer,scene,camera,keyLight,hemi,ground,personMeshes=[],bushMeshes=[],hutGroup,cam={yaw:-.75,pitch:.95,dist:34};
 
 function mat(c,r,m){return new T.MeshStandardMaterial({color:c,roughness:r==null?.7:r,metalness:m||0});}
 function build3D(){
@@ -399,16 +506,17 @@ function build3D(){
   const pk=w.peak;const stone=new T.Mesh(new T.BoxGeometry(.45,1.6,.3),mat(0xeef3f6,.35));stone.position.set(pk.x+off,hTop(w,pk.x,pk.z)+.8,pk.z+off);stone.castShadow=true;scene.add(stone);
   const trunk=mat(0x6b4a2b,.9),leaf=mat(0x2f6b2a,.8);
   for(const t of w.trees){const g=new T.Group();const a=new T.Mesh(new T.CylinderGeometry(.08,.12,.7,8),trunk);a.position.y=.35;const c=new T.Mesh(new T.ConeGeometry(.42,1.1,10),leaf);c.position.y=1.1;a.castShadow=c.castShadow=true;g.add(a,c);g.position.set(t.x+off,hTop(w,t.x,t.z),t.z+off);scene.add(g);}
-  bushMeshes=[];const bm=mat(0x3d7a2e,.75),berry=new T.MeshStandardMaterial({color:0xe0197d,roughness:.3});
-  for(const b of w.bushes){const g=new T.Group();const s=new T.Mesh(new T.SphereGeometry(.36,14,10),bm);s.position.y=.3;s.scale.y=.8;s.castShadow=true;g.add(s);
-    const bs=[];for(let i=0;i<3;i++){const e=new T.Mesh(new T.SphereGeometry(.08,10,8),berry);const a=i*2.1+.6;e.position.set(Math.cos(a)*.3,.38+i*.05,Math.sin(a)*.3);e.castShadow=true;g.add(e);bs.push(e);}
-    g.position.set(b.x+off,hTop(w,b.x,b.z),b.z+off);scene.add(g);bushMeshes.push(bs);}
+  bushMeshes=[];bushMat=[mat(0x3d7a2e,.75),new T.MeshStandardMaterial({color:0xe0197d,roughness:.3})];
+  for(const b of w.bushes)addBush(w,b);
   hutGroup=new T.Group();scene.add(hutGroup);
   personMeshes=sim.people.map(p=>{const g=new T.Group();const shell=new T.MeshStandardMaterial({color:p.color,roughness:.22,metalness:0});
     const body=new T.Mesh(new T.CylinderGeometry(.16,.22,.6,16),shell);body.position.y=.3;const head=new T.Mesh(new T.SphereGeometry(.17,20,14),mat(0xf0d2b4,.45));head.position.y=.78;
     body.castShadow=head.castShadow=true;g.add(body,head);g.position.set(p.x+off,hTop(w,p.x,p.z),p.z+off);scene.add(g);return g;});
   $('tags').innerHTML=sim.people.map((p,i)=>'<div class="tag" id="tag'+i+'"><span class="s"></span><span class="n">'+esc(p.name)+'</span></div>').join('');
   resize();}
+function addBush(w,b){const off=-N/2+.5;const g=new T.Group();const s=new T.Mesh(new T.SphereGeometry(.36,14,10),bushMat[0]);s.position.y=.3;s.scale.y=.8;s.castShadow=true;g.add(s);
+    const bs=[];for(let i=0;i<3;i++){const e=new T.Mesh(new T.SphereGeometry(.08,10,8),bushMat[1]);const a=i*2.1+.6;e.position.set(Math.cos(a)*.3,.38+i*.05,Math.sin(a)*.3);e.castShadow=true;g.add(e);bs.push(e);}
+    g.position.set(b.x+off,hTop(w,b.x,b.z),b.z+off);scene.add(g);bushMeshes.push(bs);}
 function hTop(w,x,z){return Math.max(.15,w.h[x][z]*3.2);}
 
 function placeCamera(){const tx=0,tz=0;camera.position.set(tx+Math.sin(cam.yaw)*Math.cos(cam.pitch)*cam.dist,Math.sin(cam.pitch)*cam.dist,tz+Math.cos(cam.yaw)*Math.cos(cam.pitch)*cam.dist);camera.lookAt(tx,1,tz);
@@ -425,6 +533,7 @@ function draw(alpha){if(!renderer)return;const w=sim.w,off=-N/2+.5,t=time(sim);
   sim.people.forEach((p,i)=>{const g=personMeshes[i];const tx=p.x+off,tz=p.z+off,ty=hTop(w,p.x,p.z);
     const k=reduce.matches?1:Math.min(1,.18*speed+.12);g.position.x+=(tx-g.position.x)*k;g.position.z+=(tz-g.position.z)*k;g.position.y+=(ty-g.position.y)*k;
     g.rotation.z=p.alive?(p.sleeping?Math.PI/2.2:0):Math.PI/2;g.visible=true;});
+  while(bushMeshes.length<w.bushes.length)addBush(w,w.bushes[bushMeshes.length]);
   sim.w.bushes.forEach((b,i)=>bushMeshes[i].forEach((e,j)=>e.visible=j<b.fruit));
   if(hutGroup.children.length!==w.huts.length){for(const h of w.huts.slice(hutGroup.children.length)){const g=new T.Group();const base=new T.Mesh(new T.BoxGeometry(.9,.55,.9),mat(0x8a6a44,.85));base.position.y=.28;
       const roof=new T.Mesh(new T.ConeGeometry(.78,.55,4),mat(0x6b4a2b,.7));roof.position.y=.83;roof.rotation.y=Math.PI/4;base.castShadow=roof.castShadow=base.receiveShadow=true;g.add(base,roof);g.position.set(h.x+off,hTop(w,h.x,h.z),h.z+off);hutGroup.add(g);}}
@@ -432,19 +541,31 @@ function draw(alpha){if(!renderer)return;const w=sim.w,off=-N/2+.5,t=time(sim);
   const r=stage.getBoundingClientRect();sim.people.forEach((p,i)=>{const el=$('tag'+i);if(!el)return;const v=personMeshes[i].position.clone();v.y+=1.25;v.project(camera);
     el.style.left=((v.x+1)/2*r.width)+'px';el.style.top=((1-v.y)/2*r.height)+'px';el.style.display=v.z<1?'block':'none';el.querySelector('.s').textContent=p.say||'';});}
 
-const NEEDS=[['hunger','Hunger',true],['thirst','Thirst',true],['energy','Energy',false],['social','Lonely',true]];
-const DOING={drink:'Going to drink',eat:'Going to eat',sleep:'Sleeping',explore:'Exploring',gather:'Getting wood',build:'Building a hut',talk:'Going to talk',pray:'Going to the white stone',rest:'Resting'};
-function renderPanels(){const t=time(sim);$('clock').textContent=stamp(sim)+(t.night?' · Night':'');
-  $('people').innerHTML=sim.people.map(p=>'<div class="person"><h3><span class="dot" style="background:'+p.color+'"></span>'+esc(p.name)+'</h3><p class="doing">'+(!p.alive?'Dead':p.waiting?'Thinking':p.sleeping?'Sleeping':DOING[p.goal])+' · '+esc(p.trait)+' · wood '+p.wood+'</p>'+
+const WATCH=[['reflect','A person stops and reflects on what they remember'],['hut','Someone builds the first hut'],['meet','The two strangers meet and talk'],['share','They share what they know (food or water)'],['god','You speak to them as God'],['gift','You give someone a gift'],['teach','You teach someone a skill'],['plant','Someone plants a seed you gave them'],['storm','The storm strikes on day 3'],['survive','Both people live through the storm']];
+const NEEDS=[['hunger','Hunger',true],['thirst','Thirst',true],['energy','Energy',false],['social','Lonely',true],['trust','Trust in you',false]];
+const DOING={drink:'Going to drink',eat:'Going to eat',sleep:'Sleeping',explore:'Exploring',gather:'Getting wood',build:'Building a hut',talk:'Going to talk',pray:'Going to the white stone',plant:'Planting a seed',rest:'Resting'};
+function pack(p){const a=[];if(p.food)a.push(p.food+' berries');if(p.water)a.push(p.water+' water');if(p.wood)a.push(p.wood+' wood');if(p.seeds)a.push(p.seeds+' seeds');if(p.axe)a.push('axe');if(p.canPlant)a.push('can plant');return a.join(', ')||'empty';}
+let chatShown=0,chatSim=null;
+function renderChat(){const box=$('chat');if(chatSim!==sim){box.innerHTML='';chatShown=0;chatSim=sim;}
+  const atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<40;const col={Ada:sim.people[0].color,Eli:sim.people[1].color};let html='';
+  for(const c of sim.chat){if(c.id<=chatShown)continue;chatShown=c.id;const tm='<time>'+esc(c.t.replace('Day ','D').replace(',',''))+'</time>';
+    if(c.kind==='say')html+='<li class="say">'+tm+'<b style="color:'+col[c.who]+'">'+esc(c.who)+'</b> says: "'+esc(c.text)+'"</li>';
+    else if(c.kind==='think')html+='<li class="think">'+tm+'<b>'+esc(c.who)+'</b> thinks: <span class="tx">'+esc(c.text)+'</span></li>';
+    else if(c.kind==='god')html+='<li class="god">'+tm+'<b>You (God)</b> to '+esc(c.to)+': "'+esc(c.text)+'"</li>';
+    else html+='<li class="world">'+tm+'<b>Island:</b> '+esc(c.text)+'</li>';}
+  if(html){box.insertAdjacentHTML('beforeend',html);while(box.children.length>300)box.firstChild.remove();if(atEnd)box.scrollTop=box.scrollHeight;}}
+function renderPanels(){renderChat();const t=time(sim);$('clock').textContent=stamp(sim)+(t.night?' · Night':'');
+  $('people').innerHTML=sim.people.map(p=>'<div class="person"><h3><span class="dot" style="background:'+p.color+'"></span>'+esc(p.name)+'</h3><p class="doing">'+(!p.alive?'Dead':p.waiting?'Thinking':p.sleeping?'Sleeping':DOING[p.goal])+' · '+esc(p.trait)+'</p><p class="doing">Pack: '+pack(p)+'</p>'+
     NEEDS.map(([k,l,hi])=>{const v=Math.round(p[k]*100);const bad=hi?v>=55:v<=25;return'<div class="need"><span class="t"><span>'+l+'</span><span>'+v+'%'+(bad?' (urgent)':'')+'</span></span><div class="bar"><i class="'+(bad?'hot':'')+'" style="width:'+v+'%"></i></div></div>';}).join('')+
     '<p class="thought">'+esc(p.thought||'...')+'</p></div>').join('');
+  $('watchBox').hidden=!sim.w.show;if(sim.w.show)$('watch').innerHTML=WATCH.map(([k,l])=>{const t=sim.marks[k];return'<li class="'+(t?'done':'')+'"><span class="m" aria-hidden="true">'+(t?'&#10003;':'')+'</span><span>'+esc(l)+(t?' <time>Done: '+esc(t)+'</time>':' <span class="sr">Not yet</span>')+'</span></li>';}).join('');
   const s=sim.stats;$('stats').innerHTML=[['Days',time(sim).day],['Meals',s.meals],['Drinks',s.drinks],['Talks',s.talks],['Facts shared',s.shared],['Huts',s.huts],['Reflections',s.reflections],['God words',s.godWords]].map(([l,v])=>'<div><b>'+v+'</b><span>'+l+'</span></div>').join('');
   $('log').innerHTML=sim.log.slice(0,60).map(e=>'<li class="'+e.cls+'"><time>'+esc(e.t)+'</time>'+esc(e.text)+'</li>').join('');}
 
 function decideFor(p){if(sim.mind==='ollama')aiDecide(sim,p);else setGoal(sim,p,scriptDecide(sim,p));}
 let liveQ='';
 function start(seed){const sc=$('scenario').value;sim=makeSim(seed,sc);sim.onLog=(text,cls)=>{if(cls==='god'||/found|built|died|weak/.test(text))liveQ=text;};
-  applyMind();$('seedText').textContent='World number '+seed;build3D();renderPanels();}
+  $('scTitle').textContent=$('scenario').selectedOptions[0].textContent.replace(/ \(.*\)$/,'');applyMind();$('seedText').textContent='World number '+seed;build3D();renderPanels();}
 function applyMind(){if(!sim)return;sim.mind=$('mindMode').value;sim.ai.endpoint=$('endpoint').value.trim();sim.ai.model=$('model').value.trim();$('mindChip').textContent=sim.mind==='ollama'?'Local AI: '+sim.ai.model:'Built-in minds';}
 
 function loop(now){const dt=Math.min(.5,(now-last)/1000);last=now;
@@ -457,8 +578,14 @@ $('play').onclick=()=>{running=!running;$('play').querySelector('span').textCont
 [['sp1',1],['sp2',3],['sp3',8]].forEach(([id,v])=>$(id).onclick=()=>{speed=v;['sp1','sp2','sp3'].forEach(i=>$(i).setAttribute('aria-pressed',String(i===id)));});
 $('reset').onclick=()=>{running=false;$('play').querySelector('span').textContent='Start Time';start(Math.floor(Math.random()*90000)+10000);};
 $('scenario').onchange=()=>$('reset').click();
-$('godForm').addEventListener('submit',e=>{e.preventDefault();const v=$('godText').value.trim();if(!v)return;const g=godSpeak(sim,v);$('godText').value='';renderPanels();
-  $('live').textContent='Both people heard you.'+(g?' For one day they lean towards: '+DOING[g].toLowerCase()+'.':'');});
+function doGod(text,opts){const to=$('godTo').value;const r=godAct(sim,text,to,opts);$('godStatus').textContent=r+'.';renderPanels();$('chat').scrollTop=$('chat').scrollHeight;
+  if(sim.mind==='ollama')for(const p of sim.people)if(p.alive&&(to==='all'||p.name===to))aiReplyGod(sim,p,text);}
+$('godForm').addEventListener('submit',e=>{e.preventDefault();const v=$('godText').value.trim();if(!v){$('godStatus').textContent='Type your words first.';$('godText').focus();return;}$('godText').value='';doGod(v);});
+const GIFT_TXT={berries:n=>'I give you '+n+' berries.',water:()=>'I give you a jug of water.',wood:n=>'I give you '+n+' pieces of wood.',seeds:n=>'I give you '+n+' seeds.',axe:()=>'I give you an axe. It cuts wood fast.'};
+const TEACH_TXT={water:'Let me show you where the water is.',food:'Let me show you where the food grows.',plant:'Let me teach you how to plant seeds. Put a seed in the ground and a bush will grow.',build:'Let me teach you how to build a hut with less wood.'};
+document.querySelectorAll('[data-give]').forEach(b=>b.onclick=()=>{const [k,n]=b.dataset.give.split(':');doGod(GIFT_TXT[k](+n),{gifts:{[k]:+n}});});
+document.querySelectorAll('[data-teach]').forEach(b=>b.onclick=()=>{const k=b.dataset.teach;doGod(TEACH_TXT[k],{teach:[k]});});
+$('showThink').onchange=()=>$('chat').classList.toggle('nothink',!$('showThink').checked);
 ['mindMode','endpoint','model'].forEach(id=>$(id).addEventListener('change',applyMind));
 $('testAi').onclick=async()=>{applyMind();const st=$('aiStatus');st.textContent='Testing the link...';
   try{const r=await fetch(sim.ai.endpoint.replace(/\/$/,'')+'/api/tags');const j=await r.json();const names=(j.models||[]).map(m=>m.name);
@@ -475,9 +602,9 @@ canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',
 canvas.addEventListener('wheel',e=>{e.preventDefault();cam.dist=Math.min(60,Math.max(12,cam.dist*(1+Math.sign(e.deltaY)*.08)));},{passive:false});
 $('camL').onclick=()=>cam.yaw+=.4;$('camR').onclick=()=>cam.yaw-=.4;$('camIn').onclick=()=>cam.dist=Math.max(12,cam.dist*.85);$('camOut').onclick=()=>cam.dist=Math.min(60,cam.dist*1.18);
 
-start(20261227);requestAnimationFrame(loop);
+start(20270101);requestAnimationFrame(loop);
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#godText,#endpoint,#model,#mindMode,#scenario').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#godTo,#godText,#showThink,#endpoint,#model,#mindMode,#scenario').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
