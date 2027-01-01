@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fold-Out Wrist Computer · Wolf Harrold</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Source Sans 3"; src: url("../../fonts/SourceSans3-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("../../fonts/SourceSans3-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Fira Sans"; src: url("../../fonts/FiraSans-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#ececec, #050505);
+  --card: light-dark(#ffffff, #1c1c1e);
+  --ink: light-dark(#1a1a1a, #f5f5f5);
+  --muted: light-dark(#4b4b55, #b4b4b4);
+  --hairline: light-dark(#c6c6c6, #3a3a3a);
+  --focus: light-dark(#1a1a1a, #ffffff);
+  --tone: #e4507e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 17px/1.5 "Source Sans 3", "Segoe UI", system-ui, sans-serif; }
+a { color: inherit; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; background: var(--card); padding: 8px 12px; z-index: 9; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+header, main { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+header { display: flex; align-items: center; min-height: 64px; }
+header a { font: 500 15px "Fira Sans", system-ui, sans-serif; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.15; margin: 8px 0 6px; }
+.lede { color: var(--muted); max-width: 62ch; margin: 0 0 18px; font-size: 19px; }
+.stage { position: relative; height: min(62vh, 560px); border-radius: 18px; overflow: hidden; border: 1px solid var(--hairline);
+  background: radial-gradient(120% 90% at 22% 12%, light-dark(#ffffff, #2a2a2d) 0%, light-dark(#e3e3e3, #0e0e0f) 70%); }
+.stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0 28px; }
+.bar p { margin: 0; color: var(--muted); flex: 1 1 280px; }
+button { font: 500 15px "Fira Sans", system-ui, sans-serif; min-height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid var(--hairline);
+  background: var(--card); color: var(--ink); cursor: pointer; }
+.cols { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-bottom: 40px; }
+section { background: var(--card); border: 1px solid var(--hairline); border-top: 4px solid var(--tone); border-radius: 16px; padding: 18px 20px; }
+h2 { font-size: 22px; margin: 0 0 8px; }
+ul { margin: 0; padding-left: 20px; }
+li { margin: 4px 0; }
+footer { max-width: 1080px; margin: 0 auto 40px; padding: 0 20px; color: var(--muted); font-size: 15px; }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="../../">← All tools and builds</a></header>
+<main id="main">
+  <h1>Fold-Out Wrist Computer</h1>
+  <p class="lede">A 3D-printed arm cradle that holds a phone as a screen and a small keyboard. The lid folds open on a hinge.</p>
+  <div class="stage" id="stage" role="img" aria-label="3D model of a forearm cradle with a phone screen in a lid that folds up over a small keyboard."></div>
+  <div class="bar">
+    <p id="status" role="status">Loading the model…</p>
+    <button type="button" id="reset">Reset view</button>
+  </div>
+  <div class="cols">
+    <section>
+      <h2>Parts</h2>
+      <ul>
+      <li><b>Arm cradle:</b> the shell that sits on the forearm</li>
+      <li><b>Arm bands:</b> two clip bands that hold the cradle on</li>
+      <li><b>Palm brace:</b> a loop behind the knuckles, so the hand can still close</li>
+      <li><b>Screen lid:</b> holds the phone and folds open</li>
+      <li><b>Keyboard base:</b> holds the small keyboard under the lid</li>
+      <li><b>Hinge pin:</b> a printed pin for the lid</li>
+      <li><b>Bought parts:</b> an old phone for the screen and a mini keyboard</li>
+      </ul>
+    </section>
+    <section>
+      <h2>How It Is Made</h2>
+      <ul>
+      <li>Printed in PLA. PETG also works.</li>
+      <li>Sized for a Bambu Lab A1 mini printer.</li>
+      <li>Made to fit one person&#x27;s arm. Measure your own arm before you copy it.</li>
+      <li>Wear it loose. Take it off if it pinches or rubs.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+<footer>A Wolf Harrold build. This page shows a preview model only. It has no print files.</footer>
+<script type="module">
+import { showModel } from "../../js/mesh-viewer.js";
+const v = await showModel(document.getElementById("stage"), "model.json", document.getElementById("status"));
+document.getElementById("reset").onclick = () => v && v.reset();
+</script>
+</body>
+</html>

@@ -9,6 +9,7 @@ window.BUILDS = [
 
   { id: "apollo-xi", title: "Apollo XI", line: "Look inside the Columbia capsule and fly over the Moon.", tag: "3D", url: "https://wolfharrold.github.io/Apollo-XI/", tone: "#5f6670", icon: "capsule", live: true },
   { id: "tranquility", title: "Tranquility At Ant Scale", line: "Fly over the Moon next to the Lunar Module, as small as an ant.", tag: "3D", url: "builds/tranquility/", tone: "#3b4048", icon: "moon", live: true },
+  { id: "harbourview-square", title: "Harbourview Square", line: "Walk or fly around a 3D seaside town: a town hall square, streets, yards, a beach and a pier.", tag: "3D", url: "builds/harbourview-square/", tone: "#1d5f8a", icon: "harbour", live: true },
   { id: "knight-time", title: "Knight Time Test Arena", line: "A 3D knight with 313 moves. Play a move or drive it around.", tag: "3D", url: "builds/knight-time/", tone: "#a8322b", icon: "sword", live: true },
   { id: "ai-world-sim", title: "Wanna Play God?", line: "Play God to two people on a small island. Talk to them, give them things and teach them skills.", tag: "Sim", url: "builds/ai-world-sim/", tone: "#0396a6", icon: "island", live: true },
   { id: "world3", title: "World3 Explorer", line: "A world model of growth, climate, AI power and water to 2100.", tag: "Model", url: "builds/world3/", tone: "#027884", icon: "globe", live: true },
@@ -26,6 +27,8 @@ window.BUILDS = [
 
   { id: "duinotech-bench", title: "Duinotech Project Bench", line: "Arduino projects with steps, wiring and code.", tag: "Electronics", url: "https://wolfharrold.github.io/Duinotech-Project-Bench/", tone: "#027884", icon: "board", live: true },
   { id: "island-atlas", title: "Island Atlas Parts", line: "The 3D-printed parts of a board game storage book, one by one.", tag: "3D print", url: "builds/island-atlas/", tone: "#457a28", icon: "book", live: true },
+  { id: "wrist-computer", title: "Fold-Out Wrist Computer", line: "A 3D-printed arm cradle with a phone screen that folds open over a small keyboard.", tag: "3D print", url: "builds/wrist-computer/", tone: "#b0245f", icon: "wrist", live: true },
+  { id: "blink-mounts", title: "Blink Corner Mounts", line: "Two 3D-printed mounts that hold a small home camera on an inside or outside wall corner.", tag: "3D print", url: "builds/blink-mounts/", tone: "#027884", icon: "camera", live: true },
   { id: "melway-map-wall", title: "Melway Map Wall", line: "How to find old Melway books and join the maps into one wall.", tag: "Maps", url: "builds/melway-map-wall/", tone: "#8a5a00", icon: "map", live: true },
   { id: "barcode-atlas", title: "Barcode Atlas", line: "Scan a product barcode and see what open data says about it.", tag: "Tool", url: "builds/barcode-atlas/", tone: "#2e2e2e", icon: "barcode", live: true },
 
@@ -50,6 +53,7 @@ window.SUBJECTS = [
 
 // New on the site. Newest first. date is YYYY-MM-DD.
 window.NEWS = [
+  { date: "2027-01-01", title: "Three New Builds", text: "Three new builds: Harbourview Square, a 3D seaside town, plus the Fold-Out Wrist Computer and the Blink Corner Mounts.", url: "builds/harbourview-square/" },
   { date: "2027-01-01", title: "Wanna Play God?", text: "Wanna Play God? is the new name of the island sim. Now you can talk to the people, give them things and teach them skills.", url: "builds/ai-world-sim/" },
   { date: "2027-01-01", title: "Wolf's Memes", text: "Wolf's Memes has its own page now.", url: "memes/" },
   { date: "2027-01-01", title: "Knight Time Test Arena", text: "Knight Time Test Arena is here. A 3D knight with 313 moves.", url: "builds/knight-time/" },
