@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="#6c3fa3"/><text x="300" y="100" font-family="'Source Sans 3','Segoe UI',Arial,sans-serif" font-weight="700" font-size="64" text-anchor="middle" fill="#fff">Cable Management</text>
+  <path d="M80 330c60-120 140 90 200-10s-120-140-20-150 160 180 90 220-160-40-90-120 190 20 170 120-150 60-180 0 80-130 170-60" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+  <rect x="58" y="318" width="34" height="48" rx="6" fill="#fff"/><path d="M66 318v-16M84 318v-16" stroke="#fff" stroke-width="7"/>
+  <rect x="470" y="420" width="48" height="34" rx="6" fill="#fff"/>
+  <text x="300" y="555" font-family="'Source Sans 3','Segoe UI',Arial,sans-serif" font-weight="700" font-size="60" text-anchor="middle" fill="#fff">Day One</text></svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750"><rect width="600" height="750" fill="#9bcb3c"/><text x="300" y="110" font-family="'Source Sans 3','Segoe UI',Arial,sans-serif" font-weight="700" font-size="76" text-anchor="middle" fill="#000">It Works</text>
+  <rect x="120" y="180" width="360" height="240" rx="16" fill="#000"/>
+  <text x="300" y="290" font-family="monospace" font-size="38" text-anchor="middle" fill="#a8d840">0 errors</text>
+  <text x="300" y="340" font-family="monospace" font-size="26" text-anchor="middle" fill="#a8d840">0 idea why</text>
+  <path d="M80 440h440l-34 44H114z" fill="#000"/>
+  <rect x="210" y="520" width="180" height="70" rx="8" fill="#000" transform="rotate(-6 300 555)"/>
+  <text transform="rotate(-6 300 555)" x="300" y="568" font-family="'Source Sans 3','Segoe UI',Arial,sans-serif" font-weight="700" font-size="30" text-anchor="middle" fill="#9bcb3c">Do Not Touch</text>
+  <text x="300" y="680" font-family="'Source Sans 3','Segoe UI',Arial,sans-serif" font-weight="700" font-size="62" text-anchor="middle" fill="#000">Nobody Touch It</text></svg>
