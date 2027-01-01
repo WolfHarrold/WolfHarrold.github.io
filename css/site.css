@@ -88,44 +88,53 @@ main { padding-bottom: 56px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 h2 { margin: 0 0 14px; font-weight: 700; font-size: clamp(24px, 4.5vw, 32px); line-height: 1.15; }
 h3 { margin: 0 0 6px; font-weight: 700; font-size: 19px; line-height: 1.25; }
-.grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 600px) { .grid { gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 359px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 600px) { .grid { gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .grid li { display: flex; }
 
+/* Build card, in the post style of the Memes page:
+   header row, title, picture bay, line, then a row of actions. */
 .card {
   position: relative; flex: 1; display: flex; flex-direction: column;
-  border-radius: 13px; overflow: hidden;
-  color: inherit; text-decoration: none;
+  border-radius: 13px; overflow: hidden; padding-top: 6px;
   background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
   /* Contact shadow, then the soft cast shadow. Both fall down and to the right. */
   box-shadow: 0 0 0 1px var(--hairline), 1px 2px 3px var(--shadow), 6px 12px 26px -6px var(--shadow);
-  transition: transform .18s ease, box-shadow .18s ease;
 }
-.card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--hairline), 2px 4px 6px var(--shadow), 10px 20px 36px -8px var(--shadow); }
-.card:active { transform: translateY(0); }
+.ph { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; }
+.tile {
+  position: relative; flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px;
+  background: var(--tone); box-shadow: 1px 2px 3px rgba(0,0,0,0.3);
+}
+.tile::before { content: ""; position: absolute; left: 2px; top: 2px; right: 5px; height: 44%; border-radius: 5px 5px 60% 30% / 5px 5px 40% 60%; background: linear-gradient(165deg, rgba(255,255,255,0.62), rgba(255,255,255,0.04)); pointer-events: none; }
+.tile svg { position: relative; width: 18px; height: 18px; stroke-width: 3.4; }
+.sec { font: 600 15px/1 var(--humanist); }
+.age { color: var(--muted); font-size: 14px; }
+.pt { margin: 0; padding: 0 14px 10px; font: 700 19px/1.25 var(--humanist); }
+.pt a { color: inherit; text-decoration: none; }
+.pt a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* The stage: a tinted bay that holds the icon. The soft box shows as a sheen at its top left. */
+/* The picture bay: a tinted stage that holds the icon. The soft box shows as a sheen at its top left. */
 .stage {
-  position: relative; display: grid; place-items: center; aspect-ratio: 16 / 11;
+  position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9;
   background:
     radial-gradient(90% 90% at 18% 10%, var(--sheen), transparent 60%),
     radial-gradient(80% 70% at 85% 105%, rgba(0,0,0,0.10), transparent 70%),
     color-mix(in oklab, var(--tone) var(--stage-amount), var(--stage-mix));
-  border-bottom: 1px solid var(--hairline);
+  border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
 }
 /* Floor shadow under the tile, cast down and to the right */
 .stage::after {
-  content: ""; position: absolute; left: 50%; top: 50%; width: 46%; height: 12%;
-  transform: translate(-36%, 240%); border-radius: 50%;
+  content: ""; position: absolute; left: 50%; top: 50%; width: 30%; height: 10%;
+  transform: translate(-36%, 270%); border-radius: 50%;
   background: radial-gradient(closest-side, rgba(0,0,0,0.28), transparent);
   filter: blur(2px);
 }
 
 /* Gloss icon tile (DragonFruit GlossIcon, ray-traced) */
 .gloss {
-  --size: clamp(64px, 38%, 92px);
+  --size: clamp(64px, 26%, 92px);
   position: relative; z-index: 1; display: grid; place-items: center;
   width: var(--size); aspect-ratio: 1; border-radius: 22%;
   background:
@@ -133,6 +142,7 @@ h3 { margin: 0 0 6px; font-weight: 700; font-size: 19px; line-height: 1.25; }
     linear-gradient(180deg, rgba(255,255,255,0.16) 0, rgba(255,255,255,0.16) 31%, rgba(0,0,0,0.07) 35%, rgba(0,0,0,0.07) 52%, rgba(255,255,255,0.05) 56%, rgba(255,255,255,0.08) 88%, rgba(255,255,255,0.26) 100%),
     var(--tone);
   box-shadow: 2px 3px 6px rgba(0,0,0,0.42), inset 0 1px 1px rgba(0,0,0,0.22), inset 0 -1px 0 rgba(255,255,255,0.35), inset 0 0 0 1px rgba(0,0,0,0.12);
+  transition: filter .18s ease;
 }
 .gloss::before {
   content: ""; position: absolute; z-index: 2; pointer-events: none;
@@ -143,12 +153,16 @@ h3 { margin: 0 0 6px; font-weight: 700; font-size: 19px; line-height: 1.25; }
   clip-path: polygon(0 0, 100% 0, 100% 14.1%, 91.4% 16.9%, 83.4% 23.9%, 74.9% 47.9%, 66.9% 70.4%, 58.3% 95.8%, 50.3% 98.6%, 41.7% 94.4%, 33.1% 90.1%, 25.1% 85.9%, 16.6% 83.1%, 8.6% 81.7%);
 }
 .gloss svg { position: relative; z-index: 1; width: 62%; height: 62%; filter: drop-shadow(1px 1px 0 rgba(0,0,0,0.25)); }
+.stage:hover .gloss { filter: brightness(1.08) saturate(1.1); }
 
-.text { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 16px; }
-.tag { align-self: flex-start; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--hairline); color: var(--muted); font: 500 13px/18px var(--interface); }
-.name { margin-top: 4px; font-weight: 700; font-size: 19px; line-height: 1.2; }
-.line { color: var(--muted); font-size: 16px; line-height: 1.45; }
-@media (max-width: 599px) { .name { font-size: 17px; } .line { font-size: 16px; } .text { padding: 10px 12px 14px; } }
+.line { flex: 1; margin: 0; padding: 12px 14px 4px; color: var(--muted); font-size: 16px; line-height: 1.45; }
+.bar { display: flex; align-items: center; gap: 2px; padding: 2px 6px 6px; }
+.act {
+  display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 10px; border: 0; border-radius: 19px;
+  background: none; color: var(--ink); font: 500 15px/1 var(--interface); text-decoration: none; cursor: pointer;
+}
+.act:hover { background: color-mix(in oklab, var(--ink) 8%, transparent); }
+.act svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Footer ---------- */
 footer { padding: 26px 0 42px; border-top: 1px solid var(--hairline); color: var(--muted); font-size: 16px; }
@@ -160,13 +174,13 @@ footer p { margin: 0 0 6px; }
 
 /* Wide feature card (the Wolf Den) */
 .grid li.wide { grid-column: span 2; }
-.grid li.wide .stage { aspect-ratio: 16 / 7.5; background:
+.grid li.wide .stage { aspect-ratio: 16 / 6.5; background:
     radial-gradient(70% 90% at 16% 8%, rgba(255,240,215,0.40), transparent 60%),
     radial-gradient(80% 70% at 85% 105%, rgba(0,0,0,0.35), transparent 70%),
     linear-gradient(180deg, #2a2440, #120d22); }
-.grid li.wide .gloss { --size: clamp(64px, 20%, 96px); }
-.grid li.wide .name { font-size: 22px; }
-@media (max-width: 359px) { .grid li.wide { grid-column: auto; } }
+.grid li.wide .gloss { --size: clamp(64px, 16%, 96px); }
+.grid li.wide .pt { font-size: 22px; }
+@media (max-width: 599px) { .grid li.wide { grid-column: auto; } }
 
 
 /* ---------- Top bar ---------- */
@@ -252,8 +266,6 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); out
 /* Cards rise in one after another, and the icon tile catches more of the key light on hover */
 .grid li { animation: rise .45s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 35ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-.card:hover .gloss { filter: brightness(1.08) saturate(1.1); }
-.card .gloss { transition: filter .18s ease; }
 
 /* ---------- Sections ---------- */
 .band { padding-top: 40px; padding-bottom: 8px; border-top: 1px solid var(--hairline); }

@@ -34,19 +34,31 @@
   // Values from data files are text, so escape them before they go into HTML.
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  const card = b => `
+  // A build card in the post style of the Memes page: a header row, the title,
+  // a picture bay with the gloss icon, the short line, then a row of actions.
+  const POST = {
+    open: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    share: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l6 6-6 6M20 11H10a6 6 0 0 0-6 6v2"/></svg>'
+  };
+  const glossIcon = b => `<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[b.icon] || ''}</svg>`;
+  const card = b => {
+    const sub = (window.SUBJECTS || []).find(s => s.tags.includes(b.tag));
+    const label = sub ? sub.label : b.tag;
+    const extra = sub && sub.label.toLowerCase() !== b.tag.toLowerCase() ? `<span class="age">· ${esc(b.tag)}</span>` : '';
+    return `
     <li${b.wide ? ' class="wide"' : ''}>
-      <a class="card" href="${esc(b.url)}" style="--tone:${esc(b.tone)}">
-        <span class="stage" aria-hidden="true">
-          <span class="gloss"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[b.icon] || ''}</svg></span>
-        </span>
-        <span class="text">
-          <span class="tag">${esc(b.tag)}</span>
-          <span class="name">${esc(b.title)}</span>
-          <span class="line">${esc(b.line)}</span>
-        </span>
-      </a>
+      <article class="card" style="--tone:${esc(b.tone)}">
+        <div class="ph"><span class="tile" aria-hidden="true">${glossIcon(b)}</span><span class="sec">${esc(label)}</span>${extra}</div>
+        <h3 class="pt"><a href="${esc(b.url)}">${esc(b.title)}</a></h3>
+        <a class="stage" href="${esc(b.url)}" tabindex="-1" aria-hidden="true"><span class="gloss">${glossIcon(b)}</span></a>
+        <p class="line">${esc(b.line)}</p>
+        <div class="bar">
+          <a class="act" href="${esc(b.url)}" aria-label="Open ${esc(b.title)}">${POST.open}<span>Open</span></a>
+          <button type="button" class="act" data-share="${esc(b.url)}" data-title="${esc(b.title)}" aria-label="Share ${esc(b.title)}">${POST.share}<span>Share</span></button>
+        </div>
+      </article>
     </li>`;
+  };
 
   const $ = id => document.getElementById(id);
   const live = (window.BUILDS || []).filter(b => b.live);
@@ -84,6 +96,16 @@
   q.addEventListener('input', apply);
   $('clear').addEventListener('click', () => { q.value = ''; setPick('all'); q.focus(); });
   apply();
+
+  // Share a build: the phone's share sheet where there is one, otherwise copy the link.
+  grid.addEventListener('click', async e => {
+    const btn = e.target.closest('[data-share]'); if (!btn) return;
+    const url = new URL(btn.dataset.share, location.href).href;
+    try {
+      if (navigator.share) { await navigator.share({ title: btn.dataset.title, url }); return; }
+      await navigator.clipboard.writeText(url); status.textContent = 'Link copied.';
+    } catch (err) { if (err && err.name !== 'AbortError') status.textContent = 'Could not share. Copy the link from the address bar.'; }
+  });
 
   // Surprise Me: open a random build
   $('surprise').addEventListener('click', () => { const b = live[Math.floor(Math.random() * live.length)]; if (b) location.href = b.url; });
