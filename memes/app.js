@@ -49,7 +49,7 @@ const secOf = n => SECS.find(s => s.n === n) || SECS[7];
 const tile = n => { const s = secOf(n); return `<span class="tile" style="background:${s.c};color:${s.g}" aria-hidden="true"><svg class="i" viewBox="0 0 24 24">${glyph[s.i]}</svg></span>`; };
 
 const posts = (window.MEMES || []).map(m => ({ ...m, tags: m.tags || [], section: m.section || 'Random' }));
-let S = { saved: {}, pins: [], rec: [], hidden: [] };
+let S = { saved: {}, hearts: {}, pins: [], rec: [], hidden: [] };
 try { Object.assign(S, JSON.parse(localStorage.getItem('wolfmemes1') || '{}')); } catch (e) {}
 const keep = () => { try { localStorage.setItem('wolfmemes1', JSON.stringify(S)); } catch (e) {} };
 const F = { tab: 'home', tag: null, sec: null, q: '' };
@@ -65,13 +65,14 @@ function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add
 const pic = x => `<img src="${esc(x.file)}" alt="${esc(x.alt || x.title)}" loading="lazy">`;
 const tagBtn = t => `<button class="tagp" data-tag="${esc(t)}" aria-pressed="${F.tag === t}">${esc(t)}</button>`;
 function bar(x, inPost) {
-  const sv = !!S.saved[x.id], h = `#post-${esc(x.id)}`;
+  const sv = !!S.saved[x.id], ht = !!S.hearts[x.id], h = `#post-${esc(x.id)}`;
   return `<div class="bar">
-  ${inPost ? `<a class="act" href="#comments">${ic.heart}<span>Heart</span></a><a class="act" href="#comments">${ic.comment}<span>Comments</span></a>`
-    : `<a class="act" href="${h}" aria-label="Heart ${esc(x.title)}">${ic.heart}<span>Heart</span></a><a class="act" href="${h}" aria-label="Comments on ${esc(x.title)}">${ic.comment}<span>Comments</span></a>`}
+  <button class="act heart${ht ? ' on' : ''}" data-heart="${esc(x.id)}" aria-pressed="${ht}" aria-label="Heart ${esc(x.title)}">${ic.heart}<span>Heart</span></button>
+  ${inPost ? `<a class="act" href="#comments">${ic.comment}<span>Comments</span></a>`
+    : `<a class="act" href="${h}" aria-label="Comments on ${esc(x.title)}">${ic.comment}<span>Comments</span></a>`}
   <button class="act" data-share="${esc(x.id)}">${ic.share}<span>Share</span></button>
   <span class="sp"></span>
-  <button class="act${sv ? ' on' : ''}" data-save="${esc(x.id)}" aria-pressed="${sv}" aria-label="Save">${ic.save}</button></div>`;
+  <button class="act${sv ? ' on' : ''}" data-save="${esc(x.id)}" aria-pressed="${sv}" aria-label="Save ${esc(x.title)}">${ic.save}<span>${sv ? 'Saved' : 'Save'}</span></button></div>`;
 }
 const head = x => `<div class="ph">${tile(x.section)}<button class="sec" data-sec="${esc(x.section)}">${esc(x.section)}</button><span class="age">· ${esc(age(x.date))}</span><span class="sp"></span><button class="ib" data-more="${esc(x.id)}" aria-label="More">${ic.more}</button></div>`;
 const card = x => `<article class="post">${head(x)}
@@ -146,6 +147,7 @@ function renderDrawer() {
   ${S.pins.length ? SECS.filter(s => S.pins.includes(s.n)).map(row).join('') : '<div class="dr" style="color:var(--muted)">Pin a section to follow it.</div>'}
   <div class="dsep"></div>
   <div class="dh"><span>Sections</span></div>${used.map(row).join('')}
+  ${S.hidden.length ? `<div class="dsep"></div><div class="dr"><button class="go" data-unhide><span class="tg">${ic.back}</span><span>Show ${S.hidden.length} Hidden ${S.hidden.length === 1 ? 'Post' : 'Posts'}</span></button></div>` : ''}
   <div class="dsep"></div>
   <div class="dh"><span>Theme</span></div>${Shell.themeRow()}`;
 }
@@ -170,14 +172,17 @@ function setTag(t) {
 }
 function linkFor(id) { return location.href.split('#')[0] + '#post-' + encodeURIComponent(id); }
 function copy(id) { const u = linkFor(id); if (!navigator.clipboard) { toast('Could not copy the link'); return; } navigator.clipboard.writeText(u).then(() => toast('Link copied'), () => toast('Could not copy the link')); }
-function setSaveButtons(id) { document.querySelectorAll('[data-save]').forEach(b => { if (b.dataset.save === id) { const on = !!S.saved[id]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); } }); }
+function setSaveButtons(id) { document.querySelectorAll('[data-save]').forEach(b => { if (b.dataset.save === id) { const on = !!S.saved[id]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); const t = b.querySelector('span'); if (t) t.textContent = on ? 'Saved' : 'Save'; } }); }
+function setHeartButtons(id, pop) { document.querySelectorAll('[data-heart]').forEach(b => { if (b.dataset.heart === id) { const on = !!S.hearts[id]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.classList.remove('pop'); if (on && pop) { void b.offsetWidth; b.classList.add('pop'); } } }); }
 
 let menuFor = null;
 document.addEventListener('click', e => {
   const g = a => e.target.closest('[' + a + ']'); let el;
   if (e.target.closest('a[href="#comments"]')) { e.preventDefault(); const c = $('comments'); c?.scrollIntoView({ behavior: 'smooth' }); c?.focus({ preventScroll: true }); return; }
   if (el = g('data-save')) { const id = el.dataset.save; S.saved[id] = !S.saved[id]; if (!S.saved[id]) delete S.saved[id]; keep(); setSaveButtons(id); toast(S.saved[id] ? 'Saved on this device' : 'Removed from saved'); if (!$('vFeed').hidden && F.tab === 'saved') renderFeed(); return; }
+  if (el = g('data-heart')) { const id = el.dataset.heart; S.hearts[id] = !S.hearts[id]; if (!S.hearts[id]) delete S.hearts[id]; keep(); setHeartButtons(id, true); return; }
   if (el = g('data-share')) { copy(el.dataset.share); return; }
+  if (el = g('data-unhide')) { S.hidden = []; keep(); openDrawer(false); showFeed(); toast('Hidden posts are back'); return; }
   if (el = g('data-more')) { menuFor = el.dataset.more; $('postMenu').showModal(); return; }
   if (el = g('data-tag')) { setTag(el.dataset.tag); return; }
   if (el = g('data-sec')) { F.sec = el.dataset.sec; F.tag = null; openDrawer(false); showFeed(); return; }
