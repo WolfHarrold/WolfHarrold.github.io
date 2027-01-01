@@ -230,10 +230,15 @@ tr.done td { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
 .sources { columns: 2 320px; column-gap: 28px; margin: 0; padding-left: 18px; font-size: 14.5px; }
 .sources li { break-inside: avoid; margin-bottom: 4px; }
 .foot { border-top: 3px solid var(--ink); padding-block: 18px 30px; font-size: 14px; color: var(--muted); display: grid; gap: 12px; }
-.btn { font: inherit; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 8px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn { font: inherit; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 8px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; }
 .btn.danger { border-color: var(--warning); color: var(--warning); }
 .btn.solid-danger { background: var(--warning); border-color: var(--warning); color: var(--warning-ink); }
 .reset-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.more { background: var(--surface); border: 2px solid var(--line); border-radius: var(--r); padding: 0 14px; }
+.more summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; gap: 8px; color: var(--ink); }
+.more summary h2 { display: inline; margin: 0; }
+.more[open] summary { border-bottom: 2px solid var(--line); margin-bottom: 12px; }
+.more > :last-child { margin-bottom: 14px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -254,7 +259,7 @@ tr.done td { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
 <section class="cover" id="top">
   <div class="wrap cover-inner">
     <p class="kicker">Sourcing list · Contacts · Build method · Checked 31 Oct 2026</p>
-    <h1>Melway <span>map wall</span></h1>
+    <h1>Melway <span>Map Wall</span></h1>
     <p class="lede">Find the books, call the shops, then join the map pages into one large map. Tick each item as you go.</p>
     <div class="tiles" id="tiles">
       <a class="tile" href="#list"><small>Books</small><b id="p-b">0/0</b><div class="bar"><span id="pb-b"></span></div></a>
@@ -275,7 +280,7 @@ tr.done td { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
   <section id="list" aria-labelledby="h-list">
     <div class="sec-head">
       <span class="sec-no">1</span>
-      <h2 id="h-list">Shopping list</h2>
+      <h2 id="h-list">Shopping List</h2>
       <p>The titles to look for, why each one is worth it, and the best lead found on 31 Oct 2026.</p>
     </div>
     <div class="intro">
@@ -303,16 +308,16 @@ tr.done td { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
   <section id="online" aria-labelledby="h-online">
     <div class="sec-head">
       <span class="sec-no">3</span>
-      <h2 id="h-online">Online listings</h2>
+      <h2 id="h-online">Online Listings</h2>
       <p>Listings seen in search results on 31 Oct 2026. Some may be sold or ended. Tick each one after you check it.</p>
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th scope="col">Checked</th><th scope="col">Title</th><th scope="col">Price</th><th scope="col">Seller / place</th><th scope="col">Link</th></tr></thead>
+        <thead><tr><th scope="col">Checked</th><th scope="col">Title</th><th scope="col">Price</th><th scope="col">Seller / Place</th><th scope="col">Link</th></tr></thead>
         <tbody id="listings"></tbody>
       </table>
     </div>
-    <h3 class="subhead">Free scans to look at first</h3>
+    <h3 class="subhead">Free Scans To Look At First</h3>
     <div class="table-wrap">
       <table>
         <thead><tr><th scope="col">Looked</th><th scope="col">What</th><th scope="col">Source</th><th scope="col">Link</th></tr></thead>
@@ -325,14 +330,14 @@ tr.done td { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
   <section id="trends" aria-labelledby="h-trends">
     <div class="sec-head">
       <span class="sec-no">4</span>
-      <h2 id="h-trends">What people do with Melways</h2>
-      <p>Research summary: how the old books get used now, and what that means for your wall.</p>
+      <h2 id="h-trends">What People Do With Melways</h2>
+      <p>How people use the old books now, and what that means for your wall.</p>
     </div>
     <div class="trends" id="trend-cards"></div>
-    <h3 class="subhead">Which build suits your goal</h3>
+    <h3 class="subhead">Which Build Suits Your Goal</h3>
     <div class="table-wrap choose">
       <table>
-        <thead><tr><th scope="col">Your goal</th><th scope="col">Best way</th><th scope="col">Cost seen</th><th scope="col">Effort</th></tr></thead>
+        <thead><tr><th scope="col">Your Goal</th><th scope="col">Best Way</th><th scope="col">Cost Seen</th><th scope="col">Effort</th></tr></thead>
         <tbody>
           <tr><td>A vintage, handmade map of an area you know</td><td>Join pages from two copies of one old edition (this page's method)</td><td class="price">$14–$250 per book</td><td>High</td></tr>
           <tr><td>A large, current map with no joins</td><td>Buy a Melway wall map</td><td class="price">$99.95–$199.95</td><td>Low</td></tr>
@@ -348,29 +353,30 @@ tr.done td { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
   <section id="method" aria-labelledby="h-method">
     <div class="sec-head">
       <span class="sec-no">5</span>
-      <h2 id="h-method">Build method</h2>
-      <p>Task sheets in the ASD-STE100 style: one instruction per step, cautions and warnings before the step. Push a step number to mark it done.</p>
+      <h2 id="h-method">Build Method</h2>
+      <p>Push a step number to mark it done. Each caution and warning comes before its step.</p>
     </div>
     <div class="method-grid" id="method-root"></div>
-  </section>
-
-  <section aria-labelledby="h-legal">
-    <h2 id="h-legal" class="subhead" style="margin-top:0">Copyright</h2>
-    <div class="legal">
-      <p>Melway Publishing owns the copyright in the Melway maps. A wall that you make from books that you bought, for your own home, is a normal use.</p>
-      <p>If you want to sell copies, prints or products made from the maps, ask Melway for permission first: custommaps@melway.com. This is general information, not legal advice.</p>
-    </div>
   </section>
 
 </main>
 
 <footer class="wrap foot">
   <div class="reset-row" id="reset-row">
-    <button class="btn danger" type="button" id="reset">Clear all ticks</button>
+    <button class="btn danger" type="button" id="reset">Clear All Ticks</button>
   </div>
-  <h2 class="subhead" style="margin:6px 0 0">Sources</h2>
-  <ol class="sources" id="sources"></ol>
-  <p>Not affiliated with Melway Publishing or Ausway. Melway is a trademark of its owner.</p>
+  <details class="more">
+    <summary><h2 id="h-legal" class="subhead">Copyright</h2></summary>
+    <div class="legal">
+      <p>Melway Publishing owns the copyright in the Melway maps. A wall that you make from books that you bought, for your own home, is a normal use.</p>
+      <p>If you want to sell copies, prints or products made from the maps, ask Melway for permission first: custommaps@melway.com. This is general information, not legal advice.</p>
+    </div>
+  </details>
+  <details class="more">
+    <summary><h2 class="subhead">Sources</h2></summary>
+    <ol class="sources" id="sources"></ol>
+    <p>Not affiliated with Melway Publishing or Ausway. Melway is a trademark of its owner.</p>
+  </details>
 </footer>
 
 <script>
@@ -439,26 +445,26 @@ tr.done td { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
   ];
 
   var TRENDS = [
-    { h: "The books are collector items", li: [
+    { h: "The Books Are Collector Items", li: [
       "Good copies of Edition 1 sell for more than $300, and up to about $500.",
       "Editions from 1979 to 1982 list at about $66–$250. Editions from the 2000s list at about $14–$55.",
       "Melway sells back editions by phone at $69.95 each.",
       "Melway released a boxed reprint of Edition 1 in 2013." ] },
-    { h: "Melway sells the wall version", li: [
+    { h: "Melway Sells The Wall Version", li: [
       "Paper or laminated wall maps. The Town and Country map is 1215 × 955 mm.",
       "Custom area maps: a $165 image at directory scale, or an $880 vector PDF for large prints.",
       "Custom office walls: one sample is four panels, 2570 × 5400 mm, with installation." ] },
-    { h: "Murals and homewares", li: [
+    { h: "Murals And Homewares", li: [
       "The Wall Sticker Company prints Melways murals on removable fabric, centred on your address.",
       "Lumbi prints 1966 Edition 1 maps on cushions and tote bags, made in Australia under licence." ] },
-    { h: "Art about the books", li: [
+    { h: "Art About The Books", li: [
       "Peter Atkins painted the covers from 1966 to 2008 as his Melway Project (2009).",
       "The paintings are in the City of Melbourne Art and Heritage Collection." ] },
-    { h: "The archives went online", li: [
+    { h: "The Archives Went Online", li: [
       "Melway put every Edition 1 map online for free.",
       "The University of Melbourne scanned many old editions. The pages carry a watermark.",
       "Historical societies keep old editions for local history." ] },
-    { h: "How DIY map walls are made", li: [
+    { h: "How DIY Map Walls Are Made", li: [
       "Paper map walls go up with wallpaper paste, starch paste or a decoupage medium.",
       "Starch paste comes off again with water, so it suits a rented home.",
       "People join map sheets by matching roads, not paper edges, then trim one edge where sheets overlap.",
@@ -494,7 +500,7 @@ tr.done td { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
 
   /* step: {t, caution, warning, note} */
   var TASKS = [
-    { id: "t1", no: "1", title: "Plan the wall", sub: "About 1 hour. Do this before you buy the books.", steps: [
+    { id: "t1", no: "1", title: "Plan The Wall", sub: "About 1 hour. Do this before you buy the books.", steps: [
       { t: "Measure the width and the height of the wall area. Write them down in millimetres." },
       { t: "Measure the map area of one sheet of your edition, inside the edge line.", note: "A standard Melway sheet is about 280 mm × 210 mm. A Large Print sheet is about A3." },
       { t: "Divide the wall width by the map width. The result is the number of maps across." },
@@ -504,13 +510,13 @@ tr.done td { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
       { t: "Mark each pair of maps in your grid that share one sheet.", note: "One book cannot give you both sides of one sheet. The second copy supplies the other side." },
       { t: "Write down the sheets that you need from each copy." }
     ] },
-    { id: "t2", no: "2", title: "Get the books", sub: "Use the shopping list and the contacts on this page.", steps: [
+    { id: "t2", no: "2", title: "Get The Books", sub: "Use the shopping list and the contacts on this page.", steps: [
       { t: "Buy two copies of the same edition.", caution: "Do not mix editions on one wall. Streets, colours and page layouts change between editions." },
       { t: "Make sure that the two copies have the same edition number. The number is on the cover and the title page." },
       { t: "Look at each sheet in your plan, in both copies. Make sure that no sheet is torn, marked or missing." },
       { t: "Keep rare editions whole. Use the 1966 reprint, a scan or a later edition for the wall.", caution: "Do not cut up Edition 1, Edition 2 or any edition before 1979. Cutting a rare edition removes most of its value." }
     ] },
-    { id: "t3", no: "3", title: "Remove the sheets", sub: "About 2 hours for 20 sheets.", warning: "Hold the heat gun by the handle only. Keep your hands away from the nozzle. Hot air and the hot nozzle can burn your skin.", steps: [
+    { id: "t3", no: "3", title: "Remove The Sheets", sub: "About 2 hours for 20 sheets.", warning: "Hold the heat gun by the handle only. Keep your hands away from the nozzle. Hot air and the hot nozzle can burn your skin.", steps: [
       { t: "Set the heat gun or hair dryer to its lowest setting.", caution: "Do not use a high setting. A high setting can burn the paper and melt the glue onto the maps." },
       { t: "Open the book at the first sheet that you need. Put a weight on the other side to hold the book open." },
       { t: "Move the hot air along the spine for 20 to 30 seconds." },
@@ -520,7 +526,7 @@ tr.done td { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
       { t: "Put a small label of masking tape with the map number on the margin of each sheet." },
       { t: "Keep the sheets flat between two boards until you use them." }
     ] },
-    { id: "t4", no: "4", title: "Trim and do a dry layout", sub: "Join the sheets with tape first. Glue nothing yet.", steps: [
+    { id: "t4", no: "4", title: "Trim And Do A Dry Layout", sub: "Join the sheets with tape first. Glue nothing yet.", steps: [
       { t: "Put the sheets on a large flat surface in the order of your plan." },
       { t: "Look at two maps that touch. Find one road that crosses from one map to the other." },
       { t: "If the same streets show on both maps, trim one sheet only, on its edge line. Lay it over the other sheet.", caution: "Use a new blade, the steel rule and the cutting mat for each cut. A blunt blade tears the paper and gives a rough join." },
@@ -531,7 +537,7 @@ tr.done td { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
       { t: "Take a photo of the full layout. Use it as your guide when you mount the sheets." }
     ] },
     { id: "pick", pick: true },
-    { id: "t5a", no: "5A", title: "Mount on a board", sub: "Permanent. Gives the flattest result. Best for a panel you can move.", warning: "Use spray adhesive outdoors or in a room with good airflow. Wear a mask for organic vapours. The vapour can cause harm when you breathe it.", steps: [
+    { id: "t5a", no: "5A", title: "Mount On A Board", sub: "Permanent. Gives the flattest result. Best for a panel you can move.", warning: "Use spray adhesive outdoors or in a room with good airflow. Wear a mask for organic vapours. The vapour can cause harm when you breathe it.", steps: [
       { t: "Cut the panel at least 25 mm larger than the layout on all sides." },
       { t: "Sand the panel smooth. Remove all the dust." },
       { t: "Put one coat of primer or diluted PVA on a timber panel. Let it dry.", note: "Raw MDF and plywood contain acid that can stain paper over time." },
@@ -542,7 +548,7 @@ tr.done td { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
       { t: "Do steps 5 to 7 again for each sheet. Work out from the centre, one sheet at a time." },
       { t: "Trim the panel edges. Use the knife and rule for foam board, or a saw for timber." }
     ] },
-    { id: "t5b", no: "5B", title: "Paste on a wall", sub: "Removable with water. Good for a rented home.", steps: [
+    { id: "t5b", no: "5B", title: "Paste On A Wall", sub: "Removable with water. Good for a rented home.", steps: [
       { t: "Test the paste on a spare sheet and on a small area of the wall.", caution: "Thin directory paper stretches, wrinkles or tears when it gets too wet. Do not continue if the test sheet wrinkles." },
       { t: "Mix wallpaper paste or starch paste to a thin, smooth paste." },
       { t: "Draw the grid of your layout on the wall in light pencil. Use a spirit level." },
@@ -551,13 +557,13 @@ tr.done td { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
       { t: "Do steps 4 and 5 again for each sheet. Work out from the centre." },
       { t: "Let the wall dry fully before you seal it.", note: "To remove the maps later, spray them with water. The starch paste softens and the sheets come off." }
     ] },
-    { id: "t5c", no: "5C", title: "Frame the sheets", sub: "Keeps each sheet safe and whole. Use this for rare editions.", steps: [
+    { id: "t5c", no: "5C", title: "Frame The Sheets", sub: "Keeps each sheet safe and whole. Use this for rare editions.", steps: [
       { t: "Put each sheet on acid-free backing board.", caution: "Do not glue the map to the board. Glue cannot be removed without damage to the sheet." },
       { t: "Attach each sheet at its top edge with acid-free hinges or acid-free photo corners.", note: "A top-edge hinge lets the paper move with changes in humidity." },
       { t: "Put an acid-free window mat or spacers over the sheet. The glazing must not touch the paper." },
       { t: "Use UV-filtering acrylic or glass in the frame.", note: "Acrylic is lighter than glass and does not shatter. It suits a large frame." }
     ] },
-    { id: "t6", no: "6", title: "Seal, hang and look after it", sub: "Last task for all three mounts.", steps: [
+    { id: "t6", no: "6", title: "Seal, Hang And Look After It", sub: "Last task for all three mounts.", steps: [
       { t: "Test the sealer on a spare sheet before you seal the map.", caution: "Some sealers make the ink run or make the paper darker. Do not continue if the test sheet changes colour." },
       { t: "Put two thin coats of matte sealer on a board or wall map. Let each coat dry." },
       { t: "Hang the map out of direct sun.", note: "Light fades the colours and makes the paper yellow and brittle." },
@@ -683,7 +689,7 @@ tr.done td { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
     html += '<div class="kit"><div class="box-head">Materials and tools</div><ul class="kit-list">' + KIT.map(function (k) { return "<li>" + tickBox(k[0], k[1]) + "</li>"; }).join("") + "</ul></div>";
     TASKS.forEach(function (t) {
       if (t.pick) {
-        html += '<div class="task"><div class="task-head"><span class="task-no">5</span><h3>Choose a mount</h3><p>Do one of tasks 5A, 5B or 5C. Then do task 6.</p></div><div class="pick">' +
+        html += '<div class="task"><div class="task-head"><span class="task-no">5</span><h3>Choose A Mount</h3><p>Do one of tasks 5A, 5B or 5C. Then do task 6.</p></div><div class="pick">' +
           '<a href="#task-t5a"><b>5A · Board</b><span>Permanent, flat, can move. Needs a panel and spray adhesive.</span></a>' +
           '<a href="#task-t5b"><b>5B · Wall paste</b><span>Removable with water. Paper can wrinkle. Test first.</span></a>' +
           '<a href="#task-t5c"><b>5C · Frame</b><span>No glue on the map. Best for rare editions.</span></a></div></div>';
@@ -694,7 +700,7 @@ tr.done td { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
       if (t.warning) html += '<div class="warning"><b>Warning</b>' + esc(t.warning) + "</div>";
       html += '<ol class="steps">' + t.steps.map(function (s, i) { return stepHtml(t.id, s, i); }).join("") + "</ol></div>";
     });
-    html += '<div class="task" id="faults"><div class="task-head"><span class="task-no">?</span><h3>If a problem occurs</h3><p>Find the fault. Do the actions in order.</p></div><div class="faults">' +
+    html += '<div class="task" id="faults"><div class="task-head"><span class="task-no">?</span><h3>If A Problem Occurs</h3><p>Find the fault. Do the actions in order.</p></div><div class="faults">' +
       FAULTS.map(function (f) { return '<div class="fault"><div class="fault-q"><span>Fault</span>' + esc(f.q) + "</div><ol>" + f.a.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ol></div>"; }).join("") + "</div></div>";
     document.getElementById("method-root").innerHTML = html;
   }
@@ -795,9 +801,9 @@ tr.done td { background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
 
   var resetRow = document.getElementById("reset-row");
   function showReset() {
-    resetRow.innerHTML = '<button class="btn danger" type="button" id="reset">Clear all ticks</button>';
+    resetRow.innerHTML = '<button class="btn danger" type="button" id="reset">Clear All Ticks</button>';
     document.getElementById("reset").addEventListener("click", function () {
-      resetRow.innerHTML = '<span>Clear every tick on this page?</span><button class="btn solid-danger" type="button" id="reset-yes">Yes, clear</button><button class="btn" type="button" id="reset-no">No</button>';
+      resetRow.innerHTML = '<span>Clear every tick on this page?</span><button class="btn solid-danger" type="button" id="reset-yes">Yes, Clear</button><button class="btn" type="button" id="reset-no">No</button>';
       document.getElementById("reset-yes").addEventListener("click", function () { ticks = {}; saveLocal(); applyTicks(); scheduleRemote(); showReset(); });
       document.getElementById("reset-no").addEventListener("click", showReset);
     });

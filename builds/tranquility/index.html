@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Tranquility at ant scale</title>
+<title>Tranquility At Ant Scale</title>
 <meta name="claude:search" content="An explorable 3D lunar surface at the Apollo 11 landing site, seen from the size of an ant. Fly with touch or keyboard and mouse over craters, pebbles and astronaut bootprints toward the Lunar Module, the Command Module and its scanned interior, under a low sun with Earth overhead. A first-person flight sandbox, like a space exploration game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -28,13 +28,13 @@ html,body{margin:0;height:100%;height:100dvh;width:100%;background:#000;color:va
 #status{font-size:12px;color:var(--dim);margin-top:6px}
 .top{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;gap:8px}
 button svg{display:block;margin:auto}
-button{font:inherit;color:var(--ink);background:var(--glass);border:1px solid rgba(255,255,255,.16);border-radius:12px;min-height:44px;min-width:44px;padding:0 14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer}
+button{font:inherit;color:var(--ink);background:var(--glass);border:1px solid rgba(255,255,255,.16);border-radius:12px;min-height:38px;min-width:38px;padding:0 11px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 button:active{background:rgba(232,176,74,.28)}
-#places{max-height:calc(100dvh - 90px);overflow-y:auto;touch-action:pan-y;position:fixed;right:max(12px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 54px);display:grid;gap:6px;width:min(250px,70vw);padding:10px;background:var(--glass);border:1px solid rgba(255,255,255,.12);border-radius:16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#places{max-height:calc(100dvh - 90px);overflow-y:auto;touch-action:pan-y;position:fixed;right:max(12px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 48px);display:grid;gap:6px;width:min(250px,70vw);padding:10px;background:var(--glass);border:1px solid rgba(255,255,255,.12);border-radius:16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #places button{text-align:left;background:transparent;border-color:transparent}
 #places button:hover,#places .btn:hover{background:rgba(255,255,255,.07)}
-#places .btn{display:block;text-align:left;color:var(--ink);text-decoration:none;border-radius:12px;padding:10px 14px 0;min-height:44px}
+#places .btn{display:block;text-align:left;color:var(--ink);text-decoration:none;border-radius:12px;padding:7px 11px 0;min-height:38px}
 #places .btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #places .sep{grid-column:1/-1;height:1px;background:rgba(255,255,255,.14);margin:2px 6px}
 #stats{color:var(--gold);font-variant-numeric:tabular-nums}
@@ -43,7 +43,7 @@ button:active{background:rgba(232,176,74,.28)}
 .vert{display:grid;gap:8px}
 .vert button{width:64px;height:64px;border-radius:50%;font-size:13px;padding:0}
 .speed{display:flex;align-items:center;gap:6px;background:var(--glass);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:4px}
-.speed button{border:0;background:transparent;font-size:20px;padding:0 10px}
+.speed button{border:0;background:transparent;font-size:15px;padding:0 8px}
 .speed span{font-size:13px;color:var(--dim);min-width:58px;text-align:center}
 .speed span b{color:var(--ink);font-weight:500}
 body:not(.touch) .vert{display:none}
@@ -67,11 +67,11 @@ body:not(.touch) .hint{display:none}
   .hud .row,#scale{font-size:12px}
   #status{font-size:11px;margin-top:2px}
   .top{gap:6px}
-  .top button{min-height:40px;padding:0 12px}
+  .top button{min-height:36px;padding:0 10px}
   #places{top:calc(max(8px,env(safe-area-inset-top)) + 48px);width:min(460px,60vw);grid-template-columns:1fr 1fr;gap:2px;padding:6px}
-  #places button{min-height:40px;padding:4px 10px;font-size:14px}
+  #places button{min-height:36px;padding:3px 8px;font-size:14px}
   #places small{font-size:11px;padding-bottom:2px}
-  #places .btn{min-height:40px;padding:6px 10px 0;font-size:14px}
+  #places .btn{min-height:36px;padding:5px 8px 0;font-size:14px}
   .bottom{grid-template-columns:auto auto;bottom:max(10px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right))}
   .vert{grid-template-columns:auto;gap:6px}
   .vert button{width:54px;height:54px}
@@ -79,16 +79,23 @@ body:not(.touch) .hint{display:none}
   #help{width:min(680px,calc(100vw - 32px));padding:14px 18px;display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start}
   #help h2{font-size:19px;grid-column:1/-1;margin-bottom:4px}
   #help p,#help ul{margin-bottom:8px;font-size:14px}
-  #help .go{grid-column:1/-1;min-height:44px}
+  #help .go{grid-column:1/-1;min-height:38px}
   #help .credit{grid-column:1/-1;margin-top:6px;font-size:11px}
 }
+#help .more{margin-top:12px;border-top:1px solid rgba(255,255,255,.14);grid-column:1/-1}
+#help .more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;color:var(--gold)}
+#help .more summary::-webkit-details-marker{display:none}
+#help .more summary::before{content:"▸";transition:transform .15s}
+#help .more[open] summary::before{transform:rotate(90deg)}
+#help .more h3{display:inline;font-size:15px;font-weight:600;margin:0}
+#help .more p{margin:4px 0 10px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div class="hud">
-  <h1>Tranquility Base, at ant scale</h1>
+  <h1>Tranquility Base At Ant Scale</h1>
   <div class="row">Eye height <b id="alt">–</b> · from the LM <b id="lmd">–</b></div>
   <div id="scale">loading…</div>
   <div id="status">Loading the Lunar Module…</div>
@@ -100,48 +107,52 @@ body:not(.touch) .hint{display:none}
   <button id="placesBtn">Places</button>
 </div>
 <div id="places" hidden>
-  <button data-p="ant">Ant's eye<small>2.8 mm up, beside the first bootprint</small></button>
-  <button data-p="print">Bootprint<small>look down into the tread</small></button>
-  <button data-p="pad">LM footpad<small>where the ladder comes down</small></button>
-  <button data-p="lmtop">Above the Lunar Module</button>
-  <button data-p="flag">Foot of the flag</button>
-  <button data-p="cmwin">Command Module hatch</button>
-  <button data-p="cmin">Inside the capsule<small>Smithsonian scan of Columbia, real hatch</small></button>
-  <button data-p="easep">Experiments left behind<small>seismometer and laser reflector</small></button>
-  <button data-p="tv">TV camera<small>it broadcast the moonwalk to Earth</small></button>
-  <button data-p="lw">Little West crater<small>33 m wide, Armstrong ran out to it</small></button>
-  <button data-p="base">Lunar base<small>Starship habitats and steel domes</small></button>
-  <button data-p="solar">Solar farm<small>20 towers turned to the low sun</small></button>
-  <button data-p="pad2">Landing pad<small>a cargo Starship, 400 m west</small></button>
-  <button data-p="starship">Starship launch tower<small>146 m tall, 300 m west of the Lander</small></button>
-  <button data-p="towertop">Top of the tower<small>above the catch arms and the ship's nose</small></button>
-  <button data-p="high">High above the site</button>
+  <button data-p="ant">Ant's Eye<small>2.8 mm up, next to the first bootprint</small></button>
+  <button data-p="print">Bootprint<small>Look down into the tread</small></button>
+  <button data-p="pad">LM Footpad<small>Where the ladder comes down</small></button>
+  <button data-p="lmtop">Above The Lunar Module</button>
+  <button data-p="flag">Foot Of The Flag</button>
+  <button data-p="cmwin">Command Module Hatch</button>
+  <button data-p="cmin">Inside The Capsule<small>Smithsonian scan of Columbia</small></button>
+  <button data-p="easep">Experiments Left Behind<small>Seismometer and laser reflector</small></button>
+  <button data-p="tv">TV Camera<small>It sent the moonwalk to Earth</small></button>
+  <button data-p="lw">Little West Crater<small>33 m wide. Armstrong ran to it.</small></button>
+  <button data-p="base">Lunar Base<small>Starship habitats and steel domes</small></button>
+  <button data-p="solar">Solar Farm<small>20 towers that face the low sun</small></button>
+  <button data-p="pad2">Landing Pad<small>A cargo Starship, 400 m west</small></button>
+  <button data-p="starship">Starship Launch Tower<small>146 m tall, 300 m west of the Lander</small></button>
+  <button data-p="towertop">Top Of The Tower<small>Above the catch arms and the nose</small></button>
+  <button data-p="high">High Above The Site</button>
   <div class="sep" role="separator"></div>
-  <a id="arBtn" class="btn" href="#" target="_blank" rel="noopener">See the Lander in your room<small>life-size AR in Google's viewer</small></a>
-  <button id="statsBtn" aria-pressed="false">Show stats<small>frame rate, draw calls, triangles</small></button>
+  <a id="arBtn" class="btn" href="#" target="_blank" rel="noopener">See The Lander In Your Room<small>Life-size AR in Google's viewer</small></a>
+  <button id="statsBtn" aria-pressed="false">Show Stats<small>Frame rate, draw calls, triangles</small></button>
 </div>
 <div class="bottom">
-  <div class="speed"><button id="slower" aria-label="Slower">−</button><span>speed <b id="spd">×1</b></span><button id="faster" aria-label="Faster">+</button></div>
+  <div class="speed"><button id="slower" aria-label="Slower">−</button><span>Speed <b id="spd">×1</b></span><button id="faster" aria-label="Faster">+</button></div>
   <div class="vert"><button id="up">Up</button><button id="down">Down</button></div>
 </div>
-<div class="hint">Drag on the left to fly · drag on the right to look</div>
+<div class="hint">Drag on the left to fly. Drag on the right to look.</div>
 <div id="joy" hidden><div id="knob"></div></div>
 <div id="help">
-  <h2>You're 2.8 mm tall on the Sea of Tranquility</h2>
-  <p>From here the Lunar Module rises like a mountain almost 3 km high. Pebbles are boulders, and every bootprint is a valley with ridged walls.</p>
+  <h2>You Are 2.8 mm Tall On The Sea Of Tranquility</h2>
+  <p>The Lunar Module is like a mountain almost 3 km high. Pebbles are boulders.</p>
   <ul class="t-only">
-    <li>Drag on the left half to fly forward, back and sideways</li>
-    <li>Drag anywhere else to look around</li>
-    <li>Hold <b>Up</b> or <b>Down</b> to change height, and use − / + for speed</li>
+    <li>Drag on the left half to fly.</li>
+    <li>Drag on the right half to look.</li>
+    <li>Hold <b>Up</b> or <b>Down</b> to change height.</li>
+    <li>Push <b>−</b> or <b>+</b> to change speed.</li>
   </ul>
   <ul class="d-only">
-    <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows to fly where you look</li>
-    <li>Drag the mouse to look · <kbd>Space</kbd>/<kbd>E</kbd> up · <kbd>Q</kbd>/<kbd>Shift</kbd> down</li>
-    <li>Scroll wheel or <kbd>−</kbd>/<kbd>+</kbd> for speed · <kbd>H</kbd> toggles this card</li>
+    <li>Fly: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys.</li>
+    <li>Look: drag the mouse.</li>
+    <li>Up: <kbd>Space</kbd> or <kbd>E</kbd>. Down: <kbd>Q</kbd> or <kbd>Shift</kbd>.</li>
+    <li>Speed: scroll wheel or <kbd>−</kbd> <kbd>+</kbd>. Help: <kbd>H</kbd>.</li>
   </ul>
-  <p>Speed scales with your height, so you creep like an ant near the ground and race when you climb. <b>Places</b> flies you to the hardware.</p>
-  <button class="go" id="helpClose">Start exploring</button>
-  <p class="credit">Capsule interior: Smithsonian NASM 3D scan (CC0). Lunar Module: NASA 3D Resources. Terrain is procedural, built at real scale.</p>
+  <button class="go" id="helpClose">Start Exploring</button>
+  <details class="more"><summary><h3>About This Scene</h3></summary>
+    <p>Every bootprint is a valley with ridged walls. Speed changes with your height. You move slowly near the ground and fast when you climb. <b>Places</b> flies you to the hardware.</p>
+    <p class="credit">Capsule interior: Smithsonian NASM 3D scan (CC0). Lunar Module: NASA 3D Resources. Terrain is procedural, built at real scale.</p>
+  </details>
 </div>
 <script src="main.js"></script>
 <script>/* Logo goes home: clicking the logo or app name returns to the home screen. */

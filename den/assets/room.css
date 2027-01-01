@@ -105,8 +105,8 @@ body { background: #120838; }
 .menu-list { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; }
 .menu-list > li { position: relative; display: flex; align-items: center; }
 .menu-list a {
-  display: flex; align-items: center; min-height: 44px;
-  padding: 0 11px; font-family: var(--font-display); font-size: 17px; letter-spacing: .2px;
+  display: flex; align-items: center; min-height: 38px;
+  padding: 0 10px; font-family: var(--font-display); font-size: 16px; letter-spacing: .2px;
   color: #fff; text-decoration: none; white-space: nowrap; position: relative;
 }
 .menu-list > li > a { height: var(--hdr); }
@@ -118,7 +118,7 @@ body { background: #120838; }
 .menu-list > li > a:hover::after, .menu-list > li > a:focus-visible::after, .menu-list > li.is-current > a::after { transform: scaleX(1); }
 .menu-list > li.is-current > a { color: var(--loot); }
 .sub-toggle {
-  width: 28px; height: 44px; margin-left: -8px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer;
+  width: 28px; height: 38px; margin-left: -8px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer;
   display: grid; place-items: center;
 }
 .sub-toggle svg { width: 12px; height: 12px; transition: transform .15s; }
@@ -138,9 +138,9 @@ body { background: #120838; }
 
 @media (max-width: 1080px) {
   .menu-toggle {
-    display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
-    font-family: var(--font-display); font-size: 17px; color: var(--ink); cursor: pointer;
-    padding: 8px 16px 7px; border-radius: 14px; border: 3px solid var(--ink);
+    display: inline-flex; align-items: center; gap: 8px; min-height: 38px;
+    font-family: var(--font-display); font-size: 15px; color: var(--ink); cursor: pointer;
+    padding: 6px 13px 5px; border-radius: 14px; border: 3px solid var(--ink);
     background: linear-gradient(#FFEC8A, #FFC21F); box-shadow: 0 4px 0 var(--ink), inset 0 2px 0 rgba(255,255,255,.85);
   }
   .menu-toggle .bars, .menu-toggle .bars::before, .menu-toggle .bars::after { display: block; width: 18px; height: 3px; border-radius: 2px; background: var(--ink); position: relative; transition: transform .15s; }
@@ -158,7 +158,7 @@ body { background: #120838; }
   }
   .menu-open .menu-list { display: flex; }
   .menu-list > li { display: block; }
-  .menu-list > li > a { height: auto; min-height: 50px; font-size: 21px; border-radius: 14px; padding: 0 14px; }
+  .menu-list > li > a { height: auto; min-height: 42px; font-size: 18px; border-radius: 14px; padding: 0 12px; }
   .menu-list > li > a::after { display: none; }
   .menu-list > li.is-current > a { background: rgba(255,255,255,.16); }
   .sub-toggle { display: none; }

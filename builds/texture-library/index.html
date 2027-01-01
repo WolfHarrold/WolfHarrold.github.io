@@ -83,6 +83,20 @@ header{background:radial-gradient(60% 160% at 34% 0,rgba(150,214,255,.07),transp
 dialog{background:radial-gradient(60% 220px at 34% 0,rgba(150,214,255,.06),transparent 80%),var(--panel);box-shadow:inset 1px 1px 0 rgba(255,255,255,.08),8px 20px 48px rgba(0,0,0,.6)}
 .dh{background:linear-gradient(180deg,rgba(255,255,255,.04),transparent),var(--panel)}
 @media (forced-colors:active){.btn,.btn.p,.chip,.card,dialog,header{background:Canvas;box-shadow:none}.chip[aria-pressed=true],.seg button[aria-pressed=true],.vs button[aria-pressed=true]{background:Highlight;color:HighlightText}}
+/* Tidy-up (Jan 2027): buttons a little smaller. Size only; the look does not change. */
+.btn{min-height:38px;padding:0 11px}
+.btn.sq{width:38px;padding:0}
+.search{min-height:38px}
+.search input{min-height:36px}
+.bar select{min-height:36px;padding:0 8px}
+.seg button{min-height:36px;padding:0 10px}
+.vs button{min-height:36px}
+/* Closed notes at the bottom */
+.about{margin:0 14px 40px;background:linear-gradient(158deg,rgba(255,255,255,.05),transparent 40%),var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 14px;box-shadow:inset 1px 1px 0 rgba(255,255,255,.07),2px 4px 8px rgba(0,0,0,.3)}
+.about summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;list-style-position:inside}
+.about summary h2{display:inline;font-size:19px;text-transform:uppercase;letter-spacing:.05em}
+.about[open] summary{border-bottom:1px solid var(--line)}
+.about p{margin:10px 0;font-size:15px;color:var(--dim);max-width:72ch}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
@@ -103,6 +117,11 @@ dialog{background:radial-gradient(60% 220px at 34% 0,rgba(150,214,255,.06),trans
  <div class="seg" role="group" aria-label="View"><button id="v1" aria-pressed="true">Sphere</button><button id="v2" aria-pressed="false">Flat</button></div>
 </div>
 <main id="main"></main>
+<details class="about"><summary><h2>About The Textures</h2></summary>
+ <p>Each surface is a full PBR set at 1K. It is tileable. It has colour, normal and roughness maps. Most also have height and ambient occlusion maps.</p>
+ <p>The Mossy, Rusty, Weathered and Worn finishes are also made at 2K. The wear settles into the cracks. Full 2K to 8K scans are on ambientCG.</p>
+ <p>Licence: CC0 (public domain). Free for any use. Credit is not necessary. Source scans: ambientCG. All other finishes were made for this library from the original maps. They are CC0 too.</p>
+</details>
 
 <dialog id="dlg"><div class="dh"><h2 id="dt"></h2><button class="btn sq" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></div>
 <div class="db"><div class="big" id="big"></div><div class="vs" id="vs"></div><p class="note" id="vd" style="margin:0"></p>
@@ -112,12 +131,11 @@ dialog{background:radial-gradient(60% 220px at 34% 0,rgba(150,214,255,.06),trans
 
 <dialog id="menu" class="menu"><div class="dh"><h2>Browse</h2><button class="btn sq" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></div>
 <div class="db">
- <h3>Kind of surface</h3><div class="chips" id="cats"></div>
+ <h3>Kind Of Surface</h3><div class="chips" id="cats"></div>
  <h3>Colour</h3><div class="chips tones" id="tones"></div>
  <h3>Sort</h3><div class="chips" id="sorts"></div>
- <h3>Has map</h3><div class="chips" id="mapf"></div>
- <div class="acts"><button class="btn" id="reset">Clear all</button><button class="btn p" data-close>Show results</button></div>
- <p class="note">Every surface is a full PBR set (colour, normal, roughness, and usually height and ambient occlusion) at 1K, tileable. The Mossy, Rusty, Weathered and Worn finishes are also made at 2K, with wear that settles into the cracks. Full 2K to 8K scans are on ambientCG.</p>
+ <h3>Has Map</h3><div class="chips" id="mapf"></div>
+ <div class="acts"><button class="btn" id="reset">Clear All</button><button class="btn p" data-close>Show Results</button></div>
 </div></dialog>
 <script>
 const $=s=>document.querySelector(s), el=(t,a={},...c)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(a)){if(k[0]=='o'&&k[1]=='n')e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}e.append(...c);return e};
@@ -170,7 +188,7 @@ function draw(){
  renderChips();
  const [L,fv]=filtered(),f=fv||S.fin,main=$('#main');main.className=S.flat?'flat':'';
  $('#cnt').textContent=`${L.length} of ${D.length} surfaces · ${D.reduce((a,m)=>a+m.variants.length,0)} finishes · CC0`;
- if(!L.length){main.replaceChildren(el('p',{class:'empty'},'Nothing matches. Try fewer filters.'));return}
+ if(!L.length){main.replaceChildren(el('p',{class:'empty'},'No textures match. Use fewer filters.'));return}
  if(S.sort=='Group'){
   main.replaceChildren(...GROUPS.flatMap(g=>{const G=L.filter(m=>m.group==g);return G.length?[el('div',{class:'sec'},el('h2',{},g),el('span',{},G.length+'')),el('div',{class:'grid'},...G.map(m=>card(m,f)))]:[]}));
  } else main.replaceChildren(el('div',{class:'grid'},...L.map(m=>card(m,f))));
@@ -181,8 +199,8 @@ function open(m,k){
   const vn=m.variants[k].name,op=vn=='New'?(m.variants.find(v=>['Weathered','Worn'].includes(v.name))||{}).name:OPP[vn];$('#vd').textContent=vn+': '+m.variants[k].desc+(op?' Opposite: '+op+'.':'');[...$('#vs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==k))};
  $('#vs').replaceChildren(...m.variants.map((v,i)=>el('button',{class:'btn',onclick:()=>sel(i)},v.name)));
  $('#kv').replaceChildren(...[['Kind',m.catName+' ('+m.group+')'],['About',m.desc],['Colour',m.tone],['Maps',el('span',{class:'tags'},...m.maps.map(x=>el('span',{class:'tag'},MAPN[x])))],['Size',m.hd?'1K (1024 px), tileable. '+m.hd.join(', ')+' also at 2K (2048 px)':'1K (1024 px), tileable'],['Source ID',m.id],['In project files',m.folder+(m.hd?' (2K finishes in finishes-2k/)':'')]].flatMap(([a,b])=>[el('dt',{},a),el('dd',{},b)]));
- $('#acts').replaceChildren(...(m.made?[]:[el('a',{class:'btn p',href:m.link,target:'_blank',rel:'noopener'},el('span',{},'Get 2K–8K on ambientCG')),el('a',{class:'btn',href:m.mirror+m.id+'_1K-JPG_Color.jpg',target:'_blank',rel:'noopener'},'Colour map (1K)'),el('a',{class:'btn',href:m.mirror+m.id+'_1K-JPG_NormalGL.jpg',target:'_blank',rel:'noopener'},'Normal map (1K)')]));
- $('#lic').textContent=m.made?'Licence CC0 (public domain): made from scratch for this library, free for any use. All 6 tones share the same pores and creases so they swap cleanly.':'Licence CC0 (public domain): free for any use, no credit needed. Credit: ambientCG. Every other finish was made for this library from the original maps and is CC0 too.';
+ $('#acts').replaceChildren(...(m.made?[]:[el('a',{class:'btn p',href:m.link,target:'_blank',rel:'noopener'},el('span',{},'Get 2K–8K On ambientCG')),el('a',{class:'btn',href:m.mirror+m.id+'_1K-JPG_Color.jpg',target:'_blank',rel:'noopener'},'Colour Map (1K)'),el('a',{class:'btn',href:m.mirror+m.id+'_1K-JPG_NormalGL.jpg',target:'_blank',rel:'noopener'},'Normal Map (1K)')]));
+ $('#lic').textContent=m.made?'Licence: CC0 (public domain). Made new for this library. Free for any use. All 6 tones have the same pores and creases, so they swap cleanly.':'Licence: CC0 (public domain). Free for any use. Credit is not necessary. Source: ambientCG. All other finishes were made for this library from the original maps. They are CC0 too.';
  sel(k);$('#dlg').showModal();
 }
 document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target==d||e.target.closest('[data-close]'))d.close()})});
@@ -194,7 +212,7 @@ const vw=f=>{S.flat=f;$('#v1').setAttribute('aria-pressed',!f);$('#v2').setAttri
 fetch('textures.json').then(r=>r.json()).then(j=>{D=j;const c={};D.forEach(m=>m.variants.forEach(v=>c[v.name]=(c[v.name]||0)+1));
  const WX=['Wet','Dry','Frosted','Scorched','Mossy','Rusty','Weathered','Worn','Dirty','New','Fresh','Powder'],SF=['Polished','Honed','Dewy'],ks=Object.keys(c).sort((a,b)=>c[b]-c[a]);
  const og=(l,L)=>{const g=el('optgroup',{label:l});g.append(...L.map(f=>el('option',{value:f},f)));return g};
- $('#fin').append(el('option',{value:'Original'},'Original'),og('Weather and wear',WX.filter(k=>c[k])),og('Surface',SF.filter(k=>c[k])),og('Colours, stains and metals',ks.filter(k=>k!='Original'&&!WX.includes(k)&&!SF.includes(k))));draw()}).catch(()=>{$('#cnt').textContent='Could not load the texture list.'});
+ $('#fin').append(el('option',{value:'Original'},'Original'),og('Weather and wear',WX.filter(k=>c[k])),og('Surface',SF.filter(k=>c[k])),og('Colours, stains and metals',ks.filter(k=>k!='Original'&&!WX.includes(k)&&!SF.includes(k))));draw()}).catch(()=>{$('#cnt').textContent='The texture list did not load.'});
 </script><script>/* Logo goes home: clicking the logo or app name returns to the home screen. */
 (()=>{const B="header .top h1",H="reload";
 const home=()=>{try{if(H==="reload"){location.href=location.href.split("#")[0];return}

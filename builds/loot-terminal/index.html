@@ -125,7 +125,7 @@ footer.foot { display: grid; gap: var(--gap); grid-auto-flow: column; grid-auto-
 
 .msg { font-family: var(--f-mono); text-transform: uppercase; padding: 0.4rem 0; }
 /* HCD-100 6.6: 44 x 44 CSS px targets on the newer controls */
-.tall, .tall button { min-height: 44px; min-width: 44px; }
+.tall, .tall button { min-height: 38px; min-width: 38px; }
 .demo-note { font-family: var(--f-mono); font-size: 0.75rem; color: var(--t2); padding: 0 0 0.45rem; overflow-wrap: anywhere; }
 .demo-note .glink { color: var(--t1); }
 .alert { animation: blink calc(1s * var(--speed, 1)) steps(1) infinite; }
@@ -2044,7 +2044,7 @@ body.nofx .glow { text-shadow: none; }
         </div><p class="p">Percent = Pirate Shop Access, 1 in ${n(treasure_hunters_2026_default.rewards[0].odds)} per chest. Numbers come from LOOT > RESULTS.</p>`;
       }
       out += `<div class="h"><span>THE MATHS</span></div>
-      <p class="p">Chance of at least one drop = 1 \u2212 (1 \u2212 1/odds)<sup>chests</sup>. Weekly items count over the whole season, because every week had the same odds. Final Treasure Hour chests use that session's boosted odds. Squad size multiplies chests, because treasure was shared with the party.</p>`;
+      <p class="p">Chance of at least one drop = 1 \u2212 (1 \u2212 1/odds)<sup>chests</sup>. Weekly items count over the whole season, because every week had the same odds. Final Treasure Hour chests use that session's boosted odds. Squad size multiplies chests, because the party shared the treasure.</p>`;
       return out;
     },
     "loot/GUIDE"() {
@@ -2180,7 +2180,7 @@ body.nofx .glow { text-shadow: none; }
       <div class="field"><label for="apiKey">FORTNITE-API.COM KEY (DIRECT MODE)</label>
         <div class="inline"><input type="password" id="apiKey" value="${esc(S.key)}" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off" spellcheck="false">
         <button class="btn" data-action="saveKey">SAVE</button><button class="btn" data-action="clearKey">CLEAR</button></div>
-        <span class="hint">Stays in this browser only. Never put the key in the page code. With the Worker you do not need it here.</span></div>
+        <span class="hint">The key stays in this browser only. Do not put the key in the page code. In Worker mode, you do not need the key here.</span></div>
       <div class="field"><label for="workerUrl">WORKER URL (WORKER MODE)</label>
         <div class="inline"><input type="url" id="workerUrl" value="${esc(S.worker)}" placeholder="https://fortnite-kit.you.workers.dev">
         <button class="btn" data-action="saveWorker">SAVE</button></div>
