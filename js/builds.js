@@ -13,6 +13,7 @@ window.BUILDS = [
   { id: "ai-world-sim", title: "AI World Sim", line: "Two people try to live on a small island. Watch them from above.", tag: "Sim", url: "builds/ai-world-sim/", tone: "#0396a6", icon: "island", live: true },
   { id: "world3", title: "World3 Explorer", line: "A world model of growth, climate, AI power and water to 2100.", tag: "Model", url: "builds/world3/", tone: "#027884", icon: "globe", live: true },
 
+  { id: "wolf-memes", title: "Wolf's Memes", line: "Memes I made. New ones go up as I make them.", tag: "Memes", url: "memes/", tone: "#c42a5c", icon: "laugh", live: true },
   { id: "glitter-files", title: "The Glitter Files", line: "A joke blog about the great glitter plot.", tag: "Satire", url: "https://wolfharrold.github.io/The-Glitter-Files/", tone: "#a80d5a", icon: "sparkle", live: true },
   { id: "gods-eye-view", title: "God's Eye View", line: "Live data on a 3D world map, in Phosphor style.", tag: "Map", url: "https://wolfharrold.github.io/Dod-s-Eye-View---Phosphor/", tone: "#1f6fc5", icon: "eye", live: true },
   { id: "loot-terminal", title: "Loot Terminal", line: "Fortnite chest odds and stats on a retro screen.", tag: "Games", url: "builds/loot-terminal/", tone: "#6c3fa3", icon: "chest", live: true },
@@ -38,7 +39,7 @@ window.BUILDS = [
 // Subjects: each card tag belongs to one subject. The chips and the terminal use these.
 window.SUBJECTS = [
   { id: "3d", label: "3D", tags: ["3D room", "3D"] },
-  { id: "games", label: "Games And Fun", tags: ["Games", "Satire"] },
+  { id: "games", label: "Games And Fun", tags: ["Games", "Satire", "Memes"] },
   { id: "science", label: "Science", tags: ["Sim", "Model"] },
   { id: "maps", label: "Maps", tags: ["Map", "Maps"] },
   { id: "design", label: "Design And Art", tags: ["Design", "Art"] },
@@ -49,6 +50,7 @@ window.SUBJECTS = [
 
 // New on the site. Newest first. date is YYYY-MM-DD.
 window.NEWS = [
-  { date: "2027-01-01", text: "Knight Time Test Arena is here. A 3D knight with 313 moves.", url: "builds/knight-time/" },
+  { date: "2027-01-01", title: "Wolf's Memes", text: "Wolf's Memes has its own page now.", url: "memes/" },
+  { date: "2027-01-01", title: "Knight Time Test Arena", text: "Knight Time Test Arena is here. A 3D knight with 313 moves.", url: "builds/knight-time/" },
   { date: "2026-12-31", text: "The site goes live with 21 builds." }
 ];

@@ -9,7 +9,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Tools and builds made by Wolf Harrold.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/site.css?v=4">
 </head>
 <body>
 <a class="skip" href="#builds">Skip to the builds</a>
@@ -23,6 +23,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#help">Help Out</a></li>
       <li><a href="#ideas">Ideas</a></li>
+      <li><a href="memes/">Memes</a></li>
     </ul>
   </div>
 </nav>
@@ -61,10 +62,14 @@
       <a class="btn" href="#about">About This Site</a>
     </div>
   </div>
-  <div class="term" role="group" aria-label="Site summary">
-    <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>wolf@harrold: ~</span></div>
-    <pre class="term-body" id="term"></pre>
-  </div>
+  <aside class="glance" aria-labelledby="glance-h">
+    <h2 id="glance-h" class="glance-h">At A Glance</h2>
+    <dl class="stats">
+      <div><dt>Builds</dt><dd id="stat-builds"></dd></div>
+      <div><dt>Subjects</dt><dd id="stat-subjects"></dd></div>
+    </dl>
+    <p class="latest"><span>Latest</span> <a id="stat-latest" href="#news"></a></p>
+  </aside>
 </header>
 
 <main id="builds" class="wrap" tabindex="-1">
@@ -144,7 +149,7 @@
   <p>This site has no trackers, no cookies and no sign-up.</p>
 </footer>
 
-<script src="js/builds.js?v=3"></script>
-<script src="js/site.js?v=3"></script>
+<script src="js/builds.js?v=4"></script>
+<script src="js/site.js?v=4"></script>
 </body>
 </html>

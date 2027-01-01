@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wolf's Memes: Wolf Harrold</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Memes made by Wolf Harrold.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css?v=4">
+</head>
+<body>
+<a class="skip" href="#memes">Skip to the memes</a>
+
+<nav class="topnav" aria-label="Site">
+  <div class="wrap topnav-in">
+    <a class="navbrand" href="../">Wolf Harrold</a>
+    <ul>
+      <li><a href="../#builds">Builds</a></li>
+      <li><a href="../#news">New</a></li>
+      <li><a href="../#about">About</a></li>
+      <li><a href="../#ideas">Ideas</a></li>
+      <li><a href="./" aria-current="page">Memes</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="wrap" style="padding-top:30px;padding-bottom:10px">
+  <h1>Wolf's Memes</h1>
+  <p class="intro">Memes I made. New ones go up as I make them.</p>
+</header>
+
+<main id="memes" class="wrap" tabindex="-1" style="padding-top:16px">
+  <h2 class="sr-only">All Memes</h2>
+  <ul class="memes" id="memelist"></ul>
+  <div class="empty" id="noneyet" hidden>
+    <p>No memes yet. Check back soon.</p>
+    <a class="btn" href="../">Back to the builds</a>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p><a class="back" href="../">Back to all builds</a></p>
+  <p>Made by Wolf Harrold. This site has no trackers, no cookies and no sign-up.</p>
+</footer>
+
+<script src="memes.js?v=1"></script>
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const memes = window.MEMES || [];
+  document.getElementById('memelist').innerHTML = memes.map(m => `
+    <li><figure class="meme">
+      <a href="${esc(m.file)}"><img src="${esc(m.file)}" alt="${esc(m.alt || '')}" loading="lazy"></a>
+      ${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ''}
+    </figure></li>`).join('');
+  document.getElementById('noneyet').hidden = memes.length > 0;
+}
+</script>
+</body>
+</html>
