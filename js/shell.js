@@ -66,6 +66,7 @@
     window.addEventListener('popstate', function () { if (isOpen) close('pop'); });
     /* Swipe the menu to the left to close it. */
     var x0 = null, dx = 0;
+    if (opts.swipe !== false) {
     el.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; dx = 0; }, { passive: true });
     el.addEventListener('touchmove', function (e) {
       if (x0 === null) return;
@@ -77,6 +78,7 @@
       if (dx < -70) close('user');
       x0 = null; dx = 0;
     });
+    }
     return { open: open, close: close, isOpen: function () { return isOpen; } };
   }
 

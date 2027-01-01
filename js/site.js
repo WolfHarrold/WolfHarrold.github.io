@@ -38,7 +38,10 @@
   // a full-width picture in the subject's bold colour, tag pills, then an action row.
   const POST = {
     open: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
-    share: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l6 6-6 6M20 11H10a6 6 0 0 0-6 6v2"/></svg>'
+    share: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l6 6-6 6M20 11H10a6 6 0 0 0-6 6v2"/></svg>',
+    heart: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>',
+    comment: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L5 20v-4H4z"/></svg>',
+    save: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg>'
   };
   // Bold panel colour (c) and the ink that reads on it (g), one for each subject.
   const PANEL = {
@@ -46,6 +49,10 @@
     maps: { c: '#1f6fc5', g: '#fff' }, design: { c: '#6c3fa3', g: '#fff' }, making: { c: '#f28a1e', g: '#000' },
     tools: { c: '#5f6670', g: '#fff' }, money: { c: '#f5c000', g: '#000' }
   };
+  // Saves and hearts stay in this browser only.
+  const mine = k => { try { return new Set(JSON.parse(localStorage.getItem(k) || '[]')); } catch (e) { return new Set(); } };
+  const keepSet = (k, set) => { try { localStorage.setItem(k, JSON.stringify([...set])); } catch (e) {} };
+  const SAVED = mine('wh-saved'), HEARTS = mine('wh-hearts');
   const iconSvg = (b, w) => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[b.icon] || ''}</svg>`;
   const card = b => {
     const sub = (window.SUBJECTS || []).find(s => s.tags.includes(b.tag));
@@ -66,8 +73,12 @@
           ${same ? '' : `<button type="button" class="tagp" data-find="${esc(b.tag)}">${esc(b.tag)}</button>`}
         </div>
         <div class="bar">
-          <a class="act" href="${esc(b.url)}" aria-label="Open ${esc(b.title)}">${POST.open}<span>Open</span></a>
+          <button type="button" class="act heart${HEARTS.has(b.id) ? ' on' : ''}" data-heart="${esc(b.id)}" aria-pressed="${HEARTS.has(b.id)}" aria-label="Heart ${esc(b.title)}">${POST.heart}<span>Heart</span></button>
+          <button type="button" class="act" data-talk="${esc(b.id)}" aria-label="Comments on ${esc(b.title)}">${POST.comment}<span>Comments</span></button>
           <button type="button" class="act" data-share="${esc(b.url)}" data-title="${esc(b.title)}" aria-label="Share ${esc(b.title)}">${POST.share}<span>Share</span></button>
+          <span class="sp"></span>
+          <button type="button" class="act${SAVED.has(b.id) ? ' on' : ''}" data-savebuild="${esc(b.id)}" aria-pressed="${SAVED.has(b.id)}" aria-label="Save ${esc(b.title)}">${POST.save}<span>${SAVED.has(b.id) ? 'Saved' : 'Save'}</span></button>
+          <a class="act" href="${esc(b.url)}" aria-label="Open ${esc(b.title)}" title="Open">${POST.open}</a>
         </div>
       </article>
     </li>`;
@@ -82,27 +93,31 @@
 
   // Cards. Each card keeps its place in the list so the entrance can step through them.
   const grid = $('grid');
-  grid.innerHTML = live.map((b, i) => card(b).replace('<li', `<li style="--i:${Math.min(i, 12)}" data-subject="${esc(subjectOf(b) || '')}" data-find="${esc((b.title + ' ' + b.line + ' ' + b.tag).toLowerCase())}"`)).join('');
+  grid.innerHTML = live.map((b, i) => card(b).replace('<li', `<li style="--i:${Math.min(i, 12)}" data-id="${esc(b.id)}" data-subject="${esc(subjectOf(b) || '')}" data-find="${esc((b.title + ' ' + b.line + ' ' + b.tag).toLowerCase())}"`)).join('');
   const items = [...grid.children];
 
   // Subject chips
   let pick = 'all';
   const chips = $('chips');
-  chips.innerHTML = [{ id: 'all', label: 'All', n: live.length }, ...subjects]
-    .map(s => `<button type="button" class="chip" data-subject="${esc(s.id)}" aria-pressed="${s.id === 'all'}">${esc(s.label)} <span>${s.n}</span></button>`).join('');
+  const drawChips = () => {
+    chips.innerHTML = [{ id: 'all', label: 'All', n: live.length }, ...subjects, { id: 'saved', label: 'Saved', n: SAVED.size }]
+      .map(s => `<button type="button" class="chip" data-subject="${esc(s.id)}" aria-pressed="${s.id === pick}">${esc(s.label)} <span>${s.n}</span></button>`).join('');
+  };
+  drawChips();
 
   const q = $('q'), status = $('status'), empty = $('empty');
   function apply() {
     const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     let shown = 0;
     for (const li of items) {
-      const ok = (pick === 'all' || li.dataset.subject === pick) && words.every(w => li.dataset.find.includes(w));
+      const ok = (pick === 'all' || (pick === 'saved' ? SAVED.has(li.dataset.id) : li.dataset.subject === pick)) && words.every(w => li.dataset.find.includes(w));
       li.hidden = !ok; if (ok) shown++;
     }
     for (const c of chips.children) c.setAttribute('aria-pressed', String(c.dataset.subject === pick));
     const filtered = pick !== 'all' || words.length;
     status.textContent = filtered ? `Showing ${shown} of ${total}` : '';
     empty.hidden = shown > 0;
+    empty.querySelector('p').textContent = pick === 'saved' && !SAVED.size ? 'No saved builds yet. Tap Save on a build to keep it here.' : 'No builds match your search.';
   }
   function setPick(id) { pick = id; apply(); }
   chips.addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) setPick(c.dataset.subject); });
@@ -112,6 +127,23 @@
 
   // Share a build: the phone's share sheet where there is one, otherwise copy the link.
   grid.addEventListener('click', async e => {
+    const sv = e.target.closest('[data-savebuild]');
+    if (sv) {
+      const id = sv.dataset.savebuild, on = !SAVED.has(id);
+      on ? SAVED.add(id) : SAVED.delete(id); keepSet('wh-saved', SAVED);
+      sv.classList.toggle('on', on); sv.setAttribute('aria-pressed', String(on)); sv.querySelector('span').textContent = on ? 'Saved' : 'Save';
+      status.textContent = on ? 'Saved on this device.' : 'Removed from saved.';
+      drawChips(); if (pick === 'saved') apply();
+      return;
+    }
+    const hb = e.target.closest('[data-heart]');
+    if (hb) {
+      const id = hb.dataset.heart, on = !HEARTS.has(id);
+      on ? HEARTS.add(id) : HEARTS.delete(id); keepSet('wh-hearts', HEARTS);
+      hb.classList.toggle('on', on); hb.setAttribute('aria-pressed', String(on));
+      hb.classList.remove('pop'); void hb.offsetWidth; if (on) hb.classList.add('pop');
+      return;
+    }
     const pickBtn = e.target.closest('[data-pick]');
     if (pickBtn) { q.value = ''; setPick(pickBtn.dataset.pick); (q.closest('section') || grid).scrollIntoView({ block: 'start' }); return; }
     const findBtn = e.target.closest('.tagp[data-find]');
@@ -170,7 +202,7 @@
     drawerEl.innerHTML = `<div class="hd-top"><b>Wolf Harrold</b><button class="navbtn" type="button" data-close aria-label="Close Menu">${navIcon('M6 6l12 12M18 6L6 18')}</button></div>
       <nav aria-label="Pages">${LINKS.map(([h, t, d]) => `<a class="hd-row" href="${h}" data-nav>${navIcon(d)}<span>${esc(t)}</span></a>`).join('')}</nav>
       <div class="hd-sep"></div><div class="hd-h">Subjects</div>
-      ${[{ id: 'all', label: 'All Builds', n: live.length }, ...subjects].map(s => `<button class="hd-row" type="button" data-go="${esc(s.id)}" aria-pressed="${pick === s.id}"><span class="hd-n">${s.n}</span><span>${esc(s.label)}</span></button>`).join('')}
+      ${[{ id: 'all', label: 'All Builds', n: live.length }, { id: 'saved', label: 'Saved Builds', n: SAVED.size }, ...subjects].map(s => `<button class="hd-row" type="button" data-go="${esc(s.id)}" aria-pressed="${pick === s.id}"><span class="hd-n">${s.n}</span><span>${esc(s.label)}</span></button>`).join('')}
       <div class="hd-sep"></div><div class="hd-h">Theme</div>${Shell.themeRow()}`;
   }
   const menu = Shell.drawer({ el: drawerEl, scrim: $('scrim'), behind: [$('page')], render: renderDrawer });
@@ -185,4 +217,33 @@
   // Bell: what is new on the site since the last visit on this device
   Shell.bell({ button: $('bellBtn'), key: 'wh-news-seen', title: 'New On The Site', items: news, fmt });
   Shell.toTop();
+
+  // Hearts and comments: a sheet slides up with the build's GitHub discussion (giscus),
+  // the same way the Memes page works. One discussion for each build id.
+  const GISCUS = { repo: 'WolfHarrold/WolfHarrold.github.io', repoId: 'R_kgDOWou-rw', category: 'Announcements', categoryId: 'DIC_kwDOWou-r84DO64m' };
+  const sheet = $('talk'), sheetBody = $('talkBody');
+  const talk = Shell.drawer({ el: sheet, scrim: $('talkScrim'), behind: [$('page')], swipe: false });
+  function openTalk(id, from) {
+    const b = live.find(x => x.id === id); if (!b) return;
+    $('talkTitle').textContent = b.title;
+    $('talkOpen').href = b.url;
+    sheetBody.innerHTML = '<div class="giscus"></div>';
+    const t = document.documentElement.dataset.theme;
+    const s = document.createElement('script');
+    const a = {
+      src: 'https://giscus.app/client.js', 'data-repo': GISCUS.repo, 'data-repo-id': GISCUS.repoId,
+      'data-category': GISCUS.category, 'data-category-id': GISCUS.categoryId,
+      'data-mapping': 'specific', 'data-term': 'wolfharrold-build-' + b.id, 'data-strict': '1',
+      'data-reactions-enabled': '1', 'data-emit-metadata': '0', 'data-input-position': 'bottom',
+      'data-theme': t === 'light' ? 'light' : t === 'dark' ? 'catppuccin_mocha' : 'preferred_color_scheme',
+      'data-lang': 'en', 'data-loading': 'lazy', crossorigin: 'anonymous'
+    };
+    for (const k in a) s.setAttribute(k, a[k]);
+    s.async = true;
+    sheetBody.appendChild(s);
+    talk.open(from);
+  }
+  grid.addEventListener('click', e => { const t = e.target.closest('[data-talk]'); if (t) openTalk(t.dataset.talk, t); });
+  $('talkClose').addEventListener('click', () => talk.close('user'));
+  $('talkOpen').addEventListener('click', () => talk.close('nav'));
 }
